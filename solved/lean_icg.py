@@ -518,6 +518,26 @@ GENERAL = {
         "Solved.ICG.TwoPb.closed_form_eq_family",
         "Solved.ICG.TwoPb.energy_max_all",
     ],
+    "formal/Formal/Stats/Divergence.lean": [
+        "Solved.Stats.le_cam_two_point",
+        "Solved.Stats.finKL_nonneg",
+        "Solved.Stats.log_sum_ineq",
+        "Solved.Stats.binKL_le_finKL",
+        "Solved.Stats.finKL_iid",
+        "Solved.Stats.two_mul_sq_le_binKL",
+        "Solved.Stats.two_mul_finTV_sq_le_finKL",
+        "Solved.Stats.exp_neg_finKL_le_one_sub_finTV_sq",
+        "Solved.Stats.neg_log_one_sub_finTV_sq_le_finKL",
+    ],
+    "formal/Formal/Stats/Certification.lean": [
+        "Solved.Stats.Certification.zero_violation_iff",
+        "Solved.Stats.Certification.minTrials_spec",
+        "Solved.Stats.Certification.detection_lower_bound_pinsker",
+        "Solved.Stats.Certification.detection_lower_bound_bh",
+        "Solved.Stats.Certification.log_ratio_doubled_gt_two",
+        "Solved.Stats.Certification.zero_violation_doubled_lt_sq",
+        "Solved.Stats.Certification.zero_violation_halved_le",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

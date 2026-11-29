@@ -124,6 +124,70 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.ICG.TwoPb.energy_max_all
 
+/-- info: 'Solved.Stats.le_cam_two_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.le_cam_two_point
+
+/-- info: 'Solved.Stats.finKL_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.finKL_nonneg
+
+/-- info: 'Solved.Stats.log_sum_ineq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.log_sum_ineq
+
+/-- info: 'Solved.Stats.binKL_le_finKL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.binKL_le_finKL
+
+/-- info: 'Solved.Stats.finKL_iid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.finKL_iid
+
+/-- info: 'Solved.Stats.two_mul_sq_le_binKL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.two_mul_sq_le_binKL
+
+/-- info: 'Solved.Stats.two_mul_finTV_sq_le_finKL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.two_mul_finTV_sq_le_finKL
+
+/-- info: 'Solved.Stats.exp_neg_finKL_le_one_sub_finTV_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.exp_neg_finKL_le_one_sub_finTV_sq
+
+/-- info: 'Solved.Stats.neg_log_one_sub_finTV_sq_le_finKL' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.neg_log_one_sub_finTV_sq_le_finKL
+
+/-- info: 'Solved.Stats.Certification.zero_violation_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Certification.zero_violation_iff
+
+/-- info: 'Solved.Stats.Certification.minTrials_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Certification.minTrials_spec
+
+/-- info: 'Solved.Stats.Certification.detection_lower_bound_pinsker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Certification.detection_lower_bound_pinsker
+
+/-- info: 'Solved.Stats.Certification.detection_lower_bound_bh' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Certification.detection_lower_bound_bh
+
+/-- info: 'Solved.Stats.Certification.log_ratio_doubled_gt_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Certification.log_ratio_doubled_gt_two
+
+/-- info: 'Solved.Stats.Certification.zero_violation_doubled_lt_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Certification.zero_violation_doubled_lt_sq
+
+/-- info: 'Solved.Stats.Certification.zero_violation_halved_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Certification.zero_violation_halved_le
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

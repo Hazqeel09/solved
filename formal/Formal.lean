@@ -30,3 +30,5 @@ import Formal.ICG.TwoPowTight
 import Formal.ICG.TwoPowMax
 import Formal.ICG.TwoPowThree
 import Formal.ICG.TwoPb.Max
+import Formal.Stats.Divergence
+import Formal.Stats.Certification

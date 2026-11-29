@@ -29,6 +29,7 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Maximal-energy integral circulant graphs of order 2^a p^b](results/icg-energy-even-orders/PROOF.md) | [✅ Complete](results/icg-energy-even-orders/FORMALIZATION.md) |
 | [Maximal-energy integral circulant graphs with two symbolic primes](results/icg-energy-two-symbolic-primes/PROOF.md) | [✅ Complete](results/icg-energy-two-symbolic-primes/FORMALIZATION.md) |
 | [The maximal energy of integral circulant graphs of order 2p^b](results/icg-energy-2pb/PROOF.md) | [✅ Complete](results/icg-energy-2pb/FORMALIZATION.md) |
+| [Exact sample requirements for certifying a bounded violation rate](results/certification-samples/PROOF.md) | [✅ Complete](results/certification-samples/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |
@@ -57,7 +58,6 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Matroid polynomial conjectures on q-uniform matroids with free points](results/q-uniform-matroid-checks/PROOF.md) | ⬜ Not formalized |
 | [The maximal-energy divisor set of integral circulant graphs of order p^2q^3](results/icg-energy-p2q3/PROOF.md) | ⬜ Not formalized |
 | [Exact certificates for maximal-energy integral circulant graphs at the primes 2 and 3](results/icg-energy-exceptional-orders/PROOF.md) | ⬜ Not formalized |
-| [Exact sample requirements for certifying a bounded violation rate](results/certification-samples/PROOF.md) | ⬜ Not formalized |
 | [A sharp ceiling on ranking performance from distributional overlap](results/separability-ceiling/PROOF.md) | ⬜ Not formalized |
 | [Measurement cost of classifying a cohort against a threshold](results/cohort-classification-cost/PROOF.md) | ⬜ Not formalized |
 

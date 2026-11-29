@@ -1449,7 +1449,7 @@
       "subject": "Statistical certification",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Observing zero violations in n independent Bernoulli(p) trials certifies p <= alpha at confidence 1 - delta exactly when n >= ln(delta)/ln(1 - alpha); that test has power below delta^2 against p = 2*alpha, and every test controlling the rate at alpha while detecting 2*alpha at power 1 - delta needs n >= 2(1 - 2*delta)^2 / KL(Bern(alpha) || Bern(2*alpha)).",
+      "statement": "Observing zero violations in n independent Bernoulli(p) trials certifies p <= alpha at confidence 1 - delta exactly when n >= ln(delta)/ln(1 - alpha). Every randomized test distinguishing p1 from p2 with error sum <= 2*delta satisfies n*kl(p1||p2) >= max(2(1-2*delta)^2, ln(1/(4*delta*(1-delta)))). At n = ceil(ln(delta)/ln(1 - alpha)), the zero-violation probability at p = 2*alpha is < delta^2 (separation from p = alpha is < delta), while the certification probability at a compliant halved rate p = alpha/2 is <= delta^(ln(3/4)/ln(1/2)) < delta^(2/5).",
       "proof": "results/certification-samples/PROOF.md",
       "tests": [
         "test_certification_samples.py"
@@ -1458,9 +1458,22 @@
         "solved/certification.py"
       ],
       "formalization": {
-        "status": "none",
-        "files": [],
-        "scope": "No proof-assistant formalization is claimed."
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/Divergence.lean",
+          "formal/Formal/Stats/Certification.lean"
+        ],
+        "statement_correspondence": "results/certification-samples/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Stats.Certification.zero_violation_iff",
+          "Solved.Stats.Certification.minTrials_spec",
+          "Solved.Stats.Certification.detection_lower_bound_pinsker",
+          "Solved.Stats.Certification.detection_lower_bound_bh",
+          "Solved.Stats.Certification.log_ratio_doubled_gt_two",
+          "Solved.Stats.Certification.zero_violation_doubled_lt_sq",
+          "Solved.Stats.Certification.zero_violation_halved_le"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Theorems 1-4 and Proposition 2, including from-scratch proofs of Le Cam's two-point inequality, Gibbs' inequality, the log-sum and data processing inequalities, KL tensorization, finite Pinsker's inequality, and the sharp Bretagnolle-Huber inequality."
       },
       "sources": [
         {
@@ -1469,6 +1482,10 @@
         },
         {
           "url": "https://doi.org/10.1007/978-0-387-79052-7",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF00535278",
           "recorded": "2026-11-29"
         }
       ],
