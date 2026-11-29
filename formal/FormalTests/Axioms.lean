@@ -720,6 +720,26 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Biophysics.Wyman.solubility_permeability_law
 
+/-- info: 'Solved.Biophysics.Preorg.reorganization_kl_decomp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Preorg.reorganization_kl_decomp
+
+/-- info: 'Solved.Biophysics.Preorg.rigidification_gain_and_penalty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Preorg.rigidification_gain_and_penalty
+
+/-- info: 'Solved.Biophysics.Preorg.cs_relaxation_tricotomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Preorg.cs_relaxation_tricotomy
+
+/-- info: 'Solved.Biophysics.Preorg.cs_if_flux_crossover_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Preorg.cs_if_flux_crossover_law
+
+/-- info: 'Solved.Biophysics.Preorg.reorganization_variance_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Preorg.reorganization_variance_ceiling
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

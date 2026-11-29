@@ -76,6 +76,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Sharp nonlinear thermodynamic response bounds for nonequilibrium Markov networks](results/nonequilibrium-nonlinear-response/PROOF.md) | proof-draft | complete |
 | [Exact kinetic proofreading error-dissipation and multi-stage yield-error barriers](results/kinetic-proofreading-barriers/PROOF.md) | proof-draft | complete |
 | [Wyman protonation-linkage thermodynamics and sharp recycling-antibody pH-switch ceilings](results/wyman-ph-switch-barriers/PROOF.md) | proof-draft | complete |
+| [Conformational pre-organization, subspace rigidification laws, and CS/IF kinetic reversal](results/preorganization-binding-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 

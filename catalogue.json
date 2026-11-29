@@ -2259,6 +2259,56 @@
       "dependencies": [
         "equilibrium-hopfield-barrier"
       ]
+    },
+    {
+      "id": "preorganization-binding-barriers",
+      "title": "Conformational pre-organization, subspace rigidification laws, and CS/IF kinetic reversal",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "For a finite conformational Boltzmann landscape with unbound energy E_0, binding interaction V, and beta > 0: (1) binding free energy obeys Delta F_bind = E_{P_1}[V] + beta^(-1) KL(P_1 || P_0) with strain-entropy conservation beta^(-1) KL(P_1 || P_0) = (E_{P_1}[E_0] - E_{P_0}[E_0]) + beta^(-1)(H(P_0) - H(P_1)) >= 0; (2) restricting to a nonempty subspace A with unbound mass p_A and bound mass q_A shifts binding free energy by exactly Delta F_bind(A) - Delta F_bind(alpha) = beta^(-1) ln(p_A / q_A) (strict improvement iff p_A < q_A, over-rigidification penalty iff q_A < p_A), obeys exact additive residual reorganization conservation when P_1 is supported on A, and obeys binKL(q_A || p_A) <= KL(P_1 || P_0); (3) the exact 3-state Conformational Selection slow relaxation eigenvalue k_obs(c) obeys a global tricotomy over all c >= 0: identically k_1 iff k_off = k_1, strictly increasing in [k_off, k_1) (kinetic reversal mimicking Induced Fit) iff k_off < k_1, and strictly decreasing above k_1 iff k_1 < k_off; (4) the 4-state CS/IF flux ratio crosses parity at the unique positive concentration c* = k_1 k_2* (k_on2 - k_on1) / (k_on1 k_on2 (k_2* - k_1)); and (5) if Var_{P_lambda}(V) <= sigma_V^2 along P_lambda propto P_0 e^{-beta lambda V}, then Delta F_reorg <= (1/2) beta sigma_V^2.",
+      "proof": "results/preorganization-binding-barriers/PROOF.md",
+      "tests": [
+        "test_preorganization.py"
+      ],
+      "implementation": [
+        "solved/preorganization.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/Divergence.lean",
+          "formal/Formal/Stats/GoodhartBounds.lean",
+          "formal/Formal/Biophysics/Preorganization.lean"
+        ],
+        "statement_correspondence": "results/preorganization-binding-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Biophysics.Preorg.reorganization_kl_decomp",
+          "Solved.Biophysics.Preorg.rigidification_gain_and_penalty",
+          "Solved.Biophysics.Preorg.cs_relaxation_tricotomy",
+          "Solved.Biophysics.Preorg.cs_if_flux_crossover_law",
+          "Solved.Biophysics.Preorg.reorganization_variance_ceiling"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Boltzmann conformational reorganization strain-entropy identity, the exact subspace rigidification shift beta^(-1) ln(p_A / q_A) with over-rigidification penalty and additive residual-reorganization conservation, the global tricotomy for 3-state Conformational Selection slow relaxation kinetic reversal, the unique 4-state CS/IF flux crossover concentration, and the quadratic interaction-variance reorganization ceiling."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1073/pnas.0907195106",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1021/bi3006913",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.str.2009.02.010",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "certification-samples",
+        "variational-goodhart-bounds"
+      ]
     }
   ]
 }

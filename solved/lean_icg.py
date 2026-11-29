@@ -697,6 +697,13 @@ GENERAL = {
         "Solved.Biophysics.Wyman.multisite_ph_pareto_conservation",
         "Solved.Biophysics.Wyman.solubility_permeability_law",
     ],
+    "formal/Formal/Biophysics/Preorganization.lean": [
+        "Solved.Biophysics.Preorg.reorganization_kl_decomp",
+        "Solved.Biophysics.Preorg.rigidification_gain_and_penalty",
+        "Solved.Biophysics.Preorg.cs_relaxation_tricotomy",
+        "Solved.Biophysics.Preorg.cs_if_flux_crossover_law",
+        "Solved.Biophysics.Preorg.reorganization_variance_ceiling",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 
