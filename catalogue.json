@@ -1732,6 +1732,66 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "equilibrium-hopfield-barrier",
+      "title": "Multi-species equilibrium Hopfield barriers and therapeutic-window limits",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "For any 1D thermodynamic-equilibrium rational response r(x) = (sum_{i=0}^n alpha_i x^i) / (sum_{i=0}^n beta_i x^i) with 0 <= alpha_i <= beta_i, |x r'(x)| <= n r(x)(1 - r(x)) <= n/4 at every x > 0 (with single-point equality at any x_0 > 0 with 0 < r(x_0) < 1 forcing r to be the exact degree-n Hill function), and superselectivity obeys x r'(x)/r(x) + n r(x) <= n. For any m-species equilibrium network with site capacities n_1, ..., n_m and any two positive environments x, x', r(x')(1 - r(x)) <= C r(x)(1 - r(x')) and |r(x') - r(x)| <= (sqrt(C) - 1)/(sqrt(C) + 1) = tanh((1/4) sum_k n_k |ln(x'_k/x_k)|) where C = prod_k max(x'_k/x_k, x_k/x'_k)^{n_k}, attained simultaneously by an explicit two-corner logic-gate Hill witness; achieving r(x_on) >= theta_on and r(x_off) <= theta_off forces sum_k n_k |ln(x_on_k/x_off_k)| >= ln((theta_on(1 - theta_off))/(theta_off(1 - theta_on))).",
+      "proof": "results/equilibrium-hopfield-barrier/PROOF.md",
+      "tests": [
+        "test_equilibrium_hopfield_barrier.py"
+      ],
+      "implementation": [
+        "solved/hopfield_barrier.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/HopfieldBarrier.lean"
+        ],
+        "statement_correspondence": "results/equilibrium-hopfield-barrier/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Biophysics.Hopfield.polyResp_hasDerivAt",
+          "Solved.Biophysics.Hopfield.semilog_deriv_double_sum",
+          "Solved.Biophysics.Hopfield.pointwise_sharpness_bound",
+          "Solved.Biophysics.Hopfield.pointwise_sharpness_rigidity",
+          "Solved.Biophysics.Hopfield.global_hopfield_barrier",
+          "Solved.Biophysics.Hopfield.superselectivity_tradeoff",
+          "Solved.Biophysics.Hopfield.multi_odds_ratio_barrier",
+          "Solved.Biophysics.Hopfield.finite_fold_hill_rigidity",
+          "Solved.Biophysics.Hopfield.multi_occupancy_separation",
+          "Solved.Biophysics.Hopfield.separation_ceiling_eq_tanh",
+          "Solved.Biophysics.Hopfield.multi_hopfield_attained",
+          "Solved.Biophysics.Hopfield.therapeutic_window_valency"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the exact double-sum semilog derivative identity, pointwise occupancy-sharpness Hopfield barrier and single-point Hill rigidity, global n/4 corollary, superselectivity-occupancy conservation law, multi-species finite-fold odds-ratio barrier, 1D finite-fold Hill rigidity, sharp tanh occupancy-separation ceiling with two-corner logic-gate Hill attainment witness, and the therapeutic-window minimum-valency architectural lower bound."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1073/pnas.71.10.4135",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1073/pnas.1105351108",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.cell.2016.06.012",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1073/pnas.2318329121",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://arxiv.org/abs/2606.11426",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

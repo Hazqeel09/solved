@@ -68,6 +68,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Exact register requirements for a fixed one-shot DAG](results/one-shot-registers/PROOF.md) | proof-draft | none |
 
+## Mathematical biophysics
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Multi-species equilibrium Hopfield barriers and therapeutic-window limits](results/equilibrium-hopfield-barrier/PROOF.md) | proof-draft | complete |
+
 ## Matroid theory
 
 | Result | Status | Formalization |

@@ -372,6 +372,54 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Geometry.Spherical.one_sided_drop_gap
 
+/-- info: 'Solved.Biophysics.Hopfield.polyResp_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Hopfield.polyResp_hasDerivAt
+
+/-- info: 'Solved.Biophysics.Hopfield.semilog_deriv_double_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Hopfield.semilog_deriv_double_sum
+
+/-- info: 'Solved.Biophysics.Hopfield.pointwise_sharpness_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Hopfield.pointwise_sharpness_bound
+
+/-- info: 'Solved.Biophysics.Hopfield.pointwise_sharpness_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Hopfield.pointwise_sharpness_rigidity
+
+/-- info: 'Solved.Biophysics.Hopfield.global_hopfield_barrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Hopfield.global_hopfield_barrier
+
+/-- info: 'Solved.Biophysics.Hopfield.superselectivity_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Hopfield.superselectivity_tradeoff
+
+/-- info: 'Solved.Biophysics.Hopfield.multi_odds_ratio_barrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Hopfield.multi_odds_ratio_barrier
+
+/-- info: 'Solved.Biophysics.Hopfield.finite_fold_hill_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Hopfield.finite_fold_hill_rigidity
+
+/-- info: 'Solved.Biophysics.Hopfield.multi_occupancy_separation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Hopfield.multi_occupancy_separation
+
+/-- info: 'Solved.Biophysics.Hopfield.separation_ceiling_eq_tanh' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Hopfield.separation_ceiling_eq_tanh
+
+/-- info: 'Solved.Biophysics.Hopfield.multi_hopfield_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Hopfield.multi_hopfield_attained
+
+/-- info: 'Solved.Biophysics.Hopfield.therapeutic_window_valency' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Hopfield.therapeutic_window_valency
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

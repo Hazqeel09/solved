@@ -36,3 +36,4 @@ import Formal.Stats.RankingEnvelopes
 import Formal.Stats.ThresholdScreening
 import Formal.Stats.PortfolioBounds
 import Formal.Geometry.SphericalSeparation
+import Formal.Biophysics.HopfieldBarrier
