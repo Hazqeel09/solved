@@ -754,6 +754,13 @@ GENERAL = {
         "Formal.Stats.Reliability.evalue_gro_and_mixture_regret",
         "Formal.Stats.Reliability.peeking_pvalue_inflation",
     ],
+    "formal/Formal/Geometry/ParetoRMSD.lean": [
+        "Formal.Geometry.ParetoRMSD.linear_scalarization_blindness",
+        "Formal.Geometry.ParetoRMSD.chebychev_pareto_completeness",
+        "Formal.Geometry.ParetoRMSD.hypervolume_strict_monotonicity",
+        "Formal.Geometry.ParetoRMSD.centroid_and_rmsd_triangle",
+        "Formal.Geometry.ParetoRMSD.drmsd_sqrt2_and_chiral_gap",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 
@@ -797,12 +804,17 @@ def registry(records):
         "audit": "formal/FormalTests/Axioms.lean",
         "scope": (
             "Kernel-checked Lean 4.34.1 / Mathlib theorems across integral circulant graph energy "
-            "certificates (with H. Dong's ai4math-results bridge), statistical certification, "
-            "ranking envelopes, variational Goodhart theory, active experimental design, and "
-            "distribution-shift barriers, spherical separation geometry, equilibrium/nonequilibrium/"
-            "proofreading biophysics, and statistical-physics free-energy perturbation, Jarzynski/"
-            "BAR, and Feynman-Kac/SMC steering bounds. The audit file fails the build "
-            "unless each registered theorem depends only on propext, Classical.choice and Quot.sound."
+            "certificates (with H. Dong's ai4math-results bridge), mathematical statistics "
+            "(certification, ranking envelopes, threshold screening, portfolio bounds, variational "
+            "Goodhart theory, active experimental design, distribution shift, weighted conformal "
+            "prediction, consensus scoring, reliability attenuation, and anytime-valid e-values), "
+            "geometry (spherical separation, Pareto scalarization, hypervolume, and rigid-body "
+            "Procrustes/dRMSD alignment), mathematical biophysics (Hopfield barriers, nonequilibrium "
+            "response, kinetic proofreading, Wyman pH linkage, preorganization, MWC/KNF/EAM allostery, "
+            "epistasis Fourier landscapes, and multi-drug resistance), and statistical physics "
+            "(Jarzynski/BAR free-energy perturbation, Feynman-Kac/SMC steering, and discrete-time "
+            "thermodynamic uncertainty relations). The audit file fails the build unless each "
+            "registered theorem depends only on propext, Classical.choice and Quot.sound."
         ),
         "modules": modules,
     }

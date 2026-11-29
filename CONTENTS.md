@@ -95,6 +95,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Matroid polynomial conjectures on q-uniform matroids with free points](results/q-uniform-matroid-checks/PROOF.md) | finite-verification | none |
 
+## Metric and convex geometry
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Pareto scalarization completeness, hypervolume monotonicity, and sharp dRMSD-Procrustes geometry](results/pareto-procrustes-geometry/PROOF.md) | proof-draft | complete |
+
 ## Order theory and arithmetic complexity
 
 | Result | Status | Formalization |

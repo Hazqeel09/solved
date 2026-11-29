@@ -2634,6 +2634,51 @@
       "dependencies": [
         "certification-samples"
       ]
+    },
+    {
+      "id": "pareto-procrustes-geometry",
+      "title": "Pareto scalarization completeness, hypervolume monotonicity, and sharp dRMSD-Procrustes geometry",
+      "subject": "Metric and convex geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five quantitative theorems governing multi-objective Pareto optimization and Euclidean rigid-body structural alignment: (1) on the 3-point bi-objective front {(0,1), (t,t), (1,0)}, the exact linear-scalarization gap identity w_1 t + w_2 t - min(w_2, w_1) = (2t - 1) min(w_1, w_2) + t |w_1 - w_2| proves strict linear-scalarization blindness over all positive weights for every t in (1/2, 1) with an exact phase transition at t = 1/2; (2) weighted Chebychev scalarization with inverse-margin weights w_i = (f*_i - z_i)^(-1) recovers every weakly Pareto-optimal point at value 1, every global minimizer of augmented weighted Chebychev (w > 0, eps > 0) is strictly Pareto-optimal, and every 0 < eps <= gamma / m strictly recovers any strictly Pareto point with Chebychev gap gamma > 0; (3) the 2D Pareto hypervolume obeys 0 < HV <= (r_1 - a_0)(r_2 - b_(k-1)), satisfies the unified boundary/interior single-point improvement identity Delta HV = (a_j - a_new)(prevB - b_j) + (nextX_j - a_new)(b_j - b_new) > 0, and yields exact non-dominated insertion gain (nextX_j - a*)(b_j - b*) > 0; (4) in any real inner product space, weighted coordinate RMSD satisfies exact centroid Pythagorean optimality and the Minkowski triangle inequality, and optimal rigid-body superposition RMSD over any subgroup G of linear isometries (including O(d) and SO(d)) is symmetric and satisfies the exact triangle inequality; and (5) weighted all-pairs dRMSD obeys the universal deterministic sharp ceiling dRMSD_w(X, Y)^2 <= sum_{i,j} w_i w_j ||(X_i - Y_i) - (X_j - Y_j)||^2 = 2 RMSD_w(X, Y)^2 - 2 ||X_bar - Y_bar||^2, giving dRMSD_w <= sqrt(2) d_G(X_cen, Y_cen), exact off-diagonal scaling sqrt(2N/(N-1)) attained for every even N = 2k, and 3D regular-tetrahedron chiral blindness (dRMSD = 0, d_{SO(3)} = 2r) proved via (R_11 + R_22)^2 + (R_12 - R_21)^2 = (1 + R_00)^2.",
+      "proof": "results/pareto-procrustes-geometry/PROOF.md",
+      "tests": [
+        "test_pareto_procrustes.py"
+      ],
+      "implementation": [
+        "solved/pareto_procrustes.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/ParetoRMSD.lean"
+        ],
+        "statement_correspondence": "results/pareto-procrustes-geometry/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.ParetoRMSD.linear_scalarization_blindness",
+          "Formal.Geometry.ParetoRMSD.chebychev_pareto_completeness",
+          "Formal.Geometry.ParetoRMSD.hypervolume_strict_monotonicity",
+          "Formal.Geometry.ParetoRMSD.centroid_and_rmsd_triangle",
+          "Formal.Geometry.ParetoRMSD.drmsd_sqrt2_and_chiral_gap"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of non-convex linear-scalarization blindness, weighted and augmented Chebychev Pareto completeness with quantitative augmentation threshold, exact 2D hypervolume monotonicity and insertion gain, inner-product centroid optimality and isometric-subgroup superposition RMSD triangle inequality, and the universal deterministic sharp sqrt(2) dRMSD-vs-RMSD ceiling with finite-N scaling, even-N attainment, and 3D SO(3) chiral blindness."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/BF02591870",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1107/S0567739476001873",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1109/4235.797969",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

@@ -884,6 +884,26 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.Reliability.peeking_pvalue_inflation
 
+/-- info: 'Formal.Geometry.ParetoRMSD.linear_scalarization_blindness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.ParetoRMSD.linear_scalarization_blindness
+
+/-- info: 'Formal.Geometry.ParetoRMSD.chebychev_pareto_completeness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.ParetoRMSD.chebychev_pareto_completeness
+
+/-- info: 'Formal.Geometry.ParetoRMSD.hypervolume_strict_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.ParetoRMSD.hypervolume_strict_monotonicity
+
+/-- info: 'Formal.Geometry.ParetoRMSD.centroid_and_rmsd_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.ParetoRMSD.centroid_and_rmsd_triangle
+
+/-- info: 'Formal.Geometry.ParetoRMSD.drmsd_sqrt2_and_chiral_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.ParetoRMSD.drmsd_sqrt2_and_chiral_gap
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

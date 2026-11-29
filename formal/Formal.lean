@@ -42,6 +42,7 @@ import Formal.Stats.ConformalShift
 import Formal.Stats.Consensus
 import Formal.Stats.Reliability
 import Formal.Geometry.SphericalSeparation
+import Formal.Geometry.ParetoRMSD
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading
