@@ -46,6 +46,7 @@ import Formal.Biophysics.WymanLinkage
 import Formal.Biophysics.Preorganization
 import Formal.Biophysics.Allostery
 import Formal.Biophysics.Epistasis
+import Formal.Biophysics.DrugResist
 import Formal.Physics.JarzynskiBounds
 import Formal.Physics.FeynmanKacSMC
 import Formal.Physics.DiscreteTUR

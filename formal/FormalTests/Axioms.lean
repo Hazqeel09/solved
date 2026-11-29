@@ -804,6 +804,26 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Biophysics.Epistasis.multipeak_sign_epistasis
 
+/-- info: 'Formal.Biophysics.DrugResist.bliss_loewe_hill_phase_diag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.DrugResist.bliss_loewe_hill_phase_diag
+
+/-- info: 'Formal.Biophysics.DrugResist.cross_resistance_collapse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.DrugResist.cross_resistance_collapse
+
+/-- info: 'Formal.Biophysics.DrugResist.eigen_error_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.DrugResist.eigen_error_threshold
+
+/-- info: 'Formal.Biophysics.DrugResist.broad_spectrum_lse_duality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.DrugResist.broad_spectrum_lse_duality
+
+/-- info: 'Formal.Biophysics.DrugResist.therapeutic_window_hill_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.DrugResist.therapeutic_window_hill_law
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

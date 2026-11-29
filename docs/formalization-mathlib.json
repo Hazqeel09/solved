@@ -389,6 +389,16 @@
       ]
     },
     {
+      "file": "formal/Formal/Biophysics/DrugResist.lean",
+      "theorems": [
+        "Formal.Biophysics.DrugResist.bliss_loewe_hill_phase_diag",
+        "Formal.Biophysics.DrugResist.cross_resistance_collapse",
+        "Formal.Biophysics.DrugResist.eigen_error_threshold",
+        "Formal.Biophysics.DrugResist.broad_spectrum_lse_duality",
+        "Formal.Biophysics.DrugResist.therapeutic_window_hill_law"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",

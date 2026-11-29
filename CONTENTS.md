@@ -79,6 +79,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Conformational pre-organization, subspace rigidification laws, and CS/IF kinetic reversal](results/preorganization-binding-barriers/PROOF.md) | proof-draft | complete |
 | [Quantitative barriers in allosteric cooperativity and multi-domain coupling](results/allosteric-coupling-barriers/PROOF.md) | proof-draft | complete |
 | [Walsh-Hadamard epistasis barriers, wild-type extrapolation bias, and spectral ruggedness](results/epistasis-fourier-barriers/PROOF.md) | proof-draft | complete |
+| [Quantitative barriers in multi-drug synergy, resistance escape, and broad-spectrum pharmacology](results/drug-resistance-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 

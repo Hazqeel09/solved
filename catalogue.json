@@ -2445,6 +2445,54 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "drug-resistance-barriers",
+      "title": "Quantitative barriers in multi-drug synergy, resistance escape, and broad-spectrum pharmacology",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact quantitative laws for combination pharmacology and resistance barriers: (1) for Hill curves E(d; h) = d^h / (1 + d^h) with positive normalized doses a, b and shared Hill slope h > 0, E_Bliss > E_Loewe strictly everywhere for 0 < h <= 1, whereas for every h > 1 along every dose-ratio ray (lambda, lambda t) the unique crossover dose lambda*(t, h) = ((1 + t)^h - 1 - t^h)^(1/h) / t separates E_Bliss < E_Loewe from E_Loewe < E_Bliss (collapsing to the exact hyperbola a b = 2 at h = 2); (2) in a population of size N under k drugs with mutation rate mu in (0, 1) and cross-resistance fraction rho in (0, 1], orthogonal escape obeys P_esc <= N mu^k while cross-resistant escape obeys P_esc >= 1 - (1 - rho mu)^N >= 1 - exp(-N rho mu) independently of k, with amplification p_cross / p_orth >= rho / mu^(k-1); (3) Eigen's sharp-peak quasispecies survives iff L < ln(sigma) / ln(1/q) with exact steady-state fixed point x_0 = (sigma q^L - 1)/(sigma - 1); (4) smooth broad-spectrum Log-Sum-Exp potency S_beta(s) obeys s_min <= S_beta(s) <= min(s_bar_w, s_min + beta^(-1) ln(1 / w_{j*})) and exact KL variational duality over adversarial variant reweightings; and (5) a nonempty Hill therapeutic window achieving efficacy >= 1 - eps and off-target toxicity <= delta exists iff IC50_tox / IC50_eff >= ((1 - eps)/eps)^(1/h_eff) * ((1 - delta)/delta)^(1/h_tox).",
+      "proof": "results/drug-resistance-barriers/PROOF.md",
+      "tests": [
+        "test_drug_resistance.py"
+      ],
+      "implementation": [
+        "solved/drug_resistance.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/Divergence.lean",
+          "formal/Formal/Biophysics/DrugResist.lean"
+        ],
+        "statement_correspondence": "results/drug-resistance-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.DrugResist.bliss_loewe_hill_phase_diag",
+          "Formal.Biophysics.DrugResist.cross_resistance_collapse",
+          "Formal.Biophysics.DrugResist.eigen_error_threshold",
+          "Formal.Biophysics.DrugResist.broad_spectrum_lse_duality",
+          "Formal.Biophysics.DrugResist.therapeutic_window_hill_law"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the global Bliss vs. Loewe Hill phase diagram and exact ray crossover curve, multi-drug orthogonal barrier vs. cross-resistance collapse, Eigen quasispecies error threshold, broad-spectrum Log-Sum-Exp minimax sandwich and KL duality, and exact necessary-and-sufficient Hill therapeutic-window selectivity ratio."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/j.cels.2019.01.003",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF00623322",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.1744-7348.1939.tb06990.x",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "certification-samples"
+      ]
     }
   ]
 }

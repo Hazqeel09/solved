@@ -726,6 +726,13 @@ GENERAL = {
         "Formal.Biophysics.Epistasis.dirichlet_sign_epistasis_cert",
         "Formal.Biophysics.Epistasis.multipeak_sign_epistasis",
     ],
+    "formal/Formal/Biophysics/DrugResist.lean": [
+        "Formal.Biophysics.DrugResist.bliss_loewe_hill_phase_diag",
+        "Formal.Biophysics.DrugResist.cross_resistance_collapse",
+        "Formal.Biophysics.DrugResist.eigen_error_threshold",
+        "Formal.Biophysics.DrugResist.broad_spectrum_lse_duality",
+        "Formal.Biophysics.DrugResist.therapeutic_window_hill_law",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 
