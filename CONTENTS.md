@@ -48,6 +48,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Product constraints over finite palettes: feasibility and costs](results/product-palettes/PROOF.md) | proof-draft | none |
 
+## Discrete geometry
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Spherical separation obstructions and bipartite reconciliation duality](results/spherical-epitope-separation/PROOF.md) | proof-draft | complete |
+
 ## Discrete inverse problems
 
 | Result | Status | Formalization |

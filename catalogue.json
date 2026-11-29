@@ -1676,6 +1676,62 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "spherical-epitope-separation",
+      "title": "Spherical separation obstructions and bipartite reconciliation duality",
+      "subject": "Discrete geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "In any real inner-product space E, weighted barycenter x_w and dispersion V_w(S, r) obey the Huygens-Steiner identity sum_i w_i ||r_i - p||^2 = ||x_w - p||^2 + V_w and pairwise identity V_w = (1/2) sum_{i,j} w_i w_j ||r_i - r_j||^2. Consequently: (1) if convex combinations on required R and forbidden F share x_R = x_F with V_F <= V_R, no sphere of any radius separates R from F; (2) any ball B(p, rho) covering R while clearing F by rho_excl obeys sqrt(max(0, rho_excl^2 - V_F)) <= ||x_F - x_R|| + sqrt(rho^2 - V_R); (3) m + 1 points at pairwise distance >= D inside B(p, rho) satisfy D^2 <= (2(m+1)/m) rho^2, attained simultaneously with a zero-clearance forbidden trap by the regular m-simplex in R^{m+1}; (4) minimum enclosing ball centers are unique; and (5) weighted bipartite conflict reconciliation obeys weak duality with an exact k-to-1 suboptimality gap for one-sided dropping on K_{1,k}.",
+      "proof": "results/spherical-epitope-separation/PROOF.md",
+      "tests": [
+        "test_spherical_separation.py"
+      ],
+      "implementation": [
+        "solved/spherical_separation.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/SphericalSeparation.lean"
+        ],
+        "statement_correspondence": "results/spherical-epitope-separation/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Geometry.Spherical.huygens_steiner",
+          "Solved.Geometry.Spherical.dispersion_eq_half_pairwise",
+          "Solved.Geometry.Spherical.enclosing_ball_dispersion_bound",
+          "Solved.Geometry.Spherical.barycenter_dispersion_obstruction",
+          "Solved.Geometry.Spherical.two_sided_dispersion_obstruction",
+          "Solved.Geometry.Spherical.forbidden_trap_clearance_bound",
+          "Solved.Geometry.Spherical.simplex_pairwise_span_bound",
+          "Solved.Geometry.Spherical.regular_simplex_sharp_witness",
+          "Solved.Geometry.Spherical.enclosing_ball_midpoint_shrink",
+          "Solved.Geometry.Spherical.meb_center_unique",
+          "Solved.Geometry.Spherical.bipartite_reconciliation_duality",
+          "Solved.Geometry.Spherical.one_sided_drop_gap"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization in arbitrary real inner-product spaces of the Huygens-Steiner and pairwise dispersion identities, arbitrary-radius and two-sided fixed-radius spherical separation obstructions, Jung-type simplex pairwise-span ceiling with simultaneous regular-simplex sharp witness in R^{m+1}, minimum enclosing ball center uniqueness, and weighted bipartite reconciliation weak duality with the exact k-to-1 star suboptimality gap."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1515/crll.1901.123.241",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF01445182",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1080/00029890.1971.11992954",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-3-642-61568-9",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

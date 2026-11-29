@@ -324,6 +324,54 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Stats.Portfolio.exchangeable_bounds_attained
 
+/-- info: 'Solved.Geometry.Spherical.huygens_steiner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Geometry.Spherical.huygens_steiner
+
+/-- info: 'Solved.Geometry.Spherical.dispersion_eq_half_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Geometry.Spherical.dispersion_eq_half_pairwise
+
+/-- info: 'Solved.Geometry.Spherical.enclosing_ball_dispersion_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Geometry.Spherical.enclosing_ball_dispersion_bound
+
+/-- info: 'Solved.Geometry.Spherical.barycenter_dispersion_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Geometry.Spherical.barycenter_dispersion_obstruction
+
+/-- info: 'Solved.Geometry.Spherical.two_sided_dispersion_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Geometry.Spherical.two_sided_dispersion_obstruction
+
+/-- info: 'Solved.Geometry.Spherical.forbidden_trap_clearance_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Geometry.Spherical.forbidden_trap_clearance_bound
+
+/-- info: 'Solved.Geometry.Spherical.simplex_pairwise_span_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Geometry.Spherical.simplex_pairwise_span_bound
+
+/-- info: 'Solved.Geometry.Spherical.regular_simplex_sharp_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Geometry.Spherical.regular_simplex_sharp_witness
+
+/-- info: 'Solved.Geometry.Spherical.enclosing_ball_midpoint_shrink' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Geometry.Spherical.enclosing_ball_midpoint_shrink
+
+/-- info: 'Solved.Geometry.Spherical.meb_center_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Geometry.Spherical.meb_center_unique
+
+/-- info: 'Solved.Geometry.Spherical.bipartite_reconciliation_duality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Geometry.Spherical.bipartite_reconciliation_duality
+
+/-- info: 'Solved.Geometry.Spherical.one_sided_drop_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Geometry.Spherical.one_sided_drop_gap
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

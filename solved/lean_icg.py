@@ -578,6 +578,20 @@ GENERAL = {
         "Solved.Stats.Portfolio.exchangeable_portfolio_lower",
         "Solved.Stats.Portfolio.exchangeable_bounds_attained",
     ],
+    "formal/Formal/Geometry/SphericalSeparation.lean": [
+        "Solved.Geometry.Spherical.huygens_steiner",
+        "Solved.Geometry.Spherical.dispersion_eq_half_pairwise",
+        "Solved.Geometry.Spherical.enclosing_ball_dispersion_bound",
+        "Solved.Geometry.Spherical.barycenter_dispersion_obstruction",
+        "Solved.Geometry.Spherical.two_sided_dispersion_obstruction",
+        "Solved.Geometry.Spherical.forbidden_trap_clearance_bound",
+        "Solved.Geometry.Spherical.simplex_pairwise_span_bound",
+        "Solved.Geometry.Spherical.regular_simplex_sharp_witness",
+        "Solved.Geometry.Spherical.enclosing_ball_midpoint_shrink",
+        "Solved.Geometry.Spherical.meb_center_unique",
+        "Solved.Geometry.Spherical.bipartite_reconciliation_duality",
+        "Solved.Geometry.Spherical.one_sided_drop_gap",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

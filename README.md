@@ -33,6 +33,7 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Sharp ranking envelopes under total variation overlap](results/separability-ceiling/PROOF.md) | [✅ Complete](results/separability-ceiling/FORMALIZATION.md) |
 | [Measurement complexity of adaptive threshold screening](results/cohort-classification-cost/PROOF.md) | [✅ Complete](results/cohort-classification-cost/FORMALIZATION.md) |
 | [Sharp correlated portfolio hit-probability bounds and submodular certificates](results/correlated-portfolio-bounds/PROOF.md) | [✅ Complete](results/correlated-portfolio-bounds/FORMALIZATION.md) |
+| [Spherical separation obstructions and bipartite reconciliation duality](results/spherical-epitope-separation/PROOF.md) | [✅ Complete](results/spherical-epitope-separation/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |
