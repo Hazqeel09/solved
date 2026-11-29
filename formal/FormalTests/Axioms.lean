@@ -464,6 +464,62 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Biophysics.Noneq.ring_nonlinear_response
 
+/-- info: 'Solved.Stats.Goodhart.gibbs_variational_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.gibbs_variational_identity
+
+/-- info: 'Solved.Stats.Goodhart.donsker_varadhan_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.donsker_varadhan_bound
+
+/-- info: 'Solved.Stats.Goodhart.gibbs_fluctuation_dissipation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.gibbs_fluctuation_dissipation
+
+/-- info: 'Solved.Stats.Goodhart.bounded_goodhart_sanov_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.bounded_goodhart_sanov_bound
+
+/-- info: 'Solved.Stats.Goodhart.subgaussian_goodhart_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.subgaussian_goodhart_gap
+
+/-- info: 'Solved.Stats.Goodhart.kl_le_renyi2_le_chi2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.kl_le_renyi2_le_chi2
+
+/-- info: 'Solved.Stats.Goodhart.chi2_ess_goodhart_rescue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.chi2_ess_goodhart_rescue
+
+/-- info: 'Solved.Stats.Goodhart.renyi_lq_goodhart_rescue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.renyi_lq_goodhart_rescue
+
+/-- info: 'Solved.Stats.Goodhart.kl_catastrophic_goodhart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.kl_catastrophic_goodhart
+
+/-- info: 'Solved.Stats.Goodhart.goodhart_phase_transition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.goodhart_phase_transition
+
+/-- info: 'Solved.Stats.Goodhart.consensus_goodhart_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.consensus_goodhart_bound
+
+/-- info: 'Solved.Stats.Goodhart.equicorrelated_consensus_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.equicorrelated_consensus_floor
+
+/-- info: 'Solved.Stats.Goodhart.cvar_top_alpha_div_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.cvar_top_alpha_div_bounds
+
+/-- info: 'Solved.Stats.Goodhart.cvar_goodhart_and_chernoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Goodhart.cvar_goodhart_and_chernoff
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

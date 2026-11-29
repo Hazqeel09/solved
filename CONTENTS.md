@@ -113,3 +113,4 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Sharp ranking envelopes under total variation overlap](results/separability-ceiling/PROOF.md) | proof-draft | complete |
 | [Measurement complexity of adaptive threshold screening](results/cohort-classification-cost/PROOF.md) | proof-draft | complete |
 | [Sharp correlated portfolio hit-probability bounds and submodular certificates](results/correlated-portfolio-bounds/PROOF.md) | proof-draft | complete |
+| [Variational Goodhart theory, heavy-tail Renyi/chi-squared rescue, and Gibbs phase transitions](results/variational-goodhart-bounds/PROOF.md) | proof-draft | complete |

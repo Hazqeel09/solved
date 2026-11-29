@@ -619,6 +619,22 @@ GENERAL = {
         "Solved.Biophysics.Noneq.ring_cycle_affinity_ratio",
         "Solved.Biophysics.Noneq.ring_nonlinear_response",
     ],
+    "formal/Formal/Stats/GoodhartBounds.lean": [
+        "Solved.Stats.Goodhart.gibbs_variational_identity",
+        "Solved.Stats.Goodhart.donsker_varadhan_bound",
+        "Solved.Stats.Goodhart.gibbs_fluctuation_dissipation",
+        "Solved.Stats.Goodhart.bounded_goodhart_sanov_bound",
+        "Solved.Stats.Goodhart.subgaussian_goodhart_gap",
+        "Solved.Stats.Goodhart.kl_le_renyi2_le_chi2",
+        "Solved.Stats.Goodhart.chi2_ess_goodhart_rescue",
+        "Solved.Stats.Goodhart.renyi_lq_goodhart_rescue",
+        "Solved.Stats.Goodhart.kl_catastrophic_goodhart",
+        "Solved.Stats.Goodhart.goodhart_phase_transition",
+        "Solved.Stats.Goodhart.consensus_goodhart_bound",
+        "Solved.Stats.Goodhart.equicorrelated_consensus_floor",
+        "Solved.Stats.Goodhart.cvar_top_alpha_div_bounds",
+        "Solved.Stats.Goodhart.cvar_goodhart_and_chernoff",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

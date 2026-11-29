@@ -1853,6 +1853,67 @@
       "dependencies": [
         "equilibrium-hopfield-barrier"
       ]
+    },
+    {
+      "id": "variational-goodhart-bounds",
+      "title": "Variational Goodhart theory, heavy-tail Renyi/chi-squared rescue, and Gibbs phase transitions",
+      "subject": "Statistical certification",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "On any finite probability space (X, P_0) with positive base distribution P_0 and any tilted distribution Q: (1) E_Q[g] - beta^-1 KL(Q || P_0) = beta^-1 Lambda_g(beta) - beta^-1 KL(Q || P_beta) <= beta^-1 Lambda_g(beta) with equality iff Q = P_beta, and along beta -> P_beta, Lambda'_g = E[g], (d/dbeta) E[u] = Cov(u, g), (d/dbeta) E[g] = Var(g), and (d/dbeta) KL(P_beta || P_0) = beta Var(g); (2) bounded errors in [a, b] obey binKL((E_Q[eps]-a)/(b-a) || (E_{P_0}[eps]-a)/(b-a)) <= KL(Q || P_0), sub-Gaussian errors obey |E_Q[eps] - E_{P_0}[eps]| <= sigma sqrt(2 KL(Q || P_0)), while arbitrary finite-variance errors obey the heavy-tail-safe distribution-free rescue |E_Q[eps] - E_{P_0}[eps]| <= sqrt(Var(eps)) sqrt(chi^2(Q || P_0)) = sqrt(Var(eps)) sqrt(1/ESS_rel - 1) (with exact attainment for every Q) and L^s errors obey the Renyi-r Holder bound; (3) for every B, sigma, M > 0 there exists a 2-state unit-variance-scaled error with KL(Q || P_0) <= B yet E_Q[eps] >= M (Catastrophic Goodhart impossibility under KL); (4) whenever Cov_{P_0}(u, g) > 0 and E_{P_0}[u | g = g_max] < E_{P_0}[u], E_{P_beta}[u] converges to E_{P_0}[u | g = g_max], drops strictly below baseline for all beta >= beta_coll, and attains a global maximum at an interior beta* in (0, beta_coll) with Cov_{P_{beta*}}(u, g) = 0; (5) equicorrelated K-proxy ensembles achieve minimal variance sigma^2 (rho + (1-rho)/K) at uniform weights and face the irreducible echo-chamber floor rho sigma^2; (6) every alpha-bounded tilt Q <= alpha^-1 P_0 obeys KL <= ln(1/alpha) and chi^2 <= 1/alpha - 1 (attained simultaneously on conditional events) and the Rockafellar-Uryasev-Chernoff free-energy ceiling.",
+      "proof": "results/variational-goodhart-bounds/PROOF.md",
+      "tests": [
+        "test_goodhart_bounds.py"
+      ],
+      "implementation": [
+        "solved/goodhart_bounds.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/Divergence.lean",
+          "formal/Formal/Stats/GoodhartBounds.lean"
+        ],
+        "statement_correspondence": "results/variational-goodhart-bounds/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Stats.Goodhart.gibbs_variational_identity",
+          "Solved.Stats.Goodhart.donsker_varadhan_bound",
+          "Solved.Stats.Goodhart.gibbs_fluctuation_dissipation",
+          "Solved.Stats.Goodhart.bounded_goodhart_sanov_bound",
+          "Solved.Stats.Goodhart.subgaussian_goodhart_gap",
+          "Solved.Stats.Goodhart.kl_le_renyi2_le_chi2",
+          "Solved.Stats.Goodhart.chi2_ess_goodhart_rescue",
+          "Solved.Stats.Goodhart.renyi_lq_goodhart_rescue",
+          "Solved.Stats.Goodhart.kl_catastrophic_goodhart",
+          "Solved.Stats.Goodhart.goodhart_phase_transition",
+          "Solved.Stats.Goodhart.consensus_goodhart_bound",
+          "Solved.Stats.Goodhart.equicorrelated_consensus_floor",
+          "Solved.Stats.Goodhart.cvar_top_alpha_div_bounds",
+          "Solved.Stats.Goodhart.cvar_goodhart_and_chernoff"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Gibbs-Donsker-Varadhan duality and fluctuation-dissipation, Sanov/Bernoulli-KL and sub-Gaussian Goodhart bounds, the KL <= Renyi-2 <= chi^2 hierarchy, heavy-tail chi^2/Kish-ESS and Renyi-r L^s rescues with attainment, the 2-state Catastrophic Goodhart impossibility theorem for KL, the non-Gaussian finite-space Goodhart phase-transition theorem with Cov_{P_{beta*}}(u, g) = 0, equicorrelated multi-proxy consensus and echo-chamber floor, and simultaneous KL/chi^2 CVaR duality."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1002/cpa.3160280102",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.21314/JOR.2000.038",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://arxiv.org/abs/2407.13303",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://arxiv.org/abs/2410.09638",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "certification-samples"
+      ]
     }
   ]
 }
