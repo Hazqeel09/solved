@@ -218,7 +218,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "The number of shortest-defect-two endpoints through N is Θ((log log N)^5), and a complete level L contains Θ(L^4).",
+      "statement": "The number of shortest-defect-two endpoints through N is \u0398((log log N)^5), and a complete level L contains \u0398(L^4).",
       "proof": "results/two-defect-counting/PROOF.md",
       "tests": [
         "test_counting.py"
@@ -248,7 +248,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For fixed s, complete-level counts have order Θ_s(L^(2s)); nonsquare and squaring-ray-entry counts have order Θ_s(L^(2s−1)) for s≥1.",
+      "statement": "For fixed s, complete-level counts have order \u0398_s(L^(2s)); nonsquare and squaring-ray-entry counts have order \u0398_s(L^(2s\u22121)) for s\u22651.",
       "proof": "results/fixed-defect-counting/PROOF.md",
       "tests": [
         "test_fixed_defect.py",
@@ -285,7 +285,7 @@
       "subject": "Order theory and arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "The draft derives well-ordering and type ω^ω for real AM-chain defects, plus the lower bound ω^k on each slice below k.",
+      "statement": "The draft derives well-ordering and type \u03c9^\u03c9 for real AM-chain defects, plus the lower bound \u03c9^k on each slice below k.",
       "proof": "results/am-defect-order/PROOF.md",
       "tests": [
         "test_square_controls.py",
@@ -330,7 +330,7 @@
       "subject": "Order theory and arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "The draft derives order type ω^k for the real-defect slice below every positive integer k.",
+      "statement": "The draft derives order type \u03c9^k for the real-defect slice below every positive integer k.",
       "proof": "results/am-defect-slices/PROOF.md",
       "tests": [
         "test_normalized_mass.py"
@@ -364,7 +364,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For N_n=2^(2^n)−1, the minimum cost of +,× programs from 1 exceeds the minimum cost of integer +,−,× programs by a quantity tending to infinity.",
+      "statement": "For N_n=2^(2^n)\u22121, the minimum cost of +,\u00d7 programs from 1 exceeds the minimum cost of integer +,\u2212,\u00d7 programs by a quantity tending to infinity.",
       "proof": "results/subtraction-gap/PROOF.md",
       "tests": [
         "test_square_controls.py",
@@ -731,11 +731,11 @@
     },
     {
       "id": "scholz-finite",
-      "title": "Star-chain lifting and finite Scholz–Brauer certificates",
+      "title": "Star-chain lifting and finite Scholz\u2013Brauer certificates",
       "subject": "Addition chains",
       "status": "finite-verification",
       "review": "independent-review-pending",
-      "statement": "The classical star-chain lifting gives the Scholz–Brauer upper bound whenever a shortest exponent chain is a star chain; verification here covers n=1,…,59.",
+      "statement": "The classical star-chain lifting gives the Scholz\u2013Brauer upper bound whenever a shortest exponent chain is a star chain; verification here covers n=1,\u2026,59.",
       "proof": "results/scholz-finite/PROOF.md",
       "tests": [
         "test_classical.py"
@@ -875,7 +875,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Integer diagonal profiles decide ideal intersection for positive square-run controls. A Valk–Jantzen basis computation gives complete control-specific cutoffs and, with bounded marked-code coverage, a computable universal additive-gap threshold. No practical universal threshold or complexity bound is claimed.",
+      "statement": "Integer diagonal profiles decide ideal intersection for positive square-run controls. A Valk\u2013Jantzen basis computation gives complete control-specific cutoffs and, with bounded marked-code coverage, a computable universal additive-gap threshold. No practical universal threshold or complexity bound is claimed.",
       "proof": "results/effective-control-cutoffs/PROOF.md",
       "tests": [
         "test_control_profiles.py",
@@ -1442,6 +1442,37 @@
       "dependencies": [
         "icg-energy-even-orders"
       ]
+    },
+    {
+      "id": "certification-samples",
+      "title": "Exact sample requirements for certifying a bounded violation rate",
+      "subject": "Statistical certification",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Observing zero violations in n independent Bernoulli(p) trials certifies p <= alpha at confidence 1 - delta exactly when n >= ln(delta)/ln(1 - alpha); that test has power below delta^2 against p = 2*alpha, and every test controlling the rate at alpha while detecting 2*alpha at power 1 - delta needs n >= 2(1 - 2*delta)^2 / KL(Bern(alpha) || Bern(2*alpha)).",
+      "proof": "results/certification-samples/PROOF.md",
+      "tests": [
+        "test_certification_samples.py"
+      ],
+      "implementation": [
+        "solved/certification.py"
+      ],
+      "formalization": {
+        "status": "none",
+        "files": [],
+        "scope": "No proof-assistant formalization is claimed."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1001/jama.1983.03330370053031",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-0-387-79052-7",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }
