@@ -2309,6 +2309,51 @@
         "certification-samples",
         "variational-goodhart-bounds"
       ]
+    },
+    {
+      "id": "allosteric-coupling-barriers",
+      "title": "Quantitative barriers in allosteric cooperativity and multi-domain coupling",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "For concerted (MWC), sequential (KNF), and multi-domain Ensemble Allosteric Models (EAM): (1) the exact n-site MWC logarithmic Hill slope decomposes as n_H(x) = 1 + (n - 1) B / (W + B) with W > 0, B >= 0, obeys strict positive-cooperativity rigidity 1 <= n_H(x) < n (strictly > 1 for n >= 2, c != 1), and satisfies the exact universal ceiling n_H(x) <= 1 + (n - 1)((1 - sqrt(c))/(1 + sqrt(c)))^2 with exact two-defect remainder and unique attainment at x = c^(-1/2), L = c^(-n/2); (2) the 2-site KNF Hill slope equals 1 + (omega - 1)x / ((1 + x)(1 + omega x)) with global extremum 2 sqrt(omega) / (1 + sqrt(omega)) at x = omega^(-1/2), achieving strict negative cooperativity n_H < 1 for omega < 1 and thereby separating sequential KNF from the entire concerted MWC family; (3) in the 4-state EAM, effector population shift factorizes as Delta P_B(alpha) = (P_A(alpha) - P_A(0)) linkShift(K_B, gamma) with sharp ceiling |Delta P_B| <= |linkShift(K_B, gamma)| <= tanh(|ln gamma| / 4), uniquely attained at K_B = gamma^(-1/2); (4) an m-link serial binary allosteric chain obeys |Delta P_out| <= prod_j tanh(|J_j| / 4) with simultaneous attainment at K_j* = exp(-J_j / 2); and (5) strict concavity of u -> ln(tanh u) on (0, infinity) implies prod_j tanh(u_j) <= tanh(u_bar)^m, so uniform inter-domain coupling allocation maximizes long-range allosteric signal transmission under a fixed total coupling free-energy budget.",
+      "proof": "results/allosteric-coupling-barriers/PROOF.md",
+      "tests": [
+        "test_allostery.py"
+      ],
+      "implementation": [
+        "solved/allostery.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/Allostery.lean"
+        ],
+        "statement_correspondence": "results/allosteric-coupling-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.Allostery.mwc_hill_ceiling_and_rigidity",
+          "Formal.Biophysics.Allostery.knf_mwc_cooperativity_sep",
+          "Formal.Biophysics.Allostery.eam_coupling_shift_ceiling",
+          "Formal.Biophysics.Allostery.cascade_attenuation_bound",
+          "Formal.Biophysics.Allostery.cascade_uniform_budget_opt"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the exact n-site MWC Hill-slope variance decomposition, universal ceiling, and unique rigidity; 2-site KNF vs. MWC negative-cooperativity separation; 4-state EAM quarter-tanh coupling ceiling; m-link serial allosteric cascade attenuation; and uniform coupling-budget optimality."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/S0022-2836(65)80285-6",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1021/bi00865a047",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1073/pnas.0700329104",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

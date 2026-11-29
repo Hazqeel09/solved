@@ -358,6 +358,16 @@
       ]
     },
     {
+      "file": "formal/Formal/Biophysics/Allostery.lean",
+      "theorems": [
+        "Formal.Biophysics.Allostery.mwc_hill_ceiling_and_rigidity",
+        "Formal.Biophysics.Allostery.knf_mwc_cooperativity_sep",
+        "Formal.Biophysics.Allostery.eam_coupling_shift_ceiling",
+        "Formal.Biophysics.Allostery.cascade_attenuation_bound",
+        "Formal.Biophysics.Allostery.cascade_uniform_budget_opt"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",

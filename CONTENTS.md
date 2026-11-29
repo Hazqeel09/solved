@@ -77,6 +77,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Exact kinetic proofreading error-dissipation and multi-stage yield-error barriers](results/kinetic-proofreading-barriers/PROOF.md) | proof-draft | complete |
 | [Wyman protonation-linkage thermodynamics and sharp recycling-antibody pH-switch ceilings](results/wyman-ph-switch-barriers/PROOF.md) | proof-draft | complete |
 | [Conformational pre-organization, subspace rigidification laws, and CS/IF kinetic reversal](results/preorganization-binding-barriers/PROOF.md) | proof-draft | complete |
+| [Quantitative barriers in allosteric cooperativity and multi-domain coupling](results/allosteric-coupling-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 

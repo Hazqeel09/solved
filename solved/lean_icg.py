@@ -704,6 +704,13 @@ GENERAL = {
         "Solved.Biophysics.Preorg.cs_if_flux_crossover_law",
         "Solved.Biophysics.Preorg.reorganization_variance_ceiling",
     ],
+    "formal/Formal/Biophysics/Allostery.lean": [
+        "Formal.Biophysics.Allostery.mwc_hill_ceiling_and_rigidity",
+        "Formal.Biophysics.Allostery.knf_mwc_cooperativity_sep",
+        "Formal.Biophysics.Allostery.eam_coupling_shift_ceiling",
+        "Formal.Biophysics.Allostery.cascade_attenuation_bound",
+        "Formal.Biophysics.Allostery.cascade_uniform_budget_opt",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

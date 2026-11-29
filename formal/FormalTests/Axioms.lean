@@ -740,6 +740,26 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Biophysics.Preorg.reorganization_variance_ceiling
 
+/-- info: 'Formal.Biophysics.Allostery.mwc_hill_ceiling_and_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.Allostery.mwc_hill_ceiling_and_rigidity
+
+/-- info: 'Formal.Biophysics.Allostery.knf_mwc_cooperativity_sep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.Allostery.knf_mwc_cooperativity_sep
+
+/-- info: 'Formal.Biophysics.Allostery.eam_coupling_shift_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.Allostery.eam_coupling_shift_ceiling
+
+/-- info: 'Formal.Biophysics.Allostery.cascade_attenuation_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.Allostery.cascade_attenuation_bound
+
+/-- info: 'Formal.Biophysics.Allostery.cascade_uniform_budget_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.Allostery.cascade_uniform_budget_opt
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1
