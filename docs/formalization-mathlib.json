@@ -379,6 +379,16 @@
       ]
     },
     {
+      "file": "formal/Formal/Biophysics/Epistasis.lean",
+      "theorems": [
+        "Formal.Biophysics.Epistasis.walsh_parseval_additive_floor",
+        "Formal.Biophysics.Epistasis.wt_vs_bg_epistasis_penalty",
+        "Formal.Biophysics.Epistasis.spectral_dirichlet_epi_gap",
+        "Formal.Biophysics.Epistasis.dirichlet_sign_epistasis_cert",
+        "Formal.Biophysics.Epistasis.multipeak_sign_epistasis"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",

@@ -45,6 +45,7 @@ import Formal.Biophysics.KineticProofreading
 import Formal.Biophysics.WymanLinkage
 import Formal.Biophysics.Preorganization
 import Formal.Biophysics.Allostery
+import Formal.Biophysics.Epistasis
 import Formal.Physics.JarzynskiBounds
 import Formal.Physics.FeynmanKacSMC
 import Formal.Physics.DiscreteTUR

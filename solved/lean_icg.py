@@ -719,6 +719,13 @@ GENERAL = {
         "Formal.Physics.DiscreteTUR.discrete_exponential_tur",
         "Formal.Physics.DiscreteTUR.multi_current_snr_ceiling",
     ],
+    "formal/Formal/Biophysics/Epistasis.lean": [
+        "Formal.Biophysics.Epistasis.walsh_parseval_additive_floor",
+        "Formal.Biophysics.Epistasis.wt_vs_bg_epistasis_penalty",
+        "Formal.Biophysics.Epistasis.spectral_dirichlet_epi_gap",
+        "Formal.Biophysics.Epistasis.dirichlet_sign_epistasis_cert",
+        "Formal.Biophysics.Epistasis.multipeak_sign_epistasis",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

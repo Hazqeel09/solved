@@ -784,6 +784,26 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Physics.DiscreteTUR.multi_current_snr_ceiling
 
+/-- info: 'Formal.Biophysics.Epistasis.walsh_parseval_additive_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.Epistasis.walsh_parseval_additive_floor
+
+/-- info: 'Formal.Biophysics.Epistasis.wt_vs_bg_epistasis_penalty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.Epistasis.wt_vs_bg_epistasis_penalty
+
+/-- info: 'Formal.Biophysics.Epistasis.spectral_dirichlet_epi_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.Epistasis.spectral_dirichlet_epi_gap
+
+/-- info: 'Formal.Biophysics.Epistasis.dirichlet_sign_epistasis_cert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.Epistasis.dirichlet_sign_epistasis_cert
+
+/-- info: 'Formal.Biophysics.Epistasis.multipeak_sign_epistasis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.Epistasis.multipeak_sign_epistasis
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

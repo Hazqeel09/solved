@@ -2400,6 +2400,51 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "epistasis-fourier-barriers",
+      "title": "Walsh-Hadamard epistasis barriers, wild-type extrapolation bias, and spectral ruggedness",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "On the Boolean genotype hypercube Q_L = {0,1}^L with normalized Walsh-Hadamard coefficients f_hat(S), epistatic variance V_epi(f) = sum_{|S|>=2} f_hat(S)^2, additive variance V_add(f) = sum_i f_hat({i})^2, total variance V(f), locus influences I_i(f), and Dirichlet edge energy E(f) = sum_i I_i(f): (1) Parseval ||f||_2^2 = sum_S f_hat(S)^2 and exact additive approximation error ||f - g||_2^2 = V_epi(f) + (f_hat(empty) - c_0)^2 + sum_i (f_hat({i}) - c_i)^2 >= V_epi(f); (2) wild-type single-mutant additive extrapolation g_WT incurs exact L^2 error ||f - g_WT||_2^2 = V_epi(f) + (sum_{|S|>=2} (|S|-1) f_hat(S))^2 + sum_i (sum_{|S|>=2, i in S} f_hat(S))^2, amplifying pure k-way interactions from 1 to k^2 - k + 2; (3) E(f) = sum_S |S| f_hat(S)^2 with sharp sandwich V_epi(f) <= E(f) - V(f) <= (L - 1) V_epi(f); (4) any sign-epistasis-free locus i with max step size M_i obeys I_i(f) <= (M_i / 2)|f_hat({i})|, and any globally sign-epistasis-free landscape with Hamming Lipschitz constant M obeys E(f) <= (M / 2) sum_i |f_hat({i})| <= (M sqrt(L) / 2) sqrt(V_add(f)); and (5) every locus i where two strict local maxima x, y differ must exhibit strict sign epistasis (forcing at least d_H(x, y) sign-epistatic loci), with exact antipodal characterization on Q_2.",
+      "proof": "results/epistasis-fourier-barriers/PROOF.md",
+      "tests": [
+        "test_epistasis.py"
+      ],
+      "implementation": [
+        "solved/epistasis.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/Epistasis.lean"
+        ],
+        "statement_correspondence": "results/epistasis-fourier-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.Epistasis.walsh_parseval_additive_floor",
+          "Formal.Biophysics.Epistasis.wt_vs_bg_epistasis_penalty",
+          "Formal.Biophysics.Epistasis.spectral_dirichlet_epi_gap",
+          "Formal.Biophysics.Epistasis.dirichlet_sign_epistasis_cert",
+          "Formal.Biophysics.Epistasis.multipeak_sign_epistasis"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Walsh-Hadamard orthonormality, Fourier inversion, Parseval identity, additive-model L^2 approximation floor, exact wild-type extrapolation bias penalty with quadratic k^2 - k + 2 parity blowup, Dirichlet edge energy epistatic sandwich, spectral-Dirichlet sign-epistasis impossibility certificates, and quantitative Hamming multi-peak sign-epistasis rigidity."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1371/journal.pcbi.1004771",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.jtbi.2010.12.015",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1038/s41467-024-51895-5",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }
