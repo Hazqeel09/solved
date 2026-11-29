@@ -49,6 +49,7 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Walsh-Hadamard epistasis barriers, wild-type extrapolation bias, and spectral ruggedness](results/epistasis-fourier-barriers/PROOF.md) | [✅ Complete](results/epistasis-fourier-barriers/FORMALIZATION.md) |
 | [Quantitative barriers in multi-drug synergy, resistance escape, and broad-spectrum pharmacology](results/drug-resistance-barriers/PROOF.md) | [✅ Complete](results/drug-resistance-barriers/FORMALIZATION.md) |
 | [Weighted conformal prediction under covariate shift: coverage sandwiches and ESS barriers](results/conformal-shift-barriers/PROOF.md) | [✅ Complete](results/conformal-shift-barriers/FORMALIZATION.md) |
+| [Probabilistic consensus scoring, log-odds ambiguity, and prior-shift calibration](results/consensus-scoring-barriers/PROOF.md) | [✅ Complete](results/consensus-scoring-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

@@ -86,6 +86,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Weighted conformal prediction under covariate shift: coverage sandwiches and ESS barriers](results/conformal-shift-barriers/PROOF.md) | proof-draft | complete |
+| [Probabilistic consensus scoring, log-odds ambiguity, and prior-shift calibration](results/consensus-scoring-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 

@@ -844,6 +844,26 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.ConformalShift.wcp_ess_chi2_identity
 
+/-- info: 'Formal.Stats.Consensus.brier_ambiguity_and_propriety' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.Consensus.brier_ambiguity_and_propriety
+
+/-- info: 'Formal.Stats.Consensus.logpool_chernoff_ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.Consensus.logpool_chernoff_ambiguity
+
+/-- info: 'Formal.Stats.Consensus.linpool_vs_logpool_exact_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.Consensus.linpool_vs_logpool_exact_gap
+
+/-- info: 'Formal.Stats.Consensus.linpool_jsd_centroid_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.Consensus.linpool_jsd_centroid_ceiling
+
+/-- info: 'Formal.Stats.Consensus.bayes_prior_shift_logit_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.Consensus.bayes_prior_shift_logit_law
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

@@ -409,6 +409,16 @@
       ]
     },
     {
+      "file": "formal/Formal/Stats/Consensus.lean",
+      "theorems": [
+        "Formal.Stats.Consensus.brier_ambiguity_and_propriety",
+        "Formal.Stats.Consensus.logpool_chernoff_ambiguity",
+        "Formal.Stats.Consensus.linpool_vs_logpool_exact_gap",
+        "Formal.Stats.Consensus.linpool_jsd_centroid_ceiling",
+        "Formal.Stats.Consensus.bayes_prior_shift_logit_law"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",

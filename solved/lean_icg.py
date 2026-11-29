@@ -740,6 +740,13 @@ GENERAL = {
         "Formal.Stats.ConformalShift.wcp_weight_misspec_tv_kl",
         "Formal.Stats.ConformalShift.wcp_ess_chi2_identity",
     ],
+    "formal/Formal/Stats/Consensus.lean": [
+        "Formal.Stats.Consensus.brier_ambiguity_and_propriety",
+        "Formal.Stats.Consensus.logpool_chernoff_ambiguity",
+        "Formal.Stats.Consensus.linpool_vs_logpool_exact_gap",
+        "Formal.Stats.Consensus.linpool_jsd_centroid_ceiling",
+        "Formal.Stats.Consensus.bayes_prior_shift_logit_law",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

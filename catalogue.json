@@ -2538,6 +2538,54 @@
         "certification-samples",
         "distribution-shift-barriers"
       ]
+    },
+    {
+      "id": "consensus-scoring-barriers",
+      "title": "Probabilistic consensus scoring, log-odds ambiguity, and prior-shift calibration",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "For finite-outcome probabilistic ensembles P_1,...,P_M > 0 with weights w_m > 0 (sum w_m = 1), linear pool P_lin = sum w_m P_m, logarithmic pool P_log proportional to prod P_m^{w_m} with generalized Chernoff affinity Z_w = sum_x prod_m P_m(x)^{w_m} <= 1 and disagreement C_w(P) = -ln Z_w >= 0, and pointwise AM-GM log-ratio delta(x) = ln(P_lin(x) / prod_m P_m(x)^{w_m}) >= 0: (1) Brier score satisfies strict propriety B(Q, R) - B(Q, Q) = sum (Q - R)^2 and exact Krogh-Vedelsby ambiguity decomposition B(Q, P_lin) = sum w_m B(Q, P_m) - sum w_m ||P_m - P_lin||_2^2; (2) logarithmic pooling satisfies the exact KL ambiguity decomposition KL(Q || P_log) = sum w_m KL(Q || P_m) - C_w(P) and unique forward-KL centroid optimality; (3) linear and logarithmic pools satisfy KL(Q || P_lin) - KL(Q || P_log) = C_w(P) - E_Q[delta], yielding KL(P_log || P_lin) <= C_w(P) <= E_{P_lin}[delta] and the exact Jeffreys symmetry KL(P_log || P_lin) + KL(P_lin || P_log) = E_{P_lin}[delta] - E_{P_log}[delta]; (4) linear pooling is the unique reverse-KL centroid with JSD_w(P) = H(P_lin) - sum w_m H(P_m) <= H(w); and (5) Bayes posterior recalibration under class-prevalence shift pi_0 -> pi_1 obeys logit(p_1) = logit(p_0) + ln((pi_1(1 - pi_0))/(pi_0(1 - pi_1))) with strict ranking invariance.",
+      "proof": "results/consensus-scoring-barriers/PROOF.md",
+      "tests": [
+        "test_consensus_scoring.py"
+      ],
+      "implementation": [
+        "solved/consensus_scoring.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/Divergence.lean",
+          "formal/Formal/Stats/Consensus.lean"
+        ],
+        "statement_correspondence": "results/consensus-scoring-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.Consensus.brier_ambiguity_and_propriety",
+          "Formal.Stats.Consensus.logpool_chernoff_ambiguity",
+          "Formal.Stats.Consensus.linpool_vs_logpool_exact_gap",
+          "Formal.Stats.Consensus.linpool_jsd_centroid_ceiling",
+          "Formal.Stats.Consensus.bayes_prior_shift_logit_law"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Brier strict propriety and Krogh-Vedelsby ambiguity, logarithmic-pool Chernoff ambiguity and forward-KL centroid optimality, exact linear-vs-log-pool comparison and Jeffreys disagreement symmetry, linear-pool Jensen-Shannon centroid and weight-entropy ceiling, and Bayes prior-shift log-odds recalibration."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1198/016214506000001437",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1287/deca.1080.0133",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1162/089976602753284446",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "certification-samples"
+      ]
     }
   ]
 }
