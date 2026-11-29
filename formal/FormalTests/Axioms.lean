@@ -760,6 +760,30 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Biophysics.Allostery.cascade_uniform_budget_opt
 
+/-- info: 'Formal.Physics.DiscreteTUR.continuous_tur_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DiscreteTUR.continuous_tur_counterexample
+
+/-- info: 'Formal.Physics.DiscreteTUR.triangular_discrimination_tur' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DiscreteTUR.triangular_discrimination_tur
+
+/-- info: 'Formal.Physics.DiscreteTUR.linear_second_moment_tur' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DiscreteTUR.linear_second_moment_tur
+
+/-- info: 'Formal.Physics.DiscreteTUR.tight_fluctuation_tur' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DiscreteTUR.tight_fluctuation_tur
+
+/-- info: 'Formal.Physics.DiscreteTUR.discrete_exponential_tur' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DiscreteTUR.discrete_exponential_tur
+
+/-- info: 'Formal.Physics.DiscreteTUR.multi_current_snr_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DiscreteTUR.multi_current_snr_ceiling
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

@@ -368,6 +368,17 @@
       ]
     },
     {
+      "file": "formal/Formal/Physics/DiscreteTUR.lean",
+      "theorems": [
+        "Formal.Physics.DiscreteTUR.continuous_tur_counterexample",
+        "Formal.Physics.DiscreteTUR.triangular_discrimination_tur",
+        "Formal.Physics.DiscreteTUR.linear_second_moment_tur",
+        "Formal.Physics.DiscreteTUR.tight_fluctuation_tur",
+        "Formal.Physics.DiscreteTUR.discrete_exponential_tur",
+        "Formal.Physics.DiscreteTUR.multi_current_snr_ceiling"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",

@@ -711,6 +711,14 @@ GENERAL = {
         "Formal.Biophysics.Allostery.cascade_attenuation_bound",
         "Formal.Biophysics.Allostery.cascade_uniform_budget_opt",
     ],
+    "formal/Formal/Physics/DiscreteTUR.lean": [
+        "Formal.Physics.DiscreteTUR.continuous_tur_counterexample",
+        "Formal.Physics.DiscreteTUR.triangular_discrimination_tur",
+        "Formal.Physics.DiscreteTUR.linear_second_moment_tur",
+        "Formal.Physics.DiscreteTUR.tight_fluctuation_tur",
+        "Formal.Physics.DiscreteTUR.discrete_exponential_tur",
+        "Formal.Physics.DiscreteTUR.multi_current_snr_ceiling",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

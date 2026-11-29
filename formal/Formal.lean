@@ -47,3 +47,4 @@ import Formal.Biophysics.Preorganization
 import Formal.Biophysics.Allostery
 import Formal.Physics.JarzynskiBounds
 import Formal.Physics.FeynmanKacSMC
+import Formal.Physics.DiscreteTUR

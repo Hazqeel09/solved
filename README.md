@@ -45,6 +45,7 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Wyman protonation-linkage thermodynamics and sharp recycling-antibody pH-switch ceilings](results/wyman-ph-switch-barriers/PROOF.md) | [✅ Complete](results/wyman-ph-switch-barriers/FORMALIZATION.md) |
 | [Conformational pre-organization, subspace rigidification laws, and CS/IF kinetic reversal](results/preorganization-binding-barriers/PROOF.md) | [✅ Complete](results/preorganization-binding-barriers/FORMALIZATION.md) |
 | [Quantitative barriers in allosteric cooperativity and multi-domain coupling](results/allosteric-coupling-barriers/PROOF.md) | [✅ Complete](results/allosteric-coupling-barriers/FORMALIZATION.md) |
+| [Discrete-time thermodynamic uncertainty relations: counterexamples, sharp hierarchy, and multi-current saturation](results/discrete-tur-barriers/PROOF.md) | [✅ Complete](results/discrete-tur-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

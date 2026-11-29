@@ -127,3 +127,4 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Exact non-asymptotic free-energy perturbation, Bennett acceptance ratio, and Jarzynski bias barriers](results/jarzynski-fep-barriers/PROOF.md) | proof-draft | complete |
 | [Feynman-Kac and Sequential Monte Carlo steering, importance-sampling collapse, and optimal annealing barriers](results/feynman-kac-smc-barriers/PROOF.md) | proof-draft | complete |
+| [Discrete-time thermodynamic uncertainty relations: counterexamples, sharp hierarchy, and multi-current saturation](results/discrete-tur-barriers/PROOF.md) | proof-draft | complete |

@@ -2354,6 +2354,52 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "discrete-tur-barriers",
+      "title": "Discrete-time thermodynamic uncertainty relations: counterexamples, sharp hierarchy, and multi-current saturation",
+      "subject": "Statistical physics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "On a finite trajectory space Omega with time-reversal involution tau, strictly positive path distribution P (sum P = 1), antisymmetric current J (J(tau w) = -J(w)), mean mu_J, variance V_J, entropy production Sigma = KL(P || P_tilde), and Vincze-Le Cam triangular discrimination Delta(P, P_tilde) = sum (P - P_tilde)^2 / (P + P_tilde): (1) every non-equilibrium 2-state discrete jump p in (1/2, 1) violates the continuous-time TUR via (V_J / mu_J^2) Sigma = 4 u / sinh(2 u) < 2 (and < 1 at p = 9/10); (2) mu_J^2 <= (1/2) Delta(P, P_tilde) (V_J + mu_J^2), saturated exactly by J*(w) = (P(w) - P(tau w)) / (P(w) + P(tau w)); (3) (1/2) Delta(P, P_tilde) <= Sigma / 2, giving the unconditional discrete linear second-moment TUR mu_J^2 <= (Sigma / 2)(V_J + mu_J^2); (4) whenever Sigma <= 2 u_0 tanh(u_0) (u_0 >= 0), (1/2) Delta(P, P_tilde) <= tanh^2(u_0) and mu_J^2 <= sinh^2(u_0) V_J, saturated by the 2-state jump p = e^{u_0}/(e^{u_0}+e^{-u_0}); (5) mu_J^2 <= ((exp(Sigma) - 1)/2) V_J and Sigma >= ln(1 + 2 mu_J^2 / V_J) for V_J > 0; and (6) for k pairwise mu_sym-orthogonal antisymmetric currents J_1,...,J_k with positive second moments, sum_{a=1}^k mu_{J_a}^2 / (V_{J_a} + mu_{J_a}^2) <= (1/2) Delta(P, P_tilde) <= tanh^2(u_0) < 1, implying that for k >= 2 no discrete-time process—even at infinite entropy production—can simultaneously achieve SNR_a^2 >= 1 / (k - 1) across all k channels.",
+      "proof": "results/discrete-tur-barriers/PROOF.md",
+      "tests": [
+        "test_discrete_tur.py"
+      ],
+      "implementation": [
+        "solved/discrete_tur.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/DiscreteTUR.lean"
+        ],
+        "statement_correspondence": "results/discrete-tur-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.DiscreteTUR.continuous_tur_counterexample",
+          "Formal.Physics.DiscreteTUR.triangular_discrimination_tur",
+          "Formal.Physics.DiscreteTUR.linear_second_moment_tur",
+          "Formal.Physics.DiscreteTUR.tight_fluctuation_tur",
+          "Formal.Physics.DiscreteTUR.discrete_exponential_tur",
+          "Formal.Physics.DiscreteTUR.multi_current_snr_ceiling"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the universal 2-state discrete-time counterexample to the continuous-time TUR, the Vincze-Le Cam triangular-discrimination TUR with optimal hyperbolic-tangent current, the universal discrete linear second-moment TUR, the supporting-tangent proof of the tightest fluctuation-theorem TUR and Hasegawa-Van Vu exponential TUR, and the multi-current orthogonal precision-sum saturation and dissipation-independent 1/(k-1) SNR impossibility barrier."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1209/0295-5075/119/20001",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.123.110602",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.123.090604",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }
