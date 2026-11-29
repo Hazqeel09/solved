@@ -42,5 +42,6 @@ import Formal.Geometry.SphericalSeparation
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading
+import Formal.Biophysics.WymanLinkage
 import Formal.Physics.JarzynskiBounds
 import Formal.Physics.FeynmanKacSMC

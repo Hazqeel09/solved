@@ -689,6 +689,14 @@ GENERAL = {
         "Solved.Physics.SMC.rao_blackwell_variance_drop",
         "Solved.Physics.SMC.is_normalizer_variance_identity",
     ],
+    "formal/Formal/Biophysics/WymanLinkage.lean": [
+        "Solved.Biophysics.Wyman.wyman_linkage_deriv",
+        "Solved.Biophysics.Wyman.ph_switch_global_ceiling",
+        "Solved.Biophysics.Wyman.single_site_optimal_pka_ceiling",
+        "Solved.Biophysics.Wyman.ph_switch_affinity_pareto_law",
+        "Solved.Biophysics.Wyman.multisite_ph_pareto_conservation",
+        "Solved.Biophysics.Wyman.solubility_permeability_law",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

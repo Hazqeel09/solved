@@ -75,6 +75,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Multi-species equilibrium Hopfield barriers and therapeutic-window limits](results/equilibrium-hopfield-barrier/PROOF.md) | proof-draft | complete |
 | [Sharp nonlinear thermodynamic response bounds for nonequilibrium Markov networks](results/nonequilibrium-nonlinear-response/PROOF.md) | proof-draft | complete |
 | [Exact kinetic proofreading error-dissipation and multi-stage yield-error barriers](results/kinetic-proofreading-barriers/PROOF.md) | proof-draft | complete |
+| [Wyman protonation-linkage thermodynamics and sharp recycling-antibody pH-switch ceilings](results/wyman-ph-switch-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 

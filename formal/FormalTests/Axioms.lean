@@ -696,6 +696,30 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Physics.SMC.is_normalizer_variance_identity
 
+/-- info: 'Solved.Biophysics.Wyman.wyman_linkage_deriv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Wyman.wyman_linkage_deriv
+
+/-- info: 'Solved.Biophysics.Wyman.ph_switch_global_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Wyman.ph_switch_global_ceiling
+
+/-- info: 'Solved.Biophysics.Wyman.single_site_optimal_pka_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Wyman.single_site_optimal_pka_ceiling
+
+/-- info: 'Solved.Biophysics.Wyman.ph_switch_affinity_pareto_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Wyman.ph_switch_affinity_pareto_law
+
+/-- info: 'Solved.Biophysics.Wyman.multisite_ph_pareto_conservation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Wyman.multisite_ph_pareto_conservation
+
+/-- info: 'Solved.Biophysics.Wyman.solubility_permeability_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Wyman.solubility_permeability_law
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

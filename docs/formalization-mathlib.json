@@ -337,6 +337,17 @@
       ]
     },
     {
+      "file": "formal/Formal/Biophysics/WymanLinkage.lean",
+      "theorems": [
+        "Solved.Biophysics.Wyman.wyman_linkage_deriv",
+        "Solved.Biophysics.Wyman.ph_switch_global_ceiling",
+        "Solved.Biophysics.Wyman.single_site_optimal_pka_ceiling",
+        "Solved.Biophysics.Wyman.ph_switch_affinity_pareto_law",
+        "Solved.Biophysics.Wyman.multisite_ph_pareto_conservation",
+        "Solved.Biophysics.Wyman.solubility_permeability_law"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",
