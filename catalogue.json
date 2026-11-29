@@ -1473,6 +1473,37 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "separability-ceiling",
+      "title": "A sharp ceiling on ranking performance from distributional overlap",
+      "subject": "Statistical certification",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "For probability measures P and Q with total variation delta, every scoring function satisfies AUC <= 1/2 + delta - delta^2/2; the bound is attained by a two-point construction, and the commonly quoted (1 + delta)/2 is false (at delta = 1/2 the construction attains 0.875 while that form gives 0.75).",
+      "proof": "results/separability-ceiling/PROOF.md",
+      "tests": [
+        "test_separability_ceiling.py"
+      ],
+      "implementation": [
+        "solved/separability.py"
+      ],
+      "formalization": {
+        "status": "none",
+        "files": [],
+        "scope": "No proof-assistant formalization is claimed."
+      },
+      "sources": [
+        {
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1002/047174882X",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

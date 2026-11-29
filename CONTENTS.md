@@ -97,3 +97,4 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Exact sample requirements for certifying a bounded violation rate](results/certification-samples/PROOF.md) | proof-draft | none |
+| [A sharp ceiling on ranking performance from distributional overlap](results/separability-ceiling/PROOF.md) | proof-draft | none |
