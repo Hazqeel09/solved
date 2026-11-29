@@ -567,6 +567,17 @@ GENERAL = {
         "Solved.Stats.Screening.sufficient_equal_allocation",
         "Solved.Stats.Screening.symKL_star_lt_log_ratio",
     ],
+    "formal/Formal/Stats/PortfolioBounds.lean": [
+        "Solved.Stats.Portfolio.portfolioHit_monotone_and_submodular",
+        "Solved.Stats.Portfolio.submodular_online_upper_bound",
+        "Solved.Stats.Portfolio.greedy_submodular_guarantee",
+        "Solved.Stats.Portfolio.dawson_sankoff_lower",
+        "Solved.Stats.Portfolio.chung_erdos_lower",
+        "Solved.Stats.Portfolio.hunter_worsley_chain_upper",
+        "Solved.Stats.Portfolio.exchangeable_portfolio_upper",
+        "Solved.Stats.Portfolio.exchangeable_portfolio_lower",
+        "Solved.Stats.Portfolio.exchangeable_bounds_attained",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

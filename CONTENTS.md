@@ -99,3 +99,4 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Exact sample requirements for certifying a bounded violation rate](results/certification-samples/PROOF.md) | proof-draft | complete |
 | [Sharp ranking envelopes under total variation overlap](results/separability-ceiling/PROOF.md) | proof-draft | complete |
 | [Measurement complexity of adaptive threshold screening](results/cohort-classification-cost/PROOF.md) | proof-draft | complete |
+| [Sharp correlated portfolio hit-probability bounds and submodular certificates](results/correlated-portfolio-bounds/PROOF.md) | proof-draft | complete |

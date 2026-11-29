@@ -288,6 +288,42 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Stats.Screening.symKL_star_lt_log_ratio
 
+/-- info: 'Solved.Stats.Portfolio.portfolioHit_monotone_and_submodular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Portfolio.portfolioHit_monotone_and_submodular
+
+/-- info: 'Solved.Stats.Portfolio.submodular_online_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Portfolio.submodular_online_upper_bound
+
+/-- info: 'Solved.Stats.Portfolio.greedy_submodular_guarantee' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Portfolio.greedy_submodular_guarantee
+
+/-- info: 'Solved.Stats.Portfolio.dawson_sankoff_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Portfolio.dawson_sankoff_lower
+
+/-- info: 'Solved.Stats.Portfolio.chung_erdos_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Portfolio.chung_erdos_lower
+
+/-- info: 'Solved.Stats.Portfolio.hunter_worsley_chain_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Portfolio.hunter_worsley_chain_upper
+
+/-- info: 'Solved.Stats.Portfolio.exchangeable_portfolio_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Portfolio.exchangeable_portfolio_upper
+
+/-- info: 'Solved.Stats.Portfolio.exchangeable_portfolio_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Portfolio.exchangeable_portfolio_lower
+
+/-- info: 'Solved.Stats.Portfolio.exchangeable_bounds_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Portfolio.exchangeable_bounds_attained
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1
