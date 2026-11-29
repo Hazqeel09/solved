@@ -658,6 +658,17 @@ GENERAL = {
         "Solved.Physics.Jarzynski.jarzynski_bias_monotone",
         "Solved.Physics.Jarzynski.alchemical_ti_and_staging",
     ],
+    "formal/Formal/Stats/ExperimentalDesign.lean": [
+        "Solved.Stats.Design.sherman_morrison_update",
+        "Solved.Stats.Design.matrix_det_lemma",
+        "Solved.Stats.Design.mi_monotone_submodular",
+        "Solved.Stats.Design.two_candidate_corr_loss",
+        "Solved.Stats.Design.batch_mi_subadditive",
+        "Solved.Stats.Design.equicorrelated_batch_mi",
+        "Solved.Stats.Design.kiefer_wolfowitz_equiv",
+        "Solved.Stats.Design.a_opt_d_opt_trace_chain",
+        "Solved.Stats.Design.greedy_submodular_ratio",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

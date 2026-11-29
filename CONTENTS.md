@@ -115,6 +115,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Measurement complexity of adaptive threshold screening](results/cohort-classification-cost/PROOF.md) | proof-draft | complete |
 | [Sharp correlated portfolio hit-probability bounds and submodular certificates](results/correlated-portfolio-bounds/PROOF.md) | proof-draft | complete |
 | [Variational Goodhart theory, heavy-tail Renyi/chi-squared rescue, and Gibbs phase transitions](results/variational-goodhart-bounds/PROOF.md) | proof-draft | complete |
+| [Information-geometric active experimental design, Kiefer-Wolfowitz duality, and batch correlation loss](results/active-design-optimality/PROOF.md) | proof-draft | complete |
 
 ## Statistical physics
 

@@ -2041,6 +2041,61 @@
         "certification-samples",
         "variational-goodhart-bounds"
       ]
+    },
+    {
+      "id": "active-design-optimality",
+      "title": "Information-geometric active experimental design, Kiefer-Wolfowitz duality, and batch correlation loss",
+      "subject": "Statistical certification",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "For positive definite precision A > 0 in R^n and candidate designs v, w, u: (1) (A + v v^T)^(-1) = A^(-1) - (1 + v^T A^(-1) v)^(-1)(A^(-1)v)(A^(-1)v)^T and predictive variance drops by exactly (u^T A^(-1) v)^2 / (1 + v^T A^(-1) v) >= 0; (2) det(I + u v^T) = 1 + v^T u, det(A + v v^T) = det(A)(1 + v^T A^(-1) v), and Gaussian mutual-information gain Delta I(A -> A + v v^T) = (1/2) ln(1 + v^T A^(-1) v); (3) Gaussian MI is monotone and diminishing-returns submodular under rank-1 updates, with equality iff v^T A^(-1) w = 0; (4) det(A + v_1 v_1^T + v_2 v_2^T)/det(A) = (1 + s_1)(1 + s_2) - c^2 and any k-batch obeys subadditivity Delta I(A -> A + sum v_i v_i^T) <= (1/2) sum ln(1 + v_i^T A^(-1) v_i); (5) for an equicorrelated k-batch K(s, rho), det(I_k + K(s, rho)) = (1 + (1 - rho) s)^(k-1)(1 + (1 + (k - 1) rho) s), strictly decreasing in rho on [0, 1] for k >= 2; (6) on any finite design space with M(w) = sum_x w(x) phi(x) phi(x)^T > 0, sum_x w(x) phi(x)^T M^(-1) phi(x) = d, (d/dt) ln det((1 - t) M + t phi(x) phi(x)^T)|_0 = phi(x)^T M^(-1) phi(x) - d, and D-optimality is equivalent to G-optimality max_x phi(x)^T M^(-1) phi(x) = d (Kiefer-Wolfowitz); (7) every Lambda > 0 satisfies ((1/d) tr Lambda)^(-1) <= (det Lambda)^(-1/d) <= (1/d) tr(Lambda^(-1)); and (8) greedy selection on any monotone submodular set function with f(empty) = 0 achieves f(S_m) >= (1 - (1 - 1/k)^m) f(O) and f(S_k) >= (1 - e^(-1)) f(O).",
+      "proof": "results/active-design-optimality/PROOF.md",
+      "tests": [
+        "test_experimental_design.py"
+      ],
+      "implementation": [
+        "solved/experimental_design.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/ExperimentalDesign.lean"
+        ],
+        "statement_correspondence": "results/active-design-optimality/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Stats.Design.sherman_morrison_update",
+          "Solved.Stats.Design.matrix_det_lemma",
+          "Solved.Stats.Design.mi_monotone_submodular",
+          "Solved.Stats.Design.two_candidate_corr_loss",
+          "Solved.Stats.Design.batch_mi_subadditive",
+          "Solved.Stats.Design.equicorrelated_batch_mi",
+          "Solved.Stats.Design.kiefer_wolfowitz_equiv",
+          "Solved.Stats.Design.a_opt_d_opt_trace_chain",
+          "Solved.Stats.Design.greedy_submodular_ratio"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of exact Sherman-Morrison rank-1 precision updates and predictive variance drop, Schur-complement Matrix Determinant Lemma, Gaussian mutual-information monotonicity and diminishing-returns submodularity (with orthogonality equality characterization), exact 2-candidate correlation loss and k-batch subadditivity, exact equicorrelated batch determinant and strict correlation monotonicity, the full finite-space Kiefer-Wolfowitz D/G-optimality Equivalence Theorem, the spectral A-opt / D-opt / Fisher-trace chain, and the Nemhauser-Wolsey-Fisher finite-k and (1 - 1/e) greedy submodular optimality theorem."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1214/aoms/1177729893",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.4153/CJM-1960-030-4",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF01588971",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1109/TIT.2011.2182033",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "correlated-portfolio-bounds"
+      ]
     }
   ]
 }

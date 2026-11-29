@@ -596,6 +596,42 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Physics.Jarzynski.alchemical_ti_and_staging
 
+/-- info: 'Solved.Stats.Design.sherman_morrison_update' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Design.sherman_morrison_update
+
+/-- info: 'Solved.Stats.Design.matrix_det_lemma' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Design.matrix_det_lemma
+
+/-- info: 'Solved.Stats.Design.mi_monotone_submodular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Design.mi_monotone_submodular
+
+/-- info: 'Solved.Stats.Design.two_candidate_corr_loss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Design.two_candidate_corr_loss
+
+/-- info: 'Solved.Stats.Design.batch_mi_subadditive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Design.batch_mi_subadditive
+
+/-- info: 'Solved.Stats.Design.equicorrelated_batch_mi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Design.equicorrelated_batch_mi
+
+/-- info: 'Solved.Stats.Design.kiefer_wolfowitz_equiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Design.kiefer_wolfowitz_equiv
+
+/-- info: 'Solved.Stats.Design.a_opt_d_opt_trace_chain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Design.a_opt_d_opt_trace_chain
+
+/-- info: 'Solved.Stats.Design.greedy_submodular_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Design.greedy_submodular_ratio
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

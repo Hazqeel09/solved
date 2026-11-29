@@ -36,6 +36,7 @@ import Formal.Stats.RankingEnvelopes
 import Formal.Stats.ThresholdScreening
 import Formal.Stats.PortfolioBounds
 import Formal.Stats.GoodhartBounds
+import Formal.Stats.ExperimentalDesign
 import Formal.Geometry.SphericalSeparation
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
