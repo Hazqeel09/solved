@@ -39,3 +39,4 @@ import Formal.Stats.GoodhartBounds
 import Formal.Geometry.SphericalSeparation
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
+import Formal.Biophysics.KineticProofreading

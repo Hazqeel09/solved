@@ -520,6 +520,46 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Stats.Goodhart.cvar_goodhart_and_chernoff
 
+/-- info: 'Solved.Biophysics.KPR.kpr1_steady_state' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.KPR.kpr1_steady_state
+
+/-- info: 'Solved.Biophysics.KPR.kpr1_equilibrium_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.KPR.kpr1_equilibrium_identity
+
+/-- info: 'Solved.Biophysics.KPR.kpr1_speed_monotone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.KPR.kpr1_speed_monotone
+
+/-- info: 'Solved.Biophysics.KPR.kpr1_exact_error_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.KPR.kpr1_exact_error_floor
+
+/-- info: 'Solved.Biophysics.KPR.kpr1_floor_sharp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.KPR.kpr1_floor_sharp
+
+/-- info: 'Solved.Biophysics.KPR.kpr1_min_affinity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.KPR.kpr1_min_affinity
+
+/-- info: 'Solved.Biophysics.KPR.kpr_cascade_pareto_frontier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.KPR.kpr_cascade_pareto_frontier
+
+/-- info: 'Solved.Biophysics.KPR.kpr_yield_waste_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.KPR.kpr_yield_waste_bounds
+
+/-- info: 'Solved.Biophysics.KPR.kpr_universal_yield_error_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.KPR.kpr_universal_yield_error_law
+
+/-- info: 'Solved.Biophysics.KPR.kpr_pareto_tendsto_universal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.KPR.kpr_pareto_tendsto_universal
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

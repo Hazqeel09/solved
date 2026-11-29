@@ -1914,6 +1914,67 @@
       "dependencies": [
         "certification-samples"
       ]
+    },
+    {
+      "id": "kinetic-proofreading-barriers",
+      "title": "Exact kinetic proofreading error-dissipation and multi-stage yield-error barriers",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "In the reversible 1-stage Hopfield-Ninio kinetic proofreading network with binding discrimination gamma > 1, cycle affinity factor a = exp(F) >= 1, and dimensionless kinetic parameters x, y > 0 and catalytic speed w >= 0: (1) detailed balance (a = 1, w = 0) gives error eta = 1/gamma identically and positive speed w > 0 strictly degrades accuracy; (2) for all x, y > 0 and w >= 0, eta >= gamma^-1 ((sqrt(a) + sqrt(gamma))/(1 + sqrt(a gamma)))^2 (strict whenever a > 1 or w > 0), strictly dominating both 1/gamma^2 and 1/(gamma a) and approached as x -> 0+ at y = sqrt(a/gamma); (3) achieving eta <= eta_req < 1/gamma requires eta_req > 1/gamma^2 and F > 2 ln((sqrt(gamma) - sqrt(gamma eta_req))/(gamma sqrt(eta_req) - 1)). In an irreversible M-checkpoint proofreading cascade (M >= 1) with stage yields f_1, ..., f_M in (0, 1] and total cognate yield Y = prod_j f_j: (4) eta(f) = prod_j (gamma - (gamma - 1) f_j)^-1 >= (gamma - (gamma - 1) Y^(1/M))^-M with equality iff f_j = Y^(1/M) for all j, yielding exact finite-M ceilings on Y and lower bounds on futile-cycling waste 1/Y - 1; (5) universally for every M >= 1, eta(f) >= Y^(gamma - 1) (equivalently Y <= eta^(1/(gamma - 1)) and 1/Y >= eta^(-1/(gamma - 1))), and the finite-M Pareto frontier converges to Y^(gamma - 1) as M -> infinity.",
+      "proof": "results/kinetic-proofreading-barriers/PROOF.md",
+      "tests": [
+        "test_kinetic_proofreading.py"
+      ],
+      "implementation": [
+        "solved/kinetic_proofreading.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/KineticProofreading.lean"
+        ],
+        "statement_correspondence": "results/kinetic-proofreading-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Biophysics.KPR.kpr1_steady_state",
+          "Solved.Biophysics.KPR.kpr1_equilibrium_identity",
+          "Solved.Biophysics.KPR.kpr1_speed_monotone",
+          "Solved.Biophysics.KPR.kpr1_exact_error_floor",
+          "Solved.Biophysics.KPR.kpr1_floor_sharp",
+          "Solved.Biophysics.KPR.kpr1_min_affinity",
+          "Solved.Biophysics.KPR.kpr_cascade_pareto_frontier",
+          "Solved.Biophysics.KPR.kpr_yield_waste_bounds",
+          "Solved.Biophysics.KPR.kpr_universal_yield_error_law",
+          "Solved.Biophysics.KPR.kpr_pareto_tendsto_universal"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the reversible 1-stage Hopfield-Ninio master-equation steady state, detailed-balance rigidity, speed-accuracy monotonicity, exact finite-dissipation error floor with sharpness and inverse minimum cycle affinity, exact M-checkpoint yield-error Pareto frontier with strict equal-allocation optimality and yield/waste bounds, and the universal stage-independent conservation law eta >= Y^(gamma - 1) with M -> infinity asymptotic attainment."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1073/pnas.71.10.4135",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1016/S0300-9084(75)80139-8",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1073/pnas.1119911109",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevX.5.041039",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1073/pnas.1614838114",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "equilibrium-hopfield-barrier",
+        "nonequilibrium-nonlinear-response"
+      ]
     }
   ]
 }

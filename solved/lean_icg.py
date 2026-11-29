@@ -635,6 +635,18 @@ GENERAL = {
         "Solved.Stats.Goodhart.cvar_top_alpha_div_bounds",
         "Solved.Stats.Goodhart.cvar_goodhart_and_chernoff",
     ],
+    "formal/Formal/Biophysics/KineticProofreading.lean": [
+        "Solved.Biophysics.KPR.kpr1_steady_state",
+        "Solved.Biophysics.KPR.kpr1_equilibrium_identity",
+        "Solved.Biophysics.KPR.kpr1_speed_monotone",
+        "Solved.Biophysics.KPR.kpr1_exact_error_floor",
+        "Solved.Biophysics.KPR.kpr1_floor_sharp",
+        "Solved.Biophysics.KPR.kpr1_min_affinity",
+        "Solved.Biophysics.KPR.kpr_cascade_pareto_frontier",
+        "Solved.Biophysics.KPR.kpr_yield_waste_bounds",
+        "Solved.Biophysics.KPR.kpr_universal_yield_error_law",
+        "Solved.Biophysics.KPR.kpr_pareto_tendsto_universal",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 
