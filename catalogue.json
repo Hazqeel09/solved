@@ -1504,6 +1504,39 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "cohort-classification-cost",
+      "title": "Measurement cost of classifying a cohort against a threshold",
+      "subject": "Statistical certification",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Classifying N near-threshold designs at confidence 1 - delta requires at least 4*N*sigma^2*(1 - 2*delta/N)^2 / gap^2 measurements in total, while equal allocation with a midpoint decision suffices with 8*N*sigma^2*ln(2*N/delta)/gap^2; the two bounds differ by Theta(log(N/delta)) and cost is linear in N.",
+      "proof": "results/cohort-classification-cost/PROOF.md",
+      "tests": [
+        "test_cohort_classification_cost.py"
+      ],
+      "implementation": [
+        "solved/classification_cost.py"
+      ],
+      "formalization": {
+        "status": "none",
+        "files": [],
+        "scope": "No proof-assistant formalization is claimed."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/978-0-387-79052-7",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1080/01621459.1963.10500830",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "certification-samples"
+      ]
     }
   ]
 }

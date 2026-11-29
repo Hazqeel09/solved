@@ -98,3 +98,4 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Exact sample requirements for certifying a bounded violation rate](results/certification-samples/PROOF.md) | proof-draft | none |
 | [A sharp ceiling on ranking performance from distributional overlap](results/separability-ceiling/PROOF.md) | proof-draft | none |
+| [Measurement cost of classifying a cohort against a threshold](results/cohort-classification-cost/PROOF.md) | proof-draft | none |

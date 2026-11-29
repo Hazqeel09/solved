@@ -59,6 +59,7 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Exact certificates for maximal-energy integral circulant graphs at the primes 2 and 3](results/icg-energy-exceptional-orders/PROOF.md) | ⬜ Not formalized |
 | [Exact sample requirements for certifying a bounded violation rate](results/certification-samples/PROOF.md) | ⬜ Not formalized |
 | [A sharp ceiling on ranking performance from distributional overlap](results/separability-ceiling/PROOF.md) | ⬜ Not formalized |
+| [Measurement cost of classifying a cohort against a threshold](results/cohort-classification-cost/PROOF.md) | ⬜ Not formalized |
 
 <!-- END GENERATED LEAN STATUS -->
 
