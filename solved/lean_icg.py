@@ -733,6 +733,13 @@ GENERAL = {
         "Formal.Biophysics.DrugResist.broad_spectrum_lse_duality",
         "Formal.Biophysics.DrugResist.therapeutic_window_hill_law",
     ],
+    "formal/Formal/Stats/ConformalShift.lean": [
+        "Formal.Stats.ConformalShift.wcp_coverage_sandwich",
+        "Formal.Stats.ConformalShift.wcp_triviality_iff",
+        "Formal.Stats.ConformalShift.wcp_ess_triviality_barrier",
+        "Formal.Stats.ConformalShift.wcp_weight_misspec_tv_kl",
+        "Formal.Stats.ConformalShift.wcp_ess_chi2_identity",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

@@ -81,6 +81,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Walsh-Hadamard epistasis barriers, wild-type extrapolation bias, and spectral ruggedness](results/epistasis-fourier-barriers/PROOF.md) | proof-draft | complete |
 | [Quantitative barriers in multi-drug synergy, resistance escape, and broad-spectrum pharmacology](results/drug-resistance-barriers/PROOF.md) | proof-draft | complete |
 
+## Mathematical statistics
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Weighted conformal prediction under covariate shift: coverage sandwiches and ESS barriers](results/conformal-shift-barriers/PROOF.md) | proof-draft | complete |
+
 ## Matroid theory
 
 | Result | Status | Formalization |

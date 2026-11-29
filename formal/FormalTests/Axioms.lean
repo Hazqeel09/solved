@@ -824,6 +824,26 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Biophysics.DrugResist.therapeutic_window_hill_law
 
+/-- info: 'Formal.Stats.ConformalShift.wcp_coverage_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ConformalShift.wcp_coverage_sandwich
+
+/-- info: 'Formal.Stats.ConformalShift.wcp_triviality_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ConformalShift.wcp_triviality_iff
+
+/-- info: 'Formal.Stats.ConformalShift.wcp_ess_triviality_barrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ConformalShift.wcp_ess_triviality_barrier
+
+/-- info: 'Formal.Stats.ConformalShift.wcp_weight_misspec_tv_kl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ConformalShift.wcp_weight_misspec_tv_kl
+
+/-- info: 'Formal.Stats.ConformalShift.wcp_ess_chi2_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ConformalShift.wcp_ess_chi2_identity
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

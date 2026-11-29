@@ -38,6 +38,7 @@ import Formal.Stats.PortfolioBounds
 import Formal.Stats.GoodhartBounds
 import Formal.Stats.ExperimentalDesign
 import Formal.Stats.DistributionShift
+import Formal.Stats.ConformalShift
 import Formal.Geometry.SphericalSeparation
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse

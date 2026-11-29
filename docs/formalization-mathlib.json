@@ -399,6 +399,16 @@
       ]
     },
     {
+      "file": "formal/Formal/Stats/ConformalShift.lean",
+      "theorems": [
+        "Formal.Stats.ConformalShift.wcp_coverage_sandwich",
+        "Formal.Stats.ConformalShift.wcp_triviality_iff",
+        "Formal.Stats.ConformalShift.wcp_ess_triviality_barrier",
+        "Formal.Stats.ConformalShift.wcp_weight_misspec_tv_kl",
+        "Formal.Stats.ConformalShift.wcp_ess_chi2_identity"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",

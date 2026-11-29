@@ -2493,6 +2493,51 @@
       "dependencies": [
         "certification-samples"
       ]
+    },
+    {
+      "id": "conformal-shift-barriers",
+      "title": "Weighted conformal prediction under covariate shift: coverage sandwiches and ESS barriers",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "For finite scores s : Fin (n+1) -> R, normalized nonnegative weights p (sum p_i = 1), miscoverage level alpha in (0, 1), and Kish effective sample size n_eff = 1 / sum p_i^2: (1) the weighted quantile t* satisfies leave-one-out equivalence s_k <= t* <-> sum_{j != k, s_j < s_k} p_j < 1 - alpha (even with ties), validity 1 - alpha <= Cov_p(t*), distinct-score upper sandwich Cov_p(t*) < 1 - alpha + max_i p_i, and exchangeable specialization Cov < 1 - alpha + 1/(n+1); (2) WCP outputs the trivial full set R on test index k iff p_k > alpha; (3) 1 / n_eff <= max_i p_i <= 1 / sqrt(n_eff), whenever n_eff < 1 / alpha the target probability of trivial infinite sets obeys sum_{p_i > alpha} p_i >= (1 - alpha n_eff) / ((1 - alpha) n_eff) > 0, and whenever n_eff >= 1 / alpha^2 zero indices trigger trivial sets; (4) under misspecified weights p_hat, true coverage obeys Cov_p(t_hat*) >= 1 - alpha - TV(p, p_hat) >= max(1 - alpha - sqrt(KL(p || p_hat) / 2), 1 - alpha - sqrt(1 - exp(-KL(p || p_hat)))); and (5) n_eff(p) = (n+1) / (1 + chi^2(p || u)) in [1, n+1] with equality at n+1 iff p is uniform.",
+      "proof": "results/conformal-shift-barriers/PROOF.md",
+      "tests": [
+        "test_conformal_shift.py"
+      ],
+      "implementation": [
+        "solved/conformal_shift.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/Divergence.lean",
+          "formal/Formal/Stats/ConformalShift.lean"
+        ],
+        "statement_correspondence": "results/conformal-shift-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.ConformalShift.wcp_coverage_sandwich",
+          "Formal.Stats.ConformalShift.wcp_triviality_iff",
+          "Formal.Stats.ConformalShift.wcp_ess_triviality_barrier",
+          "Formal.Stats.ConformalShift.wcp_weight_misspec_tv_kl",
+          "Formal.Stats.ConformalShift.wcp_ess_chi2_identity"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the finite-sample weighted and exchangeable conformal coverage sandwich, exact trivial-set characterization, sharp Kish-ESS triviality-mass impossibility lower bound and 1/alpha^2 sufficiency threshold, TV/Pinsker/Bretagnolle-Huber weight-misspecification coverage floors, and exact Kish-ESS vs. Pearson chi^2 identity."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1904.06019",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1214/22-AOS2264",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "certification-samples",
+        "distribution-shift-barriers"
+      ]
     }
   ]
 }
