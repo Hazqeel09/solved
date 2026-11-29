@@ -1975,6 +1975,72 @@
         "equilibrium-hopfield-barrier",
         "nonequilibrium-nonlinear-response"
       ]
+    },
+    {
+      "id": "jarzynski-fep-barriers",
+      "title": "Exact non-asymptotic free-energy perturbation, Bennett acceptance ratio, and Jarzynski bias barriers",
+      "subject": "Statistical physics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "For Boltzmann ensembles P_0, P_1 at inverse temperature beta > 0 with Hamiltonians U_0, U_1, work Delta U = U_1 - U_0, and free-energy difference Delta F = F_1 - F_0 on any finite state space: (1) E_{P_0}[e^{-beta Delta U}] = e^{-beta Delta F}, beta(E_{P_0}[Delta U] - Delta F) = KL(P_0 || P_1) >= 0, beta(Delta F - E_{P_1}[Delta U]) = KL(P_1 || P_0) >= 0, and E_{P_1}[Delta U] <= Delta F <= E_{P_0}[Delta U]; (2) P_0(x)/P_1(x) = e^{beta(Delta U(x) - Delta F)} and every positive bridge w satisfies e^{-beta Delta F} = E_{P_0}[w e^{-beta Delta U}] / E_{P_1}[w]; (3) the Bennett Acceptance Ratio Fermi residual R(C) = E_{P_0}[f(beta(Delta U - C))] - E_{P_1}[f(beta(C - Delta U))] is strictly increasing with unique root C = Delta F; (4) Bennett's bridge weight w_BAR = P_0 / (P_0 + P_1) uniquely minimizes the asymptotic bridge variance factor to 2/O_BAR - 2 <= min(chi^2(P_1 || P_0), chi^2(P_0 || P_1)) with 1 - TV <= O_BAR <= B <= 1; (5) the exact N-sample Jarzynski free-energy bias satisfies Bias_N >= 0, Bias_1 = KL(P_0 || P_1), and universal leave-one-out monotone decay Bias_{N+1} <= Bias_N for every N >= 1 and every positive weight distribution; (6) along U_lambda = U_0 + lambda Delta U, F'(lambda) = E_{P_lambda}[Delta U], F''(lambda) = -beta Var_{P_lambda}(Delta U) <= 0, F(1) - F(0) = int_0^1 E_{P_lambda}[Delta U] dlambda, per-window KL <= (1/2) V (Delta lambda)^2, and uniform M-window staging minimizes total KL to <= V/(2M) and per-window KL to <= V/(2M^2).",
+      "proof": "results/jarzynski-fep-barriers/PROOF.md",
+      "tests": [
+        "test_jarzynski_fep.py"
+      ],
+      "implementation": [
+        "solved/jarzynski_fep.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/Divergence.lean",
+          "formal/Formal/Stats/GoodhartBounds.lean",
+          "formal/Formal/Physics/JarzynskiBounds.lean"
+        ],
+        "statement_correspondence": "results/jarzynski-fep-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Physics.Jarzynski.zwanzig_fep_identity",
+          "Solved.Physics.Jarzynski.crooks_bridge_identity",
+          "Solved.Physics.Jarzynski.bar_root_unique",
+          "Solved.Physics.Jarzynski.bar_bridge_optimal",
+          "Solved.Physics.Jarzynski.bar_overlap_dominates_fep",
+          "Solved.Physics.Jarzynski.jarzynski_bias_nonneg",
+          "Solved.Physics.Jarzynski.jarzynski_bias_one_sample",
+          "Solved.Physics.Jarzynski.jarzynski_bias_monotone",
+          "Solved.Physics.Jarzynski.alchemical_ti_and_staging"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Zwanzig FEP, forward/reverse KL dissipated work and Jeffreys hysteresis, Crooks fluctuation ratio and general bridge identity, BAR Fermi root uniqueness, Cauchy-Schwarz minimax optimality of Bennett's bridge weight and bidirectional BAR dominance over unidirectional chi^2 FEP, exact N-sample Jarzynski bias non-negativity, 1-sample KL identity, and universal leave-one-out monotone decay Bias(N+1) <= Bias(N), plus exact Thermodynamic Integration and M-window alchemical staging collapse."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1063/1.1740409",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1016/0021-9991(76)90078-4",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.78.2690",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevE.60.2721",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1073/pnas.1635159100",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1063/1.2978177",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "certification-samples",
+        "variational-goodhart-bounds"
+      ]
     }
   ]
 }

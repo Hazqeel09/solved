@@ -647,6 +647,17 @@ GENERAL = {
         "Solved.Biophysics.KPR.kpr_universal_yield_error_law",
         "Solved.Biophysics.KPR.kpr_pareto_tendsto_universal",
     ],
+    "formal/Formal/Physics/JarzynskiBounds.lean": [
+        "Solved.Physics.Jarzynski.zwanzig_fep_identity",
+        "Solved.Physics.Jarzynski.crooks_bridge_identity",
+        "Solved.Physics.Jarzynski.bar_root_unique",
+        "Solved.Physics.Jarzynski.bar_bridge_optimal",
+        "Solved.Physics.Jarzynski.bar_overlap_dominates_fep",
+        "Solved.Physics.Jarzynski.jarzynski_bias_nonneg",
+        "Solved.Physics.Jarzynski.jarzynski_bias_one_sample",
+        "Solved.Physics.Jarzynski.jarzynski_bias_monotone",
+        "Solved.Physics.Jarzynski.alchemical_ti_and_staging",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 
@@ -690,10 +701,11 @@ def registry(records):
         "audit": "formal/FormalTests/Axioms.lean",
         "scope": (
             "Kernel-checked Lean 4.34.1 / Mathlib theorems across integral circulant graph energy "
-            "certificates (with H. Dong's ai4math-results bridge), statistical certification and "
-            "ranking envelopes, spherical separation geometry, and equilibrium/nonequilibrium "
-            "mathematical biophysics. The audit file fails the build unless each registered "
-            "theorem depends only on propext, Classical.choice and Quot.sound."
+            "certificates (with H. Dong's ai4math-results bridge), statistical certification, "
+            "ranking envelopes, and variational Goodhart theory, spherical separation geometry, "
+            "equilibrium/nonequilibrium/proofreading biophysics, and statistical-physics "
+            "free-energy perturbation / Jarzynski / BAR bounds. The audit file fails the build "
+            "unless each registered theorem depends only on propext, Classical.choice and Quot.sound."
         ),
         "modules": modules,
     }

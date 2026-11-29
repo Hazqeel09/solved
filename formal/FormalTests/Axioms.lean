@@ -560,6 +560,42 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Biophysics.KPR.kpr_pareto_tendsto_universal
 
+/-- info: 'Solved.Physics.Jarzynski.zwanzig_fep_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.Jarzynski.zwanzig_fep_identity
+
+/-- info: 'Solved.Physics.Jarzynski.crooks_bridge_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.Jarzynski.crooks_bridge_identity
+
+/-- info: 'Solved.Physics.Jarzynski.bar_root_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.Jarzynski.bar_root_unique
+
+/-- info: 'Solved.Physics.Jarzynski.bar_bridge_optimal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.Jarzynski.bar_bridge_optimal
+
+/-- info: 'Solved.Physics.Jarzynski.bar_overlap_dominates_fep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.Jarzynski.bar_overlap_dominates_fep
+
+/-- info: 'Solved.Physics.Jarzynski.jarzynski_bias_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.Jarzynski.jarzynski_bias_nonneg
+
+/-- info: 'Solved.Physics.Jarzynski.jarzynski_bias_one_sample' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.Jarzynski.jarzynski_bias_one_sample
+
+/-- info: 'Solved.Physics.Jarzynski.jarzynski_bias_monotone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.Jarzynski.jarzynski_bias_monotone
+
+/-- info: 'Solved.Physics.Jarzynski.alchemical_ti_and_staging' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.Jarzynski.alchemical_ti_and_staging
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1
