@@ -669,6 +669,16 @@ GENERAL = {
         "Solved.Stats.Design.a_opt_d_opt_trace_chain",
         "Solved.Stats.Design.greedy_submodular_ratio",
     ],
+    "formal/Formal/Stats/DistributionShift.lean": [
+        "Solved.Stats.Shift.tv_risk_shift_envelope",
+        "Solved.Stats.Shift.iw_variance_explosion",
+        "Solved.Stats.Shift.ben_david_domain_adapt_bound",
+        "Solved.Stats.Shift.wasserstein1_risk_shift",
+        "Solved.Stats.Shift.multi_target_bayes_conflict",
+        "Solved.Stats.Shift.active_anchoring_chi2_collapse",
+        "Solved.Stats.Shift.clipped_iw_bias_variance_tradeoff",
+        "Solved.Stats.Shift.shift_envelope_hierarchy",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

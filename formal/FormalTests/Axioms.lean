@@ -632,6 +632,38 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Stats.Design.greedy_submodular_ratio
 
+/-- info: 'Solved.Stats.Shift.tv_risk_shift_envelope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Shift.tv_risk_shift_envelope
+
+/-- info: 'Solved.Stats.Shift.iw_variance_explosion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Shift.iw_variance_explosion
+
+/-- info: 'Solved.Stats.Shift.ben_david_domain_adapt_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Shift.ben_david_domain_adapt_bound
+
+/-- info: 'Solved.Stats.Shift.wasserstein1_risk_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Shift.wasserstein1_risk_shift
+
+/-- info: 'Solved.Stats.Shift.multi_target_bayes_conflict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Shift.multi_target_bayes_conflict
+
+/-- info: 'Solved.Stats.Shift.active_anchoring_chi2_collapse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Shift.active_anchoring_chi2_collapse
+
+/-- info: 'Solved.Stats.Shift.clipped_iw_bias_variance_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Shift.clipped_iw_bias_variance_tradeoff
+
+/-- info: 'Solved.Stats.Shift.shift_envelope_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Shift.shift_envelope_hierarchy
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

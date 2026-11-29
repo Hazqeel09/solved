@@ -2096,6 +2096,59 @@
       "dependencies": [
         "correlated-portfolio-bounds"
       ]
+    },
+    {
+      "id": "distribution-shift-barriers",
+      "title": "Non-asymptotic distribution-shift risk envelopes, active target-domain anchoring, and multi-target conflict",
+      "subject": "Statistical certification",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "On any finite state space with source P and target Q: (1) every loss in [a, b] obeys |E_Q[l] - E_P[l]| <= (b - a) TV(P, Q), attained by a two-level witness; (2) for P > 0 and importance weight w = Q/P, E_P[w l] = E_Q[l], E_P[(w l)^2] = E_Q[w l^2], Var_P(w l) = E_Q[(w - 1) l^2] + Var_Q(l), E_P[(w l)^2] >= c^2 (1 + chi^2(Q || P)) for l >= c >= 0, and Var_P(w) = chi^2(Q || P); (3) for hypotheses h, h* in [0, 1], R_Q(h, f_Q) <= R_P(h, f_P) + TV(P, Q) + R_P(h*, f_P) + R_Q(h*, f_Q), while every h obeys the exact concept-drift floor R_P(h, f_P) + R_Q(h, f_Q) >= sum_x min(P_x, Q_x) |f_P(x) - f_Q(x)| with attainment; (4) every L-Lipschitz loss obeys |E_Q[l] - E_P[l]| <= L sum_{x,y} pi(x, y) d(x, y) for every coupling pi, with an explicit discrete 0-1 coupling attaining TV(P, Q); (5) across targets s with weights pi_s, marginals P_s, and targets y_s, sum_s pi_s E_{P_s}[(h - y_s)^2] = E_{P_bar}[(h - y_bar)^2] + C(pi, P, y), forcing both average and worst-target risk >= C(pi, P, y) (= (1/2) sum_{s,t} pi_s pi_t E_{P_0}[(y_s - y_t)^2] under shared P_0); (6) anchoring P_lambda = (1 - lambda) P + lambda Q (lambda in (0, 1]) guarantees chi^2(Q || P_lambda) <= (1 - lambda)/lambda (equality iff disjoint supports for lambda < 1), linear contraction chi^2(Q || P_{lambda_2}) <= ((1 - lambda_2)/(1 - lambda_1)) chi^2(Q || P_{lambda_1}), and chi^2(Q || P_lambda) <= (1 - lambda) chi^2(Q || P) for P > 0; (7) clipped weights w_M = min(Q/P, M) on 0 <= l <= B satisfy 0 <= E_Q[l] - E_P[w_M l] <= (B/(4M))(1 + chi^2(Q || P)) and Var_P(w_M l) <= B^2 M; and (8) TV/Pinsker and variance/Popoviciu chi^2 envelopes form a unified shift hierarchy.",
+      "proof": "results/distribution-shift-barriers/PROOF.md",
+      "tests": [
+        "test_distribution_shift.py"
+      ],
+      "implementation": [
+        "solved/distribution_shift.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/Divergence.lean",
+          "formal/Formal/Stats/GoodhartBounds.lean",
+          "formal/Formal/Stats/DistributionShift.lean"
+        ],
+        "statement_correspondence": "results/distribution-shift-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Stats.Shift.tv_risk_shift_envelope",
+          "Solved.Stats.Shift.iw_variance_explosion",
+          "Solved.Stats.Shift.ben_david_domain_adapt_bound",
+          "Solved.Stats.Shift.wasserstein1_risk_shift",
+          "Solved.Stats.Shift.multi_target_bayes_conflict",
+          "Solved.Stats.Shift.active_anchoring_chi2_collapse",
+          "Solved.Stats.Shift.clipped_iw_bias_variance_tradeoff",
+          "Solved.Stats.Shift.shift_envelope_hierarchy"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of sharp oscillation TV risk-shift bounds with attainment, exact covariate-shift importance-weight variance decomposition and Kish collapse, constant-1 Ben-David domain adaptation and concept-drift impossibility floor, Kantorovich-Rubinstein coupling bounds with optimal discrete 0-1 coupling, multi-target Pythagorean risk decomposition and minimax Bayes-conflict floor, arbitrary-support active target-domain anchoring chi^2 collapse and linear contraction, sharp 1/(4M) clipped importance-weighting bias-variance bounds, and the unified TV/Pinsker/Popoviciu/chi^2 shift hierarchy."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/s10994-009-5152-4",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1198/106186008X320456",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-3-540-71050-9",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "certification-samples",
+        "variational-goodhart-bounds"
+      ]
     }
   ]
 }
