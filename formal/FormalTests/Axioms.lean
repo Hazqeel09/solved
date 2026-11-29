@@ -864,6 +864,26 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.Consensus.bayes_prior_shift_logit_law
 
+/-- info: 'Formal.Stats.Reliability.spearman_brown_icc_inversion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.Reliability.spearman_brown_icc_inversion
+
+/-- info: 'Formal.Stats.Reliability.assay_noise_r2_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.Reliability.assay_noise_r2_ceiling
+
+/-- info: 'Formal.Stats.Reliability.ville_maximal_inequality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.Reliability.ville_maximal_inequality
+
+/-- info: 'Formal.Stats.Reliability.evalue_gro_and_mixture_regret' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.Reliability.evalue_gro_and_mixture_regret
+
+/-- info: 'Formal.Stats.Reliability.peeking_pvalue_inflation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.Reliability.peeking_pvalue_inflation
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

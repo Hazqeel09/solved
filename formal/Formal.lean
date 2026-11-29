@@ -40,6 +40,7 @@ import Formal.Stats.ExperimentalDesign
 import Formal.Stats.DistributionShift
 import Formal.Stats.ConformalShift
 import Formal.Stats.Consensus
+import Formal.Stats.Reliability
 import Formal.Geometry.SphericalSeparation
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse

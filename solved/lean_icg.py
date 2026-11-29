@@ -747,6 +747,13 @@ GENERAL = {
         "Formal.Stats.Consensus.linpool_jsd_centroid_ceiling",
         "Formal.Stats.Consensus.bayes_prior_shift_logit_law",
     ],
+    "formal/Formal/Stats/Reliability.lean": [
+        "Formal.Stats.Reliability.spearman_brown_icc_inversion",
+        "Formal.Stats.Reliability.assay_noise_r2_ceiling",
+        "Formal.Stats.Reliability.ville_maximal_inequality",
+        "Formal.Stats.Reliability.evalue_gro_and_mixture_regret",
+        "Formal.Stats.Reliability.peeking_pvalue_inflation",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

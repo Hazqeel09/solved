@@ -2586,6 +2586,54 @@
       "dependencies": [
         "certification-samples"
       ]
+    },
+    {
+      "id": "reliability-attenuation-barriers",
+      "title": "Assay reproducibility attenuation, optional stopping, and anytime-valid e-value barriers",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five quantitative laws for experimental reliability and anytime-valid sequential inference: (1) Shrout-Fleiss ICC(1, k) obeys the Spearman-Brown prophecy formula k rho / (1 + (k - 1) rho), satisfies exact minimum-replicate inversion ICC(1, k) >= rho* <-> k >= rho*(1 - rho)/(rho(1 - rho*)), and exhibits strictly decreasing positive marginal returns; (2) for noisy targets Y_obs = Y_true + eps uncorrelated with Y_true and any predictor Y_hat, R^2(Y_hat, Y_obs) = rho_Y * R^2(Y_hat, Y_true) <= rho_Y (attained by the oracle Y_hat = Y_true) with exact MSE floor E[(Y_hat - Y_obs)^2] = E[(Y_hat - Y_true)^2] + Var(eps) >= Var(eps); (3) any nonnegative supermartingale M_0,...,M_T on a finite discrete-time filtration obeys Doob's optional stopping bound E[M_tau] <= E[M_0] and Ville's maximal inequality P(exists t <= T, M_t >= c) <= E[M_0] / c; (4) convex mixtures of positive e-values remain valid e-values, every e-value obeys the Growth-Rate Optimal ceiling E_Q[ln E] <= KL(Q || P) (saturated by Q / P), and mixtures satisfy the exact logarithmic regret floor E_Q[ln E_m] + ln w_m <= E_Q[ln(sum w_k E_k)] <= KL(Q || P); and (5) 2-step sequential peeking inflates fixed-horizon level-alpha Type-I error from alpha to 2 alpha - alpha^2 > alpha.",
+      "proof": "results/reliability-attenuation-barriers/PROOF.md",
+      "tests": [
+        "test_reliability.py"
+      ],
+      "implementation": [
+        "solved/reliability.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/Divergence.lean",
+          "formal/Formal/Stats/Reliability.lean"
+        ],
+        "statement_correspondence": "results/reliability-attenuation-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.Reliability.spearman_brown_icc_inversion",
+          "Formal.Stats.Reliability.assay_noise_r2_ceiling",
+          "Formal.Stats.Reliability.ville_maximal_inequality",
+          "Formal.Stats.Reliability.evalue_gro_and_mixture_regret",
+          "Formal.Stats.Reliability.peeking_pvalue_inflation"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Shrout-Fleiss Spearman-Brown ICC inversion and diminishing returns, exact assay-noise R^2 attenuation ceiling and MSE floor, first-principles finite-filtration optional stopping and Ville's maximal inequality, GRO e-value optimality and logarithmic mixture regret, and 2-step peeking Type-I error inflation."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1037/0033-2909.86.2.420",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1093/jrsssb/qkae036",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1214/23-STS894",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "certification-samples"
+      ]
     }
   ]
 }

@@ -419,6 +419,16 @@
       ]
     },
     {
+      "file": "formal/Formal/Stats/Reliability.lean",
+      "theorems": [
+        "Formal.Stats.Reliability.spearman_brown_icc_inversion",
+        "Formal.Stats.Reliability.assay_noise_r2_ceiling",
+        "Formal.Stats.Reliability.ville_maximal_inequality",
+        "Formal.Stats.Reliability.evalue_gro_and_mixture_regret",
+        "Formal.Stats.Reliability.peeking_pvalue_inflation"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",
