@@ -256,6 +256,38 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Stats.Ranking.bedrocMax_tendsto_rocAUC_ceiling
 
+/-- info: 'Solved.Stats.Screening.protocolKL_eq_sum_expectedPulls' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Screening.protocolKL_eq_sum_expectedPulls
+
+/-- info: 'Solved.Stats.Screening.adaptive_transportation_lemma' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Screening.adaptive_transportation_lemma
+
+/-- info: 'Solved.Stats.Screening.symKL_le_binKL_of_errors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Screening.symKL_le_binKL_of_errors
+
+/-- info: 'Solved.Stats.Screening.adaptive_arm_pulls_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Screening.adaptive_arm_pulls_lower
+
+/-- info: 'Solved.Stats.Screening.symKL_antitone_and_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Screening.symKL_antitone_and_convex
+
+/-- info: 'Solved.Stats.Screening.product_separable_fwer_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Screening.product_separable_fwer_lower
+
+/-- info: 'Solved.Stats.Screening.sufficient_equal_allocation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Screening.sufficient_equal_allocation
+
+/-- info: 'Solved.Stats.Screening.symKL_star_lt_log_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Screening.symKL_star_lt_log_ratio
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

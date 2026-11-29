@@ -1563,11 +1563,11 @@
     },
     {
       "id": "cohort-classification-cost",
-      "title": "Measurement cost of classifying a cohort against a threshold",
+      "title": "Measurement complexity of adaptive threshold screening",
       "subject": "Statistical certification",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Classifying N near-threshold designs at confidence 1 - delta requires at least 4*N*sigma^2*(1 - 2*delta/N)^2 / gap^2 measurements in total, while equal allocation with a midpoint decision suffices with 8*N*sigma^2*ln(2*N/delta)/gap^2; the two bounds differ by Theta(log(N/delta)) and cost is linear in N.",
+      "statement": "For every finite-horizon adaptive sequential screening protocol over K arms, the trajectory KL decomposes as sum_a E[N_a]*KL(nu_a || nu'_a) >= kl(E_nu[dec] || E_{nu'}[dec]), yielding the unconditional per-arm lower bound E[N_i] >= symKL(delta)/KL(nu_i || nu'_i). For product-separable protocols achieving simultaneous FWER <= delta across N arms with per-arm KL d, convexity of symKL gives total cost >= (N/d)*symKL(1 - (1 - delta)^(1/N)), matching the one-sided sub-Gaussian sufficient equal allocation (8*N*sigma^2/gap^2)*ln(N/delta) to asymptotic leading constant 1 under boundary KL d = gap^2/(8*sigma^2).",
       "proof": "results/cohort-classification-cost/PROOF.md",
       "tests": [
         "test_cohort_classification_cost.py"
@@ -1576,17 +1576,39 @@
         "solved/classification_cost.py"
       ],
       "formalization": {
-        "status": "none",
-        "files": [],
-        "scope": "No proof-assistant formalization is claimed."
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/Divergence.lean",
+          "formal/Formal/Stats/ThresholdScreening.lean"
+        ],
+        "statement_correspondence": "results/cohort-classification-cost/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Stats.Screening.protocolKL_eq_sum_expectedPulls",
+          "Solved.Stats.Screening.adaptive_transportation_lemma",
+          "Solved.Stats.Screening.symKL_le_binKL_of_errors",
+          "Solved.Stats.Screening.adaptive_arm_pulls_lower",
+          "Solved.Stats.Screening.symKL_antitone_and_convex",
+          "Solved.Stats.Screening.product_separable_fwer_lower",
+          "Solved.Stats.Screening.sufficient_equal_allocation",
+          "Solved.Stats.Screening.symKL_star_lt_log_ratio"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the finite-horizon adaptive KL decomposition and Kaufmann-Cappe-Garivier transportation lemma, unconditional adaptive single-arm lower bound, strict convexity of symKL and product-separable simultaneous-FWER lower bound, matching one-sided sub-Gaussian sufficient allocation, and tight comparison bounds."
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1007/978-0-387-79052-7",
+          "url": "https://jmlr.org/papers/v17/kaufman16a.html",
           "recorded": "2026-11-29"
         },
         {
-          "url": "https://doi.org/10.1080/01621459.1963.10500830",
+          "url": "https://arxiv.org/abs/1605.08671",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://arxiv.org/abs/1702.03605",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-0-387-79052-7",
           "recorded": "2026-11-29"
         }
       ],

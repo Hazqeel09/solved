@@ -1,60 +1,131 @@
-"""Checks for results/cohort-classification-cost/PROOF.md."""
+"""Verification tests for results/cohort-classification-cost/PROOF.md."""
 
 from __future__ import annotations
 
 import math
+import random
 
 import pytest
 
 from solved.classification_cost import (
+    adaptive_cohort_lower,
     bound_ratio,
+    boundary_error_rate,
     necessary_measurements,
     per_design_necessary,
     per_design_sufficient,
     sufficient_measurements,
+    sym_kl,
 )
 
 
-def test_worked_values() -> None:
-    sigma, gap, n, delta = 0.063, 0.026, 36, 0.05
-    assert round(necessary_measurements(n, sigma, gap, delta)) == 841
-    assert round(per_design_necessary(sigma, gap, delta / n)) == 23
-    assert round(sufficient_measurements(n, sigma, gap, delta)) == 12297
-    assert round(per_design_sufficient(n, sigma, gap, delta)) == 342
+def _bin_kl(a: float, b: float) -> float:
+    out = 0.0
+    if a > 0.0:
+        out += a * math.log(a / b)
+    if a < 1.0:
+        out += (1.0 - a) * math.log((1.0 - a) / (1.0 - b))
+    return out
 
 
-def test_necessary_is_below_sufficient() -> None:
-    for n in (2, 5, 12, 36, 128):
-        for gap in (0.01, 0.02, 0.05, 0.1):
-            assert necessary_measurements(n, 0.063, gap, 0.05) <= sufficient_measurements(
-                n, 0.063, gap, 0.05
-            )
+def test_worked_table_values_unit_snr() -> None:
+    # Normalized at sigma = 1.0, gap = 1.0
+    expected = [
+        (10, 0.05, 21.20, 41.73, 42.39, 1.0157),
+        (50, 0.05, 21.20, 54.94, 55.26, 1.0058),
+        (100, 0.01, 36.03, 73.63, 73.68, 1.0008),
+        (1000, 0.01, 36.03, 92.06, 92.10, 1.0005),
+    ]
+    for n, delta, exp_adapt, exp_fwer, exp_suff, exp_ratio in expected:
+        assert adaptive_cohort_lower(n, 1.0, 1.0, delta) / n == pytest.approx(exp_adapt, abs=0.01)
+        assert necessary_measurements(n, 1.0, 1.0, delta) / n == pytest.approx(exp_fwer, abs=0.01)
+        assert per_design_sufficient(n, 1.0, 1.0, delta) == pytest.approx(exp_suff, abs=0.01)
+        assert bound_ratio(n, delta) == pytest.approx(exp_ratio, abs=1e-4)
 
 
-def test_cost_scales_linearly_in_cohort_size() -> None:
-    one = necessary_measurements(10, 0.063, 0.026, 0.05)
-    ten = necessary_measurements(100, 0.063, 0.026, 0.05)
-    assert ten / one == pytest.approx(10.0, rel=0.15)
+def test_adaptive_transportation_lemma_on_concrete_decision_tree() -> None:
+    # Two-arm adaptive Bernoulli protocol (horizon 3): pull arm 0; if 1, pull arm 0 again
+    # (stop 0.9 on 1, else pull arm 1 and output 0.6/0.2); if 0, pull arm 1 (stop 0.7/0.1).
+    def evaluate(p0: float, p1: float) -> tuple[float, float, float]:
+        # Returns (expected_decision, E[N_0], E[N_1])
+        # Branch ω0 = 1 (prob p0): pull arm 0 again
+        #   ω0' = 1 (prob p0): stop 0.9
+        #   ω0' = 0 (prob 1-p0): pull arm 1 -> 0.6 if 1 else 0.2
+        dec_1 = p0 * 0.9 + (1.0 - p0) * (p1 * 0.6 + (1.0 - p1) * 0.2)
+        n0_1 = 1.0 + 1.0  # initial pull + second pull of arm 0
+        n1_1 = (1.0 - p0) * 1.0
+        # Branch ω0 = 0 (prob 1-p0): pull arm 1 -> 0.7 if 1 else 0.1
+        dec_0 = p1 * 0.7 + (1.0 - p1) * 0.1
+        n0_0 = 1.0
+        n1_0 = 1.0
+        dec = p0 * dec_1 + (1.0 - p0) * dec_0
+        en0 = p0 * n0_1 + (1.0 - p0) * n0_0
+        en1 = p0 * n1_1 + (1.0 - p0) * n1_0
+        return dec, en0, en1
+
+    rng = random.Random(42)
+    for _ in range(100):
+        p0, p1 = rng.uniform(0.1, 0.9), rng.uniform(0.1, 0.9)
+        q0, q1 = rng.uniform(0.1, 0.9), rng.uniform(0.1, 0.9)
+        dec_p, en0, en1 = evaluate(p0, p1)
+        dec_q, _, _ = evaluate(q0, q1)
+        lhs = _bin_kl(dec_p, dec_q)
+        rhs = en0 * _bin_kl(p0, q0) + en1 * _bin_kl(p1, q1)
+        assert lhs <= rhs + 1e-12
 
 
-def test_quadratic_in_noise_over_gap() -> None:
-    base = necessary_measurements(10, 0.063, 0.026, 0.05)
-    doubled = necessary_measurements(10, 0.126, 0.026, 0.05)
-    assert doubled / base == pytest.approx(4.0, rel=1e-9)
+def test_ordering_and_tight_ratio_convergence() -> None:
+    for n in (1, 2, 10, 50, 200, 1000):
+        for delta in (0.2, 0.1, 0.05, 0.01, 0.001):
+            adapt = adaptive_cohort_lower(n, 0.5, 0.2, delta)
+            fwer = necessary_measurements(n, 0.5, 0.2, delta)
+            suff = sufficient_measurements(n, 0.5, 0.2, delta)
+            assert adapt <= fwer + 1e-9
+            assert fwer < suff
+            eps_star = boundary_error_rate(n, delta)
+            assert delta / n - 1e-15 <= eps_star <= -math.log(1.0 - delta) / n + 1e-15
+            assert sym_kl(eps_star) < math.log(n / delta)
+    # Asymptotic constant-1 tightness as delta -> 0+ and N -> inf
+    assert bound_ratio(10000, 1e-4) < 1.0001
+    assert bound_ratio(10, 1e-6) < 1.0001
 
 
-def test_ratio_matches_identity() -> None:
-    n, d = 20, 0.05
-    expected = 2.0 * math.log(2.0 * n / d) / (1.0 - 2.0 * d / n) ** 2
-    assert bound_ratio(n, d) == pytest.approx(expected)
+def test_product_separable_fwer_jensen_bound_on_random_allocations() -> None:
+    rng = random.Random(7)
+    for n in (3, 10, 25):
+        for delta in (0.05, 0.01):
+            # Generate unequal per-arm errors whose product satisfies prod(1 - e_i) = 1 - delta
+            raw = [rng.uniform(0.2, 3.0) for _ in range(n)]
+            scale = -math.log(1.0 - delta) / sum(raw)
+            eps_list = [1.0 - math.exp(-w * scale) for w in raw]
+            if any(e > 0.5 for e in eps_list):
+                continue
+            prod_ok = math.prod(1.0 - e for e in eps_list)
+            assert prod_ok == pytest.approx(1.0 - delta, rel=1e-12)
+            total_cost = sum(per_design_necessary(1.0, 1.0, e) for e in eps_list)
+            assert total_cost >= necessary_measurements(n, 1.0, 1.0, delta) - 1e-9
 
 
-def test_invalid_parameters() -> None:
+def test_quadratic_scaling_in_noise_over_gap() -> None:
+    base = necessary_measurements(20, 0.5, 0.1, 0.05)
+    doubled_sigma = necessary_measurements(20, 1.0, 0.1, 0.05)
+    halved_gap = necessary_measurements(20, 0.5, 0.05, 0.05)
+    assert doubled_sigma / base == pytest.approx(4.0, rel=1e-12)
+    assert halved_gap / base == pytest.approx(4.0, rel=1e-12)
+
+
+def test_invalid_parameters_rejected() -> None:
     with pytest.raises(ValueError):
-        necessary_measurements(0, 0.063, 0.026, 0.05)
+        necessary_measurements(0, 1.0, 0.5, 0.05)
     with pytest.raises(ValueError):
-        necessary_measurements(10, -1.0, 0.026, 0.05)
+        necessary_measurements(10, -1.0, 0.5, 0.05)
     with pytest.raises(ValueError):
-        necessary_measurements(10, 0.063, 0.026, 0.0)
+        necessary_measurements(10, 1.0, 0.0, 0.05)
     with pytest.raises(ValueError):
-        per_design_necessary(0.063, 0.026, 0.6)
+        necessary_measurements(10, 1.0, 0.5, 0.0)
+    with pytest.raises(ValueError):
+        necessary_measurements(10, 1.0, 0.5, 0.5)
+    with pytest.raises(ValueError):
+        sym_kl(0.0)
+    with pytest.raises(ValueError):
+        sym_kl(0.6)

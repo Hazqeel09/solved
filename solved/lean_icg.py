@@ -557,6 +557,16 @@ GENERAL = {
         "Solved.Stats.Ranking.popBEDROC_rMax_eq",
         "Solved.Stats.Ranking.bedrocMax_tendsto_rocAUC_ceiling",
     ],
+    "formal/Formal/Stats/ThresholdScreening.lean": [
+        "Solved.Stats.Screening.protocolKL_eq_sum_expectedPulls",
+        "Solved.Stats.Screening.adaptive_transportation_lemma",
+        "Solved.Stats.Screening.symKL_le_binKL_of_errors",
+        "Solved.Stats.Screening.adaptive_arm_pulls_lower",
+        "Solved.Stats.Screening.symKL_antitone_and_convex",
+        "Solved.Stats.Screening.product_separable_fwer_lower",
+        "Solved.Stats.Screening.sufficient_equal_allocation",
+        "Solved.Stats.Screening.symKL_star_lt_log_ratio",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 
