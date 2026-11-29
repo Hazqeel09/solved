@@ -420,6 +420,50 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Biophysics.Hopfield.therapeutic_window_valency
 
+/-- info: 'Solved.Biophysics.Noneq.rank1Resp_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Noneq.rank1Resp_hasDerivAt
+
+/-- info: 'Solved.Biophysics.Noneq.nonlinear_odds_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Noneq.nonlinear_odds_ratio_bound
+
+/-- info: 'Solved.Biophysics.Noneq.nonlinear_tighter_than_linear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Noneq.nonlinear_tighter_than_linear
+
+/-- info: 'Solved.Biophysics.Noneq.nonlinear_occupancy_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Noneq.nonlinear_occupancy_shift
+
+/-- info: 'Solved.Biophysics.Noneq.nonlinear_bounds_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Noneq.nonlinear_bounds_attained
+
+/-- info: 'Solved.Biophysics.Noneq.infinitesimal_ogh_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Noneq.infinitesimal_ogh_bound
+
+/-- info: 'Solved.Biophysics.Noneq.multi_edge_composition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Noneq.multi_edge_composition
+
+/-- info: 'Solved.Biophysics.Noneq.min_affinity_for_switch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Noneq.min_affinity_for_switch
+
+/-- info: 'Solved.Biophysics.Noneq.ring_steady_state' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Noneq.ring_steady_state
+
+/-- info: 'Solved.Biophysics.Noneq.ring_cycle_affinity_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Noneq.ring_cycle_affinity_ratio
+
+/-- info: 'Solved.Biophysics.Noneq.ring_nonlinear_response' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Biophysics.Noneq.ring_nonlinear_response
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

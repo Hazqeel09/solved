@@ -73,6 +73,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Multi-species equilibrium Hopfield barriers and therapeutic-window limits](results/equilibrium-hopfield-barrier/PROOF.md) | proof-draft | complete |
+| [Sharp nonlinear thermodynamic response bounds for nonequilibrium Markov networks](results/nonequilibrium-nonlinear-response/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 

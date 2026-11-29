@@ -606,6 +606,19 @@ GENERAL = {
         "Solved.Biophysics.Hopfield.multi_hopfield_attained",
         "Solved.Biophysics.Hopfield.therapeutic_window_valency",
     ],
+    "formal/Formal/Biophysics/NonequilibriumResponse.lean": [
+        "Solved.Biophysics.Noneq.rank1Resp_hasDerivAt",
+        "Solved.Biophysics.Noneq.nonlinear_odds_ratio_bound",
+        "Solved.Biophysics.Noneq.nonlinear_tighter_than_linear",
+        "Solved.Biophysics.Noneq.nonlinear_occupancy_shift",
+        "Solved.Biophysics.Noneq.nonlinear_bounds_attained",
+        "Solved.Biophysics.Noneq.infinitesimal_ogh_bound",
+        "Solved.Biophysics.Noneq.multi_edge_composition",
+        "Solved.Biophysics.Noneq.min_affinity_for_switch",
+        "Solved.Biophysics.Noneq.ring_steady_state",
+        "Solved.Biophysics.Noneq.ring_cycle_affinity_ratio",
+        "Solved.Biophysics.Noneq.ring_nonlinear_response",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 
@@ -648,9 +661,11 @@ def registry(records):
         "project": "formal",
         "audit": "formal/FormalTests/Axioms.lean",
         "scope": (
-            "Kernel-checked energy certificates for integral circulant graphs, built with Mathlib "
-            "and H. Dong's ai4math-results bridge. The audit file fails the build unless each "
-            "registered theorem depends only on propext, Classical.choice and Quot.sound."
+            "Kernel-checked Lean 4.34.1 / Mathlib theorems across integral circulant graph energy "
+            "certificates (with H. Dong's ai4math-results bridge), statistical certification and "
+            "ranking envelopes, spherical separation geometry, and equilibrium/nonequilibrium "
+            "mathematical biophysics. The audit file fails the build unless each registered "
+            "theorem depends only on propext, Classical.choice and Quot.sound."
         ),
         "modules": modules,
     }

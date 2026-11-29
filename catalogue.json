@@ -1792,6 +1792,67 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "nonequilibrium-nonlinear-response",
+      "title": "Sharp nonlinear thermodynamic response bounds for nonequilibrium Markov networks",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "For any rank-1 tree-partitioned steady-state observable r(s) = (a_0 + a_1 s) / ((a_0 + b_0) + (a_1 + b_1) s) with positive weights satisfying the cycle-affinity bound exp(-F) a_0 b_1 <= a_1 b_0 <= exp(F) a_0 b_1 (F >= 0) and any finite barrier perturbation factor c > 0 (Delta = |ln c|, u = max(sqrt(c), 1/sqrt(c)), t = exp(F/2)): the odds ratio obeys r(c s)(1 - r(s)) <= ((1 + u t)/(u + t))^2 r(s)(1 - r(c s)), whose symmetric log-odds ceiling 2 ln((1 + e^((Delta+F)/2))/(e^(Delta/2) + e^(F/2))) is strictly tighter than both Delta tanh(F/4) and min(Delta, F) for all Delta, F > 0; the occupancy shift obeys |r(c s) - r(s)| <= tanh(|ln c|/4) tanh(F/4); both bounds are simultaneously attained by (u, u t, t, 1); the infinitesimal limit recovers |s r'(s)| <= r(s)(1 - r(s)) tanh(F/4) <= (1/4) tanh(F/4); sequential multi-edge perturbations satisfy a telescopic product/tanh composition law; achieving odds ratio R_req > 1 requires sqrt(R_req) < u and F >= 2 ln((u sqrt(R_req) - 1)/(u - sqrt(R_req))); and on every continuous-time Markov N-ring (N >= 2), explicit Kirchhoff spanning-tree weights yield exact master-equation stationarity, the cycle-affinity partition bound, and the full end-to-end nonlinear response ceilings.",
+      "proof": "results/nonequilibrium-nonlinear-response/PROOF.md",
+      "tests": [
+        "test_nonequilibrium_response.py"
+      ],
+      "implementation": [
+        "solved/nonequilibrium_response.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/NonequilibriumResponse.lean"
+        ],
+        "statement_correspondence": "results/nonequilibrium-nonlinear-response/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Biophysics.Noneq.rank1Resp_hasDerivAt",
+          "Solved.Biophysics.Noneq.nonlinear_odds_ratio_bound",
+          "Solved.Biophysics.Noneq.nonlinear_tighter_than_linear",
+          "Solved.Biophysics.Noneq.nonlinear_occupancy_shift",
+          "Solved.Biophysics.Noneq.nonlinear_bounds_attained",
+          "Solved.Biophysics.Noneq.infinitesimal_ogh_bound",
+          "Solved.Biophysics.Noneq.multi_edge_composition",
+          "Solved.Biophysics.Noneq.min_affinity_for_switch",
+          "Solved.Biophysics.Noneq.ring_steady_state",
+          "Solved.Biophysics.Noneq.ring_cycle_affinity_ratio",
+          "Solved.Biophysics.Noneq.ring_nonlinear_response"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the exact finite-perturbation nonlinear odds-ratio ceiling, strict sub-linear dominance over integrated Owen-Gingrich-Horowitz linear response, two-tanh occupancy-shift ceiling with simultaneous universal attainment witness, infinitesimal OGH limit, telescopic multi-edge composition law, kinetic impossibility and minimum thermodynamic cycle affinity, and first-principles continuous-time Markov N-ring steady-state, cycle-affinity, and end-to-end nonlinear response theorems."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/0022-5193(66)90137-8",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1103/RevModPhys.48.571",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevX.10.011066",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.132.037101",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://arxiv.org/abs/2412.19602",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "equilibrium-hopfield-barrier"
+      ]
     }
   ]
 }
