@@ -188,6 +188,74 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Stats.Certification.zero_violation_halved_le
 
+/-- info: 'Solved.Stats.Ranking.finAUC_le_tv_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.finAUC_le_tv_ceiling
+
+/-- info: 'Solved.Stats.Ranking.finAUC_ceiling_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.finAUC_ceiling_attained
+
+/-- info: 'Solved.Stats.Ranking.rocAUC_tMin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.rocAUC_tMin
+
+/-- info: 'Solved.Stats.Ranking.rocAUC_le_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.rocAUC_le_ceiling
+
+/-- info: 'Solved.Stats.Ranking.rocAUC_ge_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.rocAUC_ge_lower
+
+/-- info: 'Solved.Stats.Ranking.rocAUC_tLin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.rocAUC_tLin
+
+/-- info: 'Solved.Stats.Ranking.prAUC_tMin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.prAUC_tMin
+
+/-- info: 'Solved.Stats.Ranking.prAUC_le_max' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.prAUC_le_max
+
+/-- info: 'Solved.Stats.Ranking.secant_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.secant_integral_le
+
+/-- info: 'Solved.Stats.Ranking.prAUC_ge_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.prAUC_ge_min
+
+/-- info: 'Solved.Stats.Ranking.prAUC_tLin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.prAUC_tLin
+
+/-- info: 'Solved.Stats.Ranking.ef_le_max' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.ef_le_max
+
+/-- info: 'Solved.Stats.Ranking.ef_max_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.ef_max_attained
+
+/-- info: 'Solved.Stats.Ranking.boltzRecall_rMax_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.boltzRecall_rMax_eq
+
+/-- info: 'Solved.Stats.Ranking.popBEDROC_le_max' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.popBEDROC_le_max
+
+/-- info: 'Solved.Stats.Ranking.popBEDROC_rMax_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.popBEDROC_rMax_eq
+
+/-- info: 'Solved.Stats.Ranking.bedrocMax_tendsto_rocAUC_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Stats.Ranking.bedrocMax_tendsto_rocAUC_ceiling
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

@@ -1493,11 +1493,11 @@
     },
     {
       "id": "separability-ceiling",
-      "title": "A sharp ceiling on ranking performance from distributional overlap",
+      "title": "Sharp ranking envelopes under total variation overlap",
       "subject": "Statistical certification",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For probability measures P and Q with total variation delta, every scoring function satisfies AUC <= 1/2 + delta - delta^2/2; the bound is attained by a two-point construction, and the commonly quoted (1 + delta)/2 is false (at delta = 1/2 the construction attains 0.875 while that form gives 0.75).",
+      "statement": "For distributions P and Q with total variation delta and positive prevalence pi in (0, 1): every scoring function obeys ROC-AUC <= 1/2 + delta - delta^2/2 (attained on 3 points, whereas (1 + delta)/2 is the sharp lower bound on convex optimal ROC curves); PR-AUC satisfies the sharp two-sided envelope pi/(1-(1-pi)*delta) <= PR-AUC* <= delta + pi*(1-delta) + pi*(1-pi)*delta*ln((1-(1-pi)*delta)/(pi*delta)); Top-chi Enrichment Factor obeys EF_chi <= min(1/chi, 1/pi, 1+(1-pi)*delta/chi); and population BEDROC(alpha) obeys a sharp closed-form ceiling converging to 1/2 + delta - delta^2/2 as alpha -> 0+.",
       "proof": "results/separability-ceiling/PROOF.md",
       "tests": [
         "test_separability_ceiling.py"
@@ -1506,9 +1506,32 @@
         "solved/separability.py"
       ],
       "formalization": {
-        "status": "none",
-        "files": [],
-        "scope": "No proof-assistant formalization is claimed."
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/Divergence.lean",
+          "formal/Formal/Stats/RankingEnvelopes.lean"
+        ],
+        "statement_correspondence": "results/separability-ceiling/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Stats.Ranking.finAUC_le_tv_ceiling",
+          "Solved.Stats.Ranking.finAUC_ceiling_attained",
+          "Solved.Stats.Ranking.rocAUC_tMin",
+          "Solved.Stats.Ranking.rocAUC_le_ceiling",
+          "Solved.Stats.Ranking.rocAUC_ge_lower",
+          "Solved.Stats.Ranking.rocAUC_tLin",
+          "Solved.Stats.Ranking.prAUC_tMin",
+          "Solved.Stats.Ranking.prAUC_le_max",
+          "Solved.Stats.Ranking.secant_integral_le",
+          "Solved.Stats.Ranking.prAUC_ge_min",
+          "Solved.Stats.Ranking.prAUC_tLin",
+          "Solved.Stats.Ranking.ef_le_max",
+          "Solved.Stats.Ranking.ef_max_attained",
+          "Solved.Stats.Ranking.boltzRecall_rMax_eq",
+          "Solved.Stats.Ranking.popBEDROC_le_max",
+          "Solved.Stats.Ranking.popBEDROC_rMax_eq",
+          "Solved.Stats.Ranking.bedrocMax_tendsto_rocAUC_ceiling"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of all five theorems and sharpness witnesses covering discrete and continuous ROC-AUC envelopes, the two-sided PR-AUC envelope (including the secant-integral lemma), the Enrichment Factor ceiling, and the population BEDROC(alpha) ceiling with its alpha -> 0+ limit."
       },
       "sources": [
         {
@@ -1517,6 +1540,22 @@
         },
         {
           "url": "https://doi.org/10.1002/047174882X",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.2307/1937992",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-1-4615-7379-1",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1021/ci600426e",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://arxiv.org/abs/1206.4667",
           "recorded": "2026-11-29"
         }
       ],

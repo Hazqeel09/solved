@@ -538,6 +538,25 @@ GENERAL = {
         "Solved.Stats.Certification.zero_violation_doubled_lt_sq",
         "Solved.Stats.Certification.zero_violation_halved_le",
     ],
+    "formal/Formal/Stats/RankingEnvelopes.lean": [
+        "Solved.Stats.Ranking.finAUC_le_tv_ceiling",
+        "Solved.Stats.Ranking.finAUC_ceiling_attained",
+        "Solved.Stats.Ranking.rocAUC_tMin",
+        "Solved.Stats.Ranking.rocAUC_le_ceiling",
+        "Solved.Stats.Ranking.rocAUC_ge_lower",
+        "Solved.Stats.Ranking.rocAUC_tLin",
+        "Solved.Stats.Ranking.prAUC_tMin",
+        "Solved.Stats.Ranking.prAUC_le_max",
+        "Solved.Stats.Ranking.secant_integral_le",
+        "Solved.Stats.Ranking.prAUC_ge_min",
+        "Solved.Stats.Ranking.prAUC_tLin",
+        "Solved.Stats.Ranking.ef_le_max",
+        "Solved.Stats.Ranking.ef_max_attained",
+        "Solved.Stats.Ranking.boltzRecall_rMax_eq",
+        "Solved.Stats.Ranking.popBEDROC_le_max",
+        "Solved.Stats.Ranking.popBEDROC_rMax_eq",
+        "Solved.Stats.Ranking.bedrocMax_tendsto_rocAUC_ceiling",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

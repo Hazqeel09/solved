@@ -32,3 +32,4 @@ import Formal.ICG.TwoPowThree
 import Formal.ICG.TwoPb.Max
 import Formal.Stats.Divergence
 import Formal.Stats.Certification
+import Formal.Stats.RankingEnvelopes
