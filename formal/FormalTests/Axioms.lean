@@ -664,6 +664,38 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Solved.Stats.Shift.shift_envelope_hierarchy
 
+/-- info: 'Solved.Physics.SMC.fk_telescoping_normalizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.SMC.fk_telescoping_normalizer
+
+/-- info: 'Solved.Physics.SMC.empirical_ess_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.SMC.empirical_ess_bounds
+
+/-- info: 'Solved.Physics.SMC.sis_exponential_ess_collapse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.SMC.sis_exponential_ess_collapse
+
+/-- info: 'Solved.Physics.SMC.chatterjee_diaconis_kl_barrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.SMC.chatterjee_diaconis_kl_barrier
+
+/-- info: 'Solved.Physics.SMC.smc_annealing_bridge_collapse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.SMC.smc_annealing_bridge_collapse
+
+/-- info: 'Solved.Physics.SMC.multinomial_resampling_variance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.SMC.multinomial_resampling_variance
+
+/-- info: 'Solved.Physics.SMC.rao_blackwell_variance_drop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.SMC.rao_blackwell_variance_drop
+
+/-- info: 'Solved.Physics.SMC.is_normalizer_variance_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Solved.Physics.SMC.is_normalizer_variance_identity
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

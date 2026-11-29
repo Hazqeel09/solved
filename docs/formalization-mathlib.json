@@ -2,7 +2,7 @@
   "toolchain": "leanprover/lean4:v4.34.1",
   "project": "formal",
   "audit": "formal/FormalTests/Axioms.lean",
-  "scope": "Kernel-checked Lean 4.34.1 / Mathlib theorems across integral circulant graph energy certificates (with H. Dong's ai4math-results bridge), statistical certification, ranking envelopes, and variational Goodhart theory, spherical separation geometry, equilibrium/nonequilibrium/proofreading biophysics, and statistical-physics free-energy perturbation / Jarzynski / BAR bounds. The audit file fails the build unless each registered theorem depends only on propext, Classical.choice and Quot.sound.",
+  "scope": "Kernel-checked Lean 4.34.1 / Mathlib theorems across integral circulant graph energy certificates (with H. Dong's ai4math-results bridge), statistical certification, ranking envelopes, variational Goodhart theory, active experimental design, and distribution-shift barriers, spherical separation geometry, equilibrium/nonequilibrium/proofreading biophysics, and statistical-physics free-energy perturbation, Jarzynski/BAR, and Feynman-Kac/SMC steering bounds. The audit file fails the build unless each registered theorem depends only on propext, Classical.choice and Quot.sound.",
   "modules": [
     {
       "file": "formal/Formal/ICG/EvenCert.lean",
@@ -321,6 +321,19 @@
         "Solved.Stats.Shift.active_anchoring_chi2_collapse",
         "Solved.Stats.Shift.clipped_iw_bias_variance_tradeoff",
         "Solved.Stats.Shift.shift_envelope_hierarchy"
+      ]
+    },
+    {
+      "file": "formal/Formal/Physics/FeynmanKacSMC.lean",
+      "theorems": [
+        "Solved.Physics.SMC.fk_telescoping_normalizer",
+        "Solved.Physics.SMC.empirical_ess_bounds",
+        "Solved.Physics.SMC.sis_exponential_ess_collapse",
+        "Solved.Physics.SMC.chatterjee_diaconis_kl_barrier",
+        "Solved.Physics.SMC.smc_annealing_bridge_collapse",
+        "Solved.Physics.SMC.multinomial_resampling_variance",
+        "Solved.Physics.SMC.rao_blackwell_variance_drop",
+        "Solved.Physics.SMC.is_normalizer_variance_identity"
       ]
     },
     {

@@ -43,3 +43,4 @@ import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading
 import Formal.Physics.JarzynskiBounds
+import Formal.Physics.FeynmanKacSMC

@@ -2149,6 +2149,68 @@
         "certification-samples",
         "variational-goodhart-bounds"
       ]
+    },
+    {
+      "id": "feynman-kac-smc-barriers",
+      "title": "Feynman-Kac and Sequential Monte Carlo steering, importance-sampling collapse, and optimal annealing barriers",
+      "subject": "Statistical physics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "On finite state spaces: (1) for any discrete-time Feynman-Kac model with initial distribution mu_0, positive potentials G_t > 0, and Markov kernels M_t, total unnormalized mass satisfies sum_x gamma_T(x) = prod_{k < T} Z_k > 0 and normalized predictive measures satisfy the Boltzmann-Markov recursion; (2) Kish empirical ESS(w) = (sum w_i)^2 / (sum w_i^2) satisfies 1 <= ESS(w) <= N, ESS(w) = N / (1 + CV^2(w)), ESS = N iff uniform, and ESS = 1 iff single-survivor collapse; (3) for product trajectory laws P^T, Q^T, 1 + chi^2(Q^T || P^T) = prod_t (1 + chi^2(Q_t || P_t)), D_2(Q^T || P^T) = sum_t D_2(Q_t || P_t), and relESS = exp(-sum_t D_2(Q_t || P_t)) <= exp(-delta T); (4) for N i.i.d. importance-sampling draws and L = exp(KL(Q || P) - t), Q(A_L) >= 1 - V_Q / t^2, miss probability >= 1 - N exp(t - KL(Q || P)), and E_{P^N}[|Z_hat_N(1_{A_L}) - Q(A_L)|] >= max(0, 1 - V_Q / t^2) max(0, 1 - N exp(t - KL(Q || P))) (non-asymptotic Chatterjee-Diaconis barrier); (5) along Gibbs tempering P_gamma propto P_0 exp(-gamma U) with sup_gamma Var_{P_gamma}(U) <= V, D_2(P_{gamma + Delta} || P_gamma) <= V Delta^2, T-step uniform SMC annealing collapses cumulative Rényi-2 cost to <= V beta^2 / T, and sum_t v_t Delta_t^2 >= beta^2 / sum_t v_t^(-1); (6) M multinomial resamples satisfy E[f_hat_res] = E_w[f] and Var(f_hat_res) = Var_w(f) / M; (7) conditional expectation obeys Var_p(f) = Var_p(E[f | T]) + E_p[(f - E[f | T])^2]; and (8) N-sample unnormalized IS satisfies E[Z_hat_N] = Z and Var(Z_hat_N) / Z^2 = chi^2(Q || P) / N.",
+      "proof": "results/feynman-kac-smc-barriers/PROOF.md",
+      "tests": [
+        "test_feynman_kac_smc.py"
+      ],
+      "implementation": [
+        "solved/feynman_kac_smc.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/Divergence.lean",
+          "formal/Formal/Stats/GoodhartBounds.lean",
+          "formal/Formal/Physics/FeynmanKacSMC.lean"
+        ],
+        "statement_correspondence": "results/feynman-kac-smc-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Solved.Physics.SMC.fk_telescoping_normalizer",
+          "Solved.Physics.SMC.empirical_ess_bounds",
+          "Solved.Physics.SMC.sis_exponential_ess_collapse",
+          "Solved.Physics.SMC.chatterjee_diaconis_kl_barrier",
+          "Solved.Physics.SMC.smc_annealing_bridge_collapse",
+          "Solved.Physics.SMC.multinomial_resampling_variance",
+          "Solved.Physics.SMC.rao_blackwell_variance_drop",
+          "Solved.Physics.SMC.is_normalizer_variance_identity"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the discrete-time Feynman-Kac telescoping partition-function identity, Kish empirical ESS bounds and rigidity, unresampled SIS exponential ESS collapse and Rényi-2 tensorization, non-asymptotic finite-sample Chatterjee-Diaconis KL + varentropy L^1 sample-size barrier, sharp Gaussian-tight SMC annealing bridge Rényi-2 collapse D_2 <= V Delta^2 with Cauchy-Schwarz optimal schedule, exact multinomial resampling variance penalty, finite-space Law of Total Variance / Rao-Blackwellization, and exact N-sample importance-sampling normalizer relative variance chi^2 / N."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/978-1-4684-9393-1",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1023/A:1008923215028",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1214/17-AAP1326",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.3150/10-BEJ335",
+          "recorded": "2026-11-29"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.108.190602",
+          "recorded": "2026-11-29"
+        }
+      ],
+      "dependencies": [
+        "certification-samples",
+        "variational-goodhart-bounds",
+        "jarzynski-fep-barriers"
+      ]
     }
   ]
 }
