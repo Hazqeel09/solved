@@ -904,6 +904,66 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Geometry.ParetoRMSD.drmsd_sqrt2_and_chiral_gap
 
+/-- info: 'Formal.Biophysics.AvidityHook.ternary_hook_peak_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.AvidityHook.ternary_hook_peak_symmetry
+
+/-- info: 'Formal.Biophysics.AvidityHook.hook_window_cooperativity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.AvidityHook.hook_window_cooperativity
+
+/-- info: 'Formal.Biophysics.AvidityHook.bivalent_chelate_avidity_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.AvidityHook.bivalent_chelate_avidity_law
+
+/-- info: 'Formal.Biophysics.AvidityHook.avidity_selectivity_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.AvidityHook.avidity_selectivity_ceiling
+
+/-- info: 'Formal.Biophysics.AvidityHook.multivalent_chelate_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.AvidityHook.multivalent_chelate_threshold
+
+/-- info: 'Formal.Biophysics.KineticsResidence.morrison_resolution' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.KineticsResidence.morrison_resolution
+
+/-- info: 'Formal.Biophysics.KineticsResidence.residence_auo_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.KineticsResidence.residence_auo_law
+
+/-- info: 'Formal.Biophysics.KineticsResidence.acute_timing_horizon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.KineticsResidence.acute_timing_horizon
+
+/-- info: 'Formal.Biophysics.KineticsResidence.dosing_window_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.KineticsResidence.dosing_window_ceiling
+
+/-- info: 'Formal.Biophysics.KineticsResidence.infusion_dominance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.KineticsResidence.infusion_dominance
+
+/-- info: 'Formal.Physics.ThermoComp.vant_hoff_statistical_eec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.ThermoComp.vant_hoff_statistical_eec
+
+/-- info: 'Formal.Physics.ThermoComp.heat_capacity_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.ThermoComp.heat_capacity_window
+
+/-- info: 'Formal.Physics.ThermoComp.gibbs_bogoliubov_reorg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.ThermoComp.gibbs_bogoliubov_reorg
+
+/-- info: 'Formal.Physics.ThermoComp.jeffreys_work_dissipation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.ThermoComp.jeffreys_work_dissipation
+
+/-- info: 'Formal.Physics.ThermoComp.isoequilibrium_detuning' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.ThermoComp.isoequilibrium_detuning
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

@@ -80,6 +80,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Quantitative barriers in allosteric cooperativity and multi-domain coupling](results/allosteric-coupling-barriers/PROOF.md) | proof-draft | complete |
 | [Walsh-Hadamard epistasis barriers, wild-type extrapolation bias, and spectral ruggedness](results/epistasis-fourier-barriers/PROOF.md) | proof-draft | complete |
 | [Quantitative barriers in multi-drug synergy, resistance escape, and broad-spectrum pharmacology](results/drug-resistance-barriers/PROOF.md) | proof-draft | complete |
+| [Ternary complex hook-effect and multivalent avidity barriers](results/avidity-hook-barriers/PROOF.md) | proof-draft | complete |
+| [Tight-binding Morrison kinetics, residence-time conservation, and dosing-horizon barriers](results/kinetics-residence-barriers/PROOF.md) | proof-draft | complete |
 
 ## Mathematical statistics
 
@@ -144,3 +146,4 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Exact non-asymptotic free-energy perturbation, Bennett acceptance ratio, and Jarzynski bias barriers](results/jarzynski-fep-barriers/PROOF.md) | proof-draft | complete |
 | [Feynman-Kac and Sequential Monte Carlo steering, importance-sampling collapse, and optimal annealing barriers](results/feynman-kac-smc-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete-time thermodynamic uncertainty relations: counterexamples, sharp hierarchy, and multi-current saturation](results/discrete-tur-barriers/PROOF.md) | proof-draft | complete |
+| [Enthalpy-entropy compensation, heat-capacity stability windows, and Gibbs-Bogoliubov reorganization](results/thermo-compensation-barriers/PROOF.md) | proof-draft | complete |

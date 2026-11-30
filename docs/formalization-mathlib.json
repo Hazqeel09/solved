@@ -439,6 +439,36 @@
       ]
     },
     {
+      "file": "formal/Formal/Biophysics/AvidityHook.lean",
+      "theorems": [
+        "Formal.Biophysics.AvidityHook.ternary_hook_peak_symmetry",
+        "Formal.Biophysics.AvidityHook.hook_window_cooperativity",
+        "Formal.Biophysics.AvidityHook.bivalent_chelate_avidity_law",
+        "Formal.Biophysics.AvidityHook.avidity_selectivity_ceiling",
+        "Formal.Biophysics.AvidityHook.multivalent_chelate_threshold"
+      ]
+    },
+    {
+      "file": "formal/Formal/Biophysics/KineticsResidence.lean",
+      "theorems": [
+        "Formal.Biophysics.KineticsResidence.morrison_resolution",
+        "Formal.Biophysics.KineticsResidence.residence_auo_law",
+        "Formal.Biophysics.KineticsResidence.acute_timing_horizon",
+        "Formal.Biophysics.KineticsResidence.dosing_window_ceiling",
+        "Formal.Biophysics.KineticsResidence.infusion_dominance"
+      ]
+    },
+    {
+      "file": "formal/Formal/Physics/ThermoComp.lean",
+      "theorems": [
+        "Formal.Physics.ThermoComp.vant_hoff_statistical_eec",
+        "Formal.Physics.ThermoComp.heat_capacity_window",
+        "Formal.Physics.ThermoComp.gibbs_bogoliubov_reorg",
+        "Formal.Physics.ThermoComp.jeffreys_work_dissipation",
+        "Formal.Physics.ThermoComp.isoequilibrium_detuning"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",

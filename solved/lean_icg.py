@@ -761,6 +761,27 @@ GENERAL = {
         "Formal.Geometry.ParetoRMSD.centroid_and_rmsd_triangle",
         "Formal.Geometry.ParetoRMSD.drmsd_sqrt2_and_chiral_gap",
     ],
+    "formal/Formal/Biophysics/AvidityHook.lean": [
+        "Formal.Biophysics.AvidityHook.ternary_hook_peak_symmetry",
+        "Formal.Biophysics.AvidityHook.hook_window_cooperativity",
+        "Formal.Biophysics.AvidityHook.bivalent_chelate_avidity_law",
+        "Formal.Biophysics.AvidityHook.avidity_selectivity_ceiling",
+        "Formal.Biophysics.AvidityHook.multivalent_chelate_threshold",
+    ],
+    "formal/Formal/Biophysics/KineticsResidence.lean": [
+        "Formal.Biophysics.KineticsResidence.morrison_resolution",
+        "Formal.Biophysics.KineticsResidence.residence_auo_law",
+        "Formal.Biophysics.KineticsResidence.acute_timing_horizon",
+        "Formal.Biophysics.KineticsResidence.dosing_window_ceiling",
+        "Formal.Biophysics.KineticsResidence.infusion_dominance",
+    ],
+    "formal/Formal/Physics/ThermoComp.lean": [
+        "Formal.Physics.ThermoComp.vant_hoff_statistical_eec",
+        "Formal.Physics.ThermoComp.heat_capacity_window",
+        "Formal.Physics.ThermoComp.gibbs_bogoliubov_reorg",
+        "Formal.Physics.ThermoComp.jeffreys_work_dissipation",
+        "Formal.Physics.ThermoComp.isoequilibrium_detuning",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

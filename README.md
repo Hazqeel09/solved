@@ -52,6 +52,9 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Probabilistic consensus scoring, log-odds ambiguity, and prior-shift calibration](results/consensus-scoring-barriers/PROOF.md) | [✅ Complete](results/consensus-scoring-barriers/FORMALIZATION.md) |
 | [Assay reproducibility attenuation, optional stopping, and anytime-valid e-value barriers](results/reliability-attenuation-barriers/PROOF.md) | [✅ Complete](results/reliability-attenuation-barriers/FORMALIZATION.md) |
 | [Pareto scalarization completeness, hypervolume monotonicity, and sharp dRMSD-Procrustes geometry](results/pareto-procrustes-geometry/PROOF.md) | [✅ Complete](results/pareto-procrustes-geometry/FORMALIZATION.md) |
+| [Ternary complex hook-effect and multivalent avidity barriers](results/avidity-hook-barriers/PROOF.md) | [✅ Complete](results/avidity-hook-barriers/FORMALIZATION.md) |
+| [Tight-binding Morrison kinetics, residence-time conservation, and dosing-horizon barriers](results/kinetics-residence-barriers/PROOF.md) | [✅ Complete](results/kinetics-residence-barriers/FORMALIZATION.md) |
+| [Enthalpy-entropy compensation, heat-capacity stability windows, and Gibbs-Bogoliubov reorganization](results/thermo-compensation-barriers/PROOF.md) | [✅ Complete](results/thermo-compensation-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

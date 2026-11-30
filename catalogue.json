@@ -2679,6 +2679,137 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "avidity-hook-barriers",
+      "title": "Ternary complex hook-effect and multivalent avidity barriers",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five quantitative theorems governing three-body ternary complex equilibria and multivalent chelate avidity: (1) for arbitrary finite partner concentrations A, B > 0, binary dissociation constants K_1, K_2 > 0, and cooperativity alpha > 0, the effective ternary affinity K_eff(L) = alpha L / ((K_1 + L)(K_2 + L)) and physical Douglass equilibrium root x(L) are uniquely maximized at L* = sqrt(K_1 K_2), satisfy exact global log-concentration symmetry x(L* e^u) = x(L* e^(-u)), obey the universal ceiling x(L)/min(A, B) <= kappa* max(A, B)/(1 + kappa* max(A, B)), and reduce at A = B to (2 kappa* A + 1 - sqrt(4 kappa* A + 1))/(2 kappa* A); (2) with asymmetry parameter rho = (K_1 + K_2)/sqrt(K_1 K_2) >= 2, relative ternary affinity obeys K_eff(L* e^u)/K_eff(L*) = (rho + 2)/(rho + 2 cosh u), guaranteeing cosh u <= 3 inside every half-max window and proving absolute floor kappa_0 is achievable iff alpha >= kappa_0 (sqrt(K_1) + sqrt(K_2))^2; (3) the 4-state bivalent chelate box gives K_d^app = K_d^2/(2 K_d + C_eff), avidity beta = 2 + C_eff/K_d with statistical-to-chelate phase transition at C_eff = 2 K_d, and chelate-crosslinking self-hook ceiling C_eff/(C_eff + 4 K_d) uniquely attained at L = K_d (exceeding 1/2 iff C_eff > 4 K_d); (4) bivalent selectivity S_biv obeys S_mono < S_biv < S_mono^2 with off-target-governed linear gain (S_biv - S_mono)/(S_mono^2 - S_mono) = C_eff/(C_eff + 2 K_2) and exact free-energy midpoint S_biv^2 = S_mono^3 at C_eff = 2 sqrt(K_1 K_2); and (5) m-valent chelate binding improves over monomer iff C_eff > K_d, with per-arm free-energy ceiling ((m - 1)/m) ln(C_eff/K_d) < ln(C_eff/K_d) and selectivity scaling S_mono^m.",
+      "proof": "results/avidity-hook-barriers/PROOF.md",
+      "tests": [
+        "test_avidity_hook.py"
+      ],
+      "implementation": [
+        "solved/avidity_hook.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/AvidityHook.lean"
+        ],
+        "statement_correspondence": "results/avidity-hook-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.AvidityHook.ternary_hook_peak_symmetry",
+          "Formal.Biophysics.AvidityHook.hook_window_cooperativity",
+          "Formal.Biophysics.AvidityHook.bivalent_chelate_avidity_law",
+          "Formal.Biophysics.AvidityHook.avidity_selectivity_ceiling",
+          "Formal.Biophysics.AvidityHook.multivalent_chelate_threshold"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of exact finite-concentration three-body hook-effect peak, log-symmetry, universal ternary ceiling, cosh prozone window and cooperativity threshold, 4-state bivalent chelate avidity and self-hook ceiling, off-target-governed bivalent selectivity amplification and midpoint law, and m-valent chelate recruitment threshold."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1021/ja311795d",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1021/ja038223n",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1002/(SICI)1521-3773(19981102)37:20%3C2754::AID-ANIE2754%3E3.0.CO;2-3",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "kinetics-residence-barriers",
+      "title": "Tight-binding Morrison kinetics, residence-time conservation, and dosing-horizon barriers",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five quantitative theorems governing enzyme inhibition, reversible residence-time kinetics, and dosing horizons: (1) the physical Morrison tight-binding root solves (E - x)(I - x) = K_i x in [0, min(E, I)], attains x = E/2 iff I = IC_50 = K_i + E/2 with relative bias E/(2 K_i), and compresses any true potency ratio K_2/K_1 strictly below min(K_2/K_1, 1 + 2(K_2 - K_1)/E); (2) at fixed K_d under a pulse [0, T] plus washout, total Area-Under-Occupancy satisfies AUO_total = theta_eq T + theta_eq^2 (1 - exp(-k_off (1 + L/K_d) T))/k_off, obeys the universal two-sided sandwich theta_eq T < AUO_total < (L/K_d) T, and exhibits strict opposite monotonicity of in-pulse peak occupancy vs. total AUO in k_off; (3) delayed exponential growth suppression (efficacy eps in (0, 1]) at t_0 in [0, T_p] achieves log peak-load reduction eps r (T_p - t_0), forcing t_0 <= T_p - Delta/(eps r) and an agent-independent impossibility wall t_0 > T_p - Delta/r for all eps <= 1; (4) steady-state periodic first-order dosing obeys C_max/C_min = exp(k_e tau), C_min < C_avg < C_max, and stays within [C_eff, C_tox] iff tau <= ln(C_tox/C_eff)/k_e; and (5) concave Langmuir occupancy obeys the exact Jensen-gap identity theta(c_bar) - sum w_i theta(c_i) = (K_d/(c_bar + K_d)^2) sum w_i (c_i - c_bar)^2/(c_i + K_d) >= (K_d/((c_bar + K_d)^2 (c_max + K_d))) Var_w(c), proving strict dominance of constant-rate infusion over non-constant pulsatile schedules.",
+      "proof": "results/kinetics-residence-barriers/PROOF.md",
+      "tests": [
+        "test_kinetics_residence.py"
+      ],
+      "implementation": [
+        "solved/kinetics_residence.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/KineticsResidence.lean"
+        ],
+        "statement_correspondence": "results/kinetics-residence-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.KineticsResidence.morrison_resolution",
+          "Formal.Biophysics.KineticsResidence.residence_auo_law",
+          "Formal.Biophysics.KineticsResidence.acute_timing_horizon",
+          "Formal.Biophysics.KineticsResidence.dosing_window_ceiling",
+          "Formal.Biophysics.KineticsResidence.infusion_dominance"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Morrison tight-binding IC_50 and resolution collapse, pulse-plus-washout residence-time AUO conservation and onset-vs-AUO trade-off, acute pathogen timing impossibility horizon, periodic-dosing therapeutic window ceiling, and exact concave Langmuir occupancy dominance of constant-rate infusion."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/0005-2744(69)90420-3",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1038/nrd2082",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "thermo-compensation-barriers",
+      "title": "Enthalpy-entropy compensation, heat-capacity stability windows, and Gibbs-Bogoliubov reorganization",
+      "subject": "Statistical physics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five quantitative theorems governing thermodynamic compensation and equilibrium free-energy reorganization: (1) in finite-sample van 't Hoff OLS regression over temperatures T_i in [T_min, T_max], isotropic measurement noise produces exact harmonic-mean slope Var(Delta H)/Cov(Delta H, Delta S) = T_hm, exact squared correlation rho^2 = x_bar^2/(x_bar^2 + s_x^2), Popoviciu dispersion bound s_x^2 <= ((T_max - T_min)/(2 T_min T_max))^2, and narrow-window spurious-EEC floor rho^2 >= 1/(1 + ((T_max - T_min)/(2 T_min))^2); (2) constant-Delta C_p Gibbs-Helmholtz free energy Delta G(T) = Delta H_s + Delta C_p ((T - T_s) - T ln(T/T_s)) achieves its unique global maximum at T = T_s (cold and hot denaturation) and satisfies the sharp two-sided quadratic envelope (Delta C_p/(2 max(T, T_s)))(T - T_s)^2 <= Delta G(T_s) - Delta G(T) <= (Delta C_p/(2 min(T, T_s)))(T - T_s)^2; (3) finite-state Gibbs-Bogoliubov-Peierls identities F - F_0 = <Delta H>_{p_0} - beta^(-1) KL(p_0 || p) = <Delta H>_p + beta^(-1) KL(p || p_0) prove the two-sided sandwich and exact non-negative reorganization penalty Delta F_reorg = beta^(-1) KL(p || p_0) >= 0; (4) perturbation energy shift equals beta^(-1) times symmetrized Jeffreys divergence <Delta H>_{p_0} - <Delta H>_p = beta^(-1)(KL(p_0 || p) + KL(p || p_0)) >= 0; and (5) linear compensation Delta H = Delta G_0 + T_c Delta S obeys |Delta G(T) - Delta G_0| = |1 - T/T_c| |T_c Delta S|.",
+      "proof": "results/thermo-compensation-barriers/PROOF.md",
+      "tests": [
+        "test_thermo_compensation.py"
+      ],
+      "implementation": [
+        "solved/thermo_compensation.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/ThermoComp.lean"
+        ],
+        "statement_correspondence": "results/thermo-compensation-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.ThermoComp.vant_hoff_statistical_eec",
+          "Formal.Physics.ThermoComp.heat_capacity_window",
+          "Formal.Physics.ThermoComp.gibbs_bogoliubov_reorg",
+          "Formal.Physics.ThermoComp.jeffreys_work_dissipation",
+          "Formal.Physics.ThermoComp.isoequilibrium_detuning"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Krug-Hunter-Grieger finite-sample van 't Hoff statistical EEC bounds, constant-Delta C_p cold/hot denaturation quadratic envelopes, finite-state Gibbs-Bogoliubov-Peierls identities and KL reorganization penalty, symmetrized Jeffreys work dissipation, and isoequilibrium detuning."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1021/j100562a006",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1021/j100562a007",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1063/1.455080",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }
