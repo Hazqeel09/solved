@@ -964,6 +964,66 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Physics.ThermoComp.isoequilibrium_detuning
 
+/-- info: 'Formal.Geometry.DistGeom.schoenberg_gram_psd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.DistGeom.schoenberg_gram_psd
+
+/-- info: 'Formal.Geometry.DistGeom.triangle_repair_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.DistGeom.triangle_repair_floor
+
+/-- info: 'Formal.Geometry.DistGeom.simplex_dimension_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.DistGeom.simplex_dimension_wall
+
+/-- info: 'Formal.Geometry.DistGeom.tm_score_rmsd_envelope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.DistGeom.tm_score_rmsd_envelope
+
+/-- info: 'Formal.Geometry.DistGeom.rg_superposition_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.DistGeom.rg_superposition_floor
+
+/-- info: 'Formal.Stats.SurrogateParadox.surrogate_paradox_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SurrogateParadox.surrogate_paradox_cone
+
+/-- info: 'Formal.Stats.SurrogateParadox.mediation_prentice_decomp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SurrogateParadox.mediation_prentice_decomp
+
+/-- info: 'Formal.Stats.SurrogateParadox.simpson_reversal_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SurrogateParadox.simpson_reversal_cone
+
+/-- info: 'Formal.Stats.SurrogateParadox.manski_partial_id_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SurrogateParadox.manski_partial_id_bounds
+
+/-- info: 'Formal.Stats.SurrogateParadox.confounding_bias_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SurrogateParadox.confounding_bias_threshold
+
+/-- info: 'Formal.Stats.MultiFidelity.smith_cascade_optimality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MultiFidelity.smith_cascade_optimality
+
+/-- info: 'Formal.Stats.MultiFidelity.multifidelity_cv_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MultiFidelity.multifidelity_cv_threshold
+
+/-- info: 'Formal.Stats.MultiFidelity.right_censoring_distortion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MultiFidelity.right_censoring_distortion
+
+/-- info: 'Formal.Stats.MultiFidelity.bayesian_voi_stopping' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MultiFidelity.bayesian_voi_stopping
+
+/-- info: 'Formal.Stats.MultiFidelity.cascade_yield_compounding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MultiFidelity.cascade_yield_compounding
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

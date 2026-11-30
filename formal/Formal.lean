@@ -41,8 +41,11 @@ import Formal.Stats.DistributionShift
 import Formal.Stats.ConformalShift
 import Formal.Stats.Consensus
 import Formal.Stats.Reliability
+import Formal.Stats.SurrogateParadox
+import Formal.Stats.MultiFidelity
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
+import Formal.Geometry.DistGeom
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading

@@ -55,6 +55,9 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Ternary complex hook-effect and multivalent avidity barriers](results/avidity-hook-barriers/PROOF.md) | [✅ Complete](results/avidity-hook-barriers/FORMALIZATION.md) |
 | [Tight-binding Morrison kinetics, residence-time conservation, and dosing-horizon barriers](results/kinetics-residence-barriers/PROOF.md) | [✅ Complete](results/kinetics-residence-barriers/FORMALIZATION.md) |
 | [Enthalpy-entropy compensation, heat-capacity stability windows, and Gibbs-Bogoliubov reorganization](results/thermo-compensation-barriers/PROOF.md) | [✅ Complete](results/thermo-compensation-barriers/FORMALIZATION.md) |
+| [Euclidean distance matrix realizability, metric repair, and sharp TM-score-RMSD geometry](results/distance-geometry-barriers/PROOF.md) | [✅ Complete](results/distance-geometry-barriers/FORMALIZATION.md) |
+| [Surrogate-paradox correlation geometry, Simpson reversal cones, and partial-identification bounds](results/surrogate-paradox-barriers/PROOF.md) | [✅ Complete](results/surrogate-paradox-barriers/FORMALIZATION.md) |
+| [Optimal screening cascades, multi-fidelity control variates, right-censoring, and VoI stopping](results/multifidelity-funnel-barriers/PROOF.md) | [✅ Complete](results/multifidelity-funnel-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

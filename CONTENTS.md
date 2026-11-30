@@ -90,6 +90,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Weighted conformal prediction under covariate shift: coverage sandwiches and ESS barriers](results/conformal-shift-barriers/PROOF.md) | proof-draft | complete |
 | [Probabilistic consensus scoring, log-odds ambiguity, and prior-shift calibration](results/consensus-scoring-barriers/PROOF.md) | proof-draft | complete |
 | [Assay reproducibility attenuation, optional stopping, and anytime-valid e-value barriers](results/reliability-attenuation-barriers/PROOF.md) | proof-draft | complete |
+| [Surrogate-paradox correlation geometry, Simpson reversal cones, and partial-identification bounds](results/surrogate-paradox-barriers/PROOF.md) | proof-draft | complete |
+| [Optimal screening cascades, multi-fidelity control variates, right-censoring, and VoI stopping](results/multifidelity-funnel-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -102,6 +104,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Pareto scalarization completeness, hypervolume monotonicity, and sharp dRMSD-Procrustes geometry](results/pareto-procrustes-geometry/PROOF.md) | proof-draft | complete |
+| [Euclidean distance matrix realizability, metric repair, and sharp TM-score-RMSD geometry](results/distance-geometry-barriers/PROOF.md) | proof-draft | complete |
 
 ## Order theory and arithmetic complexity
 

@@ -782,6 +782,27 @@ GENERAL = {
         "Formal.Physics.ThermoComp.jeffreys_work_dissipation",
         "Formal.Physics.ThermoComp.isoequilibrium_detuning",
     ],
+    "formal/Formal/Geometry/DistGeom.lean": [
+        "Formal.Geometry.DistGeom.schoenberg_gram_psd",
+        "Formal.Geometry.DistGeom.triangle_repair_floor",
+        "Formal.Geometry.DistGeom.simplex_dimension_wall",
+        "Formal.Geometry.DistGeom.tm_score_rmsd_envelope",
+        "Formal.Geometry.DistGeom.rg_superposition_floor",
+    ],
+    "formal/Formal/Stats/SurrogateParadox.lean": [
+        "Formal.Stats.SurrogateParadox.surrogate_paradox_cone",
+        "Formal.Stats.SurrogateParadox.mediation_prentice_decomp",
+        "Formal.Stats.SurrogateParadox.simpson_reversal_cone",
+        "Formal.Stats.SurrogateParadox.manski_partial_id_bounds",
+        "Formal.Stats.SurrogateParadox.confounding_bias_threshold",
+    ],
+    "formal/Formal/Stats/MultiFidelity.lean": [
+        "Formal.Stats.MultiFidelity.smith_cascade_optimality",
+        "Formal.Stats.MultiFidelity.multifidelity_cv_threshold",
+        "Formal.Stats.MultiFidelity.right_censoring_distortion",
+        "Formal.Stats.MultiFidelity.bayesian_voi_stopping",
+        "Formal.Stats.MultiFidelity.cascade_yield_compounding",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 
