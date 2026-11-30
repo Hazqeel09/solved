@@ -803,6 +803,27 @@ GENERAL = {
         "Formal.Stats.MultiFidelity.bayesian_voi_stopping",
         "Formal.Stats.MultiFidelity.cascade_yield_compounding",
     ],
+    "formal/Formal/Stats/GroupTesting.lean": [
+        "Formal.Stats.GroupTesting.info_counting_lower_bound",
+        "Formal.Stats.GroupTesting.dorfman_cutoff_threshold",
+        "Formal.Stats.GroupTesting.ungar_golden_ratio_wall",
+        "Formal.Stats.GroupTesting.disjunct_exact_decoding",
+        "Formal.Stats.GroupTesting.dilution_constrained_pooling",
+    ],
+    "formal/Formal/Physics/PottsGauge.lean": [
+        "Formal.Physics.PottsGauge.zero_sum_gauge_optimality",
+        "Formal.Physics.PottsGauge.gauge_invariant_boltzmann",
+        "Formal.Physics.PottsGauge.multi_info_indep_floor",
+        "Formal.Physics.PottsGauge.chow_liu_tree_optimality",
+        "Formal.Physics.PottsGauge.potts_logz_convexity",
+    ],
+    "formal/Formal/Stats/SplitLeakage.lean": [
+        "Formal.Stats.SplitLeakage.scaffold_leakage_floor",
+        "Formal.Stats.SplitLeakage.kish_cluster_design_effect",
+        "Formal.Stats.SplitLeakage.y_randomization_null_r2",
+        "Formal.Stats.SplitLeakage.mcshane_whitney_minimax",
+        "Formal.Stats.SplitLeakage.loo_leverage_identity",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

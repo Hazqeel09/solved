@@ -42,6 +42,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Exact affine root domains in balanced components](results/affine-domains/PROOF.md) | proof-draft | none |
 | [Divisor certificates for nonlinear fractional-linear domains](results/nonlinear-domains/PROOF.md) | proof-draft | none |
 
+## Combinatorics and information theory
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Combinatorial group testing, Dorfman and Ungar phase transitions, and disjunct decoding](results/combinatorial-pooling-barriers/PROOF.md) | proof-draft | complete |
+
 ## Constraint satisfaction
 
 | Result | Status | Formalization |
@@ -92,6 +98,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Assay reproducibility attenuation, optional stopping, and anytime-valid e-value barriers](results/reliability-attenuation-barriers/PROOF.md) | proof-draft | complete |
 | [Surrogate-paradox correlation geometry, Simpson reversal cones, and partial-identification bounds](results/surrogate-paradox-barriers/PROOF.md) | proof-draft | complete |
 | [Optimal screening cascades, multi-fidelity control variates, right-censoring, and VoI stopping](results/multifidelity-funnel-barriers/PROOF.md) | proof-draft | complete |
+| [Scaffold-split leakage, Y-randomization projection floors, and applicability-domain minimax envelopes](results/split-leakage-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -150,3 +157,4 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Feynman-Kac and Sequential Monte Carlo steering, importance-sampling collapse, and optimal annealing barriers](results/feynman-kac-smc-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete-time thermodynamic uncertainty relations: counterexamples, sharp hierarchy, and multi-current saturation](results/discrete-tur-barriers/PROOF.md) | proof-draft | complete |
 | [Enthalpy-entropy compensation, heat-capacity stability windows, and Gibbs-Bogoliubov reorganization](results/thermo-compensation-barriers/PROOF.md) | proof-draft | complete |
+| [Potts sequence-model zero-sum gauge optimality, Chow-Liu tree KL, and multi-information barriers](results/potts-gauge-barriers/PROOF.md) | proof-draft | complete |

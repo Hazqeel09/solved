@@ -43,6 +43,8 @@ import Formal.Stats.Consensus
 import Formal.Stats.Reliability
 import Formal.Stats.SurrogateParadox
 import Formal.Stats.MultiFidelity
+import Formal.Stats.GroupTesting
+import Formal.Stats.SplitLeakage
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
@@ -60,3 +62,4 @@ import Formal.Physics.JarzynskiBounds
 import Formal.Physics.FeynmanKacSMC
 import Formal.Physics.DiscreteTUR
 import Formal.Physics.ThermoComp
+import Formal.Physics.PottsGauge

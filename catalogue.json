@@ -2933,6 +2933,137 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "combinatorial-pooling-barriers",
+      "title": "Combinatorial group testing, Dorfman and Ungar phase transitions, and disjunct decoding",
+      "subject": "Combinatorics and information theory",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five quantitative theorems governing combinatorial group testing and pooled screening: (1) any injective zero-error binary encoding of d-element subsets of Fin n using T tests obeys C(n, d) <= 2^T and log_2 C(n, d) <= T; (2) the integer power law k^3 <= 3^k for all k >= 2 proves Dorfman's universal two-stage cutoff wall (1 - p)^3 <= 1/3 (p >= 1 - 3^(-1/3)), above which no pool size k >= 2 beats individual testing while k = 3 strictly wins below it; (3) exact 2-item adaptive pooling cost 1 + 3p - p^2 beats individual testing iff p < p_U = (3 - sqrt(5))/2, and (1 - p_U)^3 = sqrt(5) - 2 < 1/3 strictly separates the Dorfman and Ungar cutoffs (witnessed at p = 1/3); (4) every d-disjunct binary pooling matrix supports exact one-round zero-error Boolean OR-decoding for all |S| <= d and satisfies log_2 C(n, d) <= T; and (5) assay dilution k <= k_max <= S_min / theta bounds Dorfman cost below by 1/k_max + p and caps speedup strictly below min(k_max, 1/p).",
+      "proof": "results/combinatorial-pooling-barriers/PROOF.md",
+      "tests": [
+        "test_combinatorial_pooling.py"
+      ],
+      "implementation": [
+        "solved/combinatorial_pooling.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/GroupTesting.lean"
+        ],
+        "statement_correspondence": "results/combinatorial-pooling-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.GroupTesting.info_counting_lower_bound",
+          "Formal.Stats.GroupTesting.dorfman_cutoff_threshold",
+          "Formal.Stats.GroupTesting.ungar_golden_ratio_wall",
+          "Formal.Stats.GroupTesting.disjunct_exact_decoding",
+          "Formal.Stats.GroupTesting.dilution_constrained_pooling"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the information-theoretic counting and Shannon bit lower bound, Dorfman's k = 3 universal two-stage cutoff via k^3 <= 3^k, Ungar's golden-ratio adaptive cutoff and strict separation from Dorfman, one-round d-disjunct Boolean OR-decoding soundness, and dilution-constrained pooling floors."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1214/aoms/1177731363",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1002/cpa.3160130105",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1109/TIT.1964.1053689",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "potts-gauge-barriers",
+      "title": "Potts sequence-model zero-sum gauge optimality, Chow-Liu tree KL, and multi-information barriers",
+      "subject": "Statistical physics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five quantitative theorems governing pairwise Potts graphical models and tree approximations: (1) the zero-sum gauge projection J_tilde(a, b) = J(a, b) - J_bar(a, .) - J_bar(., b) + J_bar(., .) has zero row and column sums and uniquely minimizes Frobenius norm across every gauge-equivalent coupling J' = J + f + g via the exact Pythagorean identity ||J'||_F^2 = ||J_tilde||_F^2 + ||J' - J_tilde||_F^2; (2) absorbing gauge shifts into zero-sum single-site fields leaves the pairwise Boltzmann distribution identically invariant; (3) independent-site product approximations obey KL(p || r_1 x r_2) = I(X_1; X_2) + KL(p_1 || r_1) + KL(p_2 || r_2) >= I(X_1; X_2) >= 0; (4) on any loop-free rooted dependence graph (r, par), empirical conditional marginals achieve KL(p || p_T) = TotalCorrelation(p) - sum_{i != r} I(X_i; X_{par(i)}) <= KL(p || q_T) for all alternative conditional models q_T; and (5) exponential-family log-partition functions satisfy the exact Bregman-KL identity ln Z(theta_2) - ln Z(theta_1) - (theta_2 - theta_1) E_{theta_1}[phi] = KL(p_{theta_1} || p_{theta_2}) >= 0 and exact Jensen-Bregman convexity.",
+      "proof": "results/potts-gauge-barriers/PROOF.md",
+      "tests": [
+        "test_potts_gauge.py"
+      ],
+      "implementation": [
+        "solved/potts_gauge.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/PottsGauge.lean"
+        ],
+        "statement_correspondence": "results/potts-gauge-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.PottsGauge.zero_sum_gauge_optimality",
+          "Formal.Physics.PottsGauge.gauge_invariant_boltzmann",
+          "Formal.Physics.PottsGauge.multi_info_indep_floor",
+          "Formal.Physics.PottsGauge.chow_liu_tree_optimality",
+          "Formal.Physics.PottsGauge.potts_logz_convexity"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Potts zero-sum gauge Pythagorean Frobenius optimality, Boltzmann gauge invariance, Pythagorean multi-information KL projection floor, Chow-Liu rooted-tree KL decomposition and empirical-conditional optimality, and exponential-family log-partition Bregman-KL convexity."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1103/PhysRevE.87.012707",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1109/TIT.1968.1054142",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "split-leakage-barriers",
+      "title": "Scaffold-split leakage, Y-randomization projection floors, and applicability-domain minimax envelopes",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five quantitative theorems governing clustered dataset evaluation and applicability-domain uncertainty: (1) on integer scaffold sizes m_g >= 1 with train fraction f in (0, 1), a scaffold-memorizer achieves spurious random-split risk reduction p_coll (R_ood - R_in), where cluster-uniform collision rate p_unif obeys p_unif <= min(p_coll, 1 - (1 - f)^(m_bar - 1)) by Chebyshev size-biased dominance and Jensen concavity, and p_coll >= f (1 - 1/m_bar); (2) Kish intra-cluster design effect 1 + (m - 1) rho in [1, m] bounds effective sample size G <= N_eff <= G m, collapsing to G at rho = 1; (3) for any symmetric idempotent projection P and zero-mean isotropic random label ensemble, E[||P y||^2] = sigma^2 tr(P) and E[||P y||^2]/E[||y||^2] = tr(P)/n; (4) on any pseudometric space with L-Lipschitz-consistent training data, the McShane-Whitney envelopes f_-(z) = max_i (y_i - L d(z, x_i)) and f_+(z) = min_i (y_i + L d(z, x_i)) are L-Lipschitz interpolants bracketing every L-Lipschitz interpolant and the midpoint uniquely achieves minimax error (f_+ - f_-)/2 <= L min_i d(z, x_i); and (5) self-consistent linear smoothers with H_ii < 1 obey exact LOO residuals y_i - y_loo_i = (y_i - y_hat_i)/(1 - H_ii) and training MSE <= LOO-CV MSE whenever 0 <= H_ii < 1.",
+      "proof": "results/split-leakage-barriers/PROOF.md",
+      "tests": [
+        "test_split_leakage.py"
+      ],
+      "implementation": [
+        "solved/split_leakage.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/SplitLeakage.lean"
+        ],
+        "statement_correspondence": "results/split-leakage-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.SplitLeakage.scaffold_leakage_floor",
+          "Formal.Stats.SplitLeakage.kish_cluster_design_effect",
+          "Formal.Stats.SplitLeakage.y_randomization_null_r2",
+          "Formal.Stats.SplitLeakage.mcshane_whitney_minimax",
+          "Formal.Stats.SplitLeakage.loo_leverage_identity"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of scaffold-split memorization leakage with Chebyshev dominance, Jensen concavity ceiling, and redundancy floor, Kish cluster design effect, Y-randomization linear-projection null R^2, McShane-Whitney minimax Lipschitz applicability-domain envelopes on pseudometric spaces, and the Leave-One-Out leverage identity."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1021/jm9602928",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1021/ci700157b",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1090/S0002-9904-1934-05978-0",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

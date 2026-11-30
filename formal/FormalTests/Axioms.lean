@@ -1024,6 +1024,66 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.MultiFidelity.cascade_yield_compounding
 
+/-- info: 'Formal.Stats.GroupTesting.info_counting_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.GroupTesting.info_counting_lower_bound
+
+/-- info: 'Formal.Stats.GroupTesting.dorfman_cutoff_threshold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.GroupTesting.dorfman_cutoff_threshold
+
+/-- info: 'Formal.Stats.GroupTesting.ungar_golden_ratio_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.GroupTesting.ungar_golden_ratio_wall
+
+/-- info: 'Formal.Stats.GroupTesting.disjunct_exact_decoding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.GroupTesting.disjunct_exact_decoding
+
+/-- info: 'Formal.Stats.GroupTesting.dilution_constrained_pooling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.GroupTesting.dilution_constrained_pooling
+
+/-- info: 'Formal.Physics.PottsGauge.zero_sum_gauge_optimality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.PottsGauge.zero_sum_gauge_optimality
+
+/-- info: 'Formal.Physics.PottsGauge.gauge_invariant_boltzmann' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.PottsGauge.gauge_invariant_boltzmann
+
+/-- info: 'Formal.Physics.PottsGauge.multi_info_indep_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.PottsGauge.multi_info_indep_floor
+
+/-- info: 'Formal.Physics.PottsGauge.chow_liu_tree_optimality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.PottsGauge.chow_liu_tree_optimality
+
+/-- info: 'Formal.Physics.PottsGauge.potts_logz_convexity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.PottsGauge.potts_logz_convexity
+
+/-- info: 'Formal.Stats.SplitLeakage.scaffold_leakage_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SplitLeakage.scaffold_leakage_floor
+
+/-- info: 'Formal.Stats.SplitLeakage.kish_cluster_design_effect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SplitLeakage.kish_cluster_design_effect
+
+/-- info: 'Formal.Stats.SplitLeakage.y_randomization_null_r2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SplitLeakage.y_randomization_null_r2
+
+/-- info: 'Formal.Stats.SplitLeakage.mcshane_whitney_minimax' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SplitLeakage.mcshane_whitney_minimax
+
+/-- info: 'Formal.Stats.SplitLeakage.loo_leverage_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SplitLeakage.loo_leverage_identity
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1
