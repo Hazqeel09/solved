@@ -852,6 +852,27 @@ GENERAL = {
         "Formal.Stats.AnytimeEValue.selection_variance_ceiling",
         "Formal.Stats.AnytimeEValue.subgaussian_max_ceiling",
     ],
+    "formal/Formal/Stats/WeightPerturb.lean": [
+        "Formal.Stats.WeightPerturb.schur_spectral_bound",
+        "Formal.Stats.WeightPerturb.relu_layer_error_bound",
+        "Formal.Stats.WeightPerturb.deep_composition_error",
+        "Formal.Stats.WeightPerturb.quantization_and_widening",
+        "Formal.Stats.WeightPerturb.argmax_margin_stability",
+    ],
+    "formal/Formal/Stats/RidgeCapacity.lean": [
+        "Formal.Stats.RidgeCapacity.ridge_normal_global_opt",
+        "Formal.Stats.RidgeCapacity.sherman_morrison_inv_exact",
+        "Formal.Stats.RidgeCapacity.hat_df_monotone_bounds",
+        "Formal.Stats.RidgeCapacity.obs_quadratic_pruning",
+        "Formal.Stats.RidgeCapacity.rank_capacity_floor",
+    ],
+    "formal/Formal/Physics/OptTransport.lean": [
+        "Formal.Physics.OptTransport.kantorovich_weak_duality",
+        "Formal.Physics.OptTransport.sinkhorn_entropic_sandwich",
+        "Formal.Physics.OptTransport.sinkhorn_gibbs_optimality",
+        "Formal.Physics.OptTransport.wasserstein_tv_sandwich",
+        "Formal.Physics.OptTransport.score_mode_blindness",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

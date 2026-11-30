@@ -100,6 +100,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Optimal screening cascades, multi-fidelity control variates, right-censoring, and VoI stopping](results/multifidelity-funnel-barriers/PROOF.md) | proof-draft | complete |
 | [Scaffold-split leakage, Y-randomization projection floors, and applicability-domain minimax envelopes](results/split-leakage-barriers/PROOF.md) | proof-draft | complete |
 | [Arbitrary-dependence e-BH false discovery control, e-Bonferroni FWER, and winner's-curse ceilings](results/anytime-evalue-barriers/PROOF.md) | proof-draft | complete |
+| [Ridge optimality, Sherman-Morrison inversion, OBS pruning, and rank-capacity floors](results/ridge-loo-capacity-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -120,6 +121,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Multi-threshold structural metric envelopes and superposition objective conflict](results/structural-metric-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete kinematic chain reachability, loop closure, and Fenchel curvature rigidity](results/backbone-kinematics-barriers/PROOF.md) | proof-draft | complete |
+
+## Numerical analysis
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Compositional weight-perturbation propagation, Schur spectral bounds, and quantization ceilings](results/weight-perturbation-barriers/PROOF.md) | proof-draft | complete |
 
 ## Order theory and arithmetic complexity
 
@@ -167,3 +174,4 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Enthalpy-entropy compensation, heat-capacity stability windows, and Gibbs-Bogoliubov reorganization](results/thermo-compensation-barriers/PROOF.md) | proof-draft | complete |
 | [Potts sequence-model zero-sum gauge optimality, Chow-Liu tree KL, and multi-information barriers](results/potts-gauge-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete Transition Path Theory duality, cut-set bottlenecks, and replica-exchange overlap ceilings](results/transition-path-barriers/PROOF.md) | proof-draft | complete |
+| [Discrete optimal transport duality, Sinkhorn entropic sandwiches, and score-matching blindness](results/optimal-transport-barriers/PROOF.md) | proof-draft | complete |

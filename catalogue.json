@@ -3232,6 +3232,137 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "weight-perturbation-barriers",
+      "title": "Compositional weight-perturbation propagation, Schur spectral bounds, and quantization ceilings",
+      "subject": "Numerical analysis",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact perturbation and invariance certificates for layered affine-nonlinear maps: (1) Schur/Holder spectral-norm upper certificate ||A x||_2^2 <= ||A||_1 ||A||_inf ||x||_2^2 computable in exact rational arithmetic; (2) single-layer affine + ReLU perturbation decomposition ||ReLU(W'x' + b') - ReLU(Wx + b)||_2 <= L_{W'} ||x' - x||_2 + L_Delta ||x||_2 + ||b' - b||_2; (3) depth-N compositional telescoping e_N <= sum_l eps_l prod_{j > l} L_j and residual-block exponential ceiling prod_j (1 + alpha_j) <= exp(sum_j alpha_j); (4) uniform step-Delta quantization Frobenius^2 and Schur-product ceilings m n Delta^2 / 4 plus exact function-preserving k-copy neuron widening invariance; and (5) discrete argmax margin stability under l_inf perturbations <= delta whenever top-1 minus top-2 margin exceeds 2 delta, with exact sharpness witness at margin 2 delta.",
+      "proof": "results/weight-perturbation-barriers/PROOF.md",
+      "tests": [
+        "test_weight_perturbation.py"
+      ],
+      "implementation": [
+        "solved/weight_perturbation.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/WeightPerturb.lean"
+        ],
+        "statement_correspondence": "results/weight-perturbation-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.WeightPerturb.schur_spectral_bound",
+          "Formal.Stats.WeightPerturb.relu_layer_error_bound",
+          "Formal.Stats.WeightPerturb.deep_composition_error",
+          "Formal.Stats.WeightPerturb.quantization_and_widening",
+          "Formal.Stats.WeightPerturb.argmax_margin_stability"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Schur spectral-norm bound, single-layer affine-ReLU perturbation bound, depth-N compositional telescoping and residual exponential ceiling, uniform quantization ceilings with function-preserving widening, and discrete argmax margin stability with sharpness witness."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1017/CBO9781139020411",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://arxiv.org/abs/1706.08498",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://arxiv.org/abs/1511.05641",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "ridge-loo-capacity-barriers",
+      "title": "Ridge optimality, Sherman-Morrison inversion, OBS pruning, and rank-capacity floors",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact quadratic and spectral theorems for closed-form fitting, second-order pruning, and rank bottlenecks: (1) ridge normal-equation global optimality with exact quadratic excess J(w) - J(wHat) = ||X(w - wHat)||_2^2 + lambda ||w - wHat||_2^2 >= 0; (2) exact two-sided Sherman-Morrison rank-one matrix inverse (A + s u v^T)^{-1}; (3) monotonicity and [0, p] bounds of spectral effective degrees of freedom df(lambda) and ridge coefficient norm shrinkage; (4) Optimal Brain Surgeon (Hassibi-Stork) exact single-weight pruning update and global minimum quadratic loss w_q^2 / (2 (H^{-1})_{qq}); and (5) Eckart-Young-Mirsky Frobenius rank-capacity residual floor sum_{j >= r} sigma_j^2 <= sum_j ||sigma_j u_j - yHat_j||^2 in any real inner-product space.",
+      "proof": "results/ridge-loo-capacity-barriers/PROOF.md",
+      "tests": [
+        "test_ridge_capacity.py"
+      ],
+      "implementation": [
+        "solved/ridge_capacity.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/RidgeCapacity.lean"
+        ],
+        "statement_correspondence": "results/ridge-loo-capacity-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.RidgeCapacity.ridge_normal_global_opt",
+          "Formal.Stats.RidgeCapacity.sherman_morrison_inv_exact",
+          "Formal.Stats.RidgeCapacity.hat_df_monotone_bounds",
+          "Formal.Stats.RidgeCapacity.obs_quadratic_pruning",
+          "Formal.Stats.RidgeCapacity.rank_capacity_floor"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of ridge normal-equation global optimality, exact two-sided Sherman-Morrison rank-one inversion, spectral effective degrees of freedom and shrinkage monotonicity, Optimal Brain Surgeon single-weight pruning optimality, and the Eckart-Young-Mirsky Frobenius rank-capacity residual floor."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1080/00401706.1979.10489751",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1214/aoms/1177729893",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF02288367",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "optimal-transport-barriers",
+      "title": "Discrete optimal transport duality, Sinkhorn entropic sandwiches, and score-matching blindness",
+      "subject": "Statistical physics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact non-asymptotic results for optimal transport and score-based modeling: (1) Kantorovich weak duality sum a_i u_i + sum b_j v_j <= sum pi_{ij} C_{ij} and exact complementary slackness equivalence; (2) sharp two-sided Sinkhorn entropic bias sandwich <C, pi> <= F_eps(pi) <= <C, pi> + eps min(H(a), H(b)) via mutual information; (3) exact Sinkhorn Gibbs-kernel optimality and Bregman-KL excess F_eps(pi) - F_eps(pi*) = eps D_KL(pi || pi*) >= 0; (4) Wasserstein-Total-Variation metric sandwich d_min TV(a, b) <= W_1(a, b) <= D_max TV(a, b) with constructive maximal-overlap coupling witness; and (5) exact score-difference cancellation and non-asymptotic exp(-mu^2 / 2) Gaussian envelope on the Fisher-divergence integrand for separated 1D Gaussian mixtures.",
+      "proof": "results/optimal-transport-barriers/PROOF.md",
+      "tests": [
+        "test_optimal_transport.py"
+      ],
+      "implementation": [
+        "solved/optimal_transport.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/OptTransport.lean"
+        ],
+        "statement_correspondence": "results/optimal-transport-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.OptTransport.kantorovich_weak_duality",
+          "Formal.Physics.OptTransport.sinkhorn_entropic_sandwich",
+          "Formal.Physics.OptTransport.sinkhorn_gibbs_optimality",
+          "Formal.Physics.OptTransport.wasserstein_tv_sandwich",
+          "Formal.Physics.OptTransport.score_mode_blindness"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Kantorovich weak duality and complementary slackness, Sinkhorn entropic regularization bias sandwich, Gibbs-kernel KL uniqueness, Wasserstein-TV metric sandwich with maximal-overlap witness, and non-asymptotic Gaussian-mixture score-matching mode-weight blindness."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1561/2200000073",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://arxiv.org/abs/2210.00726",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

@@ -1164,6 +1164,66 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.AnytimeEValue.subgaussian_max_ceiling
 
+/-- info: 'Formal.Stats.WeightPerturb.schur_spectral_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.WeightPerturb.schur_spectral_bound
+
+/-- info: 'Formal.Stats.WeightPerturb.relu_layer_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.WeightPerturb.relu_layer_error_bound
+
+/-- info: 'Formal.Stats.WeightPerturb.deep_composition_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.WeightPerturb.deep_composition_error
+
+/-- info: 'Formal.Stats.WeightPerturb.quantization_and_widening' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.WeightPerturb.quantization_and_widening
+
+/-- info: 'Formal.Stats.WeightPerturb.argmax_margin_stability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.WeightPerturb.argmax_margin_stability
+
+/-- info: 'Formal.Stats.RidgeCapacity.ridge_normal_global_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.RidgeCapacity.ridge_normal_global_opt
+
+/-- info: 'Formal.Stats.RidgeCapacity.sherman_morrison_inv_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.RidgeCapacity.sherman_morrison_inv_exact
+
+/-- info: 'Formal.Stats.RidgeCapacity.hat_df_monotone_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.RidgeCapacity.hat_df_monotone_bounds
+
+/-- info: 'Formal.Stats.RidgeCapacity.obs_quadratic_pruning' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.RidgeCapacity.obs_quadratic_pruning
+
+/-- info: 'Formal.Stats.RidgeCapacity.rank_capacity_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.RidgeCapacity.rank_capacity_floor
+
+/-- info: 'Formal.Physics.OptTransport.kantorovich_weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.OptTransport.kantorovich_weak_duality
+
+/-- info: 'Formal.Physics.OptTransport.sinkhorn_entropic_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.OptTransport.sinkhorn_entropic_sandwich
+
+/-- info: 'Formal.Physics.OptTransport.sinkhorn_gibbs_optimality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.OptTransport.sinkhorn_gibbs_optimality
+
+/-- info: 'Formal.Physics.OptTransport.wasserstein_tv_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.OptTransport.wasserstein_tv_sandwich
+
+/-- info: 'Formal.Physics.OptTransport.score_mode_blindness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.OptTransport.score_mode_blindness
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

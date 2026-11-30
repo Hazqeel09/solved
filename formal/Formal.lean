@@ -46,6 +46,8 @@ import Formal.Stats.MultiFidelity
 import Formal.Stats.GroupTesting
 import Formal.Stats.SplitLeakage
 import Formal.Stats.AnytimeEValue
+import Formal.Stats.WeightPerturb
+import Formal.Stats.RidgeCapacity
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
@@ -67,3 +69,4 @@ import Formal.Physics.DiscreteTUR
 import Formal.Physics.ThermoComp
 import Formal.Physics.PottsGauge
 import Formal.Physics.TransitionPath
+import Formal.Physics.OptTransport
