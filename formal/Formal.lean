@@ -45,9 +45,12 @@ import Formal.Stats.SurrogateParadox
 import Formal.Stats.MultiFidelity
 import Formal.Stats.GroupTesting
 import Formal.Stats.SplitLeakage
+import Formal.Stats.AnytimeEValue
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
+import Formal.Geometry.StructMetric
+import Formal.Geometry.BackboneKin
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading
@@ -63,3 +66,4 @@ import Formal.Physics.FeynmanKacSMC
 import Formal.Physics.DiscreteTUR
 import Formal.Physics.ThermoComp
 import Formal.Physics.PottsGauge
+import Formal.Physics.TransitionPath

@@ -3064,6 +3064,174 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "structural-metric-barriers",
+      "title": "Multi-threshold structural metric envelopes and superposition objective conflict",
+      "subject": "Metric geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact distribution-free barriers connecting Lorentzian TM-score, four-threshold Global Distance Test (GDT-TS), cutoff fractions, and RMSD: (1) sharp four-threshold layer-cake sandwich pinning TM(d, d_0) directly from the four GDT cutoff fractions (f_1, f_2, f_4, f_8); (2) single-threshold two-sided cutoff sandwich f_t / (1 + (t/d_0)^2) <= TM(d, d_0) <= f_t + (1 - f_t) / (1 + (t/d_0)^2); (3) multi-threshold Markov lower floor GDT_TS(d) >= 1 - (85/256) * RMSD^2; (4) single-outlier decoupling proving for every L >= 2 and M > 0 that one displaced entry can force RMSD >= M while keeping TM >= 1 - 1/L and GDT_TS >= 1 - 1/L; and (5) an explicit 4-point superposition conflict witness where the unique RMSD-minimizing alignment strictly loses on both TM-score and GDT-TS.",
+      "proof": "results/structural-metric-barriers/PROOF.md",
+      "tests": [
+        "test_structural_metrics.py"
+      ],
+      "implementation": [
+        "solved/structural_metrics.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/StructMetric.lean"
+        ],
+        "statement_correspondence": "results/structural-metric-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.StructMetric.gdt_ts_tm_bridge_bounds",
+          "Formal.Geometry.StructMetric.tm_cutoff_upper_bound",
+          "Formal.Geometry.StructMetric.gdt_ts_rmsd_markov_floor",
+          "Formal.Geometry.StructMetric.outlier_rmsd_tm_decoupling",
+          "Formal.Geometry.StructMetric.superposition_conflict"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the four-threshold GDT-to-TM layer-cake sandwich, single-threshold TM cutoff bounds, exact (85/256) GDT-TS vs. RMSD Markov floor, single-outlier decoupling, and 4-point RMSD vs. TM/GDT superposition objective conflict."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1002/prot.20264",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1093/nar/gkg571",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "backbone-kinematics-barriers",
+      "title": "Discrete kinematic chain reachability, loop closure, and Fenchel curvature rigidity",
+      "subject": "Metric geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact geometric barriers for discrete fixed-bond-length kinematic chains in arbitrary real inner-product spaces: (1) exact reachability annulus max_k(2 b_k - sum b_i) <= ||sum v_i|| <= sum b_i giving an exact loop-closure obstruction whenever one bond exceeds half the perimeter; (2) exact two-link cosine loop-closure equivalence |b_1 - b_2| <= R <= b_1 + b_2; (3) exact three-bond fixed-angle dihedral span R^2(phi) = A - B cos(phi) with cis minimum and trans maximum; (4) dimension-free discrete Fenchel total-turning-angle theorem sum_i arccos <u_i, u_{i+1}> >= 2 pi for any closed polygonal loop; and (5) exact Rodrigues chord displacement ||r' - r|| = 2 ||r_perp|| |sin(Delta phi / 2)| <= ||r_perp|| |Delta phi| under dihedral rotation.",
+      "proof": "results/backbone-kinematics-barriers/PROOF.md",
+      "tests": [
+        "test_backbone_kinematics.py"
+      ],
+      "implementation": [
+        "solved/backbone_kinematics.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/BackboneKin.lean"
+        ],
+        "statement_correspondence": "results/backbone-kinematics-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.BackboneKin.chain_reachability_bounds",
+          "Formal.Geometry.BackboneKin.two_link_cosine_closure",
+          "Formal.Geometry.BackboneKin.fixed_angle_torsion_span",
+          "Formal.Geometry.BackboneKin.discrete_fenchel_closed",
+          "Formal.Geometry.BackboneKin.torsion_lever_arm_bound"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of fixed-bond-length reachability annuli, two-link cosine loop closure, three-bond fixed-angle dihedral span, the dimension-free discrete Fenchel total-turning-angle theorem, and dihedral lever-arm displacement bounds."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/BF01454836",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1002/jcc.10416",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "transition-path-barriers",
+      "title": "Discrete Transition Path Theory duality, cut-set bottlenecks, and replica-exchange overlap ceilings",
+      "subject": "Statistical physics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact barriers for reactive transitions on finite reversible Markov networks and replica-exchange sampling: (1) discrete committor Dirichlet variational principle with exact Pythagorean excess E(q) = E(q*) + E(q - q*) >= E(q*); (2) Thomson dual variational flux lower bound 1 <= E(q) * D(f) for any divergence-free unit A-to-B flow; (3) cut-set conductance bottleneck upper bound E(q*) <= sum_{i in S, j not in S} c_{ij}; (4) discrete maximum principle via [0, 1] clamping contraction E(clamp(q*)) = E(q*) and E(clamp(q*) - q*) = 0; and (5) universal Bhattacharyya bound min(1, exp(x)) <= exp(x/2) yielding the sub-Gaussian replica-exchange swap acceptance ceiling exp(-Delta beta Delta mu / 2 + Delta beta^2 v / 8).",
+      "proof": "results/transition-path-barriers/PROOF.md",
+      "tests": [
+        "test_transition_path.py"
+      ],
+      "implementation": [
+        "solved/transition_path.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/TransitionPath.lean"
+        ],
+        "statement_correspondence": "results/transition-path-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.TransitionPath.committor_dirichlet_min",
+          "Formal.Physics.TransitionPath.thomson_dual_flux_lower",
+          "Formal.Physics.TransitionPath.cutset_conductance_upper",
+          "Formal.Physics.TransitionPath.committor_max_principle",
+          "Formal.Physics.TransitionPath.remd_acceptance_ceiling"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the discrete committor Dirichlet variational principle, Thomson dual variational lower bound, cut-set conductance upper bound, clamping maximum principle, and replica-exchange Bhattacharyya/sub-Gaussian acceptance ceiling."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1137/070699500",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1063/1.1644093",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "anytime-evalue-barriers",
+      "title": "Arbitrary-dependence e-BH false discovery control, e-Bonferroni FWER, and winner's-curse ceilings",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact finite-sample guarantees for e-value multiple testing and adaptive selection: (1) e-value Markov validity P(E >= 1/alpha) <= alpha and closure under convex mixtures and independent products; (2) Wang-Ramdas e-BH false-discovery-rate bound FDR <= alpha |H_0| / K <= alpha under completely arbitrary dependence; (3) e-Bonferroni arbitrary-dependence FWER bound <= alpha |H_0| / K, e-BH self-consistency power dominance over e-Bonferroni, and an explicit 2-outcome witness showing correlated e-value products violate validity; (4) sharp Arnold-Groeneveld distribution-free winner's-curse ceiling E[max_k Z_k] <= sigma sqrt(K - 1) under arbitrary correlation; and (5) Pisier-Massart sub-Gaussian finite-class selection ceiling E[max_k Z_k] <= sigma sqrt(2 log K).",
+      "proof": "results/anytime-evalue-barriers/PROOF.md",
+      "tests": [
+        "test_anytime_evalue.py"
+      ],
+      "implementation": [
+        "solved/anytime_evalue.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/AnytimeEValue.lean"
+        ],
+        "statement_correspondence": "results/anytime-evalue-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.AnytimeEValue.evalue_markov_and_mixture",
+          "Formal.Stats.AnytimeEValue.ebh_fdr_arbitrary_dep",
+          "Formal.Stats.AnytimeEValue.ebonf_fwer_and_ebh_power",
+          "Formal.Stats.AnytimeEValue.selection_variance_ceiling",
+          "Formal.Stats.AnytimeEValue.subgaussian_max_ceiling"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of e-value Markov validity and mixture/product closure, arbitrary-dependence Wang-Ramdas e-BH FDR control, e-Bonferroni FWER and e-BH power dominance with correlated-product counterexample, Arnold-Groeneveld distribution-free winner's-curse ceiling, and Pisier-Massart sub-Gaussian selection ceiling."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1111/rssb.12489",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1214/20-AOS2020",
+          "recorded": "2026-11-30"
+        },
+        {
+          "url": "https://doi.org/10.1214/aos/1176344567",
+          "recorded": "2026-11-30"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

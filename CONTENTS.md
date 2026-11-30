@@ -99,6 +99,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Surrogate-paradox correlation geometry, Simpson reversal cones, and partial-identification bounds](results/surrogate-paradox-barriers/PROOF.md) | proof-draft | complete |
 | [Optimal screening cascades, multi-fidelity control variates, right-censoring, and VoI stopping](results/multifidelity-funnel-barriers/PROOF.md) | proof-draft | complete |
 | [Scaffold-split leakage, Y-randomization projection floors, and applicability-domain minimax envelopes](results/split-leakage-barriers/PROOF.md) | proof-draft | complete |
+| [Arbitrary-dependence e-BH false discovery control, e-Bonferroni FWER, and winner's-curse ceilings](results/anytime-evalue-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -112,6 +113,13 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Pareto scalarization completeness, hypervolume monotonicity, and sharp dRMSD-Procrustes geometry](results/pareto-procrustes-geometry/PROOF.md) | proof-draft | complete |
 | [Euclidean distance matrix realizability, metric repair, and sharp TM-score-RMSD geometry](results/distance-geometry-barriers/PROOF.md) | proof-draft | complete |
+
+## Metric geometry
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Multi-threshold structural metric envelopes and superposition objective conflict](results/structural-metric-barriers/PROOF.md) | proof-draft | complete |
+| [Discrete kinematic chain reachability, loop closure, and Fenchel curvature rigidity](results/backbone-kinematics-barriers/PROOF.md) | proof-draft | complete |
 
 ## Order theory and arithmetic complexity
 
@@ -158,3 +166,4 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Discrete-time thermodynamic uncertainty relations: counterexamples, sharp hierarchy, and multi-current saturation](results/discrete-tur-barriers/PROOF.md) | proof-draft | complete |
 | [Enthalpy-entropy compensation, heat-capacity stability windows, and Gibbs-Bogoliubov reorganization](results/thermo-compensation-barriers/PROOF.md) | proof-draft | complete |
 | [Potts sequence-model zero-sum gauge optimality, Chow-Liu tree KL, and multi-information barriers](results/potts-gauge-barriers/PROOF.md) | proof-draft | complete |
+| [Discrete Transition Path Theory duality, cut-set bottlenecks, and replica-exchange overlap ceilings](results/transition-path-barriers/PROOF.md) | proof-draft | complete |

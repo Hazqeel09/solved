@@ -61,6 +61,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Combinatorial group testing, Dorfman and Ungar phase transitions, and disjunct decoding](results/combinatorial-pooling-barriers/PROOF.md) | [✅ Complete](results/combinatorial-pooling-barriers/FORMALIZATION.md) |
 | [Potts sequence-model zero-sum gauge optimality, Chow-Liu tree KL, and multi-information barriers](results/potts-gauge-barriers/PROOF.md) | [✅ Complete](results/potts-gauge-barriers/FORMALIZATION.md) |
 | [Scaffold-split leakage, Y-randomization projection floors, and applicability-domain minimax envelopes](results/split-leakage-barriers/PROOF.md) | [✅ Complete](results/split-leakage-barriers/FORMALIZATION.md) |
+| [Multi-threshold structural metric envelopes and superposition objective conflict](results/structural-metric-barriers/PROOF.md) | [✅ Complete](results/structural-metric-barriers/FORMALIZATION.md) |
+| [Discrete kinematic chain reachability, loop closure, and Fenchel curvature rigidity](results/backbone-kinematics-barriers/PROOF.md) | [✅ Complete](results/backbone-kinematics-barriers/FORMALIZATION.md) |
+| [Discrete Transition Path Theory duality, cut-set bottlenecks, and replica-exchange overlap ceilings](results/transition-path-barriers/PROOF.md) | [✅ Complete](results/transition-path-barriers/FORMALIZATION.md) |
+| [Arbitrary-dependence e-BH false discovery control, e-Bonferroni FWER, and winner's-curse ceilings](results/anytime-evalue-barriers/PROOF.md) | [✅ Complete](results/anytime-evalue-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

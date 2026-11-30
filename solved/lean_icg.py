@@ -824,6 +824,34 @@ GENERAL = {
         "Formal.Stats.SplitLeakage.mcshane_whitney_minimax",
         "Formal.Stats.SplitLeakage.loo_leverage_identity",
     ],
+    "formal/Formal/Geometry/StructMetric.lean": [
+        "Formal.Geometry.StructMetric.gdt_ts_tm_bridge_bounds",
+        "Formal.Geometry.StructMetric.tm_cutoff_upper_bound",
+        "Formal.Geometry.StructMetric.gdt_ts_rmsd_markov_floor",
+        "Formal.Geometry.StructMetric.outlier_rmsd_tm_decoupling",
+        "Formal.Geometry.StructMetric.superposition_conflict",
+    ],
+    "formal/Formal/Geometry/BackboneKin.lean": [
+        "Formal.Geometry.BackboneKin.chain_reachability_bounds",
+        "Formal.Geometry.BackboneKin.two_link_cosine_closure",
+        "Formal.Geometry.BackboneKin.fixed_angle_torsion_span",
+        "Formal.Geometry.BackboneKin.discrete_fenchel_closed",
+        "Formal.Geometry.BackboneKin.torsion_lever_arm_bound",
+    ],
+    "formal/Formal/Physics/TransitionPath.lean": [
+        "Formal.Physics.TransitionPath.committor_dirichlet_min",
+        "Formal.Physics.TransitionPath.thomson_dual_flux_lower",
+        "Formal.Physics.TransitionPath.cutset_conductance_upper",
+        "Formal.Physics.TransitionPath.committor_max_principle",
+        "Formal.Physics.TransitionPath.remd_acceptance_ceiling",
+    ],
+    "formal/Formal/Stats/AnytimeEValue.lean": [
+        "Formal.Stats.AnytimeEValue.evalue_markov_and_mixture",
+        "Formal.Stats.AnytimeEValue.ebh_fdr_arbitrary_dep",
+        "Formal.Stats.AnytimeEValue.ebonf_fwer_and_ebh_power",
+        "Formal.Stats.AnytimeEValue.selection_variance_ceiling",
+        "Formal.Stats.AnytimeEValue.subgaussian_max_ceiling",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

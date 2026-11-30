@@ -1084,6 +1084,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.SplitLeakage.loo_leverage_identity
 
+/-- info: 'Formal.Geometry.StructMetric.gdt_ts_tm_bridge_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StructMetric.gdt_ts_tm_bridge_bounds
+
+/-- info: 'Formal.Geometry.StructMetric.tm_cutoff_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StructMetric.tm_cutoff_upper_bound
+
+/-- info: 'Formal.Geometry.StructMetric.gdt_ts_rmsd_markov_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StructMetric.gdt_ts_rmsd_markov_floor
+
+/-- info: 'Formal.Geometry.StructMetric.outlier_rmsd_tm_decoupling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StructMetric.outlier_rmsd_tm_decoupling
+
+/-- info: 'Formal.Geometry.StructMetric.superposition_conflict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StructMetric.superposition_conflict
+
+/-- info: 'Formal.Geometry.BackboneKin.chain_reachability_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.BackboneKin.chain_reachability_bounds
+
+/-- info: 'Formal.Geometry.BackboneKin.two_link_cosine_closure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.BackboneKin.two_link_cosine_closure
+
+/-- info: 'Formal.Geometry.BackboneKin.fixed_angle_torsion_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.BackboneKin.fixed_angle_torsion_span
+
+/-- info: 'Formal.Geometry.BackboneKin.discrete_fenchel_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.BackboneKin.discrete_fenchel_closed
+
+/-- info: 'Formal.Geometry.BackboneKin.torsion_lever_arm_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.BackboneKin.torsion_lever_arm_bound
+
+/-- info: 'Formal.Physics.TransitionPath.committor_dirichlet_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.TransitionPath.committor_dirichlet_min
+
+/-- info: 'Formal.Physics.TransitionPath.thomson_dual_flux_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.TransitionPath.thomson_dual_flux_lower
+
+/-- info: 'Formal.Physics.TransitionPath.cutset_conductance_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.TransitionPath.cutset_conductance_upper
+
+/-- info: 'Formal.Physics.TransitionPath.committor_max_principle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.TransitionPath.committor_max_principle
+
+/-- info: 'Formal.Physics.TransitionPath.remd_acceptance_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.TransitionPath.remd_acceptance_ceiling
+
+/-- info: 'Formal.Stats.AnytimeEValue.evalue_markov_and_mixture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AnytimeEValue.evalue_markov_and_mixture
+
+/-- info: 'Formal.Stats.AnytimeEValue.ebh_fdr_arbitrary_dep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AnytimeEValue.ebh_fdr_arbitrary_dep
+
+/-- info: 'Formal.Stats.AnytimeEValue.ebonf_fwer_and_ebh_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AnytimeEValue.ebonf_fwer_and_ebh_power
+
+/-- info: 'Formal.Stats.AnytimeEValue.selection_variance_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AnytimeEValue.selection_variance_ceiling
+
+/-- info: 'Formal.Stats.AnytimeEValue.subgaussian_max_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AnytimeEValue.subgaussian_max_ceiling
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1
