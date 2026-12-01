@@ -3523,6 +3523,162 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "precision-diffusion-barriers",
+      "title": "Floating-point precision drift, hybrid trunk-denoiser bounds, sub-ULP walls, and double rounding",
+      "subject": "Numerical analysis",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact non-asymptotic bounds for finite-precision arithmetic and iterative schemes: (1) Higham's multiplicative rounding bound |prod (1 + delta_k) - 1| <= K u / (1 - K u) whenever |delta_k| <= u and K u < 1; (2) exact two-stage hybrid trunk-denoiser error amplification e_S <= eps_1 prod L_j + u_2 sum M_s prod_{j>s} L_j; (3) sub-ULP stagnation proving |Delta| < u/2 makes w + Delta strictly closer to w than to every nonzero grid multiple w + k u; (4) contractive fixed-point noise envelope e_K <= rho^K e_0 + ((1 - rho^K)/(1 - rho)) eta <= rho^K e_0 + eta/(1 - rho); and (5) single-grid Delta/2 bound vs. two-stage (Delta + delta)/2 bound with an exact constructive witness attaining (Delta + delta)/2 > Delta/2.",
+      "proof": "results/precision-diffusion-barriers/PROOF.md",
+      "tests": [
+        "test_precision_drift.py"
+      ],
+      "implementation": [
+        "solved/precision_drift.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/PrecisionDrift.lean"
+        ],
+        "statement_correspondence": "results/precision-diffusion-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.PrecisionDrift.higham_gamma_error_bound",
+          "Formal.Stats.PrecisionDrift.hybrid_trunk_diffusion_drift",
+          "Formal.Stats.PrecisionDrift.sub_ulp_stagnation_wall",
+          "Formal.Stats.PrecisionDrift.contractive_fixed_point_err",
+          "Formal.Stats.PrecisionDrift.double_vs_single_rounding"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Higham Lemma 3.1 multiplicative rounding bounds, hybrid trunk-denoiser precision drift propagation, sub-ULP round-to-nearest stagnation, contractive fixed-point noise ceilings, and sharp double-rounding degradation."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1137/1.9780898718027",
+          "recorded": "2026-12-01"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "steric-packing-barriers",
+      "title": "Steric packing radius floors, Lennard-Jones global minimum, clash repair, and Rankin ceilings",
+      "subject": "Metric geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact geometric and physical-validity barriers for hard-sphere and soft-core point clouds: (1) exact centroid-vs-pairwise radius-of-gyration identity and clash-free lower floor R_g^2 >= ((N - 1)/(2 N)) d_min^2; (2) excluded-volume packing wall N r^d <= (R + r)^d implies r (N^(1/d) - 1) <= R; (3) exact Lennard-Jones 12-6 global minimum -eps uniquely at r^6 = 2 sigma^6, root at r = sigma, and strict repulsion for r < sigma; (4) minimal squared displacement delta^2 / 2 to repair a steric overlap of depth delta > 0; and (5) spherical neighbor cosine ceiling 1 - d_min^2/(2 R^2) together with Rankin's packing ceiling M <= 1 + 1/alpha for unit vectors with pairwise inner products <= -alpha < 0.",
+      "proof": "results/steric-packing-barriers/PROOF.md",
+      "tests": [
+        "test_steric_packing.py"
+      ],
+      "implementation": [
+        "solved/steric_packing.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/StericPack.lean"
+        ],
+        "statement_correspondence": "results/steric-packing-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.StericPack.clash_free_rg_lower_floor",
+          "Formal.Geometry.StericPack.excluded_volume_radius_wall",
+          "Formal.Geometry.StericPack.lennard_jones_global_min",
+          "Formal.Geometry.StericPack.clash_repair_displacement",
+          "Formal.Geometry.StericPack.coordination_angle_ceiling"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the clash-free radius-of-gyration centroid identity and floor, excluded-volume enclosing-radius wall, Lennard-Jones 12-6 global minimum and steric repulsion, sharp steric clash repair displacement, and spherical coordination / Rankin packing ceilings."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1098/rspa.1924.0082",
+          "recorded": "2026-12-01"
+        },
+        {
+          "url": "https://doi.org/10.1017/S2040618500033219",
+          "recorded": "2026-12-01"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "generator-selector-barriers",
+      "title": "Generator-vs-selector regret decomposition, Best-of-K sample walls, and scorer noise bounds",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact distribution-free barriers for sample-and-rerank pipelines: (1) exact nonnegative additive decomposition of total shortfall 1 - E[q_sel] into generator ceiling gap 1 - E[q_max] and selector regret E[q_max] - E[q_sel]; (2) exact Best-of-K hit-probability threshold K* = ln(1/delta)/(-ln(1 - p)) with two-sided sandwich ((1 - p)/p) ln(1/delta) <= K* <= (1/p) ln(1/delta); (3) monotone diminishing returns and universal 1/(K + 1) marginal ceiling on Best-of-K expected maximum for any discrete distribution on [0, 1]; (4) normalized capture fraction kappa in [0, 1] and irreducible generator-spread ceiling; and (5) sharp 2 eps top-1 selection regret bound under uniform scorer error <= eps, strict > 2 eps unique identification margin, and constructive attainment witness.",
+      "proof": "results/generator-selector-barriers/PROOF.md",
+      "tests": [
+        "test_generator_selector.py"
+      ],
+      "implementation": [
+        "solved/generator_selector.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/GenSelect.lean"
+        ],
+        "statement_correspondence": "results/generator-selector-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.GenSelect.gen_select_regret_decomp",
+          "Formal.Stats.GenSelect.best_of_k_hit_sample_wall",
+          "Formal.Stats.GenSelect.oracle_diminishing_returns",
+          "Formal.Stats.GenSelect.capture_fraction_bounds",
+          "Formal.Stats.GenSelect.scorer_noise_regret_bound"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of generator-vs-selector regret decomposition, Best-of-K hit-rate sample-complexity sandwich, discrete Best-of-K diminishing returns and 1/(K+1) ceiling, capture-fraction bounds, and sharp 2 eps scorer-noise top-1 regret."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1002/0471722162",
+          "recorded": "2026-12-01"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "crn-lyapunov-barriers",
+      "title": "Chemical reaction network Horn-Jackson Lyapunov dissipation and Birch equilibrium uniqueness",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact algebraic and variational theorems governing mass-action chemical reaction networks: (1) global nonnegativity and strict rigidity G(c, c*) = 0 iff c = c* for the pseudo-Helmholtz free energy sum_i (c_i ln(c_i/c*_i) - c_i + c*_i); (2) nonnegativity and equilibrium rigidity of elementary entropy production (J+ - J-) ln(J+/J-); (3) Horn-Jackson (1972) global Lyapunov dissipation sum_{a,b} J_{ab} exp(psi_a)(psi_b - psi_a) <= 0 for every complex-balanced network; (4) exact stoichiometric conservation sum_i ell_i (sum_j S_{ij} v_j) = 0 for every ell in ker(S^T); and (5) Birch's uniqueness theorem sum_i (ln c_{1,i} - ln c_{2,i})(c_{1,i} - c_{2,i}) >= 0 with equality iff c_1 = c_2.",
+      "proof": "results/crn-lyapunov-barriers/PROOF.md",
+      "tests": [
+        "test_crn_lyapunov.py"
+      ],
+      "implementation": [
+        "solved/crn_lyapunov.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/CRNLyapunov.lean"
+        ],
+        "statement_correspondence": "results/crn-lyapunov-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.CRNLyapunov.pseudo_helmholtz_nonneg",
+          "Formal.Biophysics.CRNLyapunov.detailed_balance_dissip",
+          "Formal.Biophysics.CRNLyapunov.complex_balanced_lyap",
+          "Formal.Biophysics.CRNLyapunov.stoichiometric_invar",
+          "Formal.Biophysics.CRNLyapunov.birch_equilib_unique"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of pseudo-Helmholtz free-energy nonnegativity and rigidity, detailed-balance entropy production, Horn-Jackson global complex-balanced Lyapunov dissipation, stoichiometric conservation laws, and Birch equilibrium uniqueness."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/BF00251225",
+          "recorded": "2026-12-01"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-3-030-03858-8",
+          "recorded": "2026-12-01"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

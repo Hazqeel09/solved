@@ -1304,6 +1304,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.AttentionGeom.multihead_drop_error_bound
 
+/-- info: 'Formal.Stats.PrecisionDrift.higham_gamma_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.PrecisionDrift.higham_gamma_error_bound
+
+/-- info: 'Formal.Stats.PrecisionDrift.hybrid_trunk_diffusion_drift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.PrecisionDrift.hybrid_trunk_diffusion_drift
+
+/-- info: 'Formal.Stats.PrecisionDrift.sub_ulp_stagnation_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.PrecisionDrift.sub_ulp_stagnation_wall
+
+/-- info: 'Formal.Stats.PrecisionDrift.contractive_fixed_point_err' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.PrecisionDrift.contractive_fixed_point_err
+
+/-- info: 'Formal.Stats.PrecisionDrift.double_vs_single_rounding' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.PrecisionDrift.double_vs_single_rounding
+
+/-- info: 'Formal.Geometry.StericPack.clash_free_rg_lower_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StericPack.clash_free_rg_lower_floor
+
+/-- info: 'Formal.Geometry.StericPack.excluded_volume_radius_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StericPack.excluded_volume_radius_wall
+
+/-- info: 'Formal.Geometry.StericPack.lennard_jones_global_min' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StericPack.lennard_jones_global_min
+
+/-- info: 'Formal.Geometry.StericPack.clash_repair_displacement' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StericPack.clash_repair_displacement
+
+/-- info: 'Formal.Geometry.StericPack.coordination_angle_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StericPack.coordination_angle_ceiling
+
+/-- info: 'Formal.Stats.GenSelect.gen_select_regret_decomp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.GenSelect.gen_select_regret_decomp
+
+/-- info: 'Formal.Stats.GenSelect.best_of_k_hit_sample_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.GenSelect.best_of_k_hit_sample_wall
+
+/-- info: 'Formal.Stats.GenSelect.oracle_diminishing_returns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.GenSelect.oracle_diminishing_returns
+
+/-- info: 'Formal.Stats.GenSelect.capture_fraction_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.GenSelect.capture_fraction_bounds
+
+/-- info: 'Formal.Stats.GenSelect.scorer_noise_regret_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.GenSelect.scorer_noise_regret_bound
+
+/-- info: 'Formal.Biophysics.CRNLyapunov.pseudo_helmholtz_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.CRNLyapunov.pseudo_helmholtz_nonneg
+
+/-- info: 'Formal.Biophysics.CRNLyapunov.detailed_balance_dissip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.CRNLyapunov.detailed_balance_dissip
+
+/-- info: 'Formal.Biophysics.CRNLyapunov.complex_balanced_lyap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.CRNLyapunov.complex_balanced_lyap
+
+/-- info: 'Formal.Biophysics.CRNLyapunov.stoichiometric_invar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.CRNLyapunov.stoichiometric_invar
+
+/-- info: 'Formal.Biophysics.CRNLyapunov.birch_equilib_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.CRNLyapunov.birch_equilib_unique
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

@@ -88,6 +88,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Quantitative barriers in multi-drug synergy, resistance escape, and broad-spectrum pharmacology](results/drug-resistance-barriers/PROOF.md) | proof-draft | complete |
 | [Ternary complex hook-effect and multivalent avidity barriers](results/avidity-hook-barriers/PROOF.md) | proof-draft | complete |
 | [Tight-binding Morrison kinetics, residence-time conservation, and dosing-horizon barriers](results/kinetics-residence-barriers/PROOF.md) | proof-draft | complete |
+| [Chemical reaction network Horn-Jackson Lyapunov dissipation and Birch equilibrium uniqueness](results/crn-lyapunov-barriers/PROOF.md) | proof-draft | complete |
 
 ## Mathematical statistics
 
@@ -104,6 +105,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [RMSNorm orthogonal gauge invariance, scaled Procrustes transport, GLU morphs, and CKA decoupling](results/orthogonal-gauge-transfer/PROOF.md) | proof-draft | complete |
 | [Online e-LOND arbitrary-dependence FDR, Amdahl and Roofline ceilings, and successive halving budgets](results/online-elond-barriers/PROOF.md) | proof-draft | complete |
 | [Attention window truncation, softmax Lipschitz stability, Dobrushin collapse, and linear-attention rank walls](results/attention-geometry-barriers/PROOF.md) | proof-draft | complete |
+| [Generator-vs-selector regret decomposition, Best-of-K sample walls, and scorer noise bounds](results/generator-selector-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -125,12 +127,14 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Multi-threshold structural metric envelopes and superposition objective conflict](results/structural-metric-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete kinematic chain reachability, loop closure, and Fenchel curvature rigidity](results/backbone-kinematics-barriers/PROOF.md) | proof-draft | complete |
 | [SE(3) local-frame equivariance, FAPE invariance, chiral reflection sign flip, and 1D pair obstructions](results/se3-frame-equivariance/PROOF.md) | proof-draft | complete |
+| [Steric packing radius floors, Lennard-Jones global minimum, clash repair, and Rankin ceilings](results/steric-packing-barriers/PROOF.md) | proof-draft | complete |
 
 ## Numerical analysis
 
 | Result | Status | Formalization |
 |---|---|---|
 | [Compositional weight-perturbation propagation, Schur spectral bounds, and quantization ceilings](results/weight-perturbation-barriers/PROOF.md) | proof-draft | complete |
+| [Floating-point precision drift, hybrid trunk-denoiser bounds, sub-ULP walls, and double rounding](results/precision-diffusion-barriers/PROOF.md) | proof-draft | complete |
 
 ## Order theory and arithmetic complexity
 

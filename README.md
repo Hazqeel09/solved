@@ -72,6 +72,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [RMSNorm orthogonal gauge invariance, scaled Procrustes transport, GLU morphs, and CKA decoupling](results/orthogonal-gauge-transfer/PROOF.md) | [✅ Complete](results/orthogonal-gauge-transfer/FORMALIZATION.md) |
 | [Online e-LOND arbitrary-dependence FDR, Amdahl and Roofline ceilings, and successive halving budgets](results/online-elond-barriers/PROOF.md) | [✅ Complete](results/online-elond-barriers/FORMALIZATION.md) |
 | [Attention window truncation, softmax Lipschitz stability, Dobrushin collapse, and linear-attention rank walls](results/attention-geometry-barriers/PROOF.md) | [✅ Complete](results/attention-geometry-barriers/FORMALIZATION.md) |
+| [Floating-point precision drift, hybrid trunk-denoiser bounds, sub-ULP walls, and double rounding](results/precision-diffusion-barriers/PROOF.md) | [✅ Complete](results/precision-diffusion-barriers/FORMALIZATION.md) |
+| [Steric packing radius floors, Lennard-Jones global minimum, clash repair, and Rankin ceilings](results/steric-packing-barriers/PROOF.md) | [✅ Complete](results/steric-packing-barriers/FORMALIZATION.md) |
+| [Generator-vs-selector regret decomposition, Best-of-K sample walls, and scorer noise bounds](results/generator-selector-barriers/PROOF.md) | [✅ Complete](results/generator-selector-barriers/FORMALIZATION.md) |
+| [Chemical reaction network Horn-Jackson Lyapunov dissipation and Birch equilibrium uniqueness](results/crn-lyapunov-barriers/PROOF.md) | [✅ Complete](results/crn-lyapunov-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

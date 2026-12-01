@@ -901,6 +901,34 @@ GENERAL = {
         "Formal.Stats.AttentionGeom.linear_attn_rank_wall",
         "Formal.Stats.AttentionGeom.multihead_drop_error_bound",
     ],
+    "formal/Formal/Stats/PrecisionDrift.lean": [
+        "Formal.Stats.PrecisionDrift.higham_gamma_error_bound",
+        "Formal.Stats.PrecisionDrift.hybrid_trunk_diffusion_drift",
+        "Formal.Stats.PrecisionDrift.sub_ulp_stagnation_wall",
+        "Formal.Stats.PrecisionDrift.contractive_fixed_point_err",
+        "Formal.Stats.PrecisionDrift.double_vs_single_rounding",
+    ],
+    "formal/Formal/Geometry/StericPack.lean": [
+        "Formal.Geometry.StericPack.clash_free_rg_lower_floor",
+        "Formal.Geometry.StericPack.excluded_volume_radius_wall",
+        "Formal.Geometry.StericPack.lennard_jones_global_min",
+        "Formal.Geometry.StericPack.clash_repair_displacement",
+        "Formal.Geometry.StericPack.coordination_angle_ceiling",
+    ],
+    "formal/Formal/Stats/GenSelect.lean": [
+        "Formal.Stats.GenSelect.gen_select_regret_decomp",
+        "Formal.Stats.GenSelect.best_of_k_hit_sample_wall",
+        "Formal.Stats.GenSelect.oracle_diminishing_returns",
+        "Formal.Stats.GenSelect.capture_fraction_bounds",
+        "Formal.Stats.GenSelect.scorer_noise_regret_bound",
+    ],
+    "formal/Formal/Biophysics/CRNLyapunov.lean": [
+        "Formal.Biophysics.CRNLyapunov.pseudo_helmholtz_nonneg",
+        "Formal.Biophysics.CRNLyapunov.detailed_balance_dissip",
+        "Formal.Biophysics.CRNLyapunov.complex_balanced_lyap",
+        "Formal.Biophysics.CRNLyapunov.stoichiometric_invar",
+        "Formal.Biophysics.CRNLyapunov.birch_equilib_unique",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 
