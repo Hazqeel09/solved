@@ -1224,6 +1224,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Physics.OptTransport.score_mode_blindness
 
+/-- info: 'Formal.Geometry.SE3Frames.se3_group_action_laws' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SE3Frames.se3_group_action_laws
+
+/-- info: 'Formal.Geometry.SE3Frames.fape_se3_invariance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SE3Frames.fape_se3_invariance
+
+/-- info: 'Formal.Geometry.SE3Frames.reflection_signed_vol_flip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SE3Frames.reflection_signed_vol_flip
+
+/-- info: 'Formal.Geometry.SE3Frames.ipa_attention_equivariance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SE3Frames.ipa_attention_equivariance
+
+/-- info: 'Formal.Geometry.SE3Frames.pair_monge_1d_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SE3Frames.pair_monge_1d_obstruction
+
+/-- info: 'Formal.Stats.OrthoGauge.rmsnorm_orthogonal_equivar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OrthoGauge.rmsnorm_orthogonal_equivar
+
+/-- info: 'Formal.Stats.OrthoGauge.scaled_procrustes_opt_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OrthoGauge.scaled_procrustes_opt_scale
+
+/-- info: 'Formal.Stats.OrthoGauge.chained_transfer_triangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OrthoGauge.chained_transfer_triangle
+
+/-- info: 'Formal.Stats.OrthoGauge.glu_morph_exact_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OrthoGauge.glu_morph_exact_equivalence
+
+/-- info: 'Formal.Stats.OrthoGauge.cka_transfer_decoupling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OrthoGauge.cka_transfer_decoupling
+
+/-- info: 'Formal.Stats.OnlineELOND.elond_online_fdr_control' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OnlineELOND.elond_online_fdr_control
+
+/-- info: 'Formal.Stats.OnlineELOND.elond_dominates_bonferroni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OnlineELOND.elond_dominates_bonferroni
+
+/-- info: 'Formal.Stats.OnlineELOND.amdahl_speedup_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OnlineELOND.amdahl_speedup_ceiling
+
+/-- info: 'Formal.Stats.OnlineELOND.roofline_latency_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OnlineELOND.roofline_latency_floor
+
+/-- info: 'Formal.Stats.OnlineELOND.successive_halving_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OnlineELOND.successive_halving_budget
+
+/-- info: 'Formal.Stats.AttentionGeom.window_truncation_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AttentionGeom.window_truncation_error
+
+/-- info: 'Formal.Stats.AttentionGeom.softmax_shift_and_lip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AttentionGeom.softmax_shift_and_lip
+
+/-- info: 'Formal.Stats.AttentionGeom.attention_dobrushin_collapse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AttentionGeom.attention_dobrushin_collapse
+
+/-- info: 'Formal.Stats.AttentionGeom.linear_attn_rank_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AttentionGeom.linear_attn_rank_wall
+
+/-- info: 'Formal.Stats.AttentionGeom.multihead_drop_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AttentionGeom.multihead_drop_error_bound
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

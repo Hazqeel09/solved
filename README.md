@@ -68,6 +68,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Compositional weight-perturbation propagation, Schur spectral bounds, and quantization ceilings](results/weight-perturbation-barriers/PROOF.md) | [✅ Complete](results/weight-perturbation-barriers/FORMALIZATION.md) |
 | [Ridge optimality, Sherman-Morrison inversion, OBS pruning, and rank-capacity floors](results/ridge-loo-capacity-barriers/PROOF.md) | [✅ Complete](results/ridge-loo-capacity-barriers/FORMALIZATION.md) |
 | [Discrete optimal transport duality, Sinkhorn entropic sandwiches, and score-matching blindness](results/optimal-transport-barriers/PROOF.md) | [✅ Complete](results/optimal-transport-barriers/FORMALIZATION.md) |
+| [SE(3) local-frame equivariance, FAPE invariance, chiral reflection sign flip, and 1D pair obstructions](results/se3-frame-equivariance/PROOF.md) | [✅ Complete](results/se3-frame-equivariance/FORMALIZATION.md) |
+| [RMSNorm orthogonal gauge invariance, scaled Procrustes transport, GLU morphs, and CKA decoupling](results/orthogonal-gauge-transfer/PROOF.md) | [✅ Complete](results/orthogonal-gauge-transfer/FORMALIZATION.md) |
+| [Online e-LOND arbitrary-dependence FDR, Amdahl and Roofline ceilings, and successive halving budgets](results/online-elond-barriers/PROOF.md) | [✅ Complete](results/online-elond-barriers/FORMALIZATION.md) |
+| [Attention window truncation, softmax Lipschitz stability, Dobrushin collapse, and linear-attention rank walls](results/attention-geometry-barriers/PROOF.md) | [✅ Complete](results/attention-geometry-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

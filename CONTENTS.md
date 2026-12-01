@@ -101,6 +101,9 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Scaffold-split leakage, Y-randomization projection floors, and applicability-domain minimax envelopes](results/split-leakage-barriers/PROOF.md) | proof-draft | complete |
 | [Arbitrary-dependence e-BH false discovery control, e-Bonferroni FWER, and winner's-curse ceilings](results/anytime-evalue-barriers/PROOF.md) | proof-draft | complete |
 | [Ridge optimality, Sherman-Morrison inversion, OBS pruning, and rank-capacity floors](results/ridge-loo-capacity-barriers/PROOF.md) | proof-draft | complete |
+| [RMSNorm orthogonal gauge invariance, scaled Procrustes transport, GLU morphs, and CKA decoupling](results/orthogonal-gauge-transfer/PROOF.md) | proof-draft | complete |
+| [Online e-LOND arbitrary-dependence FDR, Amdahl and Roofline ceilings, and successive halving budgets](results/online-elond-barriers/PROOF.md) | proof-draft | complete |
+| [Attention window truncation, softmax Lipschitz stability, Dobrushin collapse, and linear-attention rank walls](results/attention-geometry-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -121,6 +124,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Multi-threshold structural metric envelopes and superposition objective conflict](results/structural-metric-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete kinematic chain reachability, loop closure, and Fenchel curvature rigidity](results/backbone-kinematics-barriers/PROOF.md) | proof-draft | complete |
+| [SE(3) local-frame equivariance, FAPE invariance, chiral reflection sign flip, and 1D pair obstructions](results/se3-frame-equivariance/PROOF.md) | proof-draft | complete |
 
 ## Numerical analysis
 

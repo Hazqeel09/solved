@@ -873,6 +873,34 @@ GENERAL = {
         "Formal.Physics.OptTransport.wasserstein_tv_sandwich",
         "Formal.Physics.OptTransport.score_mode_blindness",
     ],
+    "formal/Formal/Geometry/SE3Frames.lean": [
+        "Formal.Geometry.SE3Frames.se3_group_action_laws",
+        "Formal.Geometry.SE3Frames.fape_se3_invariance",
+        "Formal.Geometry.SE3Frames.reflection_signed_vol_flip",
+        "Formal.Geometry.SE3Frames.ipa_attention_equivariance",
+        "Formal.Geometry.SE3Frames.pair_monge_1d_obstruction",
+    ],
+    "formal/Formal/Stats/OrthoGauge.lean": [
+        "Formal.Stats.OrthoGauge.rmsnorm_orthogonal_equivar",
+        "Formal.Stats.OrthoGauge.scaled_procrustes_opt_scale",
+        "Formal.Stats.OrthoGauge.chained_transfer_triangle",
+        "Formal.Stats.OrthoGauge.glu_morph_exact_equivalence",
+        "Formal.Stats.OrthoGauge.cka_transfer_decoupling",
+    ],
+    "formal/Formal/Stats/OnlineELOND.lean": [
+        "Formal.Stats.OnlineELOND.elond_online_fdr_control",
+        "Formal.Stats.OnlineELOND.elond_dominates_bonferroni",
+        "Formal.Stats.OnlineELOND.amdahl_speedup_ceiling",
+        "Formal.Stats.OnlineELOND.roofline_latency_floor",
+        "Formal.Stats.OnlineELOND.successive_halving_budget",
+    ],
+    "formal/Formal/Stats/AttentionGeom.lean": [
+        "Formal.Stats.AttentionGeom.window_truncation_error",
+        "Formal.Stats.AttentionGeom.softmax_shift_and_lip",
+        "Formal.Stats.AttentionGeom.attention_dobrushin_collapse",
+        "Formal.Stats.AttentionGeom.linear_attn_rank_wall",
+        "Formal.Stats.AttentionGeom.multihead_drop_error_bound",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

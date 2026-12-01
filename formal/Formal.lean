@@ -48,11 +48,15 @@ import Formal.Stats.SplitLeakage
 import Formal.Stats.AnytimeEValue
 import Formal.Stats.WeightPerturb
 import Formal.Stats.RidgeCapacity
+import Formal.Stats.OrthoGauge
+import Formal.Stats.OnlineELOND
+import Formal.Stats.AttentionGeom
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
 import Formal.Geometry.StructMetric
 import Formal.Geometry.BackboneKin
+import Formal.Geometry.SE3Frames
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading

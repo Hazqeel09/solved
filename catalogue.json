@@ -3363,6 +3363,166 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "se3-frame-equivariance",
+      "title": "SE(3) local-frame equivariance, FAPE invariance, chiral reflection sign flip, and 1D pair obstructions",
+      "subject": "Metric geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact algebraic and geometric theorems governing rigid-frame representations: (1) the SE(d) rigid-frame action (R, t) . x = R x + t satisfies associativity, exact two-sided inversion (R^T, -R^T t), and orthogonality closure; (2) local frame coordinates T_i^(-1) x_j and clipped Frame-Aligned Point Error (FAPE) are identically invariant under independent global rigid motions; (3) any orientation-reversing Q in O(3) (det Q = -1) preserves all pairwise squared distances while strictly negating signed triple-product volumes det(Q M) = -det(M); (4) Invariant Point Attention squared interaction distances and normalized local-frame value aggregations are identically SE(d)-equivariant; and (5) any 1D additive pairwise potential f(i) + g(j) satisfies the exact Monge identity and incurs universal approximation floors l_inf >= |Delta|/4 and l_2^2 >= Delta^2 / 4 against any 2D matrix with cross-difference Delta.",
+      "proof": "results/se3-frame-equivariance/PROOF.md",
+      "tests": [
+        "test_rigid_frames.py"
+      ],
+      "implementation": [
+        "solved/se3_frames.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/SE3Frames.lean"
+        ],
+        "statement_correspondence": "results/se3-frame-equivariance/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.SE3Frames.se3_group_action_laws",
+          "Formal.Geometry.SE3Frames.fape_se3_invariance",
+          "Formal.Geometry.SE3Frames.reflection_signed_vol_flip",
+          "Formal.Geometry.SE3Frames.ipa_attention_equivariance",
+          "Formal.Geometry.SE3Frames.pair_monge_1d_obstruction"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of SE(d) rigid-frame group action laws, FAPE global rigid-motion invariance, O(3) reflection signed-volume negation with distance preservation, IPA equivariance, and the 1D-additive vs. 2D-pairwise Monge approximation floor."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1038/s41586-021-03819-2",
+          "recorded": "2026-12-01"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "orthogonal-gauge-transfer",
+      "title": "RMSNorm orthogonal gauge invariance, scaled Procrustes transport, GLU morphs, and CKA decoupling",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact algebraic theorems governing representational alignment and architecture-preserving weight symmetries: (1) RMSNorm is equivariant under any left-orthogonal matrix Q (Q^T Q = I), making residual blocks W_out f(W_in RMSNorm(x)) identically gauge-invariant under (W_in Q^T, Q W_out) for every nonlinearity f; (2) in any real inner product space, the optimal scalar s* = <u, y>/||u||^2 satisfies the exact Pythagorean excess ||s u - y||^2 = ||s* u - y||^2 + (s - s*)^2 ||u||^2; (3) N models aligned to a shared canonical space via orthogonal maps Omega_m induce pairwise transports T_{m->n} = Omega_n Omega_m^T obeying exact self- and cycle-consistency and an L-Lipschitz chained transfer triangle bound; (4) a gated linear unit with W_up = 0, b_up = 1 is identically function-equivalent to a two-layer feedforward network; and (5) linear CKA remains identically 1 under arbitrary positive scaling and sign inversion while direct-transfer MSE grows unboundedly or reaches 4 ||X||_F^2.",
+      "proof": "results/orthogonal-gauge-transfer/PROOF.md",
+      "tests": [
+        "test_ortho_gauge.py"
+      ],
+      "implementation": [
+        "solved/ortho_gauge.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/OrthoGauge.lean"
+        ],
+        "statement_correspondence": "results/orthogonal-gauge-transfer/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.OrthoGauge.rmsnorm_orthogonal_equivar",
+          "Formal.Stats.OrthoGauge.scaled_procrustes_opt_scale",
+          "Formal.Stats.OrthoGauge.chained_transfer_triangle",
+          "Formal.Stats.OrthoGauge.glu_morph_exact_equivalence",
+          "Formal.Stats.OrthoGauge.cka_transfer_decoupling"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of RMSNorm orthogonal gauge invariance, scaled Procrustes global optimal scale with Pythagorean excess, N-model canonical-universe cycle consistency and chained transfer triangle bound, exact FFN-to-GLU morph equivalence, and linear CKA vs. direct-transfer MSE decoupling."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2401.15024",
+          "recorded": "2026-12-01"
+        },
+        {
+          "url": "https://arxiv.org/abs/1905.00414",
+          "recorded": "2026-12-01"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "online-elond-barriers",
+      "title": "Online e-LOND arbitrary-dependence FDR, Amdahl and Roofline ceilings, and successive halving budgets",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact non-asymptotic bounds for online sequential testing and compute-budgeted search: (1) online e-LOND with nonnegative weights summing to <= 1 and adaptive threshold alpha_t = alpha gamma_t (R_{t-1} + 1) satisfies the pathwise inequality V_T / max(R_T, 1) <= alpha sum_{t in H_0} gamma_t E_t and controls FDR <= alpha under arbitrary dependence; (2) e-LOND achieves an exact (R_{t-1} + 1)-fold threshold relaxation over online Bonferroni, strictly dominating whenever R_{t-1} >= 1; (3) Amdahl's speedup S(s, p) = 1/(s + (1 - s)/p) satisfies 1 <= S(s, p) <= min(p, 1/s) with strict ceiling S(s, p) < 1/s for all finite p when s < 1; (4) Roofline latency T >= max(W/P, Q/B) enforces throughput <= min(P, (W/Q) B) with a sharp ridge-point transition at I* = P/B; and (5) geometric successive halving with n_k <= n_0 / eta^k and r_k = r_0 eta^k maintains round-invariant cost <= n_0 r_0 and total budget <= R n_0 r_0.",
+      "proof": "results/online-elond-barriers/PROOF.md",
+      "tests": [
+        "test_online_elond.py"
+      ],
+      "implementation": [
+        "solved/online_elond.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/OnlineELOND.lean"
+        ],
+        "statement_correspondence": "results/online-elond-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.OnlineELOND.elond_online_fdr_control",
+          "Formal.Stats.OnlineELOND.elond_dominates_bonferroni",
+          "Formal.Stats.OnlineELOND.amdahl_speedup_ceiling",
+          "Formal.Stats.OnlineELOND.roofline_latency_floor",
+          "Formal.Stats.OnlineELOND.successive_halving_budget"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of online e-LOND pathwise and expected arbitrary-dependence FDR control, strict dominance over online Bonferroni, Amdahl's speedup ceiling, Roofline latency/throughput ridge-point transition, and successive-halving resource conservation."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2311.06412",
+          "recorded": "2026-12-01"
+        },
+        {
+          "url": "https://doi.org/10.1145/1498765.1498785",
+          "recorded": "2026-12-01"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "attention-geometry-barriers",
+      "title": "Attention window truncation, softmax Lipschitz stability, Dobrushin collapse, and linear-attention rank walls",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact non-asymptotic barriers for sequence-modeling attention operators: (1) renormalizing an attention distribution onto a window with tail mass eps incurs exact total variation distance eps and output errors bounded by 2 eps M (for ||v_j|| <= M) and eps D (for pairwise diameter D); (2) softmax is identically shift-invariant while Log-Sum-Exp obeys max z <= LSE(z) <= max z + ln n and is globally 1-Lipschitz in l_inf; (3) any row-stochastic attention matrix A contracts pairwise token diameter via ||(Av)_{i_1} - (Av)_{i_2}|| <= (1 - delta) D where delta = sum_j min(A_{i_1 j}, A_{i_2 j}) in [0, 1]; (4) any kernelized linear attention M = Phi_Q Phi_K^T with feature dimension r has rank(M) <= r, cannot equal I_n when r < n, and obeys the sharp Frobenius residual floor ||I_n - M||_F^2 >= n - r; and (5) dropping a subset S of attention heads incurs norm error <= sum_{h in S} ||O_h|| and exact squared error sum_{h in S} ||O_h||^2 under head orthogonality.",
+      "proof": "results/attention-geometry-barriers/PROOF.md",
+      "tests": [
+        "test_attention_geometry.py"
+      ],
+      "implementation": [
+        "solved/attention_geometry.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/AttentionGeom.lean"
+        ],
+        "statement_correspondence": "results/attention-geometry-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.AttentionGeom.window_truncation_error",
+          "Formal.Stats.AttentionGeom.softmax_shift_and_lip",
+          "Formal.Stats.AttentionGeom.attention_dobrushin_collapse",
+          "Formal.Stats.AttentionGeom.linear_attn_rank_wall",
+          "Formal.Stats.AttentionGeom.multihead_drop_error_bound"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of sliding-window attention truncation TV and output bounds, softmax shift invariance and LSE 1-Lipschitz sandwich, Dobrushin pairwise diameter contraction, linear-attention kernel rank wall with Frobenius floor ||I_n - M||_F^2 >= n - r, and multi-head pruning error bounds."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2103.03404",
+          "recorded": "2026-12-01"
+        },
+        {
+          "url": "https://arxiv.org/abs/2006.16236",
+          "recorded": "2026-12-01"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }
