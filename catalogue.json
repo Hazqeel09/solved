@@ -3679,6 +3679,129 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "spectral-graph-barriers",
+      "title": "Spectral graph Laplacian, Easy and Hard Cheeger bounds, and edge-weight monotonicity",
+      "subject": "Metric geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact algebraic theorems for symmetric nonnegative weighted graphs: (1) exact Laplacian energy identity x^T L x = (1/2) sum_{i,j} w_{ij} (x_i - x_j)^2 >= 0 with zero-energy rigidity; (2) Easy Cheeger degree-centered cut indicator orthogonality and exact Rayleigh quotient cut(S)(1/vol(S) + 1/vol(S^c)) <= 2 phi(S); (3) normalized Laplacian ceiling E_w(x) <= 2 sum_i d_i x_i^2 with exact bipartite rigidity x_i + x_j = 0 on positive edges; (4) Rayleigh edge-weight monotonicity 0 <= w <= w' implies E_w(x) <= E_{w'}(x); and (5) the Hard Cheeger inequality phi^2 / 2 <= E_w(f) / (sum_i d_i f_i^2) via discrete Abel coarea and Cauchy-Schwarz over sweep cuts.",
+      "proof": "results/spectral-graph-barriers/PROOF.md",
+      "tests": [
+        "test_spectral_graph.py"
+      ],
+      "implementation": [
+        "solved/spectral_graph.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/SpectralGraph.lean"
+        ],
+        "statement_correspondence": "results/spectral-graph-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.SpectralGraph.laplacian_quadratic_psd",
+          "Formal.Geometry.SpectralGraph.fiedler_cut_upper_bound",
+          "Formal.Geometry.SpectralGraph.normalized_laplacian_le2",
+          "Formal.Geometry.SpectralGraph.rayleigh_edge_monotone",
+          "Formal.Geometry.SpectralGraph.cheeger_coarea_sweep"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the graph Laplacian quadratic identity and PSD rigidity, Easy Cheeger cut indicator upper bound, normalized Laplacian spectral ceiling <= 2 with bipartite rigidity, Rayleigh edge-weight monotonicity, and the Hard Cheeger coarea sweep-cut inequality."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/0095-8956(85)90092-9",
+          "recorded": "2026-12-01"
+        },
+        {
+          "url": "https://doi.org/10.1090/cbms/092",
+          "recorded": "2026-12-01"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "mirror-descent-barriers",
+      "title": "Bregman mirror descent, Hoeffding MGF, Hedge regret, and curvature-sharpened submodular greedy",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact non-asymptotic theorems for online mirror descent and combinatorial optimization: (1) the exact Bregman three-point identity D_psi(x, y) + D_psi(y, z) - D_psi(x, z) = <grad(z) - grad(y), x - y> in any real inner product space; (2) first-principles Hoeffding's Lemma sum_i p_i exp(s (x_i - mu)) <= exp(s^2 / 8) and log MGF <= s^2 / 8 for finite distributions on [0, 1]; (3) Freund-Schapire (1997) Hedge exponential-weights regret bound <= (ln K)/eta + (eta T)/8 over T rounds; (4) exact Gibbs-update optimality and KL excess (1/eta) D_KL(p || p*) >= 0 for entropic mirror descent; and (5) Conforti-Cornuejols (1984) curvature-sharpened greedy bound g_k >= ((1 - (1 - c/k)^k)/c) OPT >= ((1 - e^(-c))/c) OPT for curvature c in (0, 1].",
+      "proof": "results/mirror-descent-barriers/PROOF.md",
+      "tests": [
+        "test_mirror_descent.py"
+      ],
+      "implementation": [
+        "solved/mirror_descent.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/MirrorDescent.lean"
+        ],
+        "statement_correspondence": "results/mirror-descent-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.MirrorDescent.bregman_three_point_id",
+          "Formal.Stats.MirrorDescent.hoeffding_bounded_mgf",
+          "Formal.Stats.MirrorDescent.hedge_exp_weights_regret",
+          "Formal.Stats.MirrorDescent.kl_mirror_step_opt",
+          "Formal.Stats.MirrorDescent.curvature_submod_bound"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Bregman three-point identity, Hoeffding's bounded-MGF lemma, Freund-Schapire Hedge exponential-weights regret, entropic KL mirror-descent Gibbs optimality, and Conforti-Cornuejols curvature-sharpened submodular greedy bounds."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1006/jcss.1997.1504",
+          "recorded": "2026-12-01"
+        },
+        {
+          "url": "https://doi.org/10.1016/0166-218X(84)90003-9",
+          "recorded": "2026-12-01"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "viral-moran-barriers",
+      "title": "Within-host antiviral R0 clearance, SIR peak invariant, Michaelis-Menten AUC, and Moran fixation",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact closed-form laws in mathematical biophysics and population dynamics: (1) within-host antiviral clearance (1 - eps) R_0 < 1 iff eps > 1 - 1/R_0 and strict dual-inhibitor dominance 1 - (1 - eps_1)(1 - eps_2) > max(eps_1, eps_2); (2) exact Kermack-McKendrick SIR peak-infected ceiling I <= T_0 + I_0 - (T_0 / R_0)(1 + ln R_0) with unique attainment at T = T_0 / R_0; (3) exact Michaelis-Menten super-proportional exposure excess AUC(alpha C_0) - alpha AUC(C_0) = alpha (alpha - 1) C_0^2 / (2 V_max) > 0 for alpha > 1; (4) exact Moran (1958) birth-death fixation probability rho_i(r, N) satisfying absorbing boundaries and interior harmonic recurrence; and (5) strict beneficial-mutant finite-size advantage rho_1(r, N) > 1 - 1/r and strict monotonicity in N for r > 1.",
+      "proof": "results/viral-moran-barriers/PROOF.md",
+      "tests": [
+        "test_viral_moran.py"
+      ],
+      "implementation": [
+        "solved/viral_moran.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/ViralMoran.lean"
+        ],
+        "statement_correspondence": "results/viral-moran-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.ViralMoran.antiviral_r0_clearance",
+          "Formal.Biophysics.ViralMoran.sir_peak_infected_exact",
+          "Formal.Biophysics.ViralMoran.mm_auc_superproportional",
+          "Formal.Biophysics.ViralMoran.moran_fixation_exact",
+          "Formal.Biophysics.ViralMoran.moran_beneficial_limit"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of within-host antiviral R0 clearance and dual-inhibitor synergy, Kermack-McKendrick SIR peak-infected ceiling, Michaelis-Menten super-proportional AUC excess, Moran (1958) exact birth-death fixation probability, and beneficial-mutant finite-size monotonicity."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1038/nri700",
+          "recorded": "2026-12-01"
+        },
+        {
+          "url": "https://doi.org/10.1017/S0305004100033193",
+          "recorded": "2026-12-01"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

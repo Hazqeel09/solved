@@ -929,6 +929,27 @@ GENERAL = {
         "Formal.Biophysics.CRNLyapunov.stoichiometric_invar",
         "Formal.Biophysics.CRNLyapunov.birch_equilib_unique",
     ],
+    "formal/Formal/Geometry/SpectralGraph.lean": [
+        "Formal.Geometry.SpectralGraph.laplacian_quadratic_psd",
+        "Formal.Geometry.SpectralGraph.fiedler_cut_upper_bound",
+        "Formal.Geometry.SpectralGraph.normalized_laplacian_le2",
+        "Formal.Geometry.SpectralGraph.rayleigh_edge_monotone",
+        "Formal.Geometry.SpectralGraph.cheeger_coarea_sweep",
+    ],
+    "formal/Formal/Stats/MirrorDescent.lean": [
+        "Formal.Stats.MirrorDescent.bregman_three_point_id",
+        "Formal.Stats.MirrorDescent.hoeffding_bounded_mgf",
+        "Formal.Stats.MirrorDescent.hedge_exp_weights_regret",
+        "Formal.Stats.MirrorDescent.kl_mirror_step_opt",
+        "Formal.Stats.MirrorDescent.curvature_submod_bound",
+    ],
+    "formal/Formal/Biophysics/ViralMoran.lean": [
+        "Formal.Biophysics.ViralMoran.antiviral_r0_clearance",
+        "Formal.Biophysics.ViralMoran.sir_peak_infected_exact",
+        "Formal.Biophysics.ViralMoran.mm_auc_superproportional",
+        "Formal.Biophysics.ViralMoran.moran_fixation_exact",
+        "Formal.Biophysics.ViralMoran.moran_beneficial_limit",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

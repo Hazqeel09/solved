@@ -53,6 +53,7 @@ import Formal.Stats.OnlineELOND
 import Formal.Stats.AttentionGeom
 import Formal.Stats.PrecisionDrift
 import Formal.Stats.GenSelect
+import Formal.Stats.MirrorDescent
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
@@ -60,6 +61,7 @@ import Formal.Geometry.StructMetric
 import Formal.Geometry.BackboneKin
 import Formal.Geometry.SE3Frames
 import Formal.Geometry.StericPack
+import Formal.Geometry.SpectralGraph
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading
@@ -71,6 +73,7 @@ import Formal.Biophysics.DrugResist
 import Formal.Biophysics.AvidityHook
 import Formal.Biophysics.KineticsResidence
 import Formal.Biophysics.CRNLyapunov
+import Formal.Biophysics.ViralMoran
 import Formal.Physics.JarzynskiBounds
 import Formal.Physics.FeynmanKacSMC
 import Formal.Physics.DiscreteTUR

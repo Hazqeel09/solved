@@ -1384,6 +1384,66 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Biophysics.CRNLyapunov.birch_equilib_unique
 
+/-- info: 'Formal.Geometry.SpectralGraph.laplacian_quadratic_psd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SpectralGraph.laplacian_quadratic_psd
+
+/-- info: 'Formal.Geometry.SpectralGraph.fiedler_cut_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SpectralGraph.fiedler_cut_upper_bound
+
+/-- info: 'Formal.Geometry.SpectralGraph.normalized_laplacian_le2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SpectralGraph.normalized_laplacian_le2
+
+/-- info: 'Formal.Geometry.SpectralGraph.rayleigh_edge_monotone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SpectralGraph.rayleigh_edge_monotone
+
+/-- info: 'Formal.Geometry.SpectralGraph.cheeger_coarea_sweep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SpectralGraph.cheeger_coarea_sweep
+
+/-- info: 'Formal.Stats.MirrorDescent.bregman_three_point_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MirrorDescent.bregman_three_point_id
+
+/-- info: 'Formal.Stats.MirrorDescent.hoeffding_bounded_mgf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MirrorDescent.hoeffding_bounded_mgf
+
+/-- info: 'Formal.Stats.MirrorDescent.hedge_exp_weights_regret' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MirrorDescent.hedge_exp_weights_regret
+
+/-- info: 'Formal.Stats.MirrorDescent.kl_mirror_step_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MirrorDescent.kl_mirror_step_opt
+
+/-- info: 'Formal.Stats.MirrorDescent.curvature_submod_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MirrorDescent.curvature_submod_bound
+
+/-- info: 'Formal.Biophysics.ViralMoran.antiviral_r0_clearance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.ViralMoran.antiviral_r0_clearance
+
+/-- info: 'Formal.Biophysics.ViralMoran.sir_peak_infected_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.ViralMoran.sir_peak_infected_exact
+
+/-- info: 'Formal.Biophysics.ViralMoran.mm_auc_superproportional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.ViralMoran.mm_auc_superproportional
+
+/-- info: 'Formal.Biophysics.ViralMoran.moran_fixation_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.ViralMoran.moran_fixation_exact
+
+/-- info: 'Formal.Biophysics.ViralMoran.moran_beneficial_limit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.ViralMoran.moran_beneficial_limit
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1
