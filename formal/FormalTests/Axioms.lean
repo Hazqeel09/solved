@@ -1524,6 +1524,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.EventSpectral.poisson_kl_rate_exact
 
+/-- info: 'Formal.Geometry.GeofenceCBF.min_standoff_radius_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.GeofenceCBF.min_standoff_radius_exact
+
+/-- info: 'Formal.Geometry.GeofenceCBF.discrete_cbf_invariance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.GeofenceCBF.discrete_cbf_invariance
+
+/-- info: 'Formal.Geometry.GeofenceCBF.intersample_safety_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.GeofenceCBF.intersample_safety_gap
+
+/-- info: 'Formal.Geometry.GeofenceCBF.cbf_qp_min_norm_filter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.GeofenceCBF.cbf_qp_min_norm_filter
+
+/-- info: 'Formal.Geometry.GeofenceCBF.minkowski_hull_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.GeofenceCBF.minkowski_hull_margin
+
+/-- info: 'Formal.Stats.PerchQueue.perch_energy_reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.PerchQueue.perch_energy_reduction
+
+/-- info: 'Formal.Stats.PerchQueue.erlang_b_blocking_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.PerchQueue.erlang_b_blocking_exact
+
+/-- info: 'Formal.Stats.PerchQueue.alternating_zero_block' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.PerchQueue.alternating_zero_block
+
+/-- info: 'Formal.Stats.PerchQueue.peclet_flux_concentration' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.PerchQueue.peclet_flux_concentration
+
+/-- info: 'Formal.Stats.PerchQueue.ambush_sortie_capacity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.PerchQueue.ambush_sortie_capacity
+
+/-- info: 'Formal.Physics.VoxelOptics.gaussian_beam_envelope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.VoxelOptics.gaussian_beam_envelope
+
+/-- info: 'Formal.Physics.VoxelOptics.multibeam_voxel_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.VoxelOptics.multibeam_voxel_ratio
+
+/-- info: 'Formal.Physics.VoxelOptics.aperture_separation_rad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.VoxelOptics.aperture_separation_rad
+
+/-- info: 'Formal.Physics.VoxelOptics.pointing_jitter_strehl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.VoxelOptics.pointing_jitter_strehl
+
+/-- info: 'Formal.Physics.VoxelOptics.eye_safe_fluence_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.VoxelOptics.eye_safe_fluence_budget
+
+/-- info: 'Formal.Biophysics.BubbleStage.minnaert_resonance_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.BubbleStage.minnaert_resonance_law
+
+/-- info: 'Formal.Biophysics.BubbleStage.cavity_off_res_safety' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.BubbleStage.cavity_off_res_safety
+
+/-- info: 'Formal.Biophysics.BubbleStage.leslie_net_reprod_r0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.BubbleStage.leslie_net_reprod_r0
+
+/-- info: 'Formal.Biophysics.BubbleStage.juvenile_vs_adult_elast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.BubbleStage.juvenile_vs_adult_elast
+
+/-- info: 'Formal.Biophysics.BubbleStage.leslie_growth_monotone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.BubbleStage.leslie_growth_monotone
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

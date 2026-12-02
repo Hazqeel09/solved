@@ -83,6 +83,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Shared-frame stereo triangulation, common-mode cancellation, and sub-pixel log-contrast floors](results/shared-frame-stereo-bounds/PROOF.md) | [✅ Complete](results/shared-frame-stereo-bounds/FORMALIZATION.md) |
 | [Delayed-intercept miss-distance floors, actuator lag, ZEM feasibility, and coast trade-offs](results/delayed-intercept-miss-barriers/PROOF.md) | [✅ Complete](results/delayed-intercept-miss-barriers/FORMALIZATION.md) |
 | [Event-stream spectral discrimination, Nyquist aliasing, frequency CRLB, and Wald stopping barriers](results/event-spectral-discrimination-barriers/PROOF.md) | [✅ Complete](results/event-spectral-discrimination-barriers/FORMALIZATION.md) |
+| [Dynamic geofence standoff radius, discrete-time CBF forward invariance, and safety QP filter](results/dynamic-geofence-safety-barriers/PROOF.md) | [✅ Complete](results/dynamic-geofence-safety-barriers/FORMALIZATION.md) |
+| [Perch-and-ambush energy reduction, Erlang-B blocking, alternating recharge, and Peclet flux](results/perch-ambush-queueing-bounds/PROOF.md) | [✅ Complete](results/perch-ambush-queueing-bounds/FORMALIZATION.md) |
+| [Multi-beam converging Gaussian optics, voxel fluence contrast, and pointing-jitter bounds](results/multi-beam-voxel-safety-bounds/PROOF.md) | [✅ Complete](results/multi-beam-voxel-safety-bounds/FORMALIZATION.md) |
+| [Acoustic bubble Minnaert resonance, off-resonance safety, and stage-structured Leslie leverage](results/bubble-resonance-stage-leverage/PROOF.md) | [✅ Complete](results/bubble-resonance-stage-leverage/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

@@ -978,6 +978,34 @@ GENERAL = {
         "Formal.Stats.EventSpectral.wald_sprt_stopping_lb",
         "Formal.Stats.EventSpectral.poisson_kl_rate_exact",
     ],
+    "formal/Formal/Geometry/GeofenceCBF.lean": [
+        "Formal.Geometry.GeofenceCBF.min_standoff_radius_exact",
+        "Formal.Geometry.GeofenceCBF.discrete_cbf_invariance",
+        "Formal.Geometry.GeofenceCBF.intersample_safety_gap",
+        "Formal.Geometry.GeofenceCBF.cbf_qp_min_norm_filter",
+        "Formal.Geometry.GeofenceCBF.minkowski_hull_margin",
+    ],
+    "formal/Formal/Stats/PerchQueue.lean": [
+        "Formal.Stats.PerchQueue.perch_energy_reduction",
+        "Formal.Stats.PerchQueue.erlang_b_blocking_exact",
+        "Formal.Stats.PerchQueue.alternating_zero_block",
+        "Formal.Stats.PerchQueue.peclet_flux_concentration",
+        "Formal.Stats.PerchQueue.ambush_sortie_capacity",
+    ],
+    "formal/Formal/Physics/VoxelOptics.lean": [
+        "Formal.Physics.VoxelOptics.gaussian_beam_envelope",
+        "Formal.Physics.VoxelOptics.multibeam_voxel_ratio",
+        "Formal.Physics.VoxelOptics.aperture_separation_rad",
+        "Formal.Physics.VoxelOptics.pointing_jitter_strehl",
+        "Formal.Physics.VoxelOptics.eye_safe_fluence_budget",
+    ],
+    "formal/Formal/Biophysics/BubbleStage.lean": [
+        "Formal.Biophysics.BubbleStage.minnaert_resonance_law",
+        "Formal.Biophysics.BubbleStage.cavity_off_res_safety",
+        "Formal.Biophysics.BubbleStage.leslie_net_reprod_r0",
+        "Formal.Biophysics.BubbleStage.juvenile_vs_adult_elast",
+        "Formal.Biophysics.BubbleStage.leslie_growth_monotone",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

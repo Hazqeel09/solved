@@ -3954,6 +3954,158 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "dynamic-geofence-safety-barriers",
+      "title": "Dynamic geofence standoff radius, discrete-time CBF forward invariance, and safety QP filter",
+      "subject": "Control theory",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact safety-critical control and computational-geometry theorems: (1) sharp closed-form minimum standoff radius R_safe = v_p^2 / (2 gamma a_b) + v_p tau_h + v_h (tau_h + v_p / (gamma a_b)) + eps_h with adversarial sharpness and strict braking-degradation monotonicity; (2) discrete-time Zeroing CBF forward invariance h(k) >= (1 - alpha)^k h(0) >= 0 for alpha in [0, 1] and sharp single-step counterexample for alpha > 1; (3) continuous inter-sample safety guarantee under sample margin M dt / 2; (4) closed-form CBF-QP minimum-norm safety filter with exact Pythagorean global optimality; and (5) exact Minkowski localization-error hull inflation guarantee.",
+      "proof": "results/dynamic-geofence-safety-barriers/PROOF.md",
+      "tests": [
+        "test_geofence_cbf.py"
+      ],
+      "implementation": [
+        "solved/geofence_cbf.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/GeofenceCBF.lean"
+        ],
+        "statement_correspondence": "results/dynamic-geofence-safety-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.GeofenceCBF.min_standoff_radius_exact",
+          "Formal.Geometry.GeofenceCBF.discrete_cbf_invariance",
+          "Formal.Geometry.GeofenceCBF.intersample_safety_gap",
+          "Formal.Geometry.GeofenceCBF.cbf_qp_min_norm_filter",
+          "Formal.Geometry.GeofenceCBF.minkowski_hull_margin"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of minimum inflated standoff radius, discrete-time Zeroing CBF forward invariance and alpha <= 1 sharpness, inter-sample Lipschitz safety margin, closed-form CBF-QP Pythagorean projection optimality, and Minkowski localization hull inflation."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/TAC.2016.2638961",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "perch-ambush-queueing-bounds",
+      "title": "Perch-and-ambush energy reduction, Erlang-B blocking, alternating recharge, and Peclet flux",
+      "subject": "Queueing theory",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact queueing and drift-diffusion theorems for intermittent perched agents: (1) exact duty-cycle power reduction ratio rho + (1 - rho)(P_idle / P_fly) strictly below 1 for rho < 1; (2) exact 1- vs. 2-server Erlang-B blocking dominance B_2(a) < B_1(a) with quadratic low-traffic collapse B_2(a) <= (a/2) B_1(a); (3) zero-downtime alternating-agent arrival-rate ceiling lambda <= N P_chg / E = P_chg / E_s; (4) sharp global Peclet flux concentration sandwich max(1, Pe) < Pe / (1 - exp(-Pe)) < 1 + Pe for all Pe > 0; and (5) exact usable-energy sortie count ceiling under reserve fraction eta_res.",
+      "proof": "results/perch-ambush-queueing-bounds/PROOF.md",
+      "tests": [
+        "test_perch_queue.py"
+      ],
+      "implementation": [
+        "solved/perch_queue.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/PerchQueue.lean"
+        ],
+        "statement_correspondence": "results/perch-ambush-queueing-bounds/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.PerchQueue.perch_energy_reduction",
+          "Formal.Stats.PerchQueue.erlang_b_blocking_exact",
+          "Formal.Stats.PerchQueue.alternating_zero_block",
+          "Formal.Stats.PerchQueue.peclet_flux_concentration",
+          "Formal.Stats.PerchQueue.ambush_sortie_capacity"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of perch-and-ambush power reduction, exact 1- vs. 2-server Erlang-B blocking dominance, zero-downtime alternating-agent recharge threshold, sharp Peclet flux concentration sandwich, and battery reserve sortie capacity."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "multi-beam-voxel-safety-bounds",
+      "title": "Multi-beam converging Gaussian optics, voxel fluence contrast, and pointing-jitter bounds",
+      "subject": "Geometric optics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact geometric and Gaussian-optics theorems for converging multi-beam voxels: (1) exact axial peak irradiance decay I_0(z) = I_0(0) / (1 + (z/z_R)^2), unique half-peak characterization |z| = z_R, and far-field spot divergence w(z) > lambda |z| / (pi w_0); (2) M-beam converging voxel peak-to-off-focus contrast M(1 + (z/z_R)^2) >= M and exact feasibility M >= Phi_target / Phi_MPE; (3) exact aperture beam-separation clearance |z| >= 2 w_0 L / D; (4) angular pointing-jitter focal fluence floor M Phi_0 exp(-2 L^2 sigma_alpha^2 / w^2) and retention tolerance; and (5) M-invariant total optical power floor (pi w_0^2 / 2) Phi_target with P_0 = P_tot / M per-beam scaling.",
+      "proof": "results/multi-beam-voxel-safety-bounds/PROOF.md",
+      "tests": [
+        "test_voxel_optics.py"
+      ],
+      "implementation": [
+        "solved/voxel_optics.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/VoxelOptics.lean"
+        ],
+        "statement_correspondence": "results/multi-beam-voxel-safety-bounds/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.VoxelOptics.gaussian_beam_envelope",
+          "Formal.Physics.VoxelOptics.multibeam_voxel_ratio",
+          "Formal.Physics.VoxelOptics.aperture_separation_rad",
+          "Formal.Physics.VoxelOptics.pointing_jitter_strehl",
+          "Formal.Physics.VoxelOptics.eye_safe_fluence_budget"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Gaussian beam axial decay and far-field divergence, M-beam converging voxel contrast and MPE threshold, aperture beam-separation clearance, pointing-jitter fluence attenuation, and total-vs-per-beam power conservation."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1002/0471213748.ch3",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "bubble-resonance-stage-leverage",
+      "title": "Acoustic bubble Minnaert resonance, off-resonance safety, and stage-structured Leslie leverage",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact acoustics and stage-structured population-dynamics theorems: (1) Minnaert inverse-radius resonance invariant f_M(R) R = C_M and bijective swept frequency band [C_M / R_max, C_M / R_min]; (2) linearized Rayleigh-Plesset harmonic magnification 1/(2 zeta) at resonance vs. quadratic 1/(k^2 - 1) off-resonance safety attenuation for larger cavities R >= k R_res; (3) exact stage-structured net reproduction number R_0 = F (prod s_j) / (1 - s_A) with collapse threshold and linear juvenile-mortality scaling; (4) exact juvenile-to-adult survival elasticity ratio (1 - s_A)/s_A with sharp phase transition at s_A = 1/2; and (5) strict monotonicity of the Euler-Lotka function proving lambda_1 < 1 iff R_0 < 1.",
+      "proof": "results/bubble-resonance-stage-leverage/PROOF.md",
+      "tests": [
+        "test_bubble_stage.py"
+      ],
+      "implementation": [
+        "solved/bubble_stage.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/BubbleStage.lean"
+        ],
+        "statement_correspondence": "results/bubble-resonance-stage-leverage/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.BubbleStage.minnaert_resonance_law",
+          "Formal.Biophysics.BubbleStage.cavity_off_res_safety",
+          "Formal.Biophysics.BubbleStage.leslie_net_reprod_r0",
+          "Formal.Biophysics.BubbleStage.juvenile_vs_adult_elast",
+          "Formal.Biophysics.BubbleStage.leslie_growth_monotone"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Minnaert acoustic bubble resonance and sweep-band bijection, linearized Rayleigh-Plesset off-resonance safety attenuation, stage-structured Leslie R0, juvenile-vs-adult elasticity phase transition at s_A = 1/2, and Euler-Lotka monotonicity."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1080/14786443309462277",
+          "recorded": "2026-12-02"
+        },
+        {
+          "url": "https://doi.org/10.1093/biomet/33.3.183",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

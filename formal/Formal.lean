@@ -55,6 +55,7 @@ import Formal.Stats.PrecisionDrift
 import Formal.Stats.GenSelect
 import Formal.Stats.MirrorDescent
 import Formal.Stats.EventSpectral
+import Formal.Stats.PerchQueue
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
@@ -64,6 +65,7 @@ import Formal.Geometry.SE3Frames
 import Formal.Geometry.StericPack
 import Formal.Geometry.SpectralGraph
 import Formal.Geometry.StereoBounds
+import Formal.Geometry.GeofenceCBF
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading
@@ -76,6 +78,7 @@ import Formal.Biophysics.AvidityHook
 import Formal.Biophysics.KineticsResidence
 import Formal.Biophysics.CRNLyapunov
 import Formal.Biophysics.ViralMoran
+import Formal.Biophysics.BubbleStage
 import Formal.Physics.JarzynskiBounds
 import Formal.Physics.FeynmanKacSMC
 import Formal.Physics.DiscreteTUR
@@ -85,3 +88,4 @@ import Formal.Physics.TransitionPath
 import Formal.Physics.OptTransport
 import Formal.Physics.RotorInflow
 import Formal.Physics.DelayIntercept
+import Formal.Physics.VoxelOptics

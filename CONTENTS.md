@@ -59,6 +59,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Delayed-intercept miss-distance floors, actuator lag, ZEM feasibility, and coast trade-offs](results/delayed-intercept-miss-barriers/PROOF.md) | proof-draft | complete |
+| [Dynamic geofence standoff radius, discrete-time CBF forward invariance, and safety QP filter](results/dynamic-geofence-safety-barriers/PROOF.md) | proof-draft | complete |
 
 ## Discrete geometry
 
@@ -79,6 +80,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Actuator-disc rotor inflow, Stokes relaxation, suction funneling, and bluff-body deflection](results/rotor-inflow-capture-barriers/PROOF.md) | proof-draft | complete |
+
+## Geometric optics
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Multi-beam converging Gaussian optics, voxel fluence contrast, and pointing-jitter bounds](results/multi-beam-voxel-safety-bounds/PROOF.md) | proof-draft | complete |
 
 ## Graph algorithms
 
@@ -102,6 +109,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Tight-binding Morrison kinetics, residence-time conservation, and dosing-horizon barriers](results/kinetics-residence-barriers/PROOF.md) | proof-draft | complete |
 | [Chemical reaction network Horn-Jackson Lyapunov dissipation and Birch equilibrium uniqueness](results/crn-lyapunov-barriers/PROOF.md) | proof-draft | complete |
 | [Within-host antiviral R0 clearance, SIR peak invariant, Michaelis-Menten AUC, and Moran fixation](results/viral-moran-barriers/PROOF.md) | proof-draft | complete |
+| [Acoustic bubble Minnaert resonance, off-resonance safety, and stage-structured Leslie leverage](results/bubble-resonance-stage-leverage/PROOF.md) | proof-draft | complete |
 
 ## Mathematical statistics
 
@@ -171,6 +179,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Shared-frame stereo triangulation, common-mode cancellation, and sub-pixel log-contrast floors](results/shared-frame-stereo-bounds/PROOF.md) | proof-draft | complete |
+
+## Queueing theory
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Perch-and-ambush energy reduction, Erlang-B blocking, alternating recharge, and Peclet flux](results/perch-ambush-queueing-bounds/PROOF.md) | proof-draft | complete |
 
 ## Spectral graph theory
 
