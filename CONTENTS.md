@@ -150,6 +150,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Chemical reaction network Horn-Jackson Lyapunov dissipation and Birch equilibrium uniqueness](results/crn-lyapunov-barriers/PROOF.md) | proof-draft | complete |
 | [Within-host antiviral R0 clearance, SIR peak invariant, Michaelis-Menten AUC, and Moran fixation](results/viral-moran-barriers/PROOF.md) | proof-draft | complete |
 | [Acoustic bubble Minnaert resonance, off-resonance safety, and stage-structured Leslie leverage](results/bubble-resonance-stage-leverage/PROOF.md) | proof-draft | complete |
+| [Multi-dose pharmacokinetic steady-state accumulation, loading doses, and therapeutic windows](results/pk-compartment-dosing-barriers/PROOF.md) | proof-draft | complete |
 
 ## Mathematical statistics
 
@@ -177,6 +178,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Ensemble blending diversity, Krogh-Vedelsby ambiguity, equicorrelated floors, and extrapolation](results/ensemble-blending-diversity/PROOF.md) | proof-draft | complete |
 | [Mixture-of-Experts load-balancing floors, capacity token-drop bounds, and routing collapse](results/moe-routing-capacity-barriers/PROOF.md) | proof-draft | complete |
 | [Lossless speculative decoding preservation, acceptance-TV duality, and speedup ceilings](results/speculative-decoding-barriers/PROOF.md) | proof-draft | complete |
+| [UCB1 and UCT pull ceilings, regret decomposition, alpha-beta soundness, and verifier Bayes lift](results/mcts-uct-search-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -207,6 +209,18 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Compositional weight-perturbation propagation, Schur spectral bounds, and quantization ceilings](results/weight-perturbation-barriers/PROOF.md) | proof-draft | complete |
 | [Floating-point precision drift, hybrid trunk-denoiser bounds, sub-ULP walls, and double rounding](results/precision-diffusion-barriers/PROOF.md) | proof-draft | complete |
+
+## Numerical analysis and optimization
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Hessian-weighted post-training quantization, GPTQ Schur compensation, and bit-allocation floors](results/hessian-quantization-barriers/PROOF.md) | proof-draft | complete |
+
+## Optimal transport and dynamical systems
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Flow-matching straightness, Benamou-Brenier action, reflow contraction, and CFM equivalence](results/flow-matching-straightness/PROOF.md) | proof-draft | complete |
 
 ## Order theory and arithmetic complexity
 

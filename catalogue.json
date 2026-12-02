@@ -4899,6 +4899,154 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "flow-matching-straightness",
+      "title": "Flow-matching straightness, Benamou-Brenier action, reflow contraction, and CFM equivalence",
+      "subject": "Optimal transport and dynamical systems",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact optimal-transport and continuous-normalizing-flow theorems: (1) discrete Benamou-Brenier kinetic action N sum ||v_k||^2 = ||D||^2 + N sum ||v_k - D/N||^2 >= ||D||^2, minimized uniquely by straight constant-velocity paths; (2) rectified-flow conditional-mean projection identity sum w_i ||v_i||^2 = ||v_bar||^2 + sum w_i ||v_i - v_bar||^2 reduces transport kinetic energy; (3) 1-step vs. N-step Euler error obeys ||(1/N) sum v_k - v_0|| <= (1/N) sum ||v_k - v_0||, vanishing identically for straight flows; (4) 1D non-crossing monotone coupling strictly beats crossing coupling by 2(x_1 - x_0)(y_1 - y_0) > 0; and (5) conditional and marginal flow-matching objectives differ by a u-independent variance offset sum w_i ||v_i - v_bar||^2, sharing global minimizer u* = v_bar.",
+      "proof": "results/flow-matching-straightness/PROOF.md",
+      "tests": [
+        "test_flow_matching.py"
+      ],
+      "implementation": [
+        "solved/flow_matching.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/FlowMatching.lean"
+        ],
+        "statement_correspondence": "results/flow-matching-straightness/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.FlowMatching.benamou_brenier_action",
+          "Formal.Physics.FlowMatching.rectified_flow_drop",
+          "Formal.Physics.FlowMatching.euler_straight_exact",
+          "Formal.Physics.FlowMatching.ot_monotone_coupling",
+          "Formal.Physics.FlowMatching.cfm_fm_obj_equiv"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of discrete Benamou-Brenier action floors, rectified-flow kinetic contraction, Euler straightness error bounds, 1D non-crossing OT optimality, and conditional-vs-marginal flow-matching equivalence."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/s002110050002",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "pk-compartment-dosing-barriers",
+      "title": "Multi-dose pharmacokinetic steady-state accumulation, loading doses, and therapeutic windows",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact linear-compartment pharmacokinetic theorems: (1) repeated IV bolus dosing (D, V, k, tau, r = exp(-k tau)) gives n-th peak (D/V)(1 - r^n)/(1 - r) < C_ss = (D/V)/(1 - r) and steady-state peak-to-trough ratio exp(k tau); (2) loading dose D_L = D/(1 - exp(-k tau)) attains C_ss on dose 1 with exact maintenance invariance; (3) keeping steady-state trough >= C_eff and peak <= C_tox admits a valid dose D > 0 iff tau <= ln(C_tox / C_eff) / k; (4) half-life t_{1/2} = ln 2 / k yields exact 2^(-m) decay and 31/32 steady-state attainment at m = 5; and (5) single-interval steady-state AUC_tau = D / (k V) = D / CL is invariant to dosing interval tau.",
+      "proof": "results/pk-compartment-dosing-barriers/PROOF.md",
+      "tests": [
+        "test_pk_compartment.py"
+      ],
+      "implementation": [
+        "solved/pk_compartment.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/PKCompartment.lean"
+        ],
+        "statement_correspondence": "results/pk-compartment-dosing-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.PKCompartment.multidose_ss_exact",
+          "Formal.Biophysics.PKCompartment.loading_dose_ss",
+          "Formal.Biophysics.PKCompartment.therapeutic_tau_wall",
+          "Formal.Biophysics.PKCompartment.half_life_attainment",
+          "Formal.Biophysics.PKCompartment.clearance_auc_invar"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of multi-dose steady-state geometric accumulation, exact loading-dose invariance, maximum safe dosing-interval therapeutic walls, half-life decay and 5-half-life attainment, and steady-state AUC clearance invariance."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1146/annurev.pa.08.040168.000435",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "hessian-quantization-barriers",
+      "title": "Hessian-weighted post-training quantization, GPTQ Schur compensation, and bit-allocation floors",
+      "subject": "Numerical analysis and optimization",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact second-order weight-quantization theorems: (1) diagonal quadratic quantization loss obeys (1/2) sum h_i delta_i^2 <= (1/8) sum h_i s_i^2, dropping by exact factor 1/4 per extra bit; (2) 2-variable GPTQ/OBQ optimal error compensation delta_2* = -(h_12 / h_22) delta_1 achieves unique Schur minimum (1/2)(h_11 - h_12^2 / h_22) delta_1^2 <= Q(0), strictly smaller iff h_12 delta_1 != 0; (3) weighted AM-GM yields optimal layer bit-allocation floor d (prod D_i)^(1/d) <= sum D_i; (4) outlier magnitude M > sigma inflates uniform grid bulk step by M/sigma and MSE by (M/sigma)^2 > 1; and (5) group-wise scaling strictly lowers worst-case MSE whenever any positively-weighted group has M_g < M_glob.",
+      "proof": "results/hessian-quantization-barriers/PROOF.md",
+      "tests": [
+        "test_hessian_quant.py"
+      ],
+      "implementation": [
+        "solved/hessian_quant.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/HessianQuant.lean"
+        ],
+        "statement_correspondence": "results/hessian-quantization-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.HessianQuant.diag_hess_quant_ceil",
+          "Formal.Stats.HessianQuant.gptq_schur_compensate",
+          "Formal.Stats.HessianQuant.bit_alloc_waterfill",
+          "Formal.Stats.HessianQuant.outlier_range_blowup",
+          "Formal.Stats.HessianQuant.group_quant_var_drop"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of diagonal Hessian quantization bounds, 2-variable GPTQ/OBQ Schur-complement compensation, AM-GM layer bit-allocation water-filling, outlier MSE blow-up, and group-wise quantization variance reduction."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2210.17323",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "mcts-uct-search-barriers",
+      "title": "UCB1 and UCT pull ceilings, regret decomposition, alpha-beta soundness, and verifier Bayes lift",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact tree-search and exploration theorems: (1) under UCB confidence events, suboptimal arm i with gap Delta > 0 cannot beat the optimal arm's UCB index once n_i > 4 c^2 L / Delta^2; (2) exact bandit pseudo-regret obeys T mu* - sum n_i mu_i = sum n_i (mu* - mu_i) >= 0; (3) alpha-beta pruning at MIN (inf') and MAX (sup') nodes preserves exact minimax values unconditionally; (4) truncating a gamma-discounted reward stream (|r_t| <= R) at depth H incurs tail error <= R gamma^H / (1 - gamma); and (5) an imperfect search verifier (TPR alpha, FPR beta) strictly improves posterior pass precision above base rate p in (0, 1) iff beta < alpha.",
+      "proof": "results/mcts-uct-search-barriers/PROOF.md",
+      "tests": [
+        "test_mcts_search.py"
+      ],
+      "implementation": [
+        "solved/mcts_search.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/MCTSSearch.lean"
+        ],
+        "statement_correspondence": "results/mcts-uct-search-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.MCTSSearch.ucb_subopt_pull_cap",
+          "Formal.Stats.MCTSSearch.ucb_regret_decomp",
+          "Formal.Stats.MCTSSearch.alpha_beta_pruning_ok",
+          "Formal.Stats.MCTSSearch.rollout_discount_tail",
+          "Formal.Stats.MCTSSearch.verifier_bayes_lift"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of UCB1/UCT suboptimal pull ceilings, exact pseudo-regret decomposition, MIN/MAX alpha-beta pruning soundness, discounted rollout tail bounds, and imperfect verifier Bayes posterior lift."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1023/A:1013689704352",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

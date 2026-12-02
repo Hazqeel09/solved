@@ -2024,6 +2024,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Geometry.WelchSuperpos.sae_coherence_cap
 
+/-- info: 'Formal.Physics.FlowMatching.benamou_brenier_action' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.FlowMatching.benamou_brenier_action
+
+/-- info: 'Formal.Physics.FlowMatching.rectified_flow_drop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.FlowMatching.rectified_flow_drop
+
+/-- info: 'Formal.Physics.FlowMatching.euler_straight_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.FlowMatching.euler_straight_exact
+
+/-- info: 'Formal.Physics.FlowMatching.ot_monotone_coupling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.FlowMatching.ot_monotone_coupling
+
+/-- info: 'Formal.Physics.FlowMatching.cfm_fm_obj_equiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.FlowMatching.cfm_fm_obj_equiv
+
+/-- info: 'Formal.Biophysics.PKCompartment.multidose_ss_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.PKCompartment.multidose_ss_exact
+
+/-- info: 'Formal.Biophysics.PKCompartment.loading_dose_ss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.PKCompartment.loading_dose_ss
+
+/-- info: 'Formal.Biophysics.PKCompartment.therapeutic_tau_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.PKCompartment.therapeutic_tau_wall
+
+/-- info: 'Formal.Biophysics.PKCompartment.half_life_attainment' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.PKCompartment.half_life_attainment
+
+/-- info: 'Formal.Biophysics.PKCompartment.clearance_auc_invar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.PKCompartment.clearance_auc_invar
+
+/-- info: 'Formal.Stats.HessianQuant.diag_hess_quant_ceil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.HessianQuant.diag_hess_quant_ceil
+
+/-- info: 'Formal.Stats.HessianQuant.gptq_schur_compensate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.HessianQuant.gptq_schur_compensate
+
+/-- info: 'Formal.Stats.HessianQuant.bit_alloc_waterfill' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.HessianQuant.bit_alloc_waterfill
+
+/-- info: 'Formal.Stats.HessianQuant.outlier_range_blowup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.HessianQuant.outlier_range_blowup
+
+/-- info: 'Formal.Stats.HessianQuant.group_quant_var_drop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.HessianQuant.group_quant_var_drop
+
+/-- info: 'Formal.Stats.MCTSSearch.ucb_subopt_pull_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MCTSSearch.ucb_subopt_pull_cap
+
+/-- info: 'Formal.Stats.MCTSSearch.ucb_regret_decomp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MCTSSearch.ucb_regret_decomp
+
+/-- info: 'Formal.Stats.MCTSSearch.alpha_beta_pruning_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MCTSSearch.alpha_beta_pruning_ok
+
+/-- info: 'Formal.Stats.MCTSSearch.rollout_discount_tail' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MCTSSearch.rollout_discount_tail
+
+/-- info: 'Formal.Stats.MCTSSearch.verifier_bayes_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MCTSSearch.verifier_bayes_lift
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

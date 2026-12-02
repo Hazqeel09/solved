@@ -67,6 +67,8 @@ import Formal.Stats.ProperScoring
 import Formal.Stats.EnsembleBlend
 import Formal.Stats.MoERouting
 import Formal.Stats.SpecDecode
+import Formal.Stats.HessianQuant
+import Formal.Stats.MCTSSearch
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
@@ -95,6 +97,7 @@ import Formal.Biophysics.KineticsResidence
 import Formal.Biophysics.CRNLyapunov
 import Formal.Biophysics.ViralMoran
 import Formal.Biophysics.BubbleStage
+import Formal.Biophysics.PKCompartment
 import Formal.Physics.JarzynskiBounds
 import Formal.Physics.FeynmanKacSMC
 import Formal.Physics.DiscreteTUR
@@ -110,3 +113,4 @@ import Formal.Physics.DiffusionSNR
 import Formal.Physics.LyapunovCtrl
 import Formal.Physics.ThrustIntercept
 import Formal.Physics.SSMStability
+import Formal.Physics.FlowMatching

@@ -1153,6 +1153,34 @@ GENERAL = {
         "Formal.Geometry.WelchSuperpos.simplex_welch_tight",
         "Formal.Geometry.WelchSuperpos.sae_coherence_cap",
     ],
+    "formal/Formal/Physics/FlowMatching.lean": [
+        "Formal.Physics.FlowMatching.benamou_brenier_action",
+        "Formal.Physics.FlowMatching.rectified_flow_drop",
+        "Formal.Physics.FlowMatching.euler_straight_exact",
+        "Formal.Physics.FlowMatching.ot_monotone_coupling",
+        "Formal.Physics.FlowMatching.cfm_fm_obj_equiv",
+    ],
+    "formal/Formal/Biophysics/PKCompartment.lean": [
+        "Formal.Biophysics.PKCompartment.multidose_ss_exact",
+        "Formal.Biophysics.PKCompartment.loading_dose_ss",
+        "Formal.Biophysics.PKCompartment.therapeutic_tau_wall",
+        "Formal.Biophysics.PKCompartment.half_life_attainment",
+        "Formal.Biophysics.PKCompartment.clearance_auc_invar",
+    ],
+    "formal/Formal/Stats/HessianQuant.lean": [
+        "Formal.Stats.HessianQuant.diag_hess_quant_ceil",
+        "Formal.Stats.HessianQuant.gptq_schur_compensate",
+        "Formal.Stats.HessianQuant.bit_alloc_waterfill",
+        "Formal.Stats.HessianQuant.outlier_range_blowup",
+        "Formal.Stats.HessianQuant.group_quant_var_drop",
+    ],
+    "formal/Formal/Stats/MCTSSearch.lean": [
+        "Formal.Stats.MCTSSearch.ucb_subopt_pull_cap",
+        "Formal.Stats.MCTSSearch.ucb_regret_decomp",
+        "Formal.Stats.MCTSSearch.alpha_beta_pruning_ok",
+        "Formal.Stats.MCTSSearch.rollout_discount_tail",
+        "Formal.Stats.MCTSSearch.verifier_bayes_lift",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

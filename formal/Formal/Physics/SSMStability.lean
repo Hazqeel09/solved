@@ -111,7 +111,7 @@ theorem ssm_memory_horizon {a ε : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
 /-- **Theorem 5 (Fixed-Width Linear State Recall Bottleneck).**
 Retaining `N ≤ L` out of `L` unit-energy orthonormal input modes (zeroing the remaining `L - N`
 modes) incurs exact squared reconstruction error `∑ i : Fin L, (if i.val < N then 0 else 1) = L - N`. -/
-theorem ssm_state_rank_floor {N L : ℕ} (hNL : N ≤ L) :
+theorem ssm_state_rank_floor {N L : ℕ} (_hNL : N ≤ L) :
     (∑ i : Fin L, if i.val < N then (0 : ℝ) else 1) = ((L - N : ℕ) : ℝ) := by
   have hfilt : (∑ i : Fin L, if i.val < N then (0 : ℝ) else 1) =
       ∑ _i ∈ Finset.univ.filter (fun i : Fin L => ¬ i.val < N), (1 : ℝ) := by
