@@ -149,7 +149,7 @@ gravity `g > 0`, and idle thrust-to-weight ratio `0 < r_idle < 1`:
 (b) At active thrust ratio `r_T > 1 / (1 + s(z_c))`, net vertical acceleration
     `g * ((1 + s(z_c)) * r_T - 1)` is strictly positive (runaway upward attraction). -/
 theorem ceiling_suction_wall {g cs R zc ridle rT : ℝ}
-    (hg : 0 < g) (hcs : 0 < cs) (hR : 0 < R) (hr0 : 0 < ridle) (hr1 : ridle < 1) :
+    (hg : 0 < g) (hcs : 0 < cs) (_hR : 0 < R) (hr0 : 0 < ridle) (hr1 : ridle < 1) :
     let s : ℝ := cs / (1 + (zc / R) ^ 2)
     (0 < g * (1 - (1 + s) * ridle) ↔ cs / ((1 - ridle) / ridle) - 1 < (zc / R) ^ 2) ∧
     (1 / (1 + s) < rT → 0 < g * ((1 + s) * rT - 1)) := by

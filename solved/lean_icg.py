@@ -1097,6 +1097,34 @@ GENERAL = {
         "Formal.Geometry.FunnelDocking.magnetic_pull_in_rad",
         "Formal.Geometry.FunnelDocking.funnel_depth_tradeoff",
     ],
+    "formal/Formal/Stats/BradleyTerry.lean": [
+        "Formal.Stats.BradleyTerry.bt_transitivity_odds",
+        "Formal.Stats.BradleyTerry.intransitive_cycle_wall",
+        "Formal.Stats.BradleyTerry.bt_nll_strict_convex",
+        "Formal.Stats.BradleyTerry.elo_sample_complexity",
+        "Formal.Stats.BradleyTerry.elo_kfactor_drift",
+    ],
+    "formal/Formal/Stats/LeaderboardFit.lean": [
+        "Formal.Stats.LeaderboardFit.cv_pub_inv_var_opt",
+        "Formal.Stats.LeaderboardFit.public_private_shakeup",
+        "Formal.Stats.LeaderboardFit.adaptive_probe_ceil",
+        "Formal.Stats.LeaderboardFit.oof_leakage_bias_lb",
+        "Formal.Stats.LeaderboardFit.ladder_step_budget",
+    ],
+    "formal/Formal/Stats/ProperScoring.lean": [
+        "Formal.Stats.ProperScoring.brier_calib_refine",
+        "Formal.Stats.ProperScoring.log_loss_strict_prop",
+        "Formal.Stats.ProperScoring.eps_clip_regret_ceil",
+        "Formal.Stats.ProperScoring.ece_brier_sandwich",
+        "Formal.Stats.ProperScoring.temp_scale_rank_invar",
+    ],
+    "formal/Formal/Stats/EnsembleBlend.lean": [
+        "Formal.Stats.EnsembleBlend.krogh_vedelsby_id",
+        "Formal.Stats.EnsembleBlend.equicorr_var_floor",
+        "Formal.Stats.EnsembleBlend.weak_uncorr_improves",
+        "Formal.Stats.EnsembleBlend.prob_blend_beats_avg",
+        "Formal.Stats.EnsembleBlend.neg_weight_var_blowup",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

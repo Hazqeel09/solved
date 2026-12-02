@@ -61,6 +61,10 @@ import Formal.Stats.DistillCorpus
 import Formal.Stats.KalmanFusion
 import Formal.Stats.LoRAMerge
 import Formal.Stats.AssignOcclusion
+import Formal.Stats.BradleyTerry
+import Formal.Stats.LeaderboardFit
+import Formal.Stats.ProperScoring
+import Formal.Stats.EnsembleBlend
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom

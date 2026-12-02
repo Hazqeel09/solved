@@ -100,6 +100,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Underactuated thrust-vectoring Pareto envelopes, attitude slew lag, and ceiling-suction walls](results/underactuated-thrust-intercept-barriers/PROOF.md) | [✅ Complete](results/underactuated-thrust-intercept-barriers/FORMALIZATION.md) |
 | [Multi-target Hungarian assignment margins, spectral disambiguation, and safe occlusion horizons](results/assignment-occlusion-barriers/PROOF.md) | [✅ Complete](results/assignment-occlusion-barriers/FORMALIZATION.md) |
 | [Conical funnel docking capture, friction self-jamming, restitution, and magnetic centering basins](results/funnel-docking-capture-barriers/PROOF.md) | [✅ Complete](results/funnel-docking-capture-barriers/FORMALIZATION.md) |
+| [Bradley-Terry and Elo transitivity, intransitive cycle walls, NLL convexity, and sample floors](results/bradley-terry-elo-barriers/PROOF.md) | [✅ Complete](results/bradley-terry-elo-barriers/FORMALIZATION.md) |
+| [Cross-validation vs. public holdout variance, shake-up floors, and adaptive probing ceilings](results/leaderboard-overfit-barriers/PROOF.md) | [✅ Complete](results/leaderboard-overfit-barriers/FORMALIZATION.md) |
+| [Strictly proper scoring rules, Brier calibration decomposition, clipping regret, and ECE sandwiches](results/proper-scoring-calibration/PROOF.md) | [✅ Complete](results/proper-scoring-calibration/FORMALIZATION.md) |
+| [Ensemble blending diversity, Krogh-Vedelsby ambiguity, equicorrelated floors, and extrapolation](results/ensemble-blending-diversity/PROOF.md) | [✅ Complete](results/ensemble-blending-diversity/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

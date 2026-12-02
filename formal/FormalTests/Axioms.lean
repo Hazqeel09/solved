@@ -1864,6 +1864,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Geometry.FunnelDocking.funnel_depth_tradeoff
 
+/-- info: 'Formal.Stats.BradleyTerry.bt_transitivity_odds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.BradleyTerry.bt_transitivity_odds
+
+/-- info: 'Formal.Stats.BradleyTerry.intransitive_cycle_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.BradleyTerry.intransitive_cycle_wall
+
+/-- info: 'Formal.Stats.BradleyTerry.bt_nll_strict_convex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.BradleyTerry.bt_nll_strict_convex
+
+/-- info: 'Formal.Stats.BradleyTerry.elo_sample_complexity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.BradleyTerry.elo_sample_complexity
+
+/-- info: 'Formal.Stats.BradleyTerry.elo_kfactor_drift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.BradleyTerry.elo_kfactor_drift
+
+/-- info: 'Formal.Stats.LeaderboardFit.cv_pub_inv_var_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LeaderboardFit.cv_pub_inv_var_opt
+
+/-- info: 'Formal.Stats.LeaderboardFit.public_private_shakeup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LeaderboardFit.public_private_shakeup
+
+/-- info: 'Formal.Stats.LeaderboardFit.adaptive_probe_ceil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LeaderboardFit.adaptive_probe_ceil
+
+/-- info: 'Formal.Stats.LeaderboardFit.oof_leakage_bias_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LeaderboardFit.oof_leakage_bias_lb
+
+/-- info: 'Formal.Stats.LeaderboardFit.ladder_step_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LeaderboardFit.ladder_step_budget
+
+/-- info: 'Formal.Stats.ProperScoring.brier_calib_refine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ProperScoring.brier_calib_refine
+
+/-- info: 'Formal.Stats.ProperScoring.log_loss_strict_prop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ProperScoring.log_loss_strict_prop
+
+/-- info: 'Formal.Stats.ProperScoring.eps_clip_regret_ceil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ProperScoring.eps_clip_regret_ceil
+
+/-- info: 'Formal.Stats.ProperScoring.ece_brier_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ProperScoring.ece_brier_sandwich
+
+/-- info: 'Formal.Stats.ProperScoring.temp_scale_rank_invar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ProperScoring.temp_scale_rank_invar
+
+/-- info: 'Formal.Stats.EnsembleBlend.krogh_vedelsby_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.EnsembleBlend.krogh_vedelsby_id
+
+/-- info: 'Formal.Stats.EnsembleBlend.equicorr_var_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.EnsembleBlend.equicorr_var_floor
+
+/-- info: 'Formal.Stats.EnsembleBlend.weak_uncorr_improves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.EnsembleBlend.weak_uncorr_improves
+
+/-- info: 'Formal.Stats.EnsembleBlend.prob_blend_beats_avg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.EnsembleBlend.prob_blend_beats_avg
+
+/-- info: 'Formal.Stats.EnsembleBlend.neg_weight_var_blowup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.EnsembleBlend.neg_weight_var_blowup
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

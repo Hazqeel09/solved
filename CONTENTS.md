@@ -164,6 +164,10 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Event-stream spectral discrimination, Nyquist aliasing, frequency CRLB, and Wald stopping barriers](results/event-spectral-discrimination-barriers/PROOF.md) | proof-draft | complete |
 | [Knowledge distillation KL decomposition, finite-corpus ceilings, and retrieval variance reduction](results/distillation-corpus-barriers/PROOF.md) | proof-draft | complete |
 | [Kalman filter Joseph optimality, DARE steady-state variance, and information-form sensor fusion](results/kalman-fusion-barriers/PROOF.md) | proof-draft | complete |
+| [Bradley-Terry and Elo transitivity, intransitive cycle walls, NLL convexity, and sample floors](results/bradley-terry-elo-barriers/PROOF.md) | proof-draft | complete |
+| [Cross-validation vs. public holdout variance, shake-up floors, and adaptive probing ceilings](results/leaderboard-overfit-barriers/PROOF.md) | proof-draft | complete |
+| [Strictly proper scoring rules, Brier calibration decomposition, clipping regret, and ECE sandwiches](results/proper-scoring-calibration/PROOF.md) | proof-draft | complete |
+| [Ensemble blending diversity, Krogh-Vedelsby ambiguity, equicorrelated floors, and extrapolation](results/ensemble-blending-diversity/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
