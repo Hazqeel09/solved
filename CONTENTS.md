@@ -75,6 +75,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Factor recovery through guarded arithmetic paths](results/guarded-product-paths/PROOF.md) | proof-draft | none |
 | [Directed recovery from monotone polynomial intervals](results/directed-monotone-recovery/PROOF.md) | proof-draft | supporting-lemmas |
 
+## Euclidean geometry
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Kabsch-Umeyama rigid alignment, algebraic SO(3) chiral reflection gap, and centroid decoupling](results/kabsch-procrustes-rigidity/PROOF.md) | proof-draft | complete |
+
 ## Fluid mechanics
 
 | Result | Status | Formalization |
@@ -92,6 +98,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Exact register requirements for a fixed one-shot DAG](results/one-shot-registers/PROOF.md) | proof-draft | none |
+
+## Linear algebra and optimization
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Null-space projected rank-one weight editing, interference bounds, and capacity walls](results/nullspace-edit-barriers/PROOF.md) | proof-draft | complete |
 
 ## Mathematical biophysics
 
@@ -129,6 +141,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Generator-vs-selector regret decomposition, Best-of-K sample walls, and scorer noise bounds](results/generator-selector-barriers/PROOF.md) | proof-draft | complete |
 | [Bregman mirror descent, Hoeffding MGF, Hedge regret, and curvature-sharpened submodular greedy](results/mirror-descent-barriers/PROOF.md) | proof-draft | complete |
 | [Event-stream spectral discrimination, Nyquist aliasing, frequency CRLB, and Wald stopping barriers](results/event-spectral-discrimination-barriers/PROOF.md) | proof-draft | complete |
+| [Knowledge distillation KL decomposition, finite-corpus ceilings, and retrieval variance reduction](results/distillation-corpus-barriers/PROOF.md) | proof-draft | complete |
+| [Kalman filter Joseph optimality, DARE steady-state variance, and information-form sensor fusion](results/kalman-fusion-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -185,6 +199,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Perch-and-ambush energy reduction, Erlang-B blocking, alternating recharge, and Peclet flux](results/perch-ambush-queueing-bounds/PROOF.md) | proof-draft | complete |
+
+## Signal processing and wave physics
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Coherent phasor array gain, Dirichlet beampatterns, spatial Nyquist, and matched-filter optimality](results/phasor-beamforming-barriers/PROOF.md) | proof-draft | complete |
 
 ## Spectral graph theory
 

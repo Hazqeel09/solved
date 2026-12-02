@@ -4106,6 +4106,195 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "nullspace-edit-barriers",
+      "title": "Null-space projected rank-one weight editing, interference bounds, and capacity walls",
+      "subject": "Linear algebra and optimization",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact real inner-product-space theorems for localized linear weight editing: (1) any perturbation Delta in the null space of preserved keys K preserves W(k) with exact zero drift; (2) the minimum-norm rank-1 edit Delta* = ((v* - <w, k>) / ||k||^2) k satisfies the exact Pythagorean identity ||Delta||^2 = ||Delta*||^2 + ||Delta - Delta*||^2; (3) projecting onto the orthogonal complement of preserved keys yields zero preservation drift at exact cost inflation ||k||^2 / ||k_perp||^2; (4) sequential rank-1 edits decouple iff <u_1, u_2> = 0 with exact interference drift alpha_2 <u_2, u_1>; and (5) when the edit key lies in the preserved span (k_perp = 0) with v* != <w, k>, no zero-drift linear edit exists.",
+      "proof": "results/nullspace-edit-barriers/PROOF.md",
+      "tests": [
+        "test_nullspace_edit.py"
+      ],
+      "implementation": [
+        "solved/nullspace_edit.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/NullspaceEdit.lean"
+        ],
+        "statement_correspondence": "results/nullspace-edit-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.NullspaceEdit.nullspace_zero_drift",
+          "Formal.Stats.NullspaceEdit.min_norm_rank1_edit",
+          "Formal.Stats.NullspaceEdit.null_proj_rank1_edit",
+          "Formal.Stats.NullspaceEdit.seq_edit_orthogonality",
+          "Formal.Stats.NullspaceEdit.edit_capacity_wall"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of null-space zero-drift invariance, Pythagorean minimum-norm rank-1 editing, orthogonal-complement cost inflation, sequential-edit interference orthogonality, and exact zero-drift capacity impossibility."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2202.05262",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "distillation-corpus-barriers",
+      "title": "Knowledge distillation KL decomposition, finite-corpus ceilings, and retrieval variance reduction",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact statistical theorems for knowledge distillation, retrieval blending, and compression: (1) exact cross-entropy KL decomposition H(p, q_S) = H(p, q_T) + KL(p || q_S) - KL(p || q_T) with triangle identity when q_S = q_T; (2) finite-corpus coverage floor R_tot >= (1 - p_seen) R_ood and exact sandwich R_in <= R_tot <= R_ood; (3) optimal linear retrieval blending weight w* = (sigma_0^2 - rho sigma_0 sigma_r) / D attaining strictly positive minimum variance V(w*) = sigma_0^2 sigma_r^2 (1 - rho^2) / D <= min(sigma_0^2, sigma_r^2) with exact quadratic excess; (4) softmax temperature scaling 0 < T_1 < T_2 strictly contracts nonzero logit gaps |z_1 - z_2|/T_2 < |z_1 - z_2|/T_1; and (5) lossy quantization distortion bound |f(x) - f(q(x))| <= L ||x - q(x)||.",
+      "proof": "results/distillation-corpus-barriers/PROOF.md",
+      "tests": [
+        "test_distill_corpus.py"
+      ],
+      "implementation": [
+        "solved/distill_corpus.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/DistillCorpus.lean"
+        ],
+        "statement_correspondence": "results/distillation-corpus-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.DistillCorpus.kd_kl_risk_decomp",
+          "Formal.Stats.DistillCorpus.finite_corpus_gen_floor",
+          "Formal.Stats.DistillCorpus.retrieval_var_reduction",
+          "Formal.Stats.DistillCorpus.temp_softmax_entropy",
+          "Formal.Stats.DistillCorpus.rate_distort_compress"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of knowledge-distillation cross-entropy KL decomposition, finite-corpus OOD risk floor, optimal retrieval-augmented linear variance reduction, softmax temperature logit contraction, and Lipschitz compression distortion."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1503.02531",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "kalman-fusion-barriers",
+      "title": "Kalman filter Joseph optimality, DARE steady-state variance, and information-form sensor fusion",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact estimation and sensor-fusion theorems: (1) Joseph-form posterior variance P_+(K) = (1 - K)^2 P + K^2 R decomposes exactly as P_+(K*) + (P + R)(K - K*)^2 with unique global minimum K* = P/(P + R) and precision identity P_+(K*)^(-1) = P^(-1) + R^(-1); (2) scalar random-walk DARE P = P R / (P + R) + Q has unique positive fixed point P* = (Q + sqrt(Q^2 + 4 Q R)) / 2 obeying Q < P* < Q + sqrt(Q R); (3) fusing m independent sensors adds precisions P_post^(-1) = P_0^(-1) + sum_i R_i^(-1) with strict variance drop; (4) open-loop measurement delay d_1 < d_2 strictly inflates forecast variance by Q(d_2 - d_1); and (5) Normalized Innovation Squared nu^2 / (P + R) is nonnegative and strictly decreasing in R.",
+      "proof": "results/kalman-fusion-barriers/PROOF.md",
+      "tests": [
+        "test_kalman_fusion.py"
+      ],
+      "implementation": [
+        "solved/kalman_fusion.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/KalmanFusion.lean"
+        ],
+        "statement_correspondence": "results/kalman-fusion-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.KalmanFusion.kalman_gain_opt_var",
+          "Formal.Stats.KalmanFusion.dare_steady_state_exact",
+          "Formal.Stats.KalmanFusion.info_form_sensor_fusion",
+          "Formal.Stats.KalmanFusion.delayed_meas_inflation",
+          "Formal.Stats.KalmanFusion.nis_mahalanobis_gate"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Joseph-form Kalman gain global optimality, closed-form scalar DARE fixed point, information-form multi-sensor fusion, delayed-measurement variance inflation, and NIS innovation gating."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1115/1.3662552",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "phasor-beamforming-barriers",
+      "title": "Coherent phasor array gain, Dirichlet beampatterns, spatial Nyquist, and matched-filter optimality",
+      "subject": "Signal processing and wave physics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact array-signal-processing theorems: (1) coherent summation of M signals against uncorrelated noise yields exact M-fold SNR gain (M A)^2 / (M sigma^2) = M (A^2 / sigma^2); (2) uniform linear array sums satisfy the exact Dirichlet identity sin(psi/2)^2 (C(psi)^2 + S(psi)^2) = sin(M psi / 2)^2 with peak M^2 at psi = 0 and exact first null at psi = 2 pi / M for M >= 2; (3) spatial Nyquist wall d <= lambda / 2 precludes all grating lobes on sin(theta) in (-1, 1), whereas d > lambda / 2 admits exact alias pairs; (4) bounded phase errors |phi_m| <= Delta <= pi / 2 retain coherent amplitude sum cos(phi_m) >= M cos(Delta) >= M(1 - Delta^2 / 2); and (5) matched-filter weights w = a globally maximize array SNR (sum w_m a_m)^2 / (sum w_m^2) <= sum a_m^2.",
+      "proof": "results/phasor-beamforming-barriers/PROOF.md",
+      "tests": [
+        "test_phasor_array.py"
+      ],
+      "implementation": [
+        "solved/phasor_array.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/PhasorArray.lean"
+        ],
+        "statement_correspondence": "results/phasor-beamforming-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.PhasorArray.coherent_m2_snr_gain",
+          "Formal.Physics.PhasorArray.ula_dirichlet_pattern",
+          "Formal.Physics.PhasorArray.grating_lobe_nyquist",
+          "Formal.Physics.PhasorArray.phase_error_gain_loss",
+          "Formal.Physics.PhasorArray.cauchy_schwarz_beam_opt"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of coherent M^2 vs. M array SNR gain, ULA Dirichlet telescoping beampattern and first null, spatial Nyquist grating-lobe wall, bounded phase-error amplitude floor, and matched-filter Cauchy-Schwarz optimality."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1002/0471221104",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "kabsch-procrustes-rigidity",
+      "title": "Kabsch-Umeyama rigid alignment, algebraic SO(3) chiral reflection gap, and centroid decoupling",
+      "subject": "Euclidean geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact rigid-body point-cloud alignment theorems: (1) orthogonal alignment squared error decomposes exactly as ||R X - Y||_F^2 = ||X||_F^2 + ||Y||_F^2 - 2 tr(R X Y^T); (2) every orthogonal matrix Q in O(d) satisfies |Q_ii| <= 1 and sum_i sigma_i Q_ii <= sum_i sigma_i for nonnegative singular values; (3) every proper 3D rotation Q in SO(3) satisfies the exact algebraic trace identity (1 - Q_00 - Q_11 + Q_22)(1 + tr Q) = (Q_10 - Q_01)^2, the universal bound Q_00 + Q_11 - Q_22 <= 1, and the chiral trace cap sigma_1 Q_00 + sigma_2 Q_11 - sigma_3 Q_22 <= sigma_1 + sigma_2 - sigma_3 (creating the exact 4 sigma_3 squared-error gap vs. O(3)); (4) linear isometries satisfy Lipschitz perturbation stability | ||R x' - y'|| - ||R x - y|| | <= eps_x + eps_y; and (5) translation and rotation decouple via the exact centroid Pythagorean identity sum ||R x_i + t - y_i||^2 = sum ||R(x_i - x_bar) - (y_i - y_bar)||^2 + N ||t - (y_bar - R x_bar)||^2.",
+      "proof": "results/kabsch-procrustes-rigidity/PROOF.md",
+      "tests": [
+        "test_kabsch_rigid.py"
+      ],
+      "implementation": [
+        "solved/kabsch_rigid.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/KabschRigid.lean"
+        ],
+        "statement_correspondence": "results/kabsch-procrustes-rigidity/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.KabschRigid.kabsch_trace_equiv",
+          "Formal.Geometry.KabschRigid.ortho_diag_trace_cap",
+          "Formal.Geometry.KabschRigid.so3_chiral_4sigma_gap",
+          "Formal.Geometry.KabschRigid.rigid_perturb_rmsd_lip",
+          "Formal.Geometry.KabschRigid.centroid_opt_decomp"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Kabsch-Procrustes trace equivalence, orthogonal diagonal trace cap, pure algebraic SO(3) chiral 4 sigma_3 reflection gap, rigid-alignment perturbation Lipschitz bound, and exact centroid Pythagorean decoupling."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1107/S0567739476001873",
+          "recorded": "2026-12-02"
+        },
+        {
+          "url": "https://doi.org/10.1109/34.88573",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

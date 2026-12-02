@@ -1604,6 +1604,106 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Biophysics.BubbleStage.leslie_growth_monotone
 
+/-- info: 'Formal.Stats.NullspaceEdit.nullspace_zero_drift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NullspaceEdit.nullspace_zero_drift
+
+/-- info: 'Formal.Stats.NullspaceEdit.min_norm_rank1_edit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NullspaceEdit.min_norm_rank1_edit
+
+/-- info: 'Formal.Stats.NullspaceEdit.null_proj_rank1_edit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NullspaceEdit.null_proj_rank1_edit
+
+/-- info: 'Formal.Stats.NullspaceEdit.seq_edit_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NullspaceEdit.seq_edit_orthogonality
+
+/-- info: 'Formal.Stats.NullspaceEdit.edit_capacity_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NullspaceEdit.edit_capacity_wall
+
+/-- info: 'Formal.Stats.DistillCorpus.kd_kl_risk_decomp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.DistillCorpus.kd_kl_risk_decomp
+
+/-- info: 'Formal.Stats.DistillCorpus.finite_corpus_gen_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.DistillCorpus.finite_corpus_gen_floor
+
+/-- info: 'Formal.Stats.DistillCorpus.retrieval_var_reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.DistillCorpus.retrieval_var_reduction
+
+/-- info: 'Formal.Stats.DistillCorpus.temp_softmax_entropy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.DistillCorpus.temp_softmax_entropy
+
+/-- info: 'Formal.Stats.DistillCorpus.rate_distort_compress' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.DistillCorpus.rate_distort_compress
+
+/-- info: 'Formal.Stats.KalmanFusion.kalman_gain_opt_var' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.KalmanFusion.kalman_gain_opt_var
+
+/-- info: 'Formal.Stats.KalmanFusion.dare_steady_state_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.KalmanFusion.dare_steady_state_exact
+
+/-- info: 'Formal.Stats.KalmanFusion.info_form_sensor_fusion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.KalmanFusion.info_form_sensor_fusion
+
+/-- info: 'Formal.Stats.KalmanFusion.delayed_meas_inflation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.KalmanFusion.delayed_meas_inflation
+
+/-- info: 'Formal.Stats.KalmanFusion.nis_mahalanobis_gate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.KalmanFusion.nis_mahalanobis_gate
+
+/-- info: 'Formal.Physics.PhasorArray.coherent_m2_snr_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.PhasorArray.coherent_m2_snr_gain
+
+/-- info: 'Formal.Physics.PhasorArray.ula_dirichlet_pattern' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.PhasorArray.ula_dirichlet_pattern
+
+/-- info: 'Formal.Physics.PhasorArray.grating_lobe_nyquist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.PhasorArray.grating_lobe_nyquist
+
+/-- info: 'Formal.Physics.PhasorArray.phase_error_gain_loss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.PhasorArray.phase_error_gain_loss
+
+/-- info: 'Formal.Physics.PhasorArray.cauchy_schwarz_beam_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.PhasorArray.cauchy_schwarz_beam_opt
+
+/-- info: 'Formal.Geometry.KabschRigid.kabsch_trace_equiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.KabschRigid.kabsch_trace_equiv
+
+/-- info: 'Formal.Geometry.KabschRigid.ortho_diag_trace_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.KabschRigid.ortho_diag_trace_cap
+
+/-- info: 'Formal.Geometry.KabschRigid.so3_chiral_4sigma_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.KabschRigid.so3_chiral_4sigma_gap
+
+/-- info: 'Formal.Geometry.KabschRigid.rigid_perturb_rmsd_lip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.KabschRigid.rigid_perturb_rmsd_lip
+
+/-- info: 'Formal.Geometry.KabschRigid.centroid_opt_decomp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.KabschRigid.centroid_opt_decomp
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

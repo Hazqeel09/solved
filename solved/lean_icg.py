@@ -1006,6 +1006,41 @@ GENERAL = {
         "Formal.Biophysics.BubbleStage.juvenile_vs_adult_elast",
         "Formal.Biophysics.BubbleStage.leslie_growth_monotone",
     ],
+    "formal/Formal/Stats/NullspaceEdit.lean": [
+        "Formal.Stats.NullspaceEdit.nullspace_zero_drift",
+        "Formal.Stats.NullspaceEdit.min_norm_rank1_edit",
+        "Formal.Stats.NullspaceEdit.null_proj_rank1_edit",
+        "Formal.Stats.NullspaceEdit.seq_edit_orthogonality",
+        "Formal.Stats.NullspaceEdit.edit_capacity_wall",
+    ],
+    "formal/Formal/Stats/DistillCorpus.lean": [
+        "Formal.Stats.DistillCorpus.kd_kl_risk_decomp",
+        "Formal.Stats.DistillCorpus.finite_corpus_gen_floor",
+        "Formal.Stats.DistillCorpus.retrieval_var_reduction",
+        "Formal.Stats.DistillCorpus.temp_softmax_entropy",
+        "Formal.Stats.DistillCorpus.rate_distort_compress",
+    ],
+    "formal/Formal/Stats/KalmanFusion.lean": [
+        "Formal.Stats.KalmanFusion.kalman_gain_opt_var",
+        "Formal.Stats.KalmanFusion.dare_steady_state_exact",
+        "Formal.Stats.KalmanFusion.info_form_sensor_fusion",
+        "Formal.Stats.KalmanFusion.delayed_meas_inflation",
+        "Formal.Stats.KalmanFusion.nis_mahalanobis_gate",
+    ],
+    "formal/Formal/Physics/PhasorArray.lean": [
+        "Formal.Physics.PhasorArray.coherent_m2_snr_gain",
+        "Formal.Physics.PhasorArray.ula_dirichlet_pattern",
+        "Formal.Physics.PhasorArray.grating_lobe_nyquist",
+        "Formal.Physics.PhasorArray.phase_error_gain_loss",
+        "Formal.Physics.PhasorArray.cauchy_schwarz_beam_opt",
+    ],
+    "formal/Formal/Geometry/KabschRigid.lean": [
+        "Formal.Geometry.KabschRigid.kabsch_trace_equiv",
+        "Formal.Geometry.KabschRigid.ortho_diag_trace_cap",
+        "Formal.Geometry.KabschRigid.so3_chiral_4sigma_gap",
+        "Formal.Geometry.KabschRigid.rigid_perturb_rmsd_lip",
+        "Formal.Geometry.KabschRigid.centroid_opt_decomp",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 
