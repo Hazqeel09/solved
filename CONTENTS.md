@@ -54,6 +54,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Product constraints over finite palettes: feasibility and costs](results/product-palettes/PROOF.md) | proof-draft | none |
 
+## Contact mechanics and rigid-body geometry
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Conical funnel docking capture, friction self-jamming, restitution, and magnetic centering basins](results/funnel-docking-capture-barriers/PROOF.md) | proof-draft | complete |
+
 ## Control theory
 
 | Result | Status | Formalization |
@@ -61,6 +67,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Delayed-intercept miss-distance floors, actuator lag, ZEM feasibility, and coast trade-offs](results/delayed-intercept-miss-barriers/PROOF.md) | proof-draft | complete |
 | [Dynamic geofence standoff radius, discrete-time CBF forward invariance, and safety QP filter](results/dynamic-geofence-safety-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete-time Lyapunov contraction, ISS disturbance tubes, LQR Riccati, and saturation walls](results/lyapunov-stability-control/PROOF.md) | proof-draft | complete |
+
+## Discrete and projective geometry
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Rigid marker-constellation identifiability, altitude orientation walls, and epipolar ghost bounds](results/marker-constellation-epipolar-barriers/PROOF.md) | proof-draft | complete |
 
 ## Discrete geometry
 
@@ -82,6 +94,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Kabsch-Umeyama rigid alignment, algebraic SO(3) chiral reflection gap, and centroid decoupling](results/kabsch-procrustes-rigidity/PROOF.md) | proof-draft | complete |
 | [Triangle-inequality pair closure, Cayley-Menger realizability, and multiplicative separation](results/triangle-pair-closure-barriers/PROOF.md) | proof-draft | complete |
+
+## Flight mechanics and control theory
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Underactuated thrust-vectoring Pareto envelopes, attitude slew lag, and ceiling-suction walls](results/underactuated-thrust-intercept-barriers/PROOF.md) | proof-draft | complete |
 
 ## Fluid mechanics
 
@@ -243,3 +261,9 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Discrete Transition Path Theory duality, cut-set bottlenecks, and replica-exchange overlap ceilings](results/transition-path-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete optimal transport duality, Sinkhorn entropic sandwiches, and score-matching blindness](results/optimal-transport-barriers/PROOF.md) | proof-draft | complete |
 | [Diffusion log-SNR schedules, Tweedie score identity, Gaussian I-MMSE, and discretization optimality](results/diffusion-snr-schedule-barriers/PROOF.md) | proof-draft | complete |
+
+## Stochastic tracking and combinatorial assignment
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Multi-target Hungarian assignment margins, spectral disambiguation, and safe occlusion horizons](results/assignment-occlusion-barriers/PROOF.md) | proof-draft | complete |

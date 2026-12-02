@@ -1784,6 +1784,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Physics.LyapunovCtrl.deadzone_chatter_bound
 
+/-- info: 'Formal.Geometry.MarkerEpipolar.edge_length_perturb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.MarkerEpipolar.edge_length_perturb
+
+/-- info: 'Formal.Geometry.MarkerEpipolar.constellation_ident' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.MarkerEpipolar.constellation_ident
+
+/-- info: 'Formal.Geometry.MarkerEpipolar.altitude_orient_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.MarkerEpipolar.altitude_orient_wall
+
+/-- info: 'Formal.Geometry.MarkerEpipolar.epipolar_ghost_ceil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.MarkerEpipolar.epipolar_ghost_ceil
+
+/-- info: 'Formal.Geometry.MarkerEpipolar.third_view_reproj_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.MarkerEpipolar.third_view_reproj_lb
+
+/-- info: 'Formal.Physics.ThrustIntercept.thrust_tilt_pareto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.ThrustIntercept.thrust_tilt_pareto
+
+/-- info: 'Formal.Physics.ThrustIntercept.slew_miss_penalty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.ThrustIntercept.slew_miss_penalty
+
+/-- info: 'Formal.Physics.ThrustIntercept.hover_sprint_twr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.ThrustIntercept.hover_sprint_twr
+
+/-- info: 'Formal.Physics.ThrustIntercept.ceiling_suction_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.ThrustIntercept.ceiling_suction_wall
+
+/-- info: 'Formal.Physics.ThrustIntercept.tilted_inflow_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.ThrustIntercept.tilted_inflow_cone
+
+/-- info: 'Formal.Stats.AssignOcclusion.hungarian_zero_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AssignOcclusion.hungarian_zero_swap
+
+/-- info: 'Formal.Stats.AssignOcclusion.gaussian_swap_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AssignOcclusion.gaussian_swap_bound
+
+/-- info: 'Formal.Stats.AssignOcclusion.spectral_collision_sep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AssignOcclusion.spectral_collision_sep
+
+/-- info: 'Formal.Stats.AssignOcclusion.safe_occlusion_kmax' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AssignOcclusion.safe_occlusion_kmax
+
+/-- info: 'Formal.Stats.AssignOcclusion.occlusion_abort_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AssignOcclusion.occlusion_abort_opt
+
+/-- info: 'Formal.Geometry.FunnelDocking.friction_jamming_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.FunnelDocking.friction_jamming_wall
+
+/-- info: 'Formal.Geometry.FunnelDocking.ballistic_rim_capture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.FunnelDocking.ballistic_rim_capture
+
+/-- info: 'Formal.Geometry.FunnelDocking.inelastic_bounce_ceil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.FunnelDocking.inelastic_bounce_ceil
+
+/-- info: 'Formal.Geometry.FunnelDocking.magnetic_pull_in_rad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.FunnelDocking.magnetic_pull_in_rad
+
+/-- info: 'Formal.Geometry.FunnelDocking.funnel_depth_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.FunnelDocking.funnel_depth_tradeoff
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

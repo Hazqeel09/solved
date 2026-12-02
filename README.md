@@ -96,6 +96,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Triangle-inequality pair closure, Cayley-Menger realizability, and multiplicative separation](results/triangle-pair-closure-barriers/PROOF.md) | [✅ Complete](results/triangle-pair-closure-barriers/FORMALIZATION.md) |
 | [Low-rank adapter subspace merging, task-vector orthogonality, and sign-conflict loss](results/lora-subspace-merge-barriers/PROOF.md) | [✅ Complete](results/lora-subspace-merge-barriers/FORMALIZATION.md) |
 | [Discrete-time Lyapunov contraction, ISS disturbance tubes, LQR Riccati, and saturation walls](results/lyapunov-stability-control/PROOF.md) | [✅ Complete](results/lyapunov-stability-control/FORMALIZATION.md) |
+| [Rigid marker-constellation identifiability, altitude orientation walls, and epipolar ghost bounds](results/marker-constellation-epipolar-barriers/PROOF.md) | [✅ Complete](results/marker-constellation-epipolar-barriers/FORMALIZATION.md) |
+| [Underactuated thrust-vectoring Pareto envelopes, attitude slew lag, and ceiling-suction walls](results/underactuated-thrust-intercept-barriers/PROOF.md) | [✅ Complete](results/underactuated-thrust-intercept-barriers/FORMALIZATION.md) |
+| [Multi-target Hungarian assignment margins, spectral disambiguation, and safe occlusion horizons](results/assignment-occlusion-barriers/PROOF.md) | [✅ Complete](results/assignment-occlusion-barriers/FORMALIZATION.md) |
+| [Conical funnel docking capture, friction self-jamming, restitution, and magnetic centering basins](results/funnel-docking-capture-barriers/PROOF.md) | [✅ Complete](results/funnel-docking-capture-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

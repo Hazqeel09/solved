@@ -1069,6 +1069,34 @@ GENERAL = {
         "Formal.Physics.LyapunovCtrl.actuator_sat_roa_wall",
         "Formal.Physics.LyapunovCtrl.deadzone_chatter_bound",
     ],
+    "formal/Formal/Geometry/MarkerEpipolar.lean": [
+        "Formal.Geometry.MarkerEpipolar.edge_length_perturb",
+        "Formal.Geometry.MarkerEpipolar.constellation_ident",
+        "Formal.Geometry.MarkerEpipolar.altitude_orient_wall",
+        "Formal.Geometry.MarkerEpipolar.epipolar_ghost_ceil",
+        "Formal.Geometry.MarkerEpipolar.third_view_reproj_lb",
+    ],
+    "formal/Formal/Physics/ThrustIntercept.lean": [
+        "Formal.Physics.ThrustIntercept.thrust_tilt_pareto",
+        "Formal.Physics.ThrustIntercept.slew_miss_penalty",
+        "Formal.Physics.ThrustIntercept.hover_sprint_twr",
+        "Formal.Physics.ThrustIntercept.ceiling_suction_wall",
+        "Formal.Physics.ThrustIntercept.tilted_inflow_cone",
+    ],
+    "formal/Formal/Stats/AssignOcclusion.lean": [
+        "Formal.Stats.AssignOcclusion.hungarian_zero_swap",
+        "Formal.Stats.AssignOcclusion.gaussian_swap_bound",
+        "Formal.Stats.AssignOcclusion.spectral_collision_sep",
+        "Formal.Stats.AssignOcclusion.safe_occlusion_kmax",
+        "Formal.Stats.AssignOcclusion.occlusion_abort_opt",
+    ],
+    "formal/Formal/Geometry/FunnelDocking.lean": [
+        "Formal.Geometry.FunnelDocking.friction_jamming_wall",
+        "Formal.Geometry.FunnelDocking.ballistic_rim_capture",
+        "Formal.Geometry.FunnelDocking.inelastic_bounce_ceil",
+        "Formal.Geometry.FunnelDocking.magnetic_pull_in_rad",
+        "Formal.Geometry.FunnelDocking.funnel_depth_tradeoff",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

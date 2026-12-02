@@ -4443,6 +4443,166 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "marker-constellation-epipolar-barriers",
+      "title": "Rigid marker-constellation identifiability, altitude orientation walls, and epipolar ghost bounds",
+      "subject": "Discrete and projective geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact discrete- and projective-geometry theorems for noisy rigid constellations and rectified stereo matching: (1) bounded per-point localization noise <= eps obeys pairwise edge perturbation | ||q_i - q_j|| - ||p_i - p_j|| | <= 2 eps; (2) distinct edge-length gap Delta_min > 4 eps uniquely preserves edge ordering (zero permutation/yaw-flip ambiguity), whereas Delta_min <= 4 eps admits an exact swap witness; (3) triangle altitude h > 0 strictly preserves signed normal orientation under vertex noise iff 2 eps < h; (4) K targets over image height H with epipolar band delta_y yield <= 2(K - 1) delta_y / H expected ghosts per target and <= 2 K(K - 1) delta_y / H total; and (5) a depth-offset ghost at z + dz > 0 creates third-view parallax f b_3 |dz| / (z(z + dz)) >= f b_3 |dz| / (z(z + |dz|)), strictly exceeding 2 sigma_u whenever 2 sigma_u z(z + |dz|) < f b_3 |dz|.",
+      "proof": "results/marker-constellation-epipolar-barriers/PROOF.md",
+      "tests": [
+        "test_marker_epipolar.py"
+      ],
+      "implementation": [
+        "solved/marker_epipolar.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/MarkerEpipolar.lean"
+        ],
+        "statement_correspondence": "results/marker-constellation-epipolar-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.MarkerEpipolar.edge_length_perturb",
+          "Formal.Geometry.MarkerEpipolar.constellation_ident",
+          "Formal.Geometry.MarkerEpipolar.altitude_orient_wall",
+          "Formal.Geometry.MarkerEpipolar.epipolar_ghost_ceil",
+          "Formal.Geometry.MarkerEpipolar.third_view_reproj_lb"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of pairwise edge-length perturbation sandwiches, 4 eps permutation-free constellation identifiability, triangle altitude orientation preservation, quadratic stereo epipolar ghost ceilings, and third-view parallax ghost separation."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1017/CBO9780511811685",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": [
+        "shared-frame-stereo-bounds",
+        "kabsch-procrustes-rigidity"
+      ]
+    },
+    {
+      "id": "underactuated-thrust-intercept-barriers",
+      "title": "Underactuated thrust-vectoring Pareto envelopes, attitude slew lag, and ceiling-suction walls",
+      "subject": "Flight mechanics and control theory",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact nonlinear flight-mechanics theorems for an underactuated thrust-vectoring body: (1) coupled climb-lateral acceleration obeys a_z <= a_max - g and a_xy <= min(sqrt(a_max^2 - (g + a_z)^2), (g + a_z) tan(theta_max)) with strict monotonic trade-off; (2) reversing tilt from +theta to -theta at rate limit omega_max adds minimum slew time 2 theta / omega_max and exact evasive miss increment a_e tau tau_slew + (1/2) a_e tau_slew^2 > 0; (3) sustaining level lateral sprint requires thrust-to-weight ratio >= sqrt(1 + (a_xy/g)^2) and >= sec(theta); (4) Cheeseman-Bennett image-sink ceiling suction s(z_c) = c_s/(1 + (z_c/R)^2) allows positive downward idle escape iff (z_c/R)^2 > c_s/((1 - r_idle)/r_idle) - 1, while active thrust r_T > 1/(1 + s) causes runaway attraction; and (5) tilted rotor normal axial inflow V_z cos(theta) + V_x sin(theta) > 0 iff V_z + V_x tan(theta) > 0.",
+      "proof": "results/underactuated-thrust-intercept-barriers/PROOF.md",
+      "tests": [
+        "test_thrust_intercept.py"
+      ],
+      "implementation": [
+        "solved/thrust_intercept.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/ThrustIntercept.lean"
+        ],
+        "statement_correspondence": "results/underactuated-thrust-intercept-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.ThrustIntercept.thrust_tilt_pareto",
+          "Formal.Physics.ThrustIntercept.slew_miss_penalty",
+          "Formal.Physics.ThrustIntercept.hover_sprint_twr",
+          "Formal.Physics.ThrustIntercept.ceiling_suction_wall",
+          "Formal.Physics.ThrustIntercept.tilted_inflow_cone"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of coupled thrust-tilt Pareto envelopes, attitude reorientation blind-lag penalties, hover-to-sprint TWR walls, ceiling-suction stick-escape boundaries, and tilted-inflow suction cones."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/MRA.2012.2206474",
+          "recorded": "2026-12-02"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9780511813535",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": [
+        "rotor-inflow-capture-barriers",
+        "delayed-intercept-miss-barriers"
+      ]
+    },
+    {
+      "id": "assignment-occlusion-barriers",
+      "title": "Multi-target Hungarian assignment margins, spectral disambiguation, and safe occlusion horizons",
+      "subject": "Stochastic tracking and combinatorial assignment",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact multi-target tracking and assignment theorems: (1) 2x2 minimum-squared-distance Hungarian assignment uniquely recovers true identities whenever ||x_1 - x_2|| > 2 r (under measurement noise <= r), with exact tie witness at 2 r; (2) Gaussian Chernoff swap bound (1/2) exp(-Delta^2 / (8 sigma^2)) <= delta holds iff Delta / sigma >= sqrt(8 ln(1 / (2 delta))); (3) augmenting spatial state with an orthogonal spectral feature preserves positive joint Mahalanobis separation >= Delta_f / sigma_f > 0 even at collision Delta = 0; (4) under linear occlusion variance P_0 + k Q, kappa sqrt(P_0 + k Q) <= R_cap holds iff k <= ((R_cap / kappa)^2 - P_0) / Q; and (5) when k_go > k_max, blind continuation incurs strictly positive wasted energy plus violation penalty compared to immediate abort.",
+      "proof": "results/assignment-occlusion-barriers/PROOF.md",
+      "tests": [
+        "test_assign_occlusion.py"
+      ],
+      "implementation": [
+        "solved/assign_occlusion.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/AssignOcclusion.lean"
+        ],
+        "statement_correspondence": "results/assignment-occlusion-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.AssignOcclusion.hungarian_zero_swap",
+          "Formal.Stats.AssignOcclusion.gaussian_swap_bound",
+          "Formal.Stats.AssignOcclusion.spectral_collision_sep",
+          "Formal.Stats.AssignOcclusion.safe_occlusion_kmax",
+          "Formal.Stats.AssignOcclusion.occlusion_abort_opt"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of 2x2 Hungarian zero-swap margins, Gaussian swap Chernoff thresholds, orthogonal spectral collision disambiguation, exact safe occlusion horizons, and abort decision optimality."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1002/nav.3800020109",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": [
+        "kalman-fusion-barriers"
+      ]
+    },
+    {
+      "id": "funnel-docking-capture-barriers",
+      "title": "Conical funnel docking capture, friction self-jamming, restitution, and magnetic centering basins",
+      "subject": "Contact mechanics and rigid-body geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact contact-mechanics theorems for conical passive docking funnels: (1) on a wall tilted by half-angle beta in (0, pi/2) from vertical with Coulomb friction mu > 0, gravity overcomes static friction iff tan(beta) < 1/mu, and permanently jams iff tan(beta) >= 1/mu; (2) ballistic free-fall time t_fall = (-v_z + sqrt(v_z^2 + 2 g h_d))/g solves (1/2) g t^2 + v_z t = h_d exactly and gives monotone radial aperture offset e_r + v_r t_fall; (3) normal rebound height e^2(h_d + v_0^2/(2 g)) stays strictly below funnel depth H_f iff e^2(2 g h_d + v_0^2) < 2 g H_f; (4) inverse-square magnetic centering force C_m/(r^2 + d_0^2) beats static friction F_fric iff r^2 < C_m/F_fric - d_0^2; and (5) combining anti-jamming tan(beta) < 1/mu with H_f = R_eff/tan(beta) forces minimum depth H_f > mu R_eff.",
+      "proof": "results/funnel-docking-capture-barriers/PROOF.md",
+      "tests": [
+        "test_funnel_docking.py"
+      ],
+      "implementation": [
+        "solved/funnel_docking.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/FunnelDocking.lean"
+        ],
+        "statement_correspondence": "results/funnel-docking-capture-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.FunnelDocking.friction_jamming_wall",
+          "Formal.Geometry.FunnelDocking.ballistic_rim_capture",
+          "Formal.Geometry.FunnelDocking.inelastic_bounce_ceil",
+          "Formal.Geometry.FunnelDocking.magnetic_pull_in_rad",
+          "Formal.Geometry.FunnelDocking.funnel_depth_tradeoff"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Coulomb friction self-jamming obstructions, ballistic funnel aperture capture kinematics, inelastic rebound ceilings, magnetic pull-in centering basins, and anti-jamming funnel depth trade-offs."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1115/1.3149634",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }
