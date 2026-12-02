@@ -1704,6 +1704,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Geometry.KabschRigid.centroid_opt_decomp
 
+/-- info: 'Formal.Physics.DiffusionSNR.vp_ve_log_snr_monotone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DiffusionSNR.vp_ve_log_snr_monotone
+
+/-- info: 'Formal.Physics.DiffusionSNR.tweedie_gaussian_score' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DiffusionSNR.tweedie_gaussian_score
+
+/-- info: 'Formal.Physics.DiffusionSNR.gaussian_mmse_snr_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DiffusionSNR.gaussian_mmse_snr_bound
+
+/-- info: 'Formal.Physics.DiffusionSNR.immse_gaussian_capacity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DiffusionSNR.immse_gaussian_capacity
+
+/-- info: 'Formal.Physics.DiffusionSNR.schedule_discretize_err' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DiffusionSNR.schedule_discretize_err
+
+/-- info: 'Formal.Geometry.TriangleClosure.cayley_menger_3pt_heron' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.TriangleClosure.cayley_menger_3pt_heron
+
+/-- info: 'Formal.Geometry.TriangleClosure.gram_tetrahedron_vol_sq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.TriangleClosure.gram_tetrahedron_vol_sq
+
+/-- info: 'Formal.Geometry.TriangleClosure.triangle_slack_closure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.TriangleClosure.triangle_slack_closure
+
+/-- info: 'Formal.Geometry.TriangleClosure.pair_mult_expressivity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.TriangleClosure.pair_mult_expressivity
+
+/-- info: 'Formal.Geometry.TriangleClosure.interface_rigidity_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.TriangleClosure.interface_rigidity_edge
+
+/-- info: 'Formal.Stats.LoRAMerge.lora_rank_param_budget' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LoRAMerge.lora_rank_param_budget
+
+/-- info: 'Formal.Stats.LoRAMerge.task_arith_interference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LoRAMerge.task_arith_interference
+
+/-- info: 'Formal.Stats.LoRAMerge.ortho_task_zero_interf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LoRAMerge.ortho_task_zero_interf
+
+/-- info: 'Formal.Stats.LoRAMerge.svd_trunc_frob_spectral' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LoRAMerge.svd_trunc_frob_spectral
+
+/-- info: 'Formal.Stats.LoRAMerge.sign_conflict_ties_loss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LoRAMerge.sign_conflict_ties_loss
+
+/-- info: 'Formal.Physics.LyapunovCtrl.lyapunov_exp_contract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.LyapunovCtrl.lyapunov_exp_contract
+
+/-- info: 'Formal.Physics.LyapunovCtrl.iss_disturbance_tube' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.LyapunovCtrl.iss_disturbance_tube
+
+/-- info: 'Formal.Physics.LyapunovCtrl.lqr_bellman_riccati_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.LyapunovCtrl.lqr_bellman_riccati_opt
+
+/-- info: 'Formal.Physics.LyapunovCtrl.actuator_sat_roa_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.LyapunovCtrl.actuator_sat_roa_wall
+
+/-- info: 'Formal.Physics.LyapunovCtrl.deadzone_chatter_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.LyapunovCtrl.deadzone_chatter_bound
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

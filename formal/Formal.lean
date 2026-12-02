@@ -59,6 +59,7 @@ import Formal.Stats.PerchQueue
 import Formal.Stats.NullspaceEdit
 import Formal.Stats.DistillCorpus
 import Formal.Stats.KalmanFusion
+import Formal.Stats.LoRAMerge
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
@@ -70,6 +71,7 @@ import Formal.Geometry.SpectralGraph
 import Formal.Geometry.StereoBounds
 import Formal.Geometry.GeofenceCBF
 import Formal.Geometry.KabschRigid
+import Formal.Geometry.TriangleClosure
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading
@@ -94,3 +96,5 @@ import Formal.Physics.RotorInflow
 import Formal.Physics.DelayIntercept
 import Formal.Physics.VoxelOptics
 import Formal.Physics.PhasorArray
+import Formal.Physics.DiffusionSNR
+import Formal.Physics.LyapunovCtrl

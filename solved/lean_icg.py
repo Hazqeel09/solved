@@ -1041,6 +1041,34 @@ GENERAL = {
         "Formal.Geometry.KabschRigid.rigid_perturb_rmsd_lip",
         "Formal.Geometry.KabschRigid.centroid_opt_decomp",
     ],
+    "formal/Formal/Physics/DiffusionSNR.lean": [
+        "Formal.Physics.DiffusionSNR.vp_ve_log_snr_monotone",
+        "Formal.Physics.DiffusionSNR.tweedie_gaussian_score",
+        "Formal.Physics.DiffusionSNR.gaussian_mmse_snr_bound",
+        "Formal.Physics.DiffusionSNR.immse_gaussian_capacity",
+        "Formal.Physics.DiffusionSNR.schedule_discretize_err",
+    ],
+    "formal/Formal/Geometry/TriangleClosure.lean": [
+        "Formal.Geometry.TriangleClosure.cayley_menger_3pt_heron",
+        "Formal.Geometry.TriangleClosure.gram_tetrahedron_vol_sq",
+        "Formal.Geometry.TriangleClosure.triangle_slack_closure",
+        "Formal.Geometry.TriangleClosure.pair_mult_expressivity",
+        "Formal.Geometry.TriangleClosure.interface_rigidity_edge",
+    ],
+    "formal/Formal/Stats/LoRAMerge.lean": [
+        "Formal.Stats.LoRAMerge.lora_rank_param_budget",
+        "Formal.Stats.LoRAMerge.task_arith_interference",
+        "Formal.Stats.LoRAMerge.ortho_task_zero_interf",
+        "Formal.Stats.LoRAMerge.svd_trunc_frob_spectral",
+        "Formal.Stats.LoRAMerge.sign_conflict_ties_loss",
+    ],
+    "formal/Formal/Physics/LyapunovCtrl.lean": [
+        "Formal.Physics.LyapunovCtrl.lyapunov_exp_contract",
+        "Formal.Physics.LyapunovCtrl.iss_disturbance_tube",
+        "Formal.Physics.LyapunovCtrl.lqr_bellman_riccati_opt",
+        "Formal.Physics.LyapunovCtrl.actuator_sat_roa_wall",
+        "Formal.Physics.LyapunovCtrl.deadzone_chatter_bound",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

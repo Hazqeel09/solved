@@ -4295,6 +4295,154 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "diffusion-snr-schedule-barriers",
+      "title": "Diffusion log-SNR schedules, Tweedie score identity, Gaussian I-MMSE, and discretization optimality",
+      "subject": "Statistical physics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact theorems for Gaussian diffusion channels and noise schedules: (1) variance-preserving SNR(alpha) = alpha/(1 - alpha) and log-SNR ln(alpha/(1 - alpha)) are strictly increasing on (0, 1) with exact logistic inverse sigma(lambda) = 1/(1 + exp(-lambda)); (2) any K >= 1 finite Gaussian mixture p_sigma(x) satisfies exact Tweedie score-to-posterior-mean identity p'_sigma(x)/p_sigma(x) = (E[mu | x] - x)/sigma^2; (3) Gaussian Wiener MMSE v/(1 + v s) lies strictly in (0, min(v, 1/s)) and is strictly decreasing in s; (4) Gaussian mutual information (1/2) ln(1 + v s) satisfies the exact I-MMSE derivative (1/2) v/(1 + v s); and (5) quadratic log-SNR discretization error obeys sum Delta_k^2 = Lambda^2/K + sum (Delta_k - Lambda/K)^2 >= Lambda^2/K, uniquely minimized by uniform log-SNR spacing.",
+      "proof": "results/diffusion-snr-schedule-barriers/PROOF.md",
+      "tests": [
+        "test_diffusion_snr.py"
+      ],
+      "implementation": [
+        "solved/diffusion_snr.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/DiffusionSNR.lean"
+        ],
+        "statement_correspondence": "results/diffusion-snr-schedule-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.DiffusionSNR.vp_ve_log_snr_monotone",
+          "Formal.Physics.DiffusionSNR.tweedie_gaussian_score",
+          "Formal.Physics.DiffusionSNR.gaussian_mmse_snr_bound",
+          "Formal.Physics.DiffusionSNR.immse_gaussian_capacity",
+          "Formal.Physics.DiffusionSNR.schedule_discretize_err"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of VP log-SNR monotonicity and logistic bijection, finite-mixture Tweedie score identity, Gaussian Wiener MMSE envelope, Guo-Shamai-Verdu Gaussian I-MMSE derivative, and uniform log-SNR discretization optimality."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/TIT.2005.844072",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "triangle-pair-closure-barriers",
+      "title": "Triangle-inequality pair closure, Cayley-Menger realizability, and multiplicative separation",
+      "subject": "Euclidean geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact distance-geometry and pairwise-representation theorems: (1) 3-point Heron / Cayley-Menger identity 2(a^2 b^2 + a^2 c^2 + b^2 c^2) - (a^4 + b^4 + c^4) = (a+b+c)(a+b-c)(a-b+c)(-a+b+c) >= 0 under triangle inequalities; (2) 3D vertex edge matrix M satisfies det(M^T M) = (det M)^2 >= 0 with coplanarity iff det M = 0; (3) one-step triangle-inequality interval tightening preserves true metric distances while monotonically shrinking interval width; (4) every 2x2 rank-1 outer product a b^T is singular and obeys exact Frobenius distance identity ||I_2 - a b^T||_F^2 = 1 + (1 - a_0 b_0 - a_1 b_1)^2 + (a_0 b_1 - a_1 b_0)^2 >= 1; and (5) e cross-interface harmonic contacts of stiffness k > 0 give exact shift energy e (k/2) ||Delta||^2 and minimum count floor e >= K_req / k.",
+      "proof": "results/triangle-pair-closure-barriers/PROOF.md",
+      "tests": [
+        "test_triangle_closure.py"
+      ],
+      "implementation": [
+        "solved/triangle_closure.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/TriangleClosure.lean"
+        ],
+        "statement_correspondence": "results/triangle-pair-closure-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.TriangleClosure.cayley_menger_3pt_heron",
+          "Formal.Geometry.TriangleClosure.gram_tetrahedron_vol_sq",
+          "Formal.Geometry.TriangleClosure.triangle_slack_closure",
+          "Formal.Geometry.TriangleClosure.pair_mult_expressivity",
+          "Formal.Geometry.TriangleClosure.interface_rigidity_edge"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of 3-point Heron / Cayley-Menger realizability, 4-point Gram tetrahedron volume nonnegativity and coplanarity, triangle-inequality interval tightening, rank-1 vs. multiplicative Frobenius separation, and cross-interface stiffness floors."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1137/120875909",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "lora-subspace-merge-barriers",
+      "title": "Low-rank adapter subspace merging, task-vector orthogonality, and sign-conflict loss",
+      "subject": "Linear algebra and optimization",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact linear-algebraic theorems for low-rank parameter adaptation and multi-task merging: (1) rank-r factorization B A compresses an m x n matrix strictly iff r < m n / (m + n) with ratio r(1/m + 1/n); (2) multi-task vector sum obeys ||sum Delta_i||^2 = sum ||Delta_i||^2 + sum_{i != j} <Delta_i, Delta_j>, decoupling additively under pairwise orthogonality; (3) disjoint-subspace linear adapters merge additively into W + Delta_1 + Delta_2 with exact simultaneous zero interference; (4) sorted nonnegative singular values satisfy sharp rank-r Frobenius tail envelope sigma_r^2 <= sum_{i >= r} sigma_i^2 <= (d - r) sigma_r^2; and (5) averaging opposing-sign scalar updates d_1 > 0 > d_2 incurs exact cancellation energy loss (d_1 - d_2)^2 / 4 > 0 and strict magnitude shrinkage.",
+      "proof": "results/lora-subspace-merge-barriers/PROOF.md",
+      "tests": [
+        "test_lora_merge.py"
+      ],
+      "implementation": [
+        "solved/lora_merge.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/LoRAMerge.lean"
+        ],
+        "statement_correspondence": "results/lora-subspace-merge-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.LoRAMerge.lora_rank_param_budget",
+          "Formal.Stats.LoRAMerge.task_arith_interference",
+          "Formal.Stats.LoRAMerge.ortho_task_zero_interf",
+          "Formal.Stats.LoRAMerge.svd_trunc_frob_spectral",
+          "Formal.Stats.LoRAMerge.sign_conflict_ties_loss"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of low-rank parameter compression thresholds, multi-task interference decomposition, disjoint-subspace zero-interference merging, sharp SVD truncation spectral-vs-Frobenius envelopes, and sign-conflict cancellation loss."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2106.09685",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "lyapunov-stability-control",
+      "title": "Discrete-time Lyapunov contraction, ISS disturbance tubes, LQR Riccati, and saturation walls",
+      "subject": "Control theory",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact discrete-time stability and optimal control theorems: (1) Lyapunov decrease V(k+1) <= (1 - alpha) V(k) (0 < alpha < 1) implies V(k) <= (1 - alpha)^k V(0) <= exp(-alpha k) V(0); (2) discrete ISS recursion V(k+1) <= rho V(k) + gamma d (0 <= rho < 1) yields invariant disturbance tube R = gamma d / (1 - rho) and closed-form decay V(k) <= R + rho^k (V(0) - R); (3) 1-step scalar LQR Bellman cost obeys exact completion of squares q x^2 + r u^2 + p(a x + b u)^2 = p^+ x^2 + (r + b^2 p)(u + K* x)^2 with optimal gain K* = a b p / (r + b^2 p) and Riccati update p^+ = q + a^2 p r / (r + b^2 p); (4) unstable mode x_{k+1} = a x_k + u_k (a > 1) with |u_k| <= u_max escapes strictly monotonically as |x_k| >= R + a^k(|x_0| - R) whenever |x_0| > R = u_max / (a - 1); and (5) discrete deadzone feedback step eta stays inside [-eps, eps] from boundary x = eps iff eta <= 2 eps, and strictly overshoots below -eps when eta > 2 eps.",
+      "proof": "results/lyapunov-stability-control/PROOF.md",
+      "tests": [
+        "test_lyapunov_ctrl.py"
+      ],
+      "implementation": [
+        "solved/lyapunov_ctrl.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/LyapunovCtrl.lean"
+        ],
+        "statement_correspondence": "results/lyapunov-stability-control/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.LyapunovCtrl.lyapunov_exp_contract",
+          "Formal.Physics.LyapunovCtrl.iss_disturbance_tube",
+          "Formal.Physics.LyapunovCtrl.lqr_bellman_riccati_opt",
+          "Formal.Physics.LyapunovCtrl.actuator_sat_roa_wall",
+          "Formal.Physics.LyapunovCtrl.deadzone_chatter_bound"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of discrete-time Lyapunov geometric and exponential contraction, ISS disturbance-tube invariance, 1-step LQR Bellman optimality and Riccati update, unstable-mode actuator-saturation escape wall, and deadzone chattering thresholds."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/9.28018",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }
