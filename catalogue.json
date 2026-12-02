@@ -3802,6 +3802,158 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "rotor-inflow-capture-barriers",
+      "title": "Actuator-disc rotor inflow, Stokes relaxation, suction funneling, and bluff-body deflection",
+      "subject": "Fluid mechanics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact fluid-mechanics theorems for low-inertia Stokes particles in axisymmetric actuator-disc flow fields: (1) Rankine-Froude momentum balance 2 rho A v_h^2 = T, far-wake area contraction A/2, and axial-climb induced velocity v_i(V_c) obeying v_i (v_i + V_c) = v_h^2 with 0 < v_i < v_h < v_i + V_c; (2) exact exponential Stokes velocity relaxation ||v(t) - u|| = exp(-t/tau_s) ||v_0 - u|| and integrated slip <= tau_s ||v_0 - u||; (3) jet-side no-capture obstruction when V_a <= v_jet and strictly positive Stokes radial deflection under outflow; (4) upper-hemisphere incompressible streamtube capture radius r_cap(V_c) = R sqrt(1 + v_i(V_c)/V_c) strictly exceeding R for all V_c, v_h > 0 with strict climb-speed monotonicity; and (5) 3D spherical bluff-body dipole streamline outward deflection rho_0 < rho and off-center inflow velocity dominance.",
+      "proof": "results/rotor-inflow-capture-barriers/PROOF.md",
+      "tests": [
+        "test_rotor_inflow.py"
+      ],
+      "implementation": [
+        "solved/rotor_inflow.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/RotorInflow.lean"
+        ],
+        "statement_correspondence": "results/rotor-inflow-capture-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.RotorInflow.actuator_disc_momentum",
+          "Formal.Physics.RotorInflow.stokes_relaxation_envelope",
+          "Formal.Physics.RotorInflow.slipstream_deflection_wall",
+          "Formal.Physics.RotorInflow.upward_suction_magnify",
+          "Formal.Physics.RotorInflow.bluff_body_offset_dom"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Rankine-Froude actuator-disc momentum and climb inflow, Stokes exponential relaxation and slip lag, jet-side deflection obstruction, upper-hemisphere suction capture magnification, and 3D spherical bluff-body streamline deflection."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1017/CBO9780511813535",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "shared-frame-stereo-bounds",
+      "title": "Shared-frame stereo triangulation, common-mode cancellation, and sub-pixel log-contrast floors",
+      "subject": "Projective geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact projective-geometry and photometric-detection theorems: (1) rectified stereo worst-case depth error envelope |f b / (d + delta_d) - z| <= z^2 sigma_d / (f b - z sigma_d) and depth-to-lateral anisotropy ratio z / b; (2) shared-frame common-mode cancellation proving shared translation bias delta_t vanishes identically in p_hat_1 - p_hat_2 and calibration error scales as O(||p_1 - p_2||); (3) exact sub-pixel log-contrast bright/dark detection thresholds and dark-target impossibility wall eta < 1 - exp(-Theta); (4) necessary and sufficient minimum baseline b >= z_max^2 sigma_d / (f eps_z) over [z_min, z_max]; and (5) exact maximum baseline b <= d_max^2 eps_z / (f sigma_d) for a nonempty certified depth box.",
+      "proof": "results/shared-frame-stereo-bounds/PROOF.md",
+      "tests": [
+        "test_stereo_bounds.py"
+      ],
+      "implementation": [
+        "solved/stereo_bounds.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/StereoBounds.lean"
+        ],
+        "statement_correspondence": "results/shared-frame-stereo-bounds/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.StereoBounds.stereo_triang_envelope",
+          "Formal.Geometry.StereoBounds.common_mode_cancel",
+          "Formal.Geometry.StereoBounds.subpixel_log_contrast",
+          "Formal.Geometry.StereoBounds.disparity_depth_box",
+          "Formal.Geometry.StereoBounds.baseline_sweet_spot"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of rectified stereo anisotropic triangulation envelopes, shared-frame common-mode calibration cancellation, sub-pixel log-contrast bright/dark thresholds with dark-target impossibility wall, and certified baseline sweet-spot bounds."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1017/CBO9780511811685",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "delayed-intercept-miss-barriers",
+      "title": "Delayed-intercept miss-distance floors, actuator lag, ZEM feasibility, and coast trade-offs",
+      "subject": "Control theory",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact differential-game and guidance-control theorems for delayed pursuit-evasion: (1) irreducible worst-case evasive miss floor max_{s=+-1} ||p_P - (p_nom + s (a_e tau^2 / 2) e)|| >= a_e tau^2 / 2 attained at p_nom; (2) first-order actuator-lag displacement deficit (1/2) a_p t^2 - x(t) = a_p tau_a (t - tau_a (1 - exp(-t/tau_a))) in (0, a_p tau_a t); (3) exact ZEM capture feasibility equivalence tau_eff <= sqrt(2 (R_cap - m_noise) / a_e); (4) Isaacs acceleration-ratio wall proving indefinite escape for a_p <= a_e vs. exact closure time sqrt(2 d_0 / (a_p - a_e)) for a_p > a_e; and (5) exact terminal ballistic-coast range threshold d_0 < V_c sqrt(2 w_act / a_e).",
+      "proof": "results/delayed-intercept-miss-barriers/PROOF.md",
+      "tests": [
+        "test_delayed_intercept.py"
+      ],
+      "implementation": [
+        "solved/delayed_intercept.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/DelayIntercept.lean"
+        ],
+        "statement_correspondence": "results/delayed-intercept-miss-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.DelayIntercept.latency_sq_miss_floor",
+          "Formal.Physics.DelayIntercept.actuator_lag_penalty",
+          "Formal.Physics.DelayIntercept.zem_capture_feasible",
+          "Formal.Physics.DelayIntercept.maneuver_ratio_wall",
+          "Formal.Physics.DelayIntercept.ballistic_coast_cutoff"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the irreducible latency-squared evasive miss floor, first-order actuator-lag displacement deficit, ZEM capture latency ceiling, Isaacs acceleration-ratio wall, and terminal ballistic-coast range threshold."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.2307/3613661",
+          "recorded": "2026-12-02"
+        },
+        {
+          "url": "https://doi.org/10.1016/B978-0-12-012717-7.50009-7",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "event-spectral-discrimination-barriers",
+      "title": "Event-stream spectral discrimination, Nyquist aliasing, frequency CRLB, and Wald stopping barriers",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact signal-processing and sequential-testing theorems for harmonic frequency discrimination: (1) discrete-time Nyquist aliasing shift and folding cosine collision identities exhibiting strict lower aliases whenever f_s < 2 f_max; (2) Gaussian timestamp-jitter phasor attenuation exp(-2 pi^2 f_0^2 sigma_t^2) and exact jitter ceiling; (3) inhomogeneous Poisson event-stream frequency CRLB exact T^(-3) cubic scaling and 1 + 2 lambda_bg / lambda_sig clutter inflation; (4) positivity of binary KL and Wald sequential stopping-time lower bound E[T_stop] >= d_bin(1 - beta, alpha) / D_KL >= ((1 - beta) ln(1 / alpha) - ln 2) / D_KL; and (5) Poisson KL divergence nonnegativity, rigidity, and strict degradation under additive background clutter.",
+      "proof": "results/event-spectral-discrimination-barriers/PROOF.md",
+      "tests": [
+        "test_event_spectral.py"
+      ],
+      "implementation": [
+        "solved/event_spectral.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/EventSpectral.lean"
+        ],
+        "statement_correspondence": "results/event-spectral-discrimination-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.EventSpectral.nyquist_aliasing_wall",
+          "Formal.Stats.EventSpectral.poisson_jitter_atten",
+          "Formal.Stats.EventSpectral.event_freq_crlb_bound",
+          "Formal.Stats.EventSpectral.wald_sprt_stopping_lb",
+          "Formal.Stats.EventSpectral.poisson_kl_rate_exact"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of discrete Nyquist aliasing collision identities, timestamp-jitter phasor attenuation, Poisson event-stream frequency CRLB cubic/clutter scaling, Wald SPRT stopping-time lower bounds, and strict clutter degradation of Poisson KL rate."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1214/aoms/1177731118",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

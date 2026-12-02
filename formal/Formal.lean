@@ -54,6 +54,7 @@ import Formal.Stats.AttentionGeom
 import Formal.Stats.PrecisionDrift
 import Formal.Stats.GenSelect
 import Formal.Stats.MirrorDescent
+import Formal.Stats.EventSpectral
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
@@ -62,6 +63,7 @@ import Formal.Geometry.BackboneKin
 import Formal.Geometry.SE3Frames
 import Formal.Geometry.StericPack
 import Formal.Geometry.SpectralGraph
+import Formal.Geometry.StereoBounds
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading
@@ -81,3 +83,5 @@ import Formal.Physics.ThermoComp
 import Formal.Physics.PottsGauge
 import Formal.Physics.TransitionPath
 import Formal.Physics.OptTransport
+import Formal.Physics.RotorInflow
+import Formal.Physics.DelayIntercept

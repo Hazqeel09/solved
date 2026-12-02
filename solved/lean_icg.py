@@ -950,6 +950,34 @@ GENERAL = {
         "Formal.Biophysics.ViralMoran.moran_fixation_exact",
         "Formal.Biophysics.ViralMoran.moran_beneficial_limit",
     ],
+    "formal/Formal/Physics/RotorInflow.lean": [
+        "Formal.Physics.RotorInflow.actuator_disc_momentum",
+        "Formal.Physics.RotorInflow.stokes_relaxation_envelope",
+        "Formal.Physics.RotorInflow.slipstream_deflection_wall",
+        "Formal.Physics.RotorInflow.upward_suction_magnify",
+        "Formal.Physics.RotorInflow.bluff_body_offset_dom",
+    ],
+    "formal/Formal/Geometry/StereoBounds.lean": [
+        "Formal.Geometry.StereoBounds.stereo_triang_envelope",
+        "Formal.Geometry.StereoBounds.common_mode_cancel",
+        "Formal.Geometry.StereoBounds.subpixel_log_contrast",
+        "Formal.Geometry.StereoBounds.disparity_depth_box",
+        "Formal.Geometry.StereoBounds.baseline_sweet_spot",
+    ],
+    "formal/Formal/Physics/DelayIntercept.lean": [
+        "Formal.Physics.DelayIntercept.latency_sq_miss_floor",
+        "Formal.Physics.DelayIntercept.actuator_lag_penalty",
+        "Formal.Physics.DelayIntercept.zem_capture_feasible",
+        "Formal.Physics.DelayIntercept.maneuver_ratio_wall",
+        "Formal.Physics.DelayIntercept.ballistic_coast_cutoff",
+    ],
+    "formal/Formal/Stats/EventSpectral.lean": [
+        "Formal.Stats.EventSpectral.nyquist_aliasing_wall",
+        "Formal.Stats.EventSpectral.poisson_jitter_atten",
+        "Formal.Stats.EventSpectral.event_freq_crlb_bound",
+        "Formal.Stats.EventSpectral.wald_sprt_stopping_lb",
+        "Formal.Stats.EventSpectral.poisson_kl_rate_exact",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

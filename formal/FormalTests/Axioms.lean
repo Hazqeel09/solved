@@ -1444,6 +1444,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Biophysics.ViralMoran.moran_beneficial_limit
 
+/-- info: 'Formal.Physics.RotorInflow.actuator_disc_momentum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.RotorInflow.actuator_disc_momentum
+
+/-- info: 'Formal.Physics.RotorInflow.stokes_relaxation_envelope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.RotorInflow.stokes_relaxation_envelope
+
+/-- info: 'Formal.Physics.RotorInflow.slipstream_deflection_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.RotorInflow.slipstream_deflection_wall
+
+/-- info: 'Formal.Physics.RotorInflow.upward_suction_magnify' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.RotorInflow.upward_suction_magnify
+
+/-- info: 'Formal.Physics.RotorInflow.bluff_body_offset_dom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.RotorInflow.bluff_body_offset_dom
+
+/-- info: 'Formal.Geometry.StereoBounds.stereo_triang_envelope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StereoBounds.stereo_triang_envelope
+
+/-- info: 'Formal.Geometry.StereoBounds.common_mode_cancel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StereoBounds.common_mode_cancel
+
+/-- info: 'Formal.Geometry.StereoBounds.subpixel_log_contrast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StereoBounds.subpixel_log_contrast
+
+/-- info: 'Formal.Geometry.StereoBounds.disparity_depth_box' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StereoBounds.disparity_depth_box
+
+/-- info: 'Formal.Geometry.StereoBounds.baseline_sweet_spot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.StereoBounds.baseline_sweet_spot
+
+/-- info: 'Formal.Physics.DelayIntercept.latency_sq_miss_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DelayIntercept.latency_sq_miss_floor
+
+/-- info: 'Formal.Physics.DelayIntercept.actuator_lag_penalty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DelayIntercept.actuator_lag_penalty
+
+/-- info: 'Formal.Physics.DelayIntercept.zem_capture_feasible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DelayIntercept.zem_capture_feasible
+
+/-- info: 'Formal.Physics.DelayIntercept.maneuver_ratio_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DelayIntercept.maneuver_ratio_wall
+
+/-- info: 'Formal.Physics.DelayIntercept.ballistic_coast_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DelayIntercept.ballistic_coast_cutoff
+
+/-- info: 'Formal.Stats.EventSpectral.nyquist_aliasing_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.EventSpectral.nyquist_aliasing_wall
+
+/-- info: 'Formal.Stats.EventSpectral.poisson_jitter_atten' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.EventSpectral.poisson_jitter_atten
+
+/-- info: 'Formal.Stats.EventSpectral.event_freq_crlb_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.EventSpectral.event_freq_crlb_bound
+
+/-- info: 'Formal.Stats.EventSpectral.wald_sprt_stopping_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.EventSpectral.wald_sprt_stopping_lb
+
+/-- info: 'Formal.Stats.EventSpectral.poisson_kl_rate_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.EventSpectral.poisson_kl_rate_exact
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

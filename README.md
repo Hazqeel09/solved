@@ -79,6 +79,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Spectral graph Laplacian, Easy and Hard Cheeger bounds, and edge-weight monotonicity](results/spectral-graph-barriers/PROOF.md) | [✅ Complete](results/spectral-graph-barriers/FORMALIZATION.md) |
 | [Bregman mirror descent, Hoeffding MGF, Hedge regret, and curvature-sharpened submodular greedy](results/mirror-descent-barriers/PROOF.md) | [✅ Complete](results/mirror-descent-barriers/FORMALIZATION.md) |
 | [Within-host antiviral R0 clearance, SIR peak invariant, Michaelis-Menten AUC, and Moran fixation](results/viral-moran-barriers/PROOF.md) | [✅ Complete](results/viral-moran-barriers/FORMALIZATION.md) |
+| [Actuator-disc rotor inflow, Stokes relaxation, suction funneling, and bluff-body deflection](results/rotor-inflow-capture-barriers/PROOF.md) | [✅ Complete](results/rotor-inflow-capture-barriers/FORMALIZATION.md) |
+| [Shared-frame stereo triangulation, common-mode cancellation, and sub-pixel log-contrast floors](results/shared-frame-stereo-bounds/PROOF.md) | [✅ Complete](results/shared-frame-stereo-bounds/FORMALIZATION.md) |
+| [Delayed-intercept miss-distance floors, actuator lag, ZEM feasibility, and coast trade-offs](results/delayed-intercept-miss-barriers/PROOF.md) | [✅ Complete](results/delayed-intercept-miss-barriers/FORMALIZATION.md) |
+| [Event-stream spectral discrimination, Nyquist aliasing, frequency CRLB, and Wald stopping barriers](results/event-spectral-discrimination-barriers/PROOF.md) | [✅ Complete](results/event-spectral-discrimination-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

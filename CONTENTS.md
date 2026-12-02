@@ -54,6 +54,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Product constraints over finite palettes: feasibility and costs](results/product-palettes/PROOF.md) | proof-draft | none |
 
+## Control theory
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Delayed-intercept miss-distance floors, actuator lag, ZEM feasibility, and coast trade-offs](results/delayed-intercept-miss-barriers/PROOF.md) | proof-draft | complete |
+
 ## Discrete geometry
 
 | Result | Status | Formalization |
@@ -67,6 +73,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Unique integer recovery from narrow product intervals](results/narrow-products/PROOF.md) | proof-draft | supporting-lemmas |
 | [Factor recovery through guarded arithmetic paths](results/guarded-product-paths/PROOF.md) | proof-draft | none |
 | [Directed recovery from monotone polynomial intervals](results/directed-monotone-recovery/PROOF.md) | proof-draft | supporting-lemmas |
+
+## Fluid mechanics
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Actuator-disc rotor inflow, Stokes relaxation, suction funneling, and bluff-body deflection](results/rotor-inflow-capture-barriers/PROOF.md) | proof-draft | complete |
 
 ## Graph algorithms
 
@@ -108,6 +120,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Attention window truncation, softmax Lipschitz stability, Dobrushin collapse, and linear-attention rank walls](results/attention-geometry-barriers/PROOF.md) | proof-draft | complete |
 | [Generator-vs-selector regret decomposition, Best-of-K sample walls, and scorer noise bounds](results/generator-selector-barriers/PROOF.md) | proof-draft | complete |
 | [Bregman mirror descent, Hoeffding MGF, Hedge regret, and curvature-sharpened submodular greedy](results/mirror-descent-barriers/PROOF.md) | proof-draft | complete |
+| [Event-stream spectral discrimination, Nyquist aliasing, frequency CRLB, and Wald stopping barriers](results/event-spectral-discrimination-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -152,6 +165,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Exact synthesis by target saturation and helper branching](results/target-saturation/PROOF.md) | proof-draft | none |
 | [A complete finite menu for the final helper](results/final-helper/PROOF.md) | proof-draft | none |
+
+## Projective geometry
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Shared-frame stereo triangulation, common-mode cancellation, and sub-pixel log-contrast floors](results/shared-frame-stereo-bounds/PROOF.md) | proof-draft | complete |
 
 ## Spectral graph theory
 
