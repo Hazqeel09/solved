@@ -88,12 +88,19 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Factor recovery through guarded arithmetic paths](results/guarded-product-paths/PROOF.md) | proof-draft | none |
 | [Directed recovery from monotone polynomial intervals](results/directed-monotone-recovery/PROOF.md) | proof-draft | supporting-lemmas |
 
+## Dynamical systems and control theory
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Structured state-space recurrence stability, BIBO gain, memory horizon, and rank bottlenecks](results/ssm-recurrence-stability-barriers/PROOF.md) | proof-draft | complete |
+
 ## Euclidean geometry
 
 | Result | Status | Formalization |
 |---|---|---|
 | [Kabsch-Umeyama rigid alignment, algebraic SO(3) chiral reflection gap, and centroid decoupling](results/kabsch-procrustes-rigidity/PROOF.md) | proof-draft | complete |
 | [Triangle-inequality pair closure, Cayley-Menger realizability, and multiplicative separation](results/triangle-pair-closure-barriers/PROOF.md) | proof-draft | complete |
+| [Welch coherence lower bound, sparse recovery spark, and overcomplete superposition capacity](results/superposition-welch-barriers/PROOF.md) | proof-draft | complete |
 
 ## Flight mechanics and control theory
 
@@ -168,6 +175,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Cross-validation vs. public holdout variance, shake-up floors, and adaptive probing ceilings](results/leaderboard-overfit-barriers/PROOF.md) | proof-draft | complete |
 | [Strictly proper scoring rules, Brier calibration decomposition, clipping regret, and ECE sandwiches](results/proper-scoring-calibration/PROOF.md) | proof-draft | complete |
 | [Ensemble blending diversity, Krogh-Vedelsby ambiguity, equicorrelated floors, and extrapolation](results/ensemble-blending-diversity/PROOF.md) | proof-draft | complete |
+| [Mixture-of-Experts load-balancing floors, capacity token-drop bounds, and routing collapse](results/moe-routing-capacity-barriers/PROOF.md) | proof-draft | complete |
+| [Lossless speculative decoding preservation, acceptance-TV duality, and speedup ceilings](results/speculative-decoding-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 

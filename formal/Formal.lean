@@ -65,6 +65,8 @@ import Formal.Stats.BradleyTerry
 import Formal.Stats.LeaderboardFit
 import Formal.Stats.ProperScoring
 import Formal.Stats.EnsembleBlend
+import Formal.Stats.MoERouting
+import Formal.Stats.SpecDecode
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
@@ -79,6 +81,7 @@ import Formal.Geometry.KabschRigid
 import Formal.Geometry.TriangleClosure
 import Formal.Geometry.MarkerEpipolar
 import Formal.Geometry.FunnelDocking
+import Formal.Geometry.WelchSuperpos
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading
@@ -106,3 +109,4 @@ import Formal.Physics.PhasorArray
 import Formal.Physics.DiffusionSNR
 import Formal.Physics.LyapunovCtrl
 import Formal.Physics.ThrustIntercept
+import Formal.Physics.SSMStability

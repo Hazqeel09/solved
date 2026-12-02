@@ -1944,6 +1944,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.EnsembleBlend.neg_weight_var_blowup
 
+/-- info: 'Formal.Stats.MoERouting.moe_aux_load_balance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MoERouting.moe_aux_load_balance
+
+/-- info: 'Formal.Stats.MoERouting.moe_capacity_drop_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MoERouting.moe_capacity_drop_lb
+
+/-- info: 'Formal.Stats.MoERouting.moe_sparse_flops_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MoERouting.moe_sparse_flops_ratio
+
+/-- info: 'Formal.Stats.MoERouting.moe_collapse_renyi_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MoERouting.moe_collapse_renyi_lb
+
+/-- info: 'Formal.Stats.MoERouting.topk_renorm_tv_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MoERouting.topk_renorm_tv_exact
+
+/-- info: 'Formal.Stats.SpecDecode.spec_rejection_lossless' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SpecDecode.spec_rejection_lossless
+
+/-- info: 'Formal.Stats.SpecDecode.spec_accept_tv_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SpecDecode.spec_accept_tv_identity
+
+/-- info: 'Formal.Stats.SpecDecode.spec_expected_tokens' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SpecDecode.spec_expected_tokens
+
+/-- info: 'Formal.Stats.SpecDecode.spec_speedup_crossover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SpecDecode.spec_speedup_crossover
+
+/-- info: 'Formal.Stats.SpecDecode.spec_draft_gain_rule' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SpecDecode.spec_draft_gain_rule
+
+/-- info: 'Formal.Physics.SSMStability.zoh_vs_euler_stab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.SSMStability.zoh_vs_euler_stab
+
+/-- info: 'Formal.Physics.SSMStability.bilinear_tustin_stab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.SSMStability.bilinear_tustin_stab
+
+/-- info: 'Formal.Physics.SSMStability.ssm_bibo_l1_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.SSMStability.ssm_bibo_l1_gain
+
+/-- info: 'Formal.Physics.SSMStability.ssm_memory_horizon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.SSMStability.ssm_memory_horizon
+
+/-- info: 'Formal.Physics.SSMStability.ssm_state_rank_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.SSMStability.ssm_state_rank_floor
+
+/-- info: 'Formal.Geometry.WelchSuperpos.welch_coherence_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.WelchSuperpos.welch_coherence_lb
+
+/-- info: 'Formal.Geometry.WelchSuperpos.spark_coherence_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.WelchSuperpos.spark_coherence_wall
+
+/-- info: 'Formal.Geometry.WelchSuperpos.superpos_readout_err' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.WelchSuperpos.superpos_readout_err
+
+/-- info: 'Formal.Geometry.WelchSuperpos.simplex_welch_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.WelchSuperpos.simplex_welch_tight
+
+/-- info: 'Formal.Geometry.WelchSuperpos.sae_coherence_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.WelchSuperpos.sae_coherence_cap
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

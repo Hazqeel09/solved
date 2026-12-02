@@ -104,6 +104,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Cross-validation vs. public holdout variance, shake-up floors, and adaptive probing ceilings](results/leaderboard-overfit-barriers/PROOF.md) | [✅ Complete](results/leaderboard-overfit-barriers/FORMALIZATION.md) |
 | [Strictly proper scoring rules, Brier calibration decomposition, clipping regret, and ECE sandwiches](results/proper-scoring-calibration/PROOF.md) | [✅ Complete](results/proper-scoring-calibration/FORMALIZATION.md) |
 | [Ensemble blending diversity, Krogh-Vedelsby ambiguity, equicorrelated floors, and extrapolation](results/ensemble-blending-diversity/PROOF.md) | [✅ Complete](results/ensemble-blending-diversity/FORMALIZATION.md) |
+| [Mixture-of-Experts load-balancing floors, capacity token-drop bounds, and routing collapse](results/moe-routing-capacity-barriers/PROOF.md) | [✅ Complete](results/moe-routing-capacity-barriers/FORMALIZATION.md) |
+| [Lossless speculative decoding preservation, acceptance-TV duality, and speedup ceilings](results/speculative-decoding-barriers/PROOF.md) | [✅ Complete](results/speculative-decoding-barriers/FORMALIZATION.md) |
+| [Structured state-space recurrence stability, BIBO gain, memory horizon, and rank bottlenecks](results/ssm-recurrence-stability-barriers/PROOF.md) | [✅ Complete](results/ssm-recurrence-stability-barriers/FORMALIZATION.md) |
+| [Welch coherence lower bound, sparse recovery spark, and overcomplete superposition capacity](results/superposition-welch-barriers/PROOF.md) | [✅ Complete](results/superposition-welch-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

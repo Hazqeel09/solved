@@ -1125,6 +1125,34 @@ GENERAL = {
         "Formal.Stats.EnsembleBlend.prob_blend_beats_avg",
         "Formal.Stats.EnsembleBlend.neg_weight_var_blowup",
     ],
+    "formal/Formal/Stats/MoERouting.lean": [
+        "Formal.Stats.MoERouting.moe_aux_load_balance",
+        "Formal.Stats.MoERouting.moe_capacity_drop_lb",
+        "Formal.Stats.MoERouting.moe_sparse_flops_ratio",
+        "Formal.Stats.MoERouting.moe_collapse_renyi_lb",
+        "Formal.Stats.MoERouting.topk_renorm_tv_exact",
+    ],
+    "formal/Formal/Stats/SpecDecode.lean": [
+        "Formal.Stats.SpecDecode.spec_rejection_lossless",
+        "Formal.Stats.SpecDecode.spec_accept_tv_identity",
+        "Formal.Stats.SpecDecode.spec_expected_tokens",
+        "Formal.Stats.SpecDecode.spec_speedup_crossover",
+        "Formal.Stats.SpecDecode.spec_draft_gain_rule",
+    ],
+    "formal/Formal/Physics/SSMStability.lean": [
+        "Formal.Physics.SSMStability.zoh_vs_euler_stab",
+        "Formal.Physics.SSMStability.bilinear_tustin_stab",
+        "Formal.Physics.SSMStability.ssm_bibo_l1_gain",
+        "Formal.Physics.SSMStability.ssm_memory_horizon",
+        "Formal.Physics.SSMStability.ssm_state_rank_floor",
+    ],
+    "formal/Formal/Geometry/WelchSuperpos.lean": [
+        "Formal.Geometry.WelchSuperpos.welch_coherence_lb",
+        "Formal.Geometry.WelchSuperpos.spark_coherence_wall",
+        "Formal.Geometry.WelchSuperpos.superpos_readout_err",
+        "Formal.Geometry.WelchSuperpos.simplex_welch_tight",
+        "Formal.Geometry.WelchSuperpos.sae_coherence_cap",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

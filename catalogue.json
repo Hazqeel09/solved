@@ -4751,6 +4751,154 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "moe-routing-capacity-barriers",
+      "title": "Mixture-of-Experts load-balancing floors, capacity token-drop bounds, and routing collapse",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact sparse-routing theorems for Mixture-of-Experts architectures: (1) Switch-Transformer auxiliary load-balancing loss E sum f_i^2 = 1 + E sum (f_i - 1/E)^2 in [1, E], uniquely minimized at uniform routing; (2) total token drop sum max(0, f_i - C/E) obeys both single-expert overflow floors and global under-capacity floor 1 - C; (3) top-k sparse activation of E experts yields speedup E/k >= 1 (> 1 iff k < E); (4) dominant expert mass p_j forces Rényi-2 collision sum >= p_j^2 + (1 - p_j)^2/(E - 1); and (5) dropping tail routing mass tau < 1 and renormalizing incurs exact L1 shift 2 tau.",
+      "proof": "results/moe-routing-capacity-barriers/PROOF.md",
+      "tests": [
+        "test_moe_routing.py"
+      ],
+      "implementation": [
+        "solved/moe_routing.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/MoERouting.lean"
+        ],
+        "statement_correspondence": "results/moe-routing-capacity-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.MoERouting.moe_aux_load_balance",
+          "Formal.Stats.MoERouting.moe_capacity_drop_lb",
+          "Formal.Stats.MoERouting.moe_sparse_flops_ratio",
+          "Formal.Stats.MoERouting.moe_collapse_renyi_lb",
+          "Formal.Stats.MoERouting.topk_renorm_tv_exact"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Switch-Transformer auxiliary load balancing, capacity token-drop floors, sparse FLOPs speedup, Rényi-2 routing collapse bounds, and top-k renormalization L1 shifts."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2101.03961",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "speculative-decoding-barriers",
+      "title": "Lossless speculative decoding preservation, acceptance-TV duality, and speedup ceilings",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact speculative-decoding theorems: (1) Leviathan-Kalman-Matias rejection sampling with acceptance min(1, p(x)/q(x)) and residual resampling reproduces the exact target distribution p(x) identically for all x; (2) expected acceptance probability equals 1 - TV(p, q); (3) expected accepted tokens per round of length gamma equals (1 - alpha^(gamma+1))/(1 - alpha) < 1/(1 - alpha); (4) wall-clock speedup S(gamma) beats autoregressive decoding at gamma = 1 iff draft-to-target cost ratio c < alpha; and (5) increasing draft length from gamma to gamma + 1 strictly improves speedup iff c(1 - alpha^(gamma+1)) < (1 - alpha) alpha^(gamma+1) (gamma c + 1).",
+      "proof": "results/speculative-decoding-barriers/PROOF.md",
+      "tests": [
+        "test_spec_decode.py"
+      ],
+      "implementation": [
+        "solved/spec_decode.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/SpecDecode.lean"
+        ],
+        "statement_correspondence": "results/speculative-decoding-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.SpecDecode.spec_rejection_lossless",
+          "Formal.Stats.SpecDecode.spec_accept_tv_identity",
+          "Formal.Stats.SpecDecode.spec_expected_tokens",
+          "Formal.Stats.SpecDecode.spec_speedup_crossover",
+          "Formal.Stats.SpecDecode.spec_draft_gain_rule"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of lossless speculative rejection sampling, acceptance-TV duality, geometric accepted-token expectations, exact speedup crossover walls, and marginal-gain draft stopping rules."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2211.17192",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "ssm-recurrence-stability-barriers",
+      "title": "Structured state-space recurrence stability, BIBO gain, memory horizon, and rank bottlenecks",
+      "subject": "Dynamical systems and control theory",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact discrete-time structured state-space-model (SSM) theorems: (1) Zero-Order Hold exp(-lambda Delta) lies unconditionally in (0, 1), whereas Forward Euler 1 - lambda Delta destabilizes for lambda Delta >= 2; (2) Bilinear (Tustin) discretization (1 - lambda Delta/2)/(1 + lambda Delta/2) obeys |a_bar| < 1 unconditionally; (3) linear recurrence with |a| < 1 and |u_t| <= U obeys finite- and infinite-horizon BIBO L1 gain envelopes |h_T| <= |a|^T |h_0| + |b| U / (1 - |a|); (4) retaining weight a^L >= eps caps memory horizon at L <= ln(1/eps)/ln(1/a) <= ln(1/eps)/(1 - a); and (5) retaining N <= L of L orthonormal unit modes incurs exact squared recall error L - N.",
+      "proof": "results/ssm-recurrence-stability-barriers/PROOF.md",
+      "tests": [
+        "test_ssm_stability.py"
+      ],
+      "implementation": [
+        "solved/ssm_stability.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/SSMStability.lean"
+        ],
+        "statement_correspondence": "results/ssm-recurrence-stability-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.SSMStability.zoh_vs_euler_stab",
+          "Formal.Physics.SSMStability.bilinear_tustin_stab",
+          "Formal.Physics.SSMStability.ssm_bibo_l1_gain",
+          "Formal.Physics.SSMStability.ssm_memory_horizon",
+          "Formal.Physics.SSMStability.ssm_state_rank_floor"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of ZOH vs. Forward Euler stability, Bilinear/Tustin A-stability, scalar SSM L1 BIBO gain envelopes, exponential memory-horizon ceilings, and fixed-width recall rank floors."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2111.00396",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "superposition-welch-barriers",
+      "title": "Welch coherence lower bound, sparse recovery spark, and overcomplete superposition capacity",
+      "subject": "Euclidean geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact frame-theory and superposition-interference theorems in R^d: (1) Welch (1974) bound for n >= 2 unit vectors in R^d: sum_{i,j} <v_i, v_j>^2 >= n^2/d, off-diagonal Gram sum >= n(n - d)/d, and worst-case squared coherence mu_max^2 >= (n - d)/(d(n - 1)); (2) Donoho-Elad mutual-coherence injectivity lower bound ||sum x_i v_i||_2^2 >= (1 - (k - 1) mu) sum x_i^2; (3) simultaneous k-feature unit readout interference obeys |<sum v_j, v_{i0}> - 1| <= (k - 1) mu; (4) regular simplex (n = d + 1) attains the Welch bound sharply at (-1/d)^2; and (5) under coherence budget d mu^2 < 1, feature count is capped at n <= d(1 - mu^2)/(1 - d mu^2).",
+      "proof": "results/superposition-welch-barriers/PROOF.md",
+      "tests": [
+        "test_welch_superpos.py"
+      ],
+      "implementation": [
+        "solved/welch_superpos.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/WelchSuperpos.lean"
+        ],
+        "statement_correspondence": "results/superposition-welch-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.WelchSuperpos.welch_coherence_lb",
+          "Formal.Geometry.WelchSuperpos.spark_coherence_wall",
+          "Formal.Geometry.WelchSuperpos.superpos_readout_err",
+          "Formal.Geometry.WelchSuperpos.simplex_welch_tight",
+          "Formal.Geometry.WelchSuperpos.sae_coherence_cap"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Welch (1974) coherence lower bound, Donoho-Elad mutual-coherence sparse-recovery bound, superposition readout interference, regular-simplex sharp attainment, and overcomplete dictionary capacity ceilings."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/TIT.1974.1055219",
+          "recorded": "2026-12-02"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }
