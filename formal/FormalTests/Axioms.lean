@@ -2824,6 +2824,66 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.QueueTraffic.pooling_wait_drop
 
+/-- info: 'Formal.Physics.InfoThermo.landauer_erasure_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.InfoThermo.landauer_erasure_lb
+
+/-- info: 'Formal.Physics.InfoThermo.carnot_clausius_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.InfoThermo.carnot_clausius_cap
+
+/-- info: 'Formal.Physics.InfoThermo.curzon_ahlborn_maxp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.InfoThermo.curzon_ahlborn_maxp
+
+/-- info: 'Formal.Physics.InfoThermo.sagawa_ueda_work_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.InfoThermo.sagawa_ueda_work_cap
+
+/-- info: 'Formal.Physics.InfoThermo.maxwell_demon_cycle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.InfoThermo.maxwell_demon_cycle
+
+/-- info: 'Formal.Physics.QuantumBounds.schrodinger_robertson' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.QuantumBounds.schrodinger_robertson
+
+/-- info: 'Formal.Physics.QuantumBounds.fuchs_van_de_graaf' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.QuantumBounds.fuchs_van_de_graaf
+
+/-- info: 'Formal.Physics.QuantumBounds.heisenberg_vs_sql' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.QuantumBounds.heisenberg_vs_sql
+
+/-- info: 'Formal.Physics.QuantumBounds.no_cloning_overlap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.QuantumBounds.no_cloning_overlap
+
+/-- info: 'Formal.Physics.QuantumBounds.depolar_fidelity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.QuantumBounds.depolar_fidelity
+
+/-- info: 'Formal.Stats.ContrastiveInfo.infonce_logk_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ContrastiveInfo.infonce_logk_cap
+
+/-- info: 'Formal.Stats.ContrastiveInfo.align_unif_decomp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ContrastiveInfo.align_unif_decomp
+
+/-- info: 'Formal.Stats.ContrastiveInfo.ewc_pareto_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ContrastiveInfo.ewc_pareto_opt
+
+/-- info: 'Formal.Stats.ContrastiveInfo.kv_cache_logit_err' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ContrastiveInfo.kv_cache_logit_err
+
+/-- info: 'Formal.Stats.ContrastiveInfo.attn_sink_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ContrastiveInfo.attn_sink_floor
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

@@ -270,6 +270,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Empirical-Bayes shrinkage, Baranchik positive-part James-Stein dominance, and target encoding](results/james-stein-shrinkage-dominance/PROOF.md) | proof-draft | complete |
 | [Le Cam two-point, Pinsker-KL, Fano, and Assouad minimax lower-bound barriers](results/fano-lecam-minimax-barriers/PROOF.md) | proof-draft | complete |
 | [Renyi differential privacy composition, optimal conversion order, and utility variance floors](results/renyi-dp-composition-barriers/PROOF.md) | proof-draft | complete |
+| [InfoNCE mutual-information caps, alignment-uniformity, EWC Pareto floors, and KV-cache drift](results/contrastive-ewc-kv-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -346,6 +347,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Shared-frame stereo triangulation, common-mode cancellation, and sub-pixel log-contrast floors](results/shared-frame-stereo-bounds/PROOF.md) | proof-draft | complete |
 
+## Quantum information
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Schrodinger-Robertson uncertainty, Fuchs-van de Graaf bounds, Heisenberg metrology, and no-cloning](results/quantum-heisenberg-fidelity-barriers/PROOF.md) | proof-draft | complete |
+
 ## Queueing theory
 
 | Result | Status | Formalization |
@@ -400,3 +407,9 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Multi-target Hungarian assignment margins, spectral disambiguation, and safe occlusion horizons](results/assignment-occlusion-barriers/PROOF.md) | proof-draft | complete |
+
+## Thermodynamics
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Landauer erasure, Carnot ceiling, Curzon-Ahlborn max-power efficiency, and Sagawa-Ueda feedback](results/sagawa-ueda-carnot-thermo/PROOF.md) | proof-draft | complete |

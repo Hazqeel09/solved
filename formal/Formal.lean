@@ -89,6 +89,7 @@ import Formal.Stats.FedCompress
 import Formal.Stats.CodingBounds
 import Formal.Stats.MarkovMixing
 import Formal.Stats.QueueTraffic
+import Formal.Stats.ContrastiveInfo
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
@@ -150,3 +151,5 @@ import Formal.Physics.AcousticStealth
 import Formal.Physics.BatterySag
 import Formal.Physics.OpticalStrobe
 import Formal.Physics.AnytimeLockstep
+import Formal.Physics.InfoThermo
+import Formal.Physics.QuantumBounds

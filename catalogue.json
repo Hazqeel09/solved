@@ -6419,6 +6419,133 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "sagawa-ueda-carnot-thermo",
+      "title": "Landauer erasure, Carnot ceiling, Curzon-Ahlborn max-power efficiency, and Sagawa-Ueda feedback",
+      "subject": "Thermodynamics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact information-thermodynamics theorems: (1) Landauer erasure of n >= 1 bits dissipates >= n kB T ln 2 > 0; (2) Clausius inequality enforces Carnot ceiling eta <= 1 - TC/TH attained iff reversible; (3) Curzon-Ahlborn endoreversible power peaks uniquely at x* = sqrt(TC/TH) with efficiency 1 - sqrt(TC/TH) < 1 - TC/TH; (4) Sagawa-Ueda feedback work ceiling W_ext <= -DeltaF + kB T I; and (5) pairing feedback with Landauer erasure W_erase >= kB T I restores W_ext - W_erase <= -DeltaF over the closed cycle.",
+      "proof": "results/sagawa-ueda-carnot-thermo/PROOF.md",
+      "tests": [
+        "test_info_thermo.py"
+      ],
+      "implementation": [
+        "solved/info_thermo.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/InfoThermo.lean"
+        ],
+        "statement_correspondence": "results/sagawa-ueda-carnot-thermo/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.InfoThermo.landauer_erasure_lb",
+          "Formal.Physics.InfoThermo.carnot_clausius_cap",
+          "Formal.Physics.InfoThermo.curzon_ahlborn_maxp",
+          "Formal.Physics.InfoThermo.sagawa_ueda_work_cap",
+          "Formal.Physics.InfoThermo.maxwell_demon_cycle"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Landauer bit erasure, Clausius Carnot efficiency, Curzon-Ahlborn maximum-power efficiency, Sagawa-Ueda feedback work, and Maxwell-demon cycle closure."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1147/rd.53.0183",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.1119/1.10023",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.104.090602",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "quantum-heisenberg-fidelity-barriers",
+      "title": "Schrodinger-Robertson uncertainty, Fuchs-van de Graaf bounds, Heisenberg metrology, and no-cloning",
+      "subject": "Quantum information",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact quantum-information theorems: (1) complex Schrodinger-Robertson uncertainty (Re <u,v>)^2 + (Im <u,v>)^2 <= ||u||^2 ||v||^2; (2) complete two-sided Fuchs-van de Graaf fidelity-TV bounds 1 - sqrt(F) <= TV <= sqrt(1 - F); (3) Heisenberg 1/N beats SQL 1/sqrt(N) by exact ratio sqrt(N) > 1 for N > 1; (4) Wootters-Zurek no-cloning overlap c = c^2 iff c in {0, 1}; and (5) Pauli depolarizing channel strictly contracts fidelity into (1/d, F_in).",
+      "proof": "results/quantum-heisenberg-fidelity-barriers/PROOF.md",
+      "tests": [
+        "test_quantum_bounds.py"
+      ],
+      "implementation": [
+        "solved/quantum_bounds.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/QuantumBounds.lean"
+        ],
+        "statement_correspondence": "results/quantum-heisenberg-fidelity-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.QuantumBounds.schrodinger_robertson",
+          "Formal.Physics.QuantumBounds.fuchs_van_de_graaf",
+          "Formal.Physics.QuantumBounds.heisenberg_vs_sql",
+          "Formal.Physics.QuantumBounds.no_cloning_overlap",
+          "Formal.Physics.QuantumBounds.depolar_fidelity"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of complex Schrodinger-Robertson uncertainty, two-sided Fuchs-van de Graaf bounds, Heisenberg vs. SQL scaling, no-cloning overlap obstruction, and depolarizing channel contraction."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1103/PhysRev.34.163",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.1109/18.761271",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "contrastive-ewc-kv-barriers",
+      "title": "InfoNCE mutual-information caps, alignment-uniformity, EWC Pareto floors, and KV-cache drift",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact representation-learning and attention theorems: (1) InfoNCE loss is nonnegative, equals ln K on tied logits, and caps mutual information at ln K; (2) unit embeddings obey exact alignment-uniformity identity -<u, v>/tau = (||u - v||^2 - 2)/(2 tau); (3) Kirkpatrick EWC Fisher-quadratic objective attains unique Pareto optimum (h2 th2 + F th1)/(h2 + F) with irreducible floor (1/2)(h2 F/(h2 + F))(th2 - th1)^2; (4) KV-cache key compression error <= eps bounds scaled logit drift by ||q|| eps / sqrt(d); and (5) non-sink mass <= 1 - m forces sink token mass >= m.",
+      "proof": "results/contrastive-ewc-kv-barriers/PROOF.md",
+      "tests": [
+        "test_contrastive_info.py"
+      ],
+      "implementation": [
+        "solved/contrastive_info.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/ContrastiveInfo.lean"
+        ],
+        "statement_correspondence": "results/contrastive-ewc-kv-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.ContrastiveInfo.infonce_logk_cap",
+          "Formal.Stats.ContrastiveInfo.align_unif_decomp",
+          "Formal.Stats.ContrastiveInfo.ewc_pareto_opt",
+          "Formal.Stats.ContrastiveInfo.kv_cache_logit_err",
+          "Formal.Stats.ContrastiveInfo.attn_sink_floor"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of InfoNCE ln K caps, alignment-uniformity unit-sphere equivalence, EWC Fisher-quadratic Pareto optimality, KV-cache logit drift bounds, and attention-sink mass floors."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.48550/arXiv.1807.03748",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.1073/pnas.1611835114",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

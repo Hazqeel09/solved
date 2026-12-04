@@ -1433,6 +1433,27 @@ GENERAL = {
         "Formal.Stats.QueueTraffic.kingman_gg1_mono",
         "Formal.Stats.QueueTraffic.pooling_wait_drop",
     ],
+    "formal/Formal/Physics/InfoThermo.lean": [
+        "Formal.Physics.InfoThermo.landauer_erasure_lb",
+        "Formal.Physics.InfoThermo.carnot_clausius_cap",
+        "Formal.Physics.InfoThermo.curzon_ahlborn_maxp",
+        "Formal.Physics.InfoThermo.sagawa_ueda_work_cap",
+        "Formal.Physics.InfoThermo.maxwell_demon_cycle",
+    ],
+    "formal/Formal/Physics/QuantumBounds.lean": [
+        "Formal.Physics.QuantumBounds.schrodinger_robertson",
+        "Formal.Physics.QuantumBounds.fuchs_van_de_graaf",
+        "Formal.Physics.QuantumBounds.heisenberg_vs_sql",
+        "Formal.Physics.QuantumBounds.no_cloning_overlap",
+        "Formal.Physics.QuantumBounds.depolar_fidelity",
+    ],
+    "formal/Formal/Stats/ContrastiveInfo.lean": [
+        "Formal.Stats.ContrastiveInfo.infonce_logk_cap",
+        "Formal.Stats.ContrastiveInfo.align_unif_decomp",
+        "Formal.Stats.ContrastiveInfo.ewc_pareto_opt",
+        "Formal.Stats.ContrastiveInfo.kv_cache_logit_err",
+        "Formal.Stats.ContrastiveInfo.attn_sink_floor",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 
