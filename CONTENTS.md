@@ -165,6 +165,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Multi-dose pharmacokinetic steady-state accumulation, loading doses, and therapeutic windows](results/pk-compartment-dosing-barriers/PROOF.md) | proof-draft | complete |
 | [Solvent-accessible surface inflation, glycan-shield solid angles, and steric probe exclusion](results/glycan-shield-accessibility/PROOF.md) | proof-draft | complete |
 | [Enzyme inhibition Cheng-Prusoff crossover and oral bioavailability bottleneck barriers](results/enzyme-inhibition-bioavail/PROOF.md) | proof-draft | complete |
+| [Jacobson-Stockmayer loop entropy, Gibbs-Helmholtz maximum stability, and cold denaturation](results/loop-closure-thermostability/PROOF.md) | proof-draft | complete |
+| [Turing diffusion-driven instability thresholds and Fisher-KPP minimum wave speeds](results/turing-fisher-reaction-diffusion/PROOF.md) | proof-draft | complete |
 
 ## Mathematical statistics
 
@@ -193,6 +195,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Mixture-of-Experts load-balancing floors, capacity token-drop bounds, and routing collapse](results/moe-routing-capacity-barriers/PROOF.md) | proof-draft | complete |
 | [Lossless speculative decoding preservation, acceptance-TV duality, and speedup ceilings](results/speculative-decoding-barriers/PROOF.md) | proof-draft | complete |
 | [UCB1 and UCT pull ceilings, regret decomposition, alpha-beta soundness, and verifier Bayes lift](results/mcts-uct-search-barriers/PROOF.md) | proof-draft | complete |
+| [MSA covariation effective depth, partial correlation, and Schur precision barriers](results/msa-covariation-precision-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -302,6 +305,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Discrete Transition Path Theory duality, cut-set bottlenecks, and replica-exchange overlap ceilings](results/transition-path-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete optimal transport duality, Sinkhorn entropic sandwiches, and score-matching blindness](results/optimal-transport-barriers/PROOF.md) | proof-draft | complete |
 | [Diffusion log-SNR schedules, Tweedie score identity, Gaussian I-MMSE, and discretization optimality](results/diffusion-snr-schedule-barriers/PROOF.md) | proof-draft | complete |
+| [Debye-Huckel Yukawa screening, cutoff truncation tails, and Manning condensation walls](results/debye-huckel-electrostatics/PROOF.md) | proof-draft | complete |
 
 ## Stochastic tracking and combinatorial assignment
 

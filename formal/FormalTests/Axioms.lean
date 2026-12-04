@@ -2184,6 +2184,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Biophysics.EnzymeBioavail.hepatic_extract
 
+/-- info: 'Formal.Stats.MSACovariation.neff_cluster_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MSACovariation.neff_cluster_bounds
+
+/-- info: 'Formal.Stats.MSACovariation.markov_partial_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MSACovariation.markov_partial_zero
+
+/-- info: 'Formal.Stats.MSACovariation.schur_precision_id' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MSACovariation.schur_precision_id
+
+/-- info: 'Formal.Stats.MSACovariation.corr_variance_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MSACovariation.corr_variance_floor
+
+/-- info: 'Formal.Stats.MSACovariation.transitive_ppv_drop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MSACovariation.transitive_ppv_drop
+
+/-- info: 'Formal.Biophysics.LoopEntropy.jacobson_loop_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.LoopEntropy.jacobson_loop_mono
+
+/-- info: 'Formal.Biophysics.LoopEntropy.cyclize_ddg_gain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.LoopEntropy.cyclize_ddg_gain
+
+/-- info: 'Formal.Biophysics.LoopEntropy.gibbs_helm_max_temp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.LoopEntropy.gibbs_helm_max_temp
+
+/-- info: 'Formal.Biophysics.LoopEntropy.cold_denat_concavity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.LoopEntropy.cold_denat_concavity
+
+/-- info: 'Formal.Biophysics.LoopEntropy.tm_linear_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.LoopEntropy.tm_linear_shift
+
+/-- info: 'Formal.Physics.DebyeHuckel.yukawa_screen_strict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DebyeHuckel.yukawa_screen_strict
+
+/-- info: 'Formal.Physics.DebyeHuckel.debye_len_inv_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DebyeHuckel.debye_len_inv_sqrt
+
+/-- info: 'Formal.Physics.DebyeHuckel.cutoff_trunc_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DebyeHuckel.cutoff_trunc_bound
+
+/-- info: 'Formal.Physics.DebyeHuckel.salt_binding_atten' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DebyeHuckel.salt_binding_atten
+
+/-- info: 'Formal.Physics.DebyeHuckel.manning_condens_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.DebyeHuckel.manning_condens_wall
+
+/-- info: 'Formal.Biophysics.TuringFisher.homog_stab_trace_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.TuringFisher.homog_stab_trace_det
+
+/-- info: 'Formal.Biophysics.TuringFisher.equal_diff_no_turing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.TuringFisher.equal_diff_no_turing
+
+/-- info: 'Formal.Biophysics.TuringFisher.turing_onset_thresh' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.TuringFisher.turing_onset_thresh
+
+/-- info: 'Formal.Biophysics.TuringFisher.turing_crit_wavenum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.TuringFisher.turing_crit_wavenum
+
+/-- info: 'Formal.Biophysics.TuringFisher.fisher_kpp_min_speed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.TuringFisher.fisher_kpp_min_speed
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

@@ -1209,6 +1209,34 @@ GENERAL = {
         "Formal.Biophysics.EnzymeBioavail.oral_bioavail_cap",
         "Formal.Biophysics.EnzymeBioavail.hepatic_extract",
     ],
+    "formal/Formal/Stats/MSACovariation.lean": [
+        "Formal.Stats.MSACovariation.neff_cluster_bounds",
+        "Formal.Stats.MSACovariation.markov_partial_zero",
+        "Formal.Stats.MSACovariation.schur_precision_id",
+        "Formal.Stats.MSACovariation.corr_variance_floor",
+        "Formal.Stats.MSACovariation.transitive_ppv_drop",
+    ],
+    "formal/Formal/Biophysics/LoopEntropy.lean": [
+        "Formal.Biophysics.LoopEntropy.jacobson_loop_mono",
+        "Formal.Biophysics.LoopEntropy.cyclize_ddg_gain",
+        "Formal.Biophysics.LoopEntropy.gibbs_helm_max_temp",
+        "Formal.Biophysics.LoopEntropy.cold_denat_concavity",
+        "Formal.Biophysics.LoopEntropy.tm_linear_shift",
+    ],
+    "formal/Formal/Physics/DebyeHuckel.lean": [
+        "Formal.Physics.DebyeHuckel.yukawa_screen_strict",
+        "Formal.Physics.DebyeHuckel.debye_len_inv_sqrt",
+        "Formal.Physics.DebyeHuckel.cutoff_trunc_bound",
+        "Formal.Physics.DebyeHuckel.salt_binding_atten",
+        "Formal.Physics.DebyeHuckel.manning_condens_wall",
+    ],
+    "formal/Formal/Biophysics/TuringFisher.lean": [
+        "Formal.Biophysics.TuringFisher.homog_stab_trace_det",
+        "Formal.Biophysics.TuringFisher.equal_diff_no_turing",
+        "Formal.Biophysics.TuringFisher.turing_onset_thresh",
+        "Formal.Biophysics.TuringFisher.turing_crit_wavenum",
+        "Formal.Biophysics.TuringFisher.fisher_kpp_min_speed",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

@@ -116,6 +116,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Symplectic Velocity-Verlet conservation, Euler energy blow-up, and Langevin FDT balance](results/symplectic-verlet-md-barriers/PROOF.md) | [✅ Complete](results/symplectic-verlet-md-barriers/FORMALIZATION.md) |
 | [Solvent-accessible surface inflation, glycan-shield solid angles, and steric probe exclusion](results/glycan-shield-accessibility/PROOF.md) | [✅ Complete](results/glycan-shield-accessibility/FORMALIZATION.md) |
 | [Enzyme inhibition Cheng-Prusoff crossover and oral bioavailability bottleneck barriers](results/enzyme-inhibition-bioavail/PROOF.md) | [✅ Complete](results/enzyme-inhibition-bioavail/FORMALIZATION.md) |
+| [MSA covariation effective depth, partial correlation, and Schur precision barriers](results/msa-covariation-precision-barriers/PROOF.md) | [✅ Complete](results/msa-covariation-precision-barriers/FORMALIZATION.md) |
+| [Jacobson-Stockmayer loop entropy, Gibbs-Helmholtz maximum stability, and cold denaturation](results/loop-closure-thermostability/PROOF.md) | [✅ Complete](results/loop-closure-thermostability/FORMALIZATION.md) |
+| [Debye-Huckel Yukawa screening, cutoff truncation tails, and Manning condensation walls](results/debye-huckel-electrostatics/PROOF.md) | [✅ Complete](results/debye-huckel-electrostatics/FORMALIZATION.md) |
+| [Turing diffusion-driven instability thresholds and Fisher-KPP minimum wave speeds](results/turing-fisher-reaction-diffusion/PROOF.md) | [✅ Complete](results/turing-fisher-reaction-diffusion/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

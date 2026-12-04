@@ -5195,6 +5195,158 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "msa-covariation-precision-barriers",
+      "title": "MSA covariation effective depth, partial correlation, and Schur precision barriers",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact covariation and graphical-model theorems: (1) cluster-reweighted effective depth N_eff = sum(1/m_i) satisfies |I|/M <= N_eff <= |I| for 1 <= m_i <= M; (2) in a 3-node Markov chain r_13 = r_12 r_23, partial correlation r_{13|2} = 0 identically while |r_13| > 0; (3) exact 2x2 Schur-complement precision inverse of [[1, r], [r, 1]] recovers -r and satisfies theta_11 >= 1; (4) correlation sampling variance (1 - r^2)^2 / N strictly decreases in N with sample wall N >= (1 - r^2)^2 / eps; and (5) transitive false positives strictly attenuate PPV by factor 1 + F_tr / (T + F_0).",
+      "proof": "results/msa-covariation-precision-barriers/PROOF.md",
+      "tests": [
+        "test_msa_covariation.py"
+      ],
+      "implementation": [
+        "solved/msa_covariation.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/MSACovariation.lean"
+        ],
+        "statement_correspondence": "results/msa-covariation-precision-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.MSACovariation.neff_cluster_bounds",
+          "Formal.Stats.MSACovariation.markov_partial_zero",
+          "Formal.Stats.MSACovariation.schur_precision_id",
+          "Formal.Stats.MSACovariation.corr_variance_floor",
+          "Formal.Stats.MSACovariation.transitive_ppv_drop"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of cluster-reweighted effective depth bounds, 3-node Markov partial correlation vanishing, 2x2 Schur precision inversion, correlation variance floors, and transitive PPV attenuation."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1073/pnas.1111471108",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "loop-closure-thermostability",
+      "title": "Jacobson-Stockmayer loop entropy, Gibbs-Helmholtz maximum stability, and cold denaturation",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact polymer thermodynamics theorems: (1) Jacobson-Stockmayer loop entropy -(3/2) R ln n strictly decreases with loop length n >= 1; (2) cyclization contributes stabilizing DeltaDeltaG = T (3/2) R ln n > 0 increasing in T and n; (3) Gibbs-Helmholtz stability DeltaG(T) attains its unique global maximum over T > 0 at Ts = Tm exp(-DeltaHm / (Tm DeltaCp)) with DeltaG'(Ts) = 0; (4) DeltaG'(T) has exact derivative -DeltaCp / T < 0 causing both cold and thermal destabilization; and (5) linear melting-point shift DeltaTm = DeltaDeltaG / DeltaSm > 0.",
+      "proof": "results/loop-closure-thermostability/PROOF.md",
+      "tests": [
+        "test_loop_entropy.py"
+      ],
+      "implementation": [
+        "solved/loop_entropy.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/LoopEntropy.lean"
+        ],
+        "statement_correspondence": "results/loop-closure-thermostability/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.LoopEntropy.jacobson_loop_mono",
+          "Formal.Biophysics.LoopEntropy.cyclize_ddg_gain",
+          "Formal.Biophysics.LoopEntropy.gibbs_helm_max_temp",
+          "Formal.Biophysics.LoopEntropy.cold_denat_concavity",
+          "Formal.Biophysics.LoopEntropy.tm_linear_shift"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Jacobson-Stockmayer loop entropy, cyclization stabilization, exact Gibbs-Helmholtz global maximum-stability temperature, cold-denaturation strict concavity, and linear Tm shift."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1063/1.1747547",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "debye-huckel-electrostatics",
+      "title": "Debye-Huckel Yukawa screening, cutoff truncation tails, and Manning condensation walls",
+      "subject": "Statistical physics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact continuum electrostatics theorems: (1) Yukawa factor exp(-kappa r) in (0, 1) strictly attenuates Coulomb interactions and decreases strictly in kappa and r; (2) Debye length lambda_D = C / sqrt(I) halves when I quadruples and satisfies lambda_D^2 I = C^2; (3) radial cutoff r >= r_c obeys exact truncation ceiling |q| exp(-kappa r_c) / r_c; (4) increasing ionic screening kappa_1 < kappa_2 strictly weakens electrostatic attraction; and (5) Manning counterion condensation occurs iff xi = l_B / b > 1, reducing effective charge fraction to 1 / xi < 1.",
+      "proof": "results/debye-huckel-electrostatics/PROOF.md",
+      "tests": [
+        "test_debye_huckel.py"
+      ],
+      "implementation": [
+        "solved/debye_huckel.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/DebyeHuckel.lean"
+        ],
+        "statement_correspondence": "results/debye-huckel-electrostatics/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.DebyeHuckel.yukawa_screen_strict",
+          "Formal.Physics.DebyeHuckel.debye_len_inv_sqrt",
+          "Formal.Physics.DebyeHuckel.cutoff_trunc_bound",
+          "Formal.Physics.DebyeHuckel.salt_binding_atten",
+          "Formal.Physics.DebyeHuckel.manning_condens_wall"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Yukawa electrostatic screening, inverse-square-root Debye length scaling, cutoff truncation ceilings, salt binding attenuation, and Manning counterion condensation walls."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1126/science.7761829",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "turing-fisher-reaction-diffusion",
+      "title": "Turing diffusion-driven instability thresholds and Fisher-KPP minimum wave speeds",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact reaction-diffusion theorems: (1) homogeneous 2x2 stability (tr < 0, det > 0) excludes all nonnegative real eigenvalues; (2) equal diffusivities Du = Dv >= 0 forbid Turing instability at every wavenumber; (3) differential diffusion induces Turing instability iff Dv a + Du d > 2 sqrt(Du Dv det J); (4) critical squared wavenumber q_c = (Dv a + Du d)/(2 Du Dv) uniquely minimizes the diffused determinant via exact completing the square; and (5) Fisher-KPP non-oscillatory traveling waves obey c >= 2 sqrt(D r) with exact double root lambda* = -sqrt(r/D).",
+      "proof": "results/turing-fisher-reaction-diffusion/PROOF.md",
+      "tests": [
+        "test_turing_fisher.py"
+      ],
+      "implementation": [
+        "solved/turing_fisher.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/TuringFisher.lean"
+        ],
+        "statement_correspondence": "results/turing-fisher-reaction-diffusion/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.TuringFisher.homog_stab_trace_det",
+          "Formal.Biophysics.TuringFisher.equal_diff_no_turing",
+          "Formal.Biophysics.TuringFisher.turing_onset_thresh",
+          "Formal.Biophysics.TuringFisher.turing_crit_wavenum",
+          "Formal.Biophysics.TuringFisher.fisher_kpp_min_speed"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of 2x2 homogeneous stability, equal-diffusivity Turing impossibility, exact Turing bifurcation onset threshold, critical wavenumber minimizer, and Fisher-KPP minimum traveling wave speed."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1098/rstb.1952.0012",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.1469-1809.1937.tb02153.x",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }
