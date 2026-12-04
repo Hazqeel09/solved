@@ -132,6 +132,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [LLL lattice reduction Lovasz bounds, 2^(n-1) SVP factors, and 2D Hermite-Minkowski barriers](results/lll-lattice-reduction-barriers/PROOF.md) | [✅ Complete](results/lll-lattice-reduction-barriers/FORMALIZATION.md) |
 | [Addition-chain doubling ceilings, log2 length floors, and straight-line program degree walls](results/addition-chain-slp-barriers/PROOF.md) | [✅ Complete](results/addition-chain-slp-barriers/FORMALIZATION.md) |
 | [Lagrangian weak duality, complementary slackness, branch-and-bound pruning, and Polyak steps](results/lagrangian-duality-branch-bound/PROOF.md) | [✅ Complete](results/lagrangian-duality-branch-bound/FORMALIZATION.md) |
+| [Newsvendor critical fractile, Cournot profit dissipation, TWAP impact, and Kelly log-growth](results/newsvendor-cournot-market-barriers/PROOF.md) | [✅ Complete](results/newsvendor-cournot-market-barriers/FORMALIZATION.md) |
+| [Minimax weak duality, cyclic RPS equilibrium, 2x2 saddles, and replicator KL conservation](results/nash-minimax-replicator-barriers/PROOF.md) | [✅ Complete](results/nash-minimax-replicator-barriers/FORMALIZATION.md) |
+| [Common random numbers variance reduction, antithetic coupling, seat swapping, and stratification](results/crn-paired-seed-variance-barriers/PROOF.md) | [✅ Complete](results/crn-paired-seed-variance-barriers/FORMALIZATION.md) |
+| [Real-time lockstep grid lag, Zilberstein anytime stopping, and clamped score sensitivity](results/realtime-anytime-lockstep-barriers/PROOF.md) | [✅ Complete](results/realtime-anytime-lockstep-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

@@ -1321,6 +1321,34 @@ GENERAL = {
         "Formal.Stats.LagrangeDual.polyak_step_contract",
         "Formal.Stats.LagrangeDual.dual_concavity_bound",
     ],
+    "formal/Formal/Stats/MarketImpact.lean": [
+        "Formal.Stats.MarketImpact.newsvendor_fractile",
+        "Formal.Stats.MarketImpact.cournot_nash_dissip",
+        "Formal.Stats.MarketImpact.twap_quad_impact_opt",
+        "Formal.Stats.MarketImpact.zero_salvage_loss",
+        "Formal.Stats.MarketImpact.kelly_log_growth_opt",
+    ],
+    "formal/Formal/Stats/NashMinimax.lean": [
+        "Formal.Stats.NashMinimax.weak_minimax_ineq",
+        "Formal.Stats.NashMinimax.rps_nash_exploit",
+        "Formal.Stats.NashMinimax.two_by_two_saddle",
+        "Formal.Stats.NashMinimax.nash_exploit_nonneg",
+        "Formal.Stats.NashMinimax.kl_lyapunov_zero_sum",
+    ],
+    "formal/Formal/Stats/CRNVariance.lean": [
+        "Formal.Stats.CRNVariance.crn_paired_variance",
+        "Formal.Stats.CRNVariance.antithetic_var_drop",
+        "Formal.Stats.CRNVariance.seat_swap_unbiased",
+        "Formal.Stats.CRNVariance.stratified_var_drop",
+        "Formal.Stats.CRNVariance.rng_desync_penalty",
+    ],
+    "formal/Formal/Physics/AnytimeLockstep.lean": [
+        "Formal.Physics.AnytimeLockstep.lockstep_grid_lag",
+        "Formal.Physics.AnytimeLockstep.anytime_opt_stop",
+        "Formal.Physics.AnytimeLockstep.clamped_score_lip",
+        "Formal.Physics.AnytimeLockstep.portfolio_avg_gap",
+        "Formal.Physics.AnytimeLockstep.episode_time_alloc",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

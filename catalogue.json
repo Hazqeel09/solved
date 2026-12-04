@@ -5799,6 +5799,158 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "newsvendor-cournot-market-barriers",
+      "title": "Newsvendor critical fractile, Cournot profit dissipation, TWAP impact, and Kelly log-growth",
+      "subject": "Mathematical economics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact market-equilibrium and optimal-allocation theorems: (1) Newsvendor marginal stocking improves iff F <= c_u / (c_u + c_o) in (0, 1); (2) N-firm linear Cournot Nash q* = (a - c)/((N + 1)b) is unique best response with monopoly-to-Cournot profit ratio (N + 1)^2 / (4N) >= 1 (9/8 for duopoly); (3) Almgren-Chriss quadratic temporary-impact cost obeys sum v_i^2 = Q^2/|I| + sum (v_i - Q/|I|)^2 >= Q^2/|I|; (4) zero-salvage over-ordering incurs exact spoilage shortfall c(q - d) > 0; and (5) binary Kelly fraction f* = 2p - 1 globally maximizes p ln(1 + f) + (1 - p) ln(1 - f).",
+      "proof": "results/newsvendor-cournot-market-barriers/PROOF.md",
+      "tests": [
+        "test_market_impact.py"
+      ],
+      "implementation": [
+        "solved/market_impact.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/MarketImpact.lean"
+        ],
+        "statement_correspondence": "results/newsvendor-cournot-market-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.MarketImpact.newsvendor_fractile",
+          "Formal.Stats.MarketImpact.cournot_nash_dissip",
+          "Formal.Stats.MarketImpact.twap_quad_impact_opt",
+          "Formal.Stats.MarketImpact.zero_salvage_loss",
+          "Formal.Stats.MarketImpact.kelly_log_growth_opt"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Newsvendor critical fractile, N-firm Cournot Nash and dissipation ratio, Almgren-Chriss TWAP optimality, perishable spoilage loss, and binary Kelly log-growth optimality."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.2307/1906813",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.21314/JOR.2001.041",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "nash-minimax-replicator-barriers",
+      "title": "Minimax weak duality, cyclic RPS equilibrium, 2x2 saddles, and replicator KL conservation",
+      "subject": "Game theory",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact strategic-equilibrium theorems: (1) universal weak minimax inequality sup_x inf_y f <= inf_y sup_x f; (2) cyclic 3x3 RPS uniform (1/3, 1/3, 1/3) guarantees value 0 against every opponent while pure strategies face -1 counters; (3) asymmetric 2x2 zero-sum game [[a, -b], [-c, d]] has exact interior mixed saddle (p*, q*, v*); (4) total Nash exploitability >= 0 vanishes iff both players achieve zero unilateral regret; and (5) interior zero-sum replicator KL divergence has identically zero time derivative.",
+      "proof": "results/nash-minimax-replicator-barriers/PROOF.md",
+      "tests": [
+        "test_nash_minimax.py"
+      ],
+      "implementation": [
+        "solved/nash_minimax.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/NashMinimax.lean"
+        ],
+        "statement_correspondence": "results/nash-minimax-replicator-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.NashMinimax.weak_minimax_ineq",
+          "Formal.Stats.NashMinimax.rps_nash_exploit",
+          "Formal.Stats.NashMinimax.two_by_two_saddle",
+          "Formal.Stats.NashMinimax.nash_exploit_nonneg",
+          "Formal.Stats.NashMinimax.kl_lyapunov_zero_sum"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of weak minimax duality, 3x3 RPS zero-exploitability Nash, 2x2 asymmetric mixed saddles, exploitability rigidity, and zero-sum replicator KL-Lyapunov conservation."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1073/pnas.36.1.48",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "crn-paired-seed-variance-barriers",
+      "title": "Common random numbers variance reduction, antithetic coupling, seat swapping, and stratification",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact simulation variance-reduction theorems: (1) CRN paired variance sigma_X^2 + sigma_Y^2 - 2 rho sigma_X sigma_Y beats independent variance iff rho > 0 with 1/(1 - rho) equal-variance speedup; (2) antithetic mean variance (1 + rho) sigma^2 / 2 beats independent averaging iff rho < 0 and vanishes at rho = -1; (3) mirrored seat-swapping cancels arbitrary first-player bias b identically; (4) Law-of-Total-Variance stratification eliminates nonnegative between-stratum variance; and (5) RNG desynchronization inflates variance by exact jump 2(rho_sync - rho_desync) sigma_X sigma_Y.",
+      "proof": "results/crn-paired-seed-variance-barriers/PROOF.md",
+      "tests": [
+        "test_crn_variance.py"
+      ],
+      "implementation": [
+        "solved/crn_variance.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/CRNVariance.lean"
+        ],
+        "statement_correspondence": "results/crn-paired-seed-variance-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.CRNVariance.crn_paired_variance",
+          "Formal.Stats.CRNVariance.antithetic_var_drop",
+          "Formal.Stats.CRNVariance.seat_swap_unbiased",
+          "Formal.Stats.CRNVariance.stratified_var_drop",
+          "Formal.Stats.CRNVariance.rng_desync_penalty"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of CRN paired variance reduction, antithetic variates, seat-swapped bias cancellation, stratified variance decomposition, and RNG desynchronization penalty."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1287/mnsc.38.6.884",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "realtime-anytime-lockstep-barriers",
+      "title": "Real-time lockstep grid lag, Zilberstein anytime stopping, and clamped score sensitivity",
+      "subject": "Control theory",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact real-time decision and scoring theorems: (1) lockstep tick snapping obeys t <= ceil(t / Delta) Delta < t + Delta; (2) Zilberstein exponential anytime utility Q_max(1 - exp(-lam t)) - L t is globally maximized at t* = (1/lam) ln(lam Q_max / L) when L < lam Q_max and at t* = 0 when lam Q_max <= L; (3) clamped normalized score in [0, 1] is globally 1/(r - f)-Lipschitz; (4) visible/hidden portfolio average obeys exact swing width 1 - w; and (5) proportional time allocation t_i* = T w_i / W globally maximizes sum w_i ln(t_i).",
+      "proof": "results/realtime-anytime-lockstep-barriers/PROOF.md",
+      "tests": [
+        "test_anytime_lockstep.py"
+      ],
+      "implementation": [
+        "solved/anytime_lockstep.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/AnytimeLockstep.lean"
+        ],
+        "statement_correspondence": "results/realtime-anytime-lockstep-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.AnytimeLockstep.lockstep_grid_lag",
+          "Formal.Physics.AnytimeLockstep.anytime_opt_stop",
+          "Formal.Physics.AnytimeLockstep.clamped_score_lip",
+          "Formal.Physics.AnytimeLockstep.portfolio_avg_gap",
+          "Formal.Physics.AnytimeLockstep.episode_time_alloc"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of lockstep frame-grid quantization lag, Zilberstein anytime optimal stopping, clamped normalized-score Lipschitz sensitivity, visible/hidden portfolio envelopes, and proportional logarithmic episode time allocation."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1609/aimag.v17i3.1232",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

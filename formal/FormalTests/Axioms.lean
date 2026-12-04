@@ -2504,6 +2504,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.LagrangeDual.dual_concavity_bound
 
+/-- info: 'Formal.Stats.MarketImpact.newsvendor_fractile' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MarketImpact.newsvendor_fractile
+
+/-- info: 'Formal.Stats.MarketImpact.cournot_nash_dissip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MarketImpact.cournot_nash_dissip
+
+/-- info: 'Formal.Stats.MarketImpact.twap_quad_impact_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MarketImpact.twap_quad_impact_opt
+
+/-- info: 'Formal.Stats.MarketImpact.zero_salvage_loss' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MarketImpact.zero_salvage_loss
+
+/-- info: 'Formal.Stats.MarketImpact.kelly_log_growth_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MarketImpact.kelly_log_growth_opt
+
+/-- info: 'Formal.Stats.NashMinimax.weak_minimax_ineq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NashMinimax.weak_minimax_ineq
+
+/-- info: 'Formal.Stats.NashMinimax.rps_nash_exploit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NashMinimax.rps_nash_exploit
+
+/-- info: 'Formal.Stats.NashMinimax.two_by_two_saddle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NashMinimax.two_by_two_saddle
+
+/-- info: 'Formal.Stats.NashMinimax.nash_exploit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NashMinimax.nash_exploit_nonneg
+
+/-- info: 'Formal.Stats.NashMinimax.kl_lyapunov_zero_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NashMinimax.kl_lyapunov_zero_sum
+
+/-- info: 'Formal.Stats.CRNVariance.crn_paired_variance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.CRNVariance.crn_paired_variance
+
+/-- info: 'Formal.Stats.CRNVariance.antithetic_var_drop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.CRNVariance.antithetic_var_drop
+
+/-- info: 'Formal.Stats.CRNVariance.seat_swap_unbiased' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.CRNVariance.seat_swap_unbiased
+
+/-- info: 'Formal.Stats.CRNVariance.stratified_var_drop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.CRNVariance.stratified_var_drop
+
+/-- info: 'Formal.Stats.CRNVariance.rng_desync_penalty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.CRNVariance.rng_desync_penalty
+
+/-- info: 'Formal.Physics.AnytimeLockstep.lockstep_grid_lag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.AnytimeLockstep.lockstep_grid_lag
+
+/-- info: 'Formal.Physics.AnytimeLockstep.anytime_opt_stop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.AnytimeLockstep.anytime_opt_stop
+
+/-- info: 'Formal.Physics.AnytimeLockstep.clamped_score_lip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.AnytimeLockstep.clamped_score_lip
+
+/-- info: 'Formal.Physics.AnytimeLockstep.portfolio_avg_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.AnytimeLockstep.portfolio_avg_gap
+
+/-- info: 'Formal.Physics.AnytimeLockstep.episode_time_alloc' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.AnytimeLockstep.episode_time_alloc
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

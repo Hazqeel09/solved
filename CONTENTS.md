@@ -86,6 +86,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Delayed-intercept miss-distance floors, actuator lag, ZEM feasibility, and coast trade-offs](results/delayed-intercept-miss-barriers/PROOF.md) | proof-draft | complete |
 | [Dynamic geofence standoff radius, discrete-time CBF forward invariance, and safety QP filter](results/dynamic-geofence-safety-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete-time Lyapunov contraction, ISS disturbance tubes, LQR Riccati, and saturation walls](results/lyapunov-stability-control/PROOF.md) | proof-draft | complete |
+| [Real-time lockstep grid lag, Zilberstein anytime stopping, and clamped score sensitivity](results/realtime-anytime-lockstep-barriers/PROOF.md) | proof-draft | complete |
 
 ## Convex geometry
 
@@ -145,6 +146,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Actuator-disc rotor inflow, Stokes relaxation, suction funneling, and bluff-body deflection](results/rotor-inflow-capture-barriers/PROOF.md) | proof-draft | complete |
 | [Bluff-body quadratic drag, finite-disk axial inflow envelope, and duct aperture barriers](results/bluff-drag-finite-disk-inflow/PROOF.md) | proof-draft | complete |
+
+## Game theory
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Minimax weak duality, cyclic RPS equilibrium, 2x2 saddles, and replicator KL conservation](results/nash-minimax-replicator-barriers/PROOF.md) | proof-draft | complete |
 
 ## Geometric numerical integration
 
@@ -206,6 +213,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Jacobson-Stockmayer loop entropy, Gibbs-Helmholtz maximum stability, and cold denaturation](results/loop-closure-thermostability/PROOF.md) | proof-draft | complete |
 | [Turing diffusion-driven instability thresholds and Fisher-KPP minimum wave speeds](results/turing-fisher-reaction-diffusion/PROOF.md) | proof-draft | complete |
 
+## Mathematical economics
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Newsvendor critical fractile, Cournot profit dissipation, TWAP impact, and Kelly log-growth](results/newsvendor-cournot-market-barriers/PROOF.md) | proof-draft | complete |
+
 ## Mathematical statistics
 
 | Result | Status | Formalization |
@@ -236,6 +249,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [MSA covariation effective depth, partial correlation, and Schur precision barriers](results/msa-covariation-precision-barriers/PROOF.md) | proof-draft | complete |
 | [Three-axis data-parameter-noise risk floors, ridge DoF, and Mallows Cp identities](results/three-axis-noise-scaling-barriers/PROOF.md) | proof-draft | complete |
 | [Noisy binary search, Fan-Grama-Liu e-process log-wealth floors, and exposure-ledger barriers](results/noisy-bisect-eprocess-power/PROOF.md) | proof-draft | complete |
+| [Common random numbers variance reduction, antithetic coupling, seat swapping, and stratification](results/crn-paired-seed-variance-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
