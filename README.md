@@ -120,6 +120,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Jacobson-Stockmayer loop entropy, Gibbs-Helmholtz maximum stability, and cold denaturation](results/loop-closure-thermostability/PROOF.md) | [✅ Complete](results/loop-closure-thermostability/FORMALIZATION.md) |
 | [Debye-Huckel Yukawa screening, cutoff truncation tails, and Manning condensation walls](results/debye-huckel-electrostatics/PROOF.md) | [✅ Complete](results/debye-huckel-electrostatics/FORMALIZATION.md) |
 | [Turing diffusion-driven instability thresholds and Fisher-KPP minimum wave speeds](results/turing-fisher-reaction-diffusion/PROOF.md) | [✅ Complete](results/turing-fisher-reaction-diffusion/FORMALIZATION.md) |
+| [Bluff-body quadratic drag, finite-disk axial inflow envelope, and duct aperture barriers](results/bluff-drag-finite-disk-inflow/PROOF.md) | [✅ Complete](results/bluff-drag-finite-disk-inflow/FORMALIZATION.md) |
+| [Acoustic startle horizons, closing-speed stealth races, and dipole sixth-power scaling](results/acoustic-startle-stealth-barriers/PROOF.md) | [✅ Complete](results/acoustic-startle-stealth-barriers/FORMALIZATION.md) |
+| [Internal-resistance voltage sag, maximum power transfer, and Peukert capacity barriers](results/battery-sag-peukert-barriers/PROOF.md) | [✅ Complete](results/battery-sag-peukert-barriers/FORMALIZATION.md) |
+| [Gaussian PSF halo bloom, time-division strobing SNR, and motion-blur ceilings](results/optical-bloom-strobe-barriers/PROOF.md) | [✅ Complete](results/optical-bloom-strobe-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

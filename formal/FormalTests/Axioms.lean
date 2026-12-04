@@ -2264,6 +2264,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Biophysics.TuringFisher.fisher_kpp_min_speed
 
+/-- info: 'Formal.Physics.BluffDisk.newton_term_velocity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.BluffDisk.newton_term_velocity
+
+/-- info: 'Formal.Physics.BluffDisk.finite_disk_decay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.BluffDisk.finite_disk_decay
+
+/-- info: 'Formal.Physics.BluffDisk.finite_disk_envelope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.BluffDisk.finite_disk_envelope
+
+/-- info: 'Formal.Physics.BluffDisk.reynolds_crossover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.BluffDisk.reynolds_crossover
+
+/-- info: 'Formal.Physics.BluffDisk.duct_tilt_aperture' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.BluffDisk.duct_tilt_aperture
+
+/-- info: 'Formal.Physics.AcousticStealth.spherical_inv_dist' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.AcousticStealth.spherical_inv_dist
+
+/-- info: 'Formal.Physics.AcousticStealth.startle_horizon_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.AcousticStealth.startle_horizon_eq
+
+/-- info: 'Formal.Physics.AcousticStealth.stealth_race_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.AcousticStealth.stealth_race_zero
+
+/-- info: 'Formal.Physics.AcousticStealth.evasive_disp_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.AcousticStealth.evasive_disp_exact
+
+/-- info: 'Formal.Physics.AcousticStealth.dipole_sixth_power' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.AcousticStealth.dipole_sixth_power
+
+/-- info: 'Formal.Physics.BatterySag.max_power_transfer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.BatterySag.max_power_transfer
+
+/-- info: 'Formal.Physics.BatterySag.elec_efficiency_law' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.BatterySag.elec_efficiency_law
+
+/-- info: 'Formal.Physics.BatterySag.thrust_sag_collapse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.BatterySag.thrust_sag_collapse
+
+/-- info: 'Formal.Physics.BatterySag.peukert_cap_decay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.BatterySag.peukert_cap_decay
+
+/-- info: 'Formal.Physics.BatterySag.sprint_hover_trade' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.BatterySag.sprint_hover_trade
+
+/-- info: 'Formal.Physics.OpticalStrobe.gaussian_bloom_rad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.OpticalStrobe.gaussian_bloom_rad
+
+/-- info: 'Formal.Physics.OpticalStrobe.tdm_zero_bloom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.OpticalStrobe.tdm_zero_bloom
+
+/-- info: 'Formal.Physics.OpticalStrobe.strobe_snr_boost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.OpticalStrobe.strobe_snr_boost
+
+/-- info: 'Formal.Physics.OpticalStrobe.darkfield_contrast' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.OpticalStrobe.darkfield_contrast
+
+/-- info: 'Formal.Physics.OpticalStrobe.motion_blur_ceil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.OpticalStrobe.motion_blur_ceil
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

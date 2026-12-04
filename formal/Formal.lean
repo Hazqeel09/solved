@@ -122,3 +122,7 @@ import Formal.Physics.SSMStability
 import Formal.Physics.FlowMatching
 import Formal.Physics.SymplecticMD
 import Formal.Physics.DebyeHuckel
+import Formal.Physics.BluffDisk
+import Formal.Physics.AcousticStealth
+import Formal.Physics.BatterySag
+import Formal.Physics.OpticalStrobe

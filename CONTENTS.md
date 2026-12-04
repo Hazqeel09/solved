@@ -2,6 +2,12 @@
 
 Generated from [catalogue.json](catalogue.json). Status describes the main statement; formalization may cover only supporting lemmas.
 
+## Acoustics
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Acoustic startle horizons, closing-speed stealth races, and dipole sixth-power scaling](results/acoustic-startle-stealth-barriers/PROOF.md) | proof-draft | complete |
+
 ## Addition chains
 
 | Result | Status | Formalization |
@@ -41,6 +47,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [At most two assignments from an informative arithmetic cycle](results/informative-cycles/PROOF.md) | proof-draft | none |
 | [Exact affine root domains in balanced components](results/affine-domains/PROOF.md) | proof-draft | none |
 | [Divisor certificates for nonlinear fractional-linear domains](results/nonlinear-domains/PROOF.md) | proof-draft | none |
+
+## Classical physics
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Internal-resistance voltage sag, maximum power transfer, and Peukert capacity barriers](results/battery-sag-peukert-barriers/PROOF.md) | proof-draft | complete |
 
 ## Combinatorics and information theory
 
@@ -119,6 +131,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Actuator-disc rotor inflow, Stokes relaxation, suction funneling, and bluff-body deflection](results/rotor-inflow-capture-barriers/PROOF.md) | proof-draft | complete |
+| [Bluff-body quadratic drag, finite-disk axial inflow envelope, and duct aperture barriers](results/bluff-drag-finite-disk-inflow/PROOF.md) | proof-draft | complete |
 
 ## Geometric numerical integration
 
@@ -232,6 +245,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Hessian-weighted post-training quantization, GPTQ Schur compensation, and bit-allocation floors](results/hessian-quantization-barriers/PROOF.md) | proof-draft | complete |
+
+## Optics
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Gaussian PSF halo bloom, time-division strobing SNR, and motion-blur ceilings](results/optical-bloom-strobe-barriers/PROOF.md) | proof-draft | complete |
 
 ## Optimal transport and dynamical systems
 

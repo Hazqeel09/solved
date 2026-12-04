@@ -1237,6 +1237,34 @@ GENERAL = {
         "Formal.Biophysics.TuringFisher.turing_crit_wavenum",
         "Formal.Biophysics.TuringFisher.fisher_kpp_min_speed",
     ],
+    "formal/Formal/Physics/BluffDisk.lean": [
+        "Formal.Physics.BluffDisk.newton_term_velocity",
+        "Formal.Physics.BluffDisk.finite_disk_decay",
+        "Formal.Physics.BluffDisk.finite_disk_envelope",
+        "Formal.Physics.BluffDisk.reynolds_crossover",
+        "Formal.Physics.BluffDisk.duct_tilt_aperture",
+    ],
+    "formal/Formal/Physics/AcousticStealth.lean": [
+        "Formal.Physics.AcousticStealth.spherical_inv_dist",
+        "Formal.Physics.AcousticStealth.startle_horizon_eq",
+        "Formal.Physics.AcousticStealth.stealth_race_zero",
+        "Formal.Physics.AcousticStealth.evasive_disp_exact",
+        "Formal.Physics.AcousticStealth.dipole_sixth_power",
+    ],
+    "formal/Formal/Physics/BatterySag.lean": [
+        "Formal.Physics.BatterySag.max_power_transfer",
+        "Formal.Physics.BatterySag.elec_efficiency_law",
+        "Formal.Physics.BatterySag.thrust_sag_collapse",
+        "Formal.Physics.BatterySag.peukert_cap_decay",
+        "Formal.Physics.BatterySag.sprint_hover_trade",
+    ],
+    "formal/Formal/Physics/OpticalStrobe.lean": [
+        "Formal.Physics.OpticalStrobe.gaussian_bloom_rad",
+        "Formal.Physics.OpticalStrobe.tdm_zero_bloom",
+        "Formal.Physics.OpticalStrobe.strobe_snr_boost",
+        "Formal.Physics.OpticalStrobe.darkfield_contrast",
+        "Formal.Physics.OpticalStrobe.motion_blur_ceil",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

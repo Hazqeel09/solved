@@ -5347,6 +5347,154 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "bluff-drag-finite-disk-inflow",
+      "title": "Bluff-body quadratic drag, finite-disk axial inflow envelope, and duct aperture barriers",
+      "subject": "Fluid mechanics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact fluid-mechanics theorems: (1) Newtonian quadratic-drag terminal velocity v_t = sqrt(2 m g / (rho Cd A)) solves (1/2) rho Cd A v_t^2 = m g and decreases in Cd; (2) exact finite-disk axial decay f(R, z) = 1 - z / sqrt(R^2 + z^2) lies in (0, 1], equals 1 at z = 0, and strictly decreases in z; (3) exact two-sided algebraic sandwich R^2 / (2(R^2 + z^2)) < f(R, z) < R^2 / (2 z^2) for all R, z > 0; (4) Stokes-vs-Newtonian Reynolds crossover Re_c = 24 / Cd; and (5) projected tilted duct aperture A0 cos(theta) strictly decreases on (0, pi/2].",
+      "proof": "results/bluff-drag-finite-disk-inflow/PROOF.md",
+      "tests": [
+        "test_bluff_disk.py"
+      ],
+      "implementation": [
+        "solved/bluff_disk.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/BluffDisk.lean"
+        ],
+        "statement_correspondence": "results/bluff-drag-finite-disk-inflow/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.BluffDisk.newton_term_velocity",
+          "Formal.Physics.BluffDisk.finite_disk_decay",
+          "Formal.Physics.BluffDisk.finite_disk_envelope",
+          "Formal.Physics.BluffDisk.reynolds_crossover",
+          "Formal.Physics.BluffDisk.duct_tilt_aperture"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Newtonian terminal velocity, finite-disk axial inflow decay and two-sided algebraic envelope, Stokes-vs-Newtonian Reynolds crossover, and tilted duct aperture."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1017/CBO9780511800955",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "acoustic-startle-stealth-barriers",
+      "title": "Acoustic startle horizons, closing-speed stealth races, and dipole sixth-power scaling",
+      "subject": "Acoustics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact aeroacoustic and pursuit-evasion theorems: (1) spherical acoustic pressure p(r) = p0 (r0 / r) halves on doubled distance with inverse-square intensity; (2) pressure exceeds threshold p_th iff r <= R_s = r0 (p0 / p_th); (3) zero-evasion closing stealth holds iff R_s <= v_c t_r; (4) post-startle evasive displacement (1/2) a_e (R_s / v_c - t_r)^2 strictly decreases with closing speed; and (5) aeroacoustic dipole power C omega^6 drops by exact factor 64 upon halving angular speed.",
+      "proof": "results/acoustic-startle-stealth-barriers/PROOF.md",
+      "tests": [
+        "test_acoustic_stealth.py"
+      ],
+      "implementation": [
+        "solved/acoustic_stealth.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/AcousticStealth.lean"
+        ],
+        "statement_correspondence": "results/acoustic-startle-stealth-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.AcousticStealth.spherical_inv_dist",
+          "Formal.Physics.AcousticStealth.startle_horizon_eq",
+          "Formal.Physics.AcousticStealth.stealth_race_zero",
+          "Formal.Physics.AcousticStealth.evasive_disp_exact",
+          "Formal.Physics.AcousticStealth.dipole_sixth_power"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of spherical pressure decay, exact startle horizon, closing-speed stealth zero-evasion criterion, evasive displacement envelope, and dipole sixth-power scaling."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1098/rspa.1952.0060",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "battery-sag-peukert-barriers",
+      "title": "Internal-resistance voltage sag, maximum power transfer, and Peukert capacity barriers",
+      "subject": "Classical physics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact electrochemical discharge theorems: (1) resistive source load power obeys P(I) = Voc^2/(4 Rint) - Rint (I - Voc/(2 Rint))^2 <= P_max; (2) electrical efficiency eta(I) = 1 - I Rint / Voc strictly decreases and equals exact 1/2 at maximum power; (3) quadratic thrust under voltage sag s in (0, 1) loses exact fraction s(2 - s) > s; (4) Peukert effective capacity C0 (I0 / I)^(k - 1) strictly decays for k > 1 and I > I0; and (5) hover-vs-sprint energy Ph(T - ts) + Ps ts scales linearly between Ph T and Ps T.",
+      "proof": "results/battery-sag-peukert-barriers/PROOF.md",
+      "tests": [
+        "test_battery_sag.py"
+      ],
+      "implementation": [
+        "solved/battery_sag.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/BatterySag.lean"
+        ],
+        "statement_correspondence": "results/battery-sag-peukert-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.BatterySag.max_power_transfer",
+          "Formal.Physics.BatterySag.elec_efficiency_law",
+          "Formal.Physics.BatterySag.thrust_sag_collapse",
+          "Formal.Physics.BatterySag.peukert_cap_decay",
+          "Formal.Physics.BatterySag.sprint_hover_trade"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of maximum power transfer, electrical efficiency decay, quadratic voltage-sag thrust collapse, Peukert capacity decay, and hover-vs-sprint mission energy trade-offs."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/j.jpowsour.2005.04.030",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "optical-bloom-strobe-barriers",
+      "title": "Gaussian PSF halo bloom, time-division strobing SNR, and motion-blur ceilings",
+      "subject": "Optics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact optical sensing theorems: (1) Gaussian PSF halo falls below I_th iff r >= sigma sqrt(2 ln(Ip / Ith)); (2) guarded TDM exposure windows are strictly disjoint with zero simultaneous bloom overlap; (3) average-power-constrained pulsed illumination at duty cycle d in (0, 1) boosts ambient-noise SNR by exact factor 1 / sqrt(d) > 1; (4) reducing background radiance strictly improves both Weber and Michelson contrast; and (5) image-plane motion blur stays within p_b iff t_exp <= p_b / v.",
+      "proof": "results/optical-bloom-strobe-barriers/PROOF.md",
+      "tests": [
+        "test_optical_strobe.py"
+      ],
+      "implementation": [
+        "solved/optical_strobe.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/OpticalStrobe.lean"
+        ],
+        "statement_correspondence": "results/optical-bloom-strobe-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.OpticalStrobe.gaussian_bloom_rad",
+          "Formal.Physics.OpticalStrobe.tdm_zero_bloom",
+          "Formal.Physics.OpticalStrobe.strobe_snr_boost",
+          "Formal.Physics.OpticalStrobe.darkfield_contrast",
+          "Formal.Physics.OpticalStrobe.motion_blur_ceil"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Gaussian PSF bloom radius, guarded TDM disjointness, average-power strobe SNR boost, darkfield contrast dominance, and motion-blur exposure ceilings."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1002/0471213748",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }
