@@ -1405,6 +1405,34 @@ GENERAL = {
         "Formal.Stats.FedCompress.error_feedback_decay",
         "Formal.Stats.FedCompress.comm_comp_pareto",
     ],
+    "formal/Formal/Stats/CodingBounds.lean": [
+        "Formal.Stats.CodingBounds.singleton_bound",
+        "Formal.Stats.CodingBounds.plotkin_binary_bound",
+        "Formal.Stats.CodingBounds.hamming_sphere_pack",
+        "Formal.Stats.CodingBounds.gilbert_varshamov_lb",
+        "Formal.Stats.CodingBounds.unique_decode_radius",
+    ],
+    "formal/Formal/Stats/MarkovMixing.lean": [
+        "Formal.Stats.MarkovMixing.l2_spectral_contract",
+        "Formal.Stats.MarkovMixing.tv_l2_cauchy_schwarz",
+        "Formal.Stats.MarkovMixing.mixing_time_ceiling",
+        "Formal.Stats.MarkovMixing.two_state_lazy_gap",
+        "Formal.Stats.MarkovMixing.cheeger_relax_bound",
+    ],
+    "formal/Formal/Geometry/SparseNSP.lean": [
+        "Formal.Geometry.SparseNSP.nsp_unique_recovery",
+        "Formal.Geometry.SparseNSP.robust_nsp_l1_stab",
+        "Formal.Geometry.SparseNSP.rip_two_sided_sand",
+        "Formal.Geometry.SparseNSP.l1_l2_sparsity_cap",
+        "Formal.Geometry.SparseNSP.min_meas_2s_floor",
+    ],
+    "formal/Formal/Stats/QueueTraffic.lean": [
+        "Formal.Stats.QueueTraffic.littles_law_stab",
+        "Formal.Stats.QueueTraffic.pk_md1_vs_mm1_half",
+        "Formal.Stats.QueueTraffic.heavy_traffic_blow",
+        "Formal.Stats.QueueTraffic.kingman_gg1_mono",
+        "Formal.Stats.QueueTraffic.pooling_wait_drop",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

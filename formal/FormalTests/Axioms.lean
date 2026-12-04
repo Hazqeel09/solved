@@ -2744,6 +2744,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.FedCompress.comm_comp_pareto
 
+/-- info: 'Formal.Stats.CodingBounds.singleton_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.CodingBounds.singleton_bound
+
+/-- info: 'Formal.Stats.CodingBounds.plotkin_binary_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.CodingBounds.plotkin_binary_bound
+
+/-- info: 'Formal.Stats.CodingBounds.hamming_sphere_pack' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.CodingBounds.hamming_sphere_pack
+
+/-- info: 'Formal.Stats.CodingBounds.gilbert_varshamov_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.CodingBounds.gilbert_varshamov_lb
+
+/-- info: 'Formal.Stats.CodingBounds.unique_decode_radius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.CodingBounds.unique_decode_radius
+
+/-- info: 'Formal.Stats.MarkovMixing.l2_spectral_contract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MarkovMixing.l2_spectral_contract
+
+/-- info: 'Formal.Stats.MarkovMixing.tv_l2_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MarkovMixing.tv_l2_cauchy_schwarz
+
+/-- info: 'Formal.Stats.MarkovMixing.mixing_time_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MarkovMixing.mixing_time_ceiling
+
+/-- info: 'Formal.Stats.MarkovMixing.two_state_lazy_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MarkovMixing.two_state_lazy_gap
+
+/-- info: 'Formal.Stats.MarkovMixing.cheeger_relax_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.MarkovMixing.cheeger_relax_bound
+
+/-- info: 'Formal.Geometry.SparseNSP.nsp_unique_recovery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SparseNSP.nsp_unique_recovery
+
+/-- info: 'Formal.Geometry.SparseNSP.robust_nsp_l1_stab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SparseNSP.robust_nsp_l1_stab
+
+/-- info: 'Formal.Geometry.SparseNSP.rip_two_sided_sand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SparseNSP.rip_two_sided_sand
+
+/-- info: 'Formal.Geometry.SparseNSP.l1_l2_sparsity_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SparseNSP.l1_l2_sparsity_cap
+
+/-- info: 'Formal.Geometry.SparseNSP.min_meas_2s_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SparseNSP.min_meas_2s_floor
+
+/-- info: 'Formal.Stats.QueueTraffic.littles_law_stab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.QueueTraffic.littles_law_stab
+
+/-- info: 'Formal.Stats.QueueTraffic.pk_md1_vs_mm1_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.QueueTraffic.pk_md1_vs_mm1_half
+
+/-- info: 'Formal.Stats.QueueTraffic.heavy_traffic_blow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.QueueTraffic.heavy_traffic_blow
+
+/-- info: 'Formal.Stats.QueueTraffic.kingman_gg1_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.QueueTraffic.kingman_gg1_mono
+
+/-- info: 'Formal.Stats.QueueTraffic.pooling_wait_drop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.QueueTraffic.pooling_wait_drop
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

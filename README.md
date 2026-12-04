@@ -144,6 +144,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Online gradient descent telescoping regret, AdaGrad bounds, and strongly-convex schedules](results/online-convex-regret-barriers/PROOF.md) | [✅ Complete](results/online-convex-regret-barriers/FORMALIZATION.md) |
 | [Renyi differential privacy composition, optimal conversion order, and utility variance floors](results/renyi-dp-composition-barriers/PROOF.md) | [✅ Complete](results/renyi-dp-composition-barriers/FORMALIZATION.md) |
 | [Federated client drift, Top-k compression contraction, and error-feedback barriers](results/federated-drift-compression-barriers/PROOF.md) | [✅ Complete](results/federated-drift-compression-barriers/FORMALIZATION.md) |
+| [Coding-theoretic Singleton, binary Plotkin, Hamming sphere-packing, and Gilbert-Varshamov bounds](results/coding-singleton-plotkin-hamming/PROOF.md) | [✅ Complete](results/coding-singleton-plotkin-hamming/FORMALIZATION.md) |
+| [Markov chain L2 spectral contraction, Cauchy-Schwarz TV bridge, and Cheeger relaxation bounds](results/markov-mixing-spectral-gap/PROOF.md) | [✅ Complete](results/markov-mixing-spectral-gap/FORMALIZATION.md) |
+| [Compressed sensing Null-Space Property, robust rho-NSP l1 stability, and RIP barriers](results/compressed-sensing-nsp-barriers/PROOF.md) | [✅ Complete](results/compressed-sensing-nsp-barriers/FORMALIZATION.md) |
+| [Little's Law, Pollaczek-Khinchine M/G/1 waiting times, Kingman variability, and pooling](results/mg1-queue-heavy-traffic-barriers/PROOF.md) | [✅ Complete](results/mg1-queue-heavy-traffic-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

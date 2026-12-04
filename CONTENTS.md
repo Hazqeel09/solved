@@ -20,6 +20,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [An elementary eventually-periodic case of essential components](results/periodic-essential-components/PROOF.md) | proof-draft | none |
 
+## Applied harmonic analysis
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Compressed sensing Null-Space Property, robust rho-NSP l1 stability, and RIP barriers](results/compressed-sensing-nsp-barriers/PROOF.md) | proof-draft | complete |
+
 ## Arithmetic complexity
 
 | Result | Status | Formalization |
@@ -53,6 +59,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Internal-resistance voltage sag, maximum power transfer, and Peukert capacity barriers](results/battery-sag-peukert-barriers/PROOF.md) | proof-draft | complete |
+
+## Coding theory
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Coding-theoretic Singleton, binary Plotkin, Hamming sphere-packing, and Gilbert-Varshamov bounds](results/coding-singleton-plotkin-hamming/PROOF.md) | proof-draft | complete |
 
 ## Combinatorics
 
@@ -315,6 +327,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | proof-draft | supporting-lemmas |
 | [The proposed sharp type of each bounded AM-defect slice](results/am-defect-slices/PROOF.md) | proof-draft | supporting-lemmas |
 
+## Probability theory
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Markov chain L2 spectral contraction, Cauchy-Schwarz TV bridge, and Cheeger relaxation bounds](results/markov-mixing-spectral-gap/PROOF.md) | proof-draft | complete |
+
 ## Program synthesis
 
 | Result | Status | Formalization |
@@ -333,6 +351,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Perch-and-ambush energy reduction, Erlang-B blocking, alternating recharge, and Peclet flux](results/perch-ambush-queueing-bounds/PROOF.md) | proof-draft | complete |
+| [Little's Law, Pollaczek-Khinchine M/G/1 waiting times, Kingman variability, and pooling](results/mg1-queue-heavy-traffic-barriers/PROOF.md) | proof-draft | complete |
 
 ## Signal processing and wave physics
 

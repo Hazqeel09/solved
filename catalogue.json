@@ -6259,6 +6259,166 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "coding-singleton-plotkin-hamming",
+      "title": "Coding-theoretic Singleton, binary Plotkin, Hamming sphere-packing, and Gilbert-Varshamov bounds",
+      "subject": "Coding theory",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact combinatorial coding-theory theorems: (1) Singleton bound |C| <= q^(n - d + 1) via prefix-truncation injectivity; (2) exact binary Plotkin bound |C| <= 2d / (2d - n) for 2d > n via coordinate double counting; (3) Hamming disjoint-ball sphere-packing bound |C| V <= Q; (4) Gilbert-Varshamov maximal-code covering bound Q <= |C| V; and (5) unique error-correction radius 2t < d in any metric space.",
+      "proof": "results/coding-singleton-plotkin-hamming/PROOF.md",
+      "tests": [
+        "test_coding_bounds.py"
+      ],
+      "implementation": [
+        "solved/coding_bounds.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/CodingBounds.lean"
+        ],
+        "statement_correspondence": "results/coding-singleton-plotkin-hamming/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.CodingBounds.singleton_bound",
+          "Formal.Stats.CodingBounds.plotkin_binary_bound",
+          "Formal.Stats.CodingBounds.hamming_sphere_pack",
+          "Formal.Stats.CodingBounds.gilbert_varshamov_lb",
+          "Formal.Stats.CodingBounds.unique_decode_radius"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Singleton bound, double-counting binary Plotkin bound, Hamming sphere-packing ceiling, Gilbert-Varshamov covering bound, and unique decoding radius."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.1109/TIT.1964.1053661",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "markov-mixing-spectral-gap",
+      "title": "Markov chain L2 spectral contraction, Cauchy-Schwarz TV bridge, and Cheeger relaxation bounds",
+      "subject": "Probability theory",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact Markov-mixing theorems: (1) reversible L2(pi) contraction obeys e_t <= lam^t e_0 <= exp(-t(1 - lam)) e_0; (2) Cauchy-Schwarz bridges total variation to chi-square divergence (2 TV)^2 <= sum pi_i (mu_i/pi_i - 1)^2; (3) spectral mixing ceiling exp(-t gamma)/(2 sqrt(pi_min)) <= eps iff t >= ln(1/(2 eps sqrt(pi_min)))/gamma; (4) lazy 2-state chain has exact second eigenvalue 1 - 2p and gap 2p; and (5) Cheeger conductance bounds enforce 1/(2 Phi) <= 1/gamma <= 2/Phi^2.",
+      "proof": "results/markov-mixing-spectral-gap/PROOF.md",
+      "tests": [
+        "test_markov_mixing.py"
+      ],
+      "implementation": [
+        "solved/markov_mixing.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/MarkovMixing.lean"
+        ],
+        "statement_correspondence": "results/markov-mixing-spectral-gap/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.MarkovMixing.l2_spectral_contract",
+          "Formal.Stats.MarkovMixing.tv_l2_cauchy_schwarz",
+          "Formal.Stats.MarkovMixing.mixing_time_ceiling",
+          "Formal.Stats.MarkovMixing.two_state_lazy_gap",
+          "Formal.Stats.MarkovMixing.cheeger_relax_bound"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of reversible L2 spectral contraction, Cauchy-Schwarz TV-to-chi-square bridge, mixing-time ceiling, 2-state lazy spectral gap, and Cheeger relaxation sandwich."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1017/S0963548300000390",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "compressed-sensing-nsp-barriers",
+      "title": "Compressed sensing Null-Space Property, robust rho-NSP l1 stability, and RIP barriers",
+      "subject": "Applied harmonic analysis",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact sparse-recovery theorems: (1) strict Null-Space Property ||h_S||_1 < ||h_{S^c}||_1 implies strict l1 recovery ||x||_1 < ||x + h||_1; (2) Cohen-Dahmen-DeVore robust rho-NSP guarantees ||xHat - x||_1 <= ((1 + rho)/(1 - rho)) * 2 ||x_{S^c}||_1; (3) 2s-RIP with delta < 1 implies injectivity and [1 - delta, 1 + delta] squared energy ratio; (4) Cauchy-Schwarz enforces ||x_S||_1 <= sqrt(|S|) ||x_S||_2; and (5) any nonzero u - v in ker A constructively yields distinct vectors with A u = A v.",
+      "proof": "results/compressed-sensing-nsp-barriers/PROOF.md",
+      "tests": [
+        "test_sparse_nsp.py"
+      ],
+      "implementation": [
+        "solved/sparse_nsp.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/SparseNSP.lean"
+        ],
+        "statement_correspondence": "results/compressed-sensing-nsp-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.SparseNSP.nsp_unique_recovery",
+          "Formal.Geometry.SparseNSP.robust_nsp_l1_stab",
+          "Formal.Geometry.SparseNSP.rip_two_sided_sand",
+          "Formal.Geometry.SparseNSP.l1_l2_sparsity_cap",
+          "Formal.Geometry.SparseNSP.min_meas_2s_floor"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of exact NSP unique l1 recovery, robust rho-NSP l1 stability, 2s-RIP sandwich, l1/l2 sparsity ratio, and constructive 2s-spark collision."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/TIT.2005.862083",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.1090/S0894-0347-08-00610-3",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "mg1-queue-heavy-traffic-barriers",
+      "title": "Little's Law, Pollaczek-Khinchine M/G/1 waiting times, Kingman variability, and pooling",
+      "subject": "Queueing theory",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact queueing-theory theorems: (1) Little's Law L = lam W and stability rho = lam E[S] < 1 iff lam < 1/E[S]; (2) Pollaczek-Khinchine M/G/1 wait proves exact 2x M/D/1 vs. M/M/1 superiority and strict increase in service variability C_S^2; (3) heavy-traffic slack 1 - rho <= eps forces waiting-time explosion >= rho E[S](1 + C_S^2)/(2 eps); (4) Kingman G/G/1 waiting time increases strictly in arrival variance C_a^2 and utilization rho; and (5) pooling k > 1 rate-mu servers cuts waiting time by exact factor k.",
+      "proof": "results/mg1-queue-heavy-traffic-barriers/PROOF.md",
+      "tests": [
+        "test_queue_traffic.py"
+      ],
+      "implementation": [
+        "solved/queue_traffic.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/QueueTraffic.lean"
+        ],
+        "statement_correspondence": "results/mg1-queue-heavy-traffic-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.QueueTraffic.littles_law_stab",
+          "Formal.Stats.QueueTraffic.pk_md1_vs_mm1_half",
+          "Formal.Stats.QueueTraffic.heavy_traffic_blow",
+          "Formal.Stats.QueueTraffic.kingman_gg1_mono",
+          "Formal.Stats.QueueTraffic.pooling_wait_drop"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Little's Law stability, exact 2x Pollaczek-Khinchine M/D/1 vs. M/M/1 dominance, heavy-traffic explosion, Kingman G/G/1 monotonicity, and multi-server pooling speedup."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1287/opre.9.3.383",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.1017/S0305004100036094",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

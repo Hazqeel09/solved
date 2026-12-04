@@ -1359,6 +1359,46 @@
       ]
     },
     {
+      "file": "formal/Formal/Stats/CodingBounds.lean",
+      "theorems": [
+        "Formal.Stats.CodingBounds.singleton_bound",
+        "Formal.Stats.CodingBounds.plotkin_binary_bound",
+        "Formal.Stats.CodingBounds.hamming_sphere_pack",
+        "Formal.Stats.CodingBounds.gilbert_varshamov_lb",
+        "Formal.Stats.CodingBounds.unique_decode_radius"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/MarkovMixing.lean",
+      "theorems": [
+        "Formal.Stats.MarkovMixing.l2_spectral_contract",
+        "Formal.Stats.MarkovMixing.tv_l2_cauchy_schwarz",
+        "Formal.Stats.MarkovMixing.mixing_time_ceiling",
+        "Formal.Stats.MarkovMixing.two_state_lazy_gap",
+        "Formal.Stats.MarkovMixing.cheeger_relax_bound"
+      ]
+    },
+    {
+      "file": "formal/Formal/Geometry/SparseNSP.lean",
+      "theorems": [
+        "Formal.Geometry.SparseNSP.nsp_unique_recovery",
+        "Formal.Geometry.SparseNSP.robust_nsp_l1_stab",
+        "Formal.Geometry.SparseNSP.rip_two_sided_sand",
+        "Formal.Geometry.SparseNSP.l1_l2_sparsity_cap",
+        "Formal.Geometry.SparseNSP.min_meas_2s_floor"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/QueueTraffic.lean",
+      "theorems": [
+        "Formal.Stats.QueueTraffic.littles_law_stab",
+        "Formal.Stats.QueueTraffic.pk_md1_vs_mm1_half",
+        "Formal.Stats.QueueTraffic.heavy_traffic_blow",
+        "Formal.Stats.QueueTraffic.kingman_gg1_mono",
+        "Formal.Stats.QueueTraffic.pooling_wait_drop"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",

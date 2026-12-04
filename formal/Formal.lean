@@ -86,6 +86,9 @@ import Formal.Stats.SmoothPLOpt
 import Formal.Stats.OnlineConvex
 import Formal.Stats.RenyiDP
 import Formal.Stats.FedCompress
+import Formal.Stats.CodingBounds
+import Formal.Stats.MarkovMixing
+import Formal.Stats.QueueTraffic
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
@@ -105,6 +108,7 @@ import Formal.Geometry.POCSProject
 import Formal.Geometry.TapePebble
 import Formal.Geometry.SubspaceAngle
 import Formal.Geometry.LLLLattice
+import Formal.Geometry.SparseNSP
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading
