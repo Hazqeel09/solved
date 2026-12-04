@@ -84,6 +84,7 @@ import Formal.Geometry.TriangleClosure
 import Formal.Geometry.MarkerEpipolar
 import Formal.Geometry.FunnelDocking
 import Formal.Geometry.WelchSuperpos
+import Formal.Geometry.POCSProject
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading
@@ -98,6 +99,8 @@ import Formal.Biophysics.CRNLyapunov
 import Formal.Biophysics.ViralMoran
 import Formal.Biophysics.BubbleStage
 import Formal.Biophysics.PKCompartment
+import Formal.Biophysics.GlycanShield
+import Formal.Biophysics.EnzymeBioavail
 import Formal.Physics.JarzynskiBounds
 import Formal.Physics.FeynmanKacSMC
 import Formal.Physics.DiscreteTUR
@@ -114,3 +117,4 @@ import Formal.Physics.LyapunovCtrl
 import Formal.Physics.ThrustIntercept
 import Formal.Physics.SSMStability
 import Formal.Physics.FlowMatching
+import Formal.Physics.SymplecticMD

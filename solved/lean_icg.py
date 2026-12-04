@@ -1181,6 +1181,34 @@ GENERAL = {
         "Formal.Stats.MCTSSearch.rollout_discount_tail",
         "Formal.Stats.MCTSSearch.verifier_bayes_lift",
     ],
+    "formal/Formal/Geometry/POCSProject.lean": [
+        "Formal.Geometry.POCSProject.fejer_proj_contraction",
+        "Formal.Geometry.POCSProject.friedrichs_alt_proj",
+        "Formal.Geometry.POCSProject.infeasible_pocs_gap",
+        "Formal.Geometry.POCSProject.proj_nonexpansive",
+        "Formal.Geometry.POCSProject.relaxed_pocs_rate",
+    ],
+    "formal/Formal/Physics/SymplecticMD.lean": [
+        "Formal.Physics.SymplecticMD.euler_energy_blowup",
+        "Formal.Physics.SymplecticMD.verlet_symplectic_det",
+        "Formal.Physics.SymplecticMD.verlet_shadow_invar",
+        "Formal.Physics.SymplecticMD.verlet_stab_cutoff",
+        "Formal.Physics.SymplecticMD.langevin_fdt_balance",
+    ],
+    "formal/Formal/Biophysics/GlycanShield.lean": [
+        "Formal.Biophysics.GlycanShield.probe_radius_area",
+        "Formal.Biophysics.GlycanShield.glycan_cone_solid",
+        "Formal.Biophysics.GlycanShield.multi_glycan_floor",
+        "Formal.Biophysics.GlycanShield.steric_probe_wall",
+        "Formal.Biophysics.GlycanShield.solv_bsa_monotone",
+    ],
+    "formal/Formal/Biophysics/EnzymeBioavail.lean": [
+        "Formal.Biophysics.EnzymeBioavail.cheng_prusoff_comp",
+        "Formal.Biophysics.EnzymeBioavail.uncomp_ic50_shift",
+        "Formal.Biophysics.EnzymeBioavail.comp_uncomp_cross",
+        "Formal.Biophysics.EnzymeBioavail.oral_bioavail_cap",
+        "Formal.Biophysics.EnzymeBioavail.hepatic_extract",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

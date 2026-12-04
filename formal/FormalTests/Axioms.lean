@@ -2104,6 +2104,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.MCTSSearch.verifier_bayes_lift
 
+/-- info: 'Formal.Geometry.POCSProject.fejer_proj_contraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.POCSProject.fejer_proj_contraction
+
+/-- info: 'Formal.Geometry.POCSProject.friedrichs_alt_proj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.POCSProject.friedrichs_alt_proj
+
+/-- info: 'Formal.Geometry.POCSProject.infeasible_pocs_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.POCSProject.infeasible_pocs_gap
+
+/-- info: 'Formal.Geometry.POCSProject.proj_nonexpansive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.POCSProject.proj_nonexpansive
+
+/-- info: 'Formal.Geometry.POCSProject.relaxed_pocs_rate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.POCSProject.relaxed_pocs_rate
+
+/-- info: 'Formal.Physics.SymplecticMD.euler_energy_blowup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.SymplecticMD.euler_energy_blowup
+
+/-- info: 'Formal.Physics.SymplecticMD.verlet_symplectic_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.SymplecticMD.verlet_symplectic_det
+
+/-- info: 'Formal.Physics.SymplecticMD.verlet_shadow_invar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.SymplecticMD.verlet_shadow_invar
+
+/-- info: 'Formal.Physics.SymplecticMD.verlet_stab_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.SymplecticMD.verlet_stab_cutoff
+
+/-- info: 'Formal.Physics.SymplecticMD.langevin_fdt_balance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Physics.SymplecticMD.langevin_fdt_balance
+
+/-- info: 'Formal.Biophysics.GlycanShield.probe_radius_area' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.GlycanShield.probe_radius_area
+
+/-- info: 'Formal.Biophysics.GlycanShield.glycan_cone_solid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.GlycanShield.glycan_cone_solid
+
+/-- info: 'Formal.Biophysics.GlycanShield.multi_glycan_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.GlycanShield.multi_glycan_floor
+
+/-- info: 'Formal.Biophysics.GlycanShield.steric_probe_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.GlycanShield.steric_probe_wall
+
+/-- info: 'Formal.Biophysics.GlycanShield.solv_bsa_monotone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.GlycanShield.solv_bsa_monotone
+
+/-- info: 'Formal.Biophysics.EnzymeBioavail.cheng_prusoff_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.EnzymeBioavail.cheng_prusoff_comp
+
+/-- info: 'Formal.Biophysics.EnzymeBioavail.uncomp_ic50_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.EnzymeBioavail.uncomp_ic50_shift
+
+/-- info: 'Formal.Biophysics.EnzymeBioavail.comp_uncomp_cross' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.EnzymeBioavail.comp_uncomp_cross
+
+/-- info: 'Formal.Biophysics.EnzymeBioavail.oral_bioavail_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.EnzymeBioavail.oral_bioavail_cap
+
+/-- info: 'Formal.Biophysics.EnzymeBioavail.hepatic_extract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Biophysics.EnzymeBioavail.hepatic_extract
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

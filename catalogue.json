@@ -5047,6 +5047,154 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "pocs-alternating-projection-barriers",
+      "title": "Alternating convex projections (POCS), Friedrichs contraction, and infeasible limit-cycle gaps",
+      "subject": "Convex geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact Hilbert-space projection theorems: (1) obtuse-angle variational projection inequality implies Fejer monotonicity ||p - y||^2 + ||x - p||^2 <= ||x - y||^2; (2) alternating subspace projections with Friedrichs cosine c in [0, 1) contract geometrically as e_k <= c^(2k) e_0; (3) disjoint sets separated by delta > 0 enforce ||a_k - b_k|| >= delta > 0 for every alternating pair; (4) mutual projection inequalities imply firm non-expansiveness ||p - q||^2 <= <x - y, p - q> and 1-Lipschitz contraction; and (5) relaxed projection omega in (0, 2) achieves descent factor omega(2 - omega) = 1 - (omega - 1)^2 <= 1, uniquely maximized at omega = 1.",
+      "proof": "results/pocs-alternating-projection-barriers/PROOF.md",
+      "tests": [
+        "test_pocs_project.py"
+      ],
+      "implementation": [
+        "solved/pocs_project.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/POCSProject.lean"
+        ],
+        "statement_correspondence": "results/pocs-alternating-projection-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.POCSProject.fejer_proj_contraction",
+          "Formal.Geometry.POCSProject.friedrichs_alt_proj",
+          "Formal.Geometry.POCSProject.infeasible_pocs_gap",
+          "Formal.Geometry.POCSProject.proj_nonexpansive",
+          "Formal.Geometry.POCSProject.relaxed_pocs_rate"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Fejer projection contraction, Friedrichs alternating-projection geometric rates, infeasible limit-cycle gaps, firm non-expansiveness, and relaxed POCS descent optimality."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1137/S0036144593251710",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "symplectic-verlet-md-barriers",
+      "title": "Symplectic Velocity-Verlet conservation, Euler energy blow-up, and Langevin FDT balance",
+      "subject": "Geometric numerical integration",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact molecular-dynamics numerical integration theorems: (1) explicit Euler amplifies harmonic oscillator energy by exact factor (1 + omega^2 h^2) per step; (2) Velocity-Verlet propagator matrix has exact unit symplectic determinant det M = 1; (3) Velocity-Verlet conserves the modified shadow Hamiltonian (1/2) v^2 + (1/2) omega^2 (1 - omega^2 h^2 / 4) x^2 identically at every step; (4) shadow stiffness > 0 and |tr M| < 2 hold iff omega h < 2 (exponential instability for omega h > 2); and (5) discrete Langevin thermostat preserves thermal velocity variance iff sigma^2 = (1 - gamma^2) v_T > 0.",
+      "proof": "results/symplectic-verlet-md-barriers/PROOF.md",
+      "tests": [
+        "test_symplectic_md.py"
+      ],
+      "implementation": [
+        "solved/symplectic_md.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Physics/SymplecticMD.lean"
+        ],
+        "statement_correspondence": "results/symplectic-verlet-md-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Physics.SymplecticMD.euler_energy_blowup",
+          "Formal.Physics.SymplecticMD.verlet_symplectic_det",
+          "Formal.Physics.SymplecticMD.verlet_shadow_invar",
+          "Formal.Physics.SymplecticMD.verlet_stab_cutoff",
+          "Formal.Physics.SymplecticMD.langevin_fdt_balance"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of explicit Euler energy blow-up, Velocity-Verlet exact unit Jacobian and shadow-Hamiltonian invariance, sharp omega h < 2 stability phase transition, and discrete Langevin FDT balance."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/3-540-30666-8",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "glycan-shield-accessibility",
+      "title": "Solvent-accessible surface inflation, glycan-shield solid angles, and steric probe exclusion",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact surface-accessibility theorems: (1) Lee-Richards rolling probe of radius r_p > 0 expands atom sphere area by exact ratio (1 + r_p / R)^2 > 1; (2) circular glycan cone of half-angle alpha in (0, pi) occludes solid angle 2 pi (1 - cos alpha) in (0, 4 pi), strictly increasing in alpha with hemisphere fraction 1/2 at pi/2; (3) K shielding patches obey union-bound accessible area floor A_tot - sum A_i <= A_free; (4) spherical probe fits through flanking cleft iff R_1 + R_2 + 2 r_p <= D; and (5) linear hydrophobic solvation transfer strictly lowers energy by -gamma(BSA_2 - BSA_1) < 0.",
+      "proof": "results/glycan-shield-accessibility/PROOF.md",
+      "tests": [
+        "test_glycan_shield.py"
+      ],
+      "implementation": [
+        "solved/glycan_shield.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/GlycanShield.lean"
+        ],
+        "statement_correspondence": "results/glycan-shield-accessibility/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.GlycanShield.probe_radius_area",
+          "Formal.Biophysics.GlycanShield.glycan_cone_solid",
+          "Formal.Biophysics.GlycanShield.multi_glycan_floor",
+          "Formal.Biophysics.GlycanShield.steric_probe_wall",
+          "Formal.Biophysics.GlycanShield.solv_bsa_monotone"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Lee-Richards rolling-probe area inflation, glycan cone solid-angle occlusion, multi-glycan union-bound floors, steric cleft probe walls, and hydrophobic BSA solvation monotonicity."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/0022-2836(71)90324-X",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "enzyme-inhibition-bioavail",
+      "title": "Enzyme inhibition Cheng-Prusoff crossover and oral bioavailability bottleneck barriers",
+      "subject": "Mathematical biophysics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact enzymology and ADME theorems: (1) competitive inhibition obeys Cheng-Prusoff shift IC50 = K_i(1 + [S]/K_m) > K_i, strictly increasing in [S]; (2) uncompetitive inhibition obeys IC50 = K_i'(1 + K_m/[S]) > K_i', strictly decreasing in [S]; (3) at K_i = K_i', competitive beats uncompetitive iff [S] < K_m with exact 2 K parity at [S] = K_m; (4) multiplicative oral bioavailability F = F_a F_g (1 - E_H) obeys F <= min(F_a, F_g, 1 - E_H); and (5) well-stirred hepatic extraction E_H = f_u CL_int / (Q_H + f_u CL_int) lies in (0, 1), bounded above by f_u CL_int / Q_H, with 1 - E_H = Q_H / (Q_H + f_u CL_int).",
+      "proof": "results/enzyme-inhibition-bioavail/PROOF.md",
+      "tests": [
+        "test_enzyme_bioavail.py"
+      ],
+      "implementation": [
+        "solved/enzyme_bioavail.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Biophysics/EnzymeBioavail.lean"
+        ],
+        "statement_correspondence": "results/enzyme-inhibition-bioavail/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Biophysics.EnzymeBioavail.cheng_prusoff_comp",
+          "Formal.Biophysics.EnzymeBioavail.uncomp_ic50_shift",
+          "Formal.Biophysics.EnzymeBioavail.comp_uncomp_cross",
+          "Formal.Biophysics.EnzymeBioavail.oral_bioavail_cap",
+          "Formal.Biophysics.EnzymeBioavail.hepatic_extract"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of competitive Cheng-Prusoff shifts, uncompetitive inverse substrate shifts, exact [S] = K_m crossover, oral bioavailability bottleneck ceilings, and well-stirred hepatic extraction bounds."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/0006-2952(73)90196-2",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

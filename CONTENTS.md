@@ -68,6 +68,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Dynamic geofence standoff radius, discrete-time CBF forward invariance, and safety QP filter](results/dynamic-geofence-safety-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete-time Lyapunov contraction, ISS disturbance tubes, LQR Riccati, and saturation walls](results/lyapunov-stability-control/PROOF.md) | proof-draft | complete |
 
+## Convex geometry
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Alternating convex projections (POCS), Friedrichs contraction, and infeasible limit-cycle gaps](results/pocs-alternating-projection-barriers/PROOF.md) | proof-draft | complete |
+
 ## Discrete and projective geometry
 
 | Result | Status | Formalization |
@@ -114,6 +120,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Actuator-disc rotor inflow, Stokes relaxation, suction funneling, and bluff-body deflection](results/rotor-inflow-capture-barriers/PROOF.md) | proof-draft | complete |
 
+## Geometric numerical integration
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Symplectic Velocity-Verlet conservation, Euler energy blow-up, and Langevin FDT balance](results/symplectic-verlet-md-barriers/PROOF.md) | proof-draft | complete |
+
 ## Geometric optics
 
 | Result | Status | Formalization |
@@ -151,6 +163,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Within-host antiviral R0 clearance, SIR peak invariant, Michaelis-Menten AUC, and Moran fixation](results/viral-moran-barriers/PROOF.md) | proof-draft | complete |
 | [Acoustic bubble Minnaert resonance, off-resonance safety, and stage-structured Leslie leverage](results/bubble-resonance-stage-leverage/PROOF.md) | proof-draft | complete |
 | [Multi-dose pharmacokinetic steady-state accumulation, loading doses, and therapeutic windows](results/pk-compartment-dosing-barriers/PROOF.md) | proof-draft | complete |
+| [Solvent-accessible surface inflation, glycan-shield solid angles, and steric probe exclusion](results/glycan-shield-accessibility/PROOF.md) | proof-draft | complete |
+| [Enzyme inhibition Cheng-Prusoff crossover and oral bioavailability bottleneck barriers](results/enzyme-inhibition-bioavail/PROOF.md) | proof-draft | complete |
 
 ## Mathematical statistics
 

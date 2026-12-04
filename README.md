@@ -112,6 +112,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Multi-dose pharmacokinetic steady-state accumulation, loading doses, and therapeutic windows](results/pk-compartment-dosing-barriers/PROOF.md) | [✅ Complete](results/pk-compartment-dosing-barriers/FORMALIZATION.md) |
 | [Hessian-weighted post-training quantization, GPTQ Schur compensation, and bit-allocation floors](results/hessian-quantization-barriers/PROOF.md) | [✅ Complete](results/hessian-quantization-barriers/FORMALIZATION.md) |
 | [UCB1 and UCT pull ceilings, regret decomposition, alpha-beta soundness, and verifier Bayes lift](results/mcts-uct-search-barriers/PROOF.md) | [✅ Complete](results/mcts-uct-search-barriers/FORMALIZATION.md) |
+| [Alternating convex projections (POCS), Friedrichs contraction, and infeasible limit-cycle gaps](results/pocs-alternating-projection-barriers/PROOF.md) | [✅ Complete](results/pocs-alternating-projection-barriers/FORMALIZATION.md) |
+| [Symplectic Velocity-Verlet conservation, Euler energy blow-up, and Langevin FDT balance](results/symplectic-verlet-md-barriers/PROOF.md) | [✅ Complete](results/symplectic-verlet-md-barriers/FORMALIZATION.md) |
+| [Solvent-accessible surface inflation, glycan-shield solid angles, and steric probe exclusion](results/glycan-shield-accessibility/PROOF.md) | [✅ Complete](results/glycan-shield-accessibility/FORMALIZATION.md) |
+| [Enzyme inhibition Cheng-Prusoff crossover and oral bioavailability bottleneck barriers](results/enzyme-inhibition-bioavail/PROOF.md) | [✅ Complete](results/enzyme-inhibition-bioavail/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |
