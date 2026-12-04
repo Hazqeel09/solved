@@ -1265,6 +1265,34 @@ GENERAL = {
         "Formal.Physics.OpticalStrobe.darkfield_contrast",
         "Formal.Physics.OpticalStrobe.motion_blur_ceil",
     ],
+    "formal/Formal/Geometry/TapePebble.lean": [
+        "Formal.Geometry.TapePebble.strahler_binary_tree",
+        "Formal.Geometry.TapePebble.cut_live_mem_floor",
+        "Formal.Geometry.TapePebble.cut_glue_invariance",
+        "Formal.Geometry.TapePebble.griewank_sqrt_trade",
+        "Formal.Geometry.TapePebble.copy_discard_slots",
+    ],
+    "formal/Formal/Stats/NoiseScaling.lean": [
+        "Formal.Stats.NoiseScaling.three_axis_err_floor",
+        "Formal.Stats.NoiseScaling.ridge_df_monotone",
+        "Formal.Stats.NoiseScaling.mallows_cp_identity",
+        "Formal.Stats.NoiseScaling.chinchilla_amgm_opt",
+        "Formal.Stats.NoiseScaling.noise_overfit_regime",
+    ],
+    "formal/Formal/Stats/FloatRoundOdd.lean": [
+        "Formal.Stats.FloatRoundOdd.sterbenz_exact_diff",
+        "Formal.Stats.FloatRoundOdd.round_odd_no_tie",
+        "Formal.Stats.FloatRoundOdd.quant_argmax_margin",
+        "Formal.Stats.FloatRoundOdd.nearest_half_ulp",
+        "Formal.Stats.FloatRoundOdd.cancel_cond_blowup",
+    ],
+    "formal/Formal/Stats/NoisyBisect.lean": [
+        "Formal.Stats.NoisyBisect.bisect_query_lower",
+        "Formal.Stats.NoisyBisect.noisy_bisect_union",
+        "Formal.Stats.NoisyBisect.log_wealth_quad_lb",
+        "Formal.Stats.NoisyBisect.eprocess_sample_lb",
+        "Formal.Stats.NoisyBisect.exposure_bonferroni",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

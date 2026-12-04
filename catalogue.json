@@ -5495,6 +5495,162 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "tape-dag-pebble-memory-barriers",
+      "title": "Taped DAG Sethi-Ullman pebbling, cut-glue invariance, and Griewank checkpointing barriers",
+      "subject": "Combinatorics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact taped-graph space-time theorems: (1) complete binary tree of height h obeys Sethi-Ullman Strahler pebble count h + 1; (2) live buffer cut S with item sizes >= w_min forces peak memory >= |S| w_min; (3) sequential tape cut/glue composition is associative and digest-preserving under splicing; (4) Griewank checkpoint-recomputation sum M + T/M >= 2 sqrt(T) with unique equality at M = sqrt(T); and (5) affine copy-discard live occupancy stays <= L0 iff n_alloc + n_copy <= n_disc.",
+      "proof": "results/tape-dag-pebble-memory-barriers/PROOF.md",
+      "tests": [
+        "test_tape_pebble.py"
+      ],
+      "implementation": [
+        "solved/tape_pebble.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/TapePebble.lean"
+        ],
+        "statement_correspondence": "results/tape-dag-pebble-memory-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.TapePebble.strahler_binary_tree",
+          "Formal.Geometry.TapePebble.cut_live_mem_floor",
+          "Formal.Geometry.TapePebble.cut_glue_invariance",
+          "Formal.Geometry.TapePebble.griewank_sqrt_trade",
+          "Formal.Geometry.TapePebble.copy_discard_slots"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Sethi-Ullman Strahler pebble numbers, live-cut memory floors, compositional cut/glue invariance, Griewank sqrt(T) checkpointing optimality, and affine copy-discard slot conservation."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1145/321607.321620",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.1080/10556789208805505",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "three-axis-noise-scaling-barriers",
+      "title": "Three-axis data-parameter-noise risk floors, ridge DoF, and Mallows Cp identities",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact statistical scaling theorems: (1) three-axis risk E0 + A N^(-alpha) + B P^(-beta) + sigma^2 df / N strictly exceeds E0 + sigma^2 df / N and decreases in P; (2) ridge effective degrees of freedom sum s_i^2/(s_i^2 + lambda) lies in [0, |I|] and strictly decreases in lambda whenever some s_i != 0; (3) exact Mallows Cp identity E[RSS]/sigma^2 - n + 2p = p + B^2/sigma^2 >= p with equality iff B = 0; (4) compute-constrained 6NP = C symmetric scaling loss >= 2 sqrt(AB) (C/6)^(-alpha/2); and (5) noise-dominated capacity overfitting raises risk by exact excess sigma^2 (df2 - df1) / N > 0.",
+      "proof": "results/three-axis-noise-scaling-barriers/PROOF.md",
+      "tests": [
+        "test_noise_scaling.py"
+      ],
+      "implementation": [
+        "solved/noise_scaling.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/NoiseScaling.lean"
+        ],
+        "statement_correspondence": "results/three-axis-noise-scaling-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.NoiseScaling.three_axis_err_floor",
+          "Formal.Stats.NoiseScaling.ridge_df_monotone",
+          "Formal.Stats.NoiseScaling.mallows_cp_identity",
+          "Formal.Stats.NoiseScaling.chinchilla_amgm_opt",
+          "Formal.Stats.NoiseScaling.noise_overfit_regime"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of three-axis scaling risk floors, ridge effective DoF monotonicity, exact Mallows Cp identity, symmetric AM-GM compute allocation, and noise-dominated overfitting."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1080/00401706.1973.10489103",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "ieee-round-to-odd-sterbenz",
+      "title": "Sterbenz exact subtraction, Boldo-Melquiond round-to-odd, and quantization margin barriers",
+      "subject": "Numerical analysis",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact floating-point and quantization theorems: (1) Sterbenz factor-of-two subtraction x - y = (m - n)u is grid-exact with |m - n| <= n; (2) Boldo-Melquiond round-to-odd odd significands 2k + 1 never collide with even midpoints 2m; (3) per-entry quantization error <= delta preserves strict unique top-1 argmax whenever true gap > 2 delta; (4) nearest-grid rounding k = floor(x/u + 1/2) obeys |x - ku| <= u/2; and (5) near-cancellation |x + y| <= eps(|x| + |y|) forces addition condition number >= 1/eps.",
+      "proof": "results/ieee-round-to-odd-sterbenz/PROOF.md",
+      "tests": [
+        "test_float_round_odd.py"
+      ],
+      "implementation": [
+        "solved/float_round_odd.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/FloatRoundOdd.lean"
+        ],
+        "statement_correspondence": "results/ieee-round-to-odd-sterbenz/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.FloatRoundOdd.sterbenz_exact_diff",
+          "Formal.Stats.FloatRoundOdd.round_odd_no_tie",
+          "Formal.Stats.FloatRoundOdd.quant_argmax_margin",
+          "Formal.Stats.FloatRoundOdd.nearest_half_ulp",
+          "Formal.Stats.FloatRoundOdd.cancel_cond_blowup"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Sterbenz grid-exact subtraction, Boldo-Melquiond round-to-odd midpoint immunity, 2-delta argmax preservation, half-ULP rounding, and cancellation condition-number blow-up."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/TC.2007.70819",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "noisy-bisect-eprocess-power",
+      "title": "Noisy binary search, Fan-Grama-Liu e-process log-wealth floors, and exposure-ledger barriers",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact sequential-testing and search theorems: (1) deterministic bisection halves width per step and cannot resolve N > 2^k items in k queries; (2) per-step error allocation <= delta/k controls k-step noisy-bisect union error <= delta; (3) exact Fan-Grama-Liu betting log-wealth inequality ln(1 + u) >= u - u^2 for all u >= -1/2; (4) e-process sample floor n >= ln(1/alpha)/g for rejection at growth rate g > 0; and (5) M-peek exposure-ledger Bonferroni correction inflates e-value barrier from 1/alpha to M/alpha.",
+      "proof": "results/noisy-bisect-eprocess-power/PROOF.md",
+      "tests": [
+        "test_noisy_bisect.py"
+      ],
+      "implementation": [
+        "solved/noisy_bisect.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/NoisyBisect.lean"
+        ],
+        "statement_correspondence": "results/noisy-bisect-eprocess-power/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.NoisyBisect.bisect_query_lower",
+          "Formal.Stats.NoisyBisect.noisy_bisect_union",
+          "Formal.Stats.NoisyBisect.log_wealth_quad_lb",
+          "Formal.Stats.NoisyBisect.eprocess_sample_lb",
+          "Formal.Stats.NoisyBisect.exposure_bonferroni"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of deterministic bisection query walls, noisy-bisect union allocation, Fan-Grama-Liu log-wealth quadratic lower bound, e-process sample floors, and M-peek Bonferroni inflation."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1145/1283383.1283478",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.1093/jrsssb/qkae011",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

@@ -1159,6 +1159,46 @@
       ]
     },
     {
+      "file": "formal/Formal/Geometry/TapePebble.lean",
+      "theorems": [
+        "Formal.Geometry.TapePebble.strahler_binary_tree",
+        "Formal.Geometry.TapePebble.cut_live_mem_floor",
+        "Formal.Geometry.TapePebble.cut_glue_invariance",
+        "Formal.Geometry.TapePebble.griewank_sqrt_trade",
+        "Formal.Geometry.TapePebble.copy_discard_slots"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/NoiseScaling.lean",
+      "theorems": [
+        "Formal.Stats.NoiseScaling.three_axis_err_floor",
+        "Formal.Stats.NoiseScaling.ridge_df_monotone",
+        "Formal.Stats.NoiseScaling.mallows_cp_identity",
+        "Formal.Stats.NoiseScaling.chinchilla_amgm_opt",
+        "Formal.Stats.NoiseScaling.noise_overfit_regime"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/FloatRoundOdd.lean",
+      "theorems": [
+        "Formal.Stats.FloatRoundOdd.sterbenz_exact_diff",
+        "Formal.Stats.FloatRoundOdd.round_odd_no_tie",
+        "Formal.Stats.FloatRoundOdd.quant_argmax_margin",
+        "Formal.Stats.FloatRoundOdd.nearest_half_ulp",
+        "Formal.Stats.FloatRoundOdd.cancel_cond_blowup"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/NoisyBisect.lean",
+      "theorems": [
+        "Formal.Stats.NoisyBisect.bisect_query_lower",
+        "Formal.Stats.NoisyBisect.noisy_bisect_union",
+        "Formal.Stats.NoisyBisect.log_wealth_quad_lb",
+        "Formal.Stats.NoisyBisect.eprocess_sample_lb",
+        "Formal.Stats.NoisyBisect.exposure_bonferroni"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",

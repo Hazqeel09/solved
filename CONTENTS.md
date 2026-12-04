@@ -54,6 +54,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Internal-resistance voltage sag, maximum power transfer, and Peukert capacity barriers](results/battery-sag-peukert-barriers/PROOF.md) | proof-draft | complete |
 
+## Combinatorics
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Taped DAG Sethi-Ullman pebbling, cut-glue invariance, and Griewank checkpointing barriers](results/tape-dag-pebble-memory-barriers/PROOF.md) | proof-draft | complete |
+
 ## Combinatorics and information theory
 
 | Result | Status | Formalization |
@@ -209,6 +215,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Lossless speculative decoding preservation, acceptance-TV duality, and speedup ceilings](results/speculative-decoding-barriers/PROOF.md) | proof-draft | complete |
 | [UCB1 and UCT pull ceilings, regret decomposition, alpha-beta soundness, and verifier Bayes lift](results/mcts-uct-search-barriers/PROOF.md) | proof-draft | complete |
 | [MSA covariation effective depth, partial correlation, and Schur precision barriers](results/msa-covariation-precision-barriers/PROOF.md) | proof-draft | complete |
+| [Three-axis data-parameter-noise risk floors, ridge DoF, and Mallows Cp identities](results/three-axis-noise-scaling-barriers/PROOF.md) | proof-draft | complete |
+| [Noisy binary search, Fan-Grama-Liu e-process log-wealth floors, and exposure-ledger barriers](results/noisy-bisect-eprocess-power/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -239,6 +247,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Compositional weight-perturbation propagation, Schur spectral bounds, and quantization ceilings](results/weight-perturbation-barriers/PROOF.md) | proof-draft | complete |
 | [Floating-point precision drift, hybrid trunk-denoiser bounds, sub-ULP walls, and double rounding](results/precision-diffusion-barriers/PROOF.md) | proof-draft | complete |
+| [Sterbenz exact subtraction, Boldo-Melquiond round-to-odd, and quantization margin barriers](results/ieee-round-to-odd-sterbenz/PROOF.md) | proof-draft | complete |
 
 ## Numerical analysis and optimization
 

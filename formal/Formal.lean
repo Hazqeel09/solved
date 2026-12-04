@@ -70,6 +70,9 @@ import Formal.Stats.SpecDecode
 import Formal.Stats.HessianQuant
 import Formal.Stats.MCTSSearch
 import Formal.Stats.MSACovariation
+import Formal.Stats.NoiseScaling
+import Formal.Stats.FloatRoundOdd
+import Formal.Stats.NoisyBisect
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
@@ -86,6 +89,7 @@ import Formal.Geometry.MarkerEpipolar
 import Formal.Geometry.FunnelDocking
 import Formal.Geometry.WelchSuperpos
 import Formal.Geometry.POCSProject
+import Formal.Geometry.TapePebble
 import Formal.Biophysics.HopfieldBarrier
 import Formal.Biophysics.NonequilibriumResponse
 import Formal.Biophysics.KineticProofreading

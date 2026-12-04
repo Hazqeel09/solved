@@ -2344,6 +2344,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Physics.OpticalStrobe.motion_blur_ceil
 
+/-- info: 'Formal.Geometry.TapePebble.strahler_binary_tree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.TapePebble.strahler_binary_tree
+
+/-- info: 'Formal.Geometry.TapePebble.cut_live_mem_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.TapePebble.cut_live_mem_floor
+
+/-- info: 'Formal.Geometry.TapePebble.cut_glue_invariance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.TapePebble.cut_glue_invariance
+
+/-- info: 'Formal.Geometry.TapePebble.griewank_sqrt_trade' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.TapePebble.griewank_sqrt_trade
+
+/-- info: 'Formal.Geometry.TapePebble.copy_discard_slots' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.TapePebble.copy_discard_slots
+
+/-- info: 'Formal.Stats.NoiseScaling.three_axis_err_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NoiseScaling.three_axis_err_floor
+
+/-- info: 'Formal.Stats.NoiseScaling.ridge_df_monotone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NoiseScaling.ridge_df_monotone
+
+/-- info: 'Formal.Stats.NoiseScaling.mallows_cp_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NoiseScaling.mallows_cp_identity
+
+/-- info: 'Formal.Stats.NoiseScaling.chinchilla_amgm_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NoiseScaling.chinchilla_amgm_opt
+
+/-- info: 'Formal.Stats.NoiseScaling.noise_overfit_regime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NoiseScaling.noise_overfit_regime
+
+/-- info: 'Formal.Stats.FloatRoundOdd.sterbenz_exact_diff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FloatRoundOdd.sterbenz_exact_diff
+
+/-- info: 'Formal.Stats.FloatRoundOdd.round_odd_no_tie' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FloatRoundOdd.round_odd_no_tie
+
+/-- info: 'Formal.Stats.FloatRoundOdd.quant_argmax_margin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FloatRoundOdd.quant_argmax_margin
+
+/-- info: 'Formal.Stats.FloatRoundOdd.nearest_half_ulp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FloatRoundOdd.nearest_half_ulp
+
+/-- info: 'Formal.Stats.FloatRoundOdd.cancel_cond_blowup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FloatRoundOdd.cancel_cond_blowup
+
+/-- info: 'Formal.Stats.NoisyBisect.bisect_query_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NoisyBisect.bisect_query_lower
+
+/-- info: 'Formal.Stats.NoisyBisect.noisy_bisect_union' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NoisyBisect.noisy_bisect_union
+
+/-- info: 'Formal.Stats.NoisyBisect.log_wealth_quad_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NoisyBisect.log_wealth_quad_lb
+
+/-- info: 'Formal.Stats.NoisyBisect.eprocess_sample_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NoisyBisect.eprocess_sample_lb
+
+/-- info: 'Formal.Stats.NoisyBisect.exposure_bonferroni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.NoisyBisect.exposure_bonferroni
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1
