@@ -5951,6 +5951,158 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "ledoit-wolf-shrinkage-barriers",
+      "title": "Ledoit-Wolf optimal covariance shrinkage, condition contraction, and Marchenko-Pastur walls",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact high-dimensional covariance theorems: (1) Ledoit-Wolf shrinkage risk (1 - a)^2 b^2 + a^2 d^2 is uniquely minimized at a* = b^2/(b^2 + d^2) achieving b^2 d^2/(b^2 + d^2) < min(b^2, d^2); (2) linear shrinkage strictly contracts eigenvalue condition number below lmax/lmin; (3) n < p forces rank deficit p - n >= 1 and n/p < 1; (4) Marchenko-Pastur condition ratio ((1 + sqrt(gamma))/(1 - sqrt(gamma)))^2 > 1 strictly increases and exceeds 1/(1 - sqrt(gamma))^2; and (5) regularized LDA SNR delta^2/(lam + alpha) remains positive and bounded by delta^2/alpha.",
+      "proof": "results/ledoit-wolf-shrinkage-barriers/PROOF.md",
+      "tests": [
+        "test_ledoit_wolf.py"
+      ],
+      "implementation": [
+        "solved/ledoit_wolf.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/LedoitWolf.lean"
+        ],
+        "statement_correspondence": "results/ledoit-wolf-shrinkage-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.LedoitWolf.lw_opt_shrinkage",
+          "Formal.Stats.LedoitWolf.shrink_cond_contract",
+          "Formal.Stats.LedoitWolf.sample_cov_rank_wall",
+          "Formal.Stats.LedoitWolf.marchenko_pastur_cond",
+          "Formal.Stats.LedoitWolf.reg_lda_snr_floor"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Ledoit-Wolf optimal shrinkage, condition-number contraction, n < p rank deficiency, Marchenko-Pastur spectral blow-up, and regularized LDA SNR stability."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/s0047-259x(03)00096-4",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "chernoff-stein-attribution-barriers",
+      "title": "Neyman-Pearson likelihood-ratio optimality, Chernoff exponents, and document-length walls",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact hypothesis-testing theorems: (1) finite-space Neyman-Pearson likelihood-ratio test maximizes power at fixed false-positive rate; (2) Chernoff-Bhattacharyya overlap ceiling sum min(p_x, q_x) <= sum p_x^t q_x^(1-t) for t in (0, 1); (3) product-sequence overlap B^L = exp(-L C) strictly decays with L; (4) exponential error <= eps iff document length L >= ln(1/eps)/C; and (5) M-class union bound obeys sum exp(-L C_j) <= M exp(-L C_min).",
+      "proof": "results/chernoff-stein-attribution-barriers/PROOF.md",
+      "tests": [
+        "test_chernoff_stein.py"
+      ],
+      "implementation": [
+        "solved/chernoff_stein.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/ChernoffStein.lean"
+        ],
+        "statement_correspondence": "results/chernoff-stein-attribution-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.ChernoffStein.neyman_pearson_opt",
+          "Formal.Stats.ChernoffStein.chernoff_t_ceiling",
+          "Formal.Stats.ChernoffStein.product_exp_decay",
+          "Formal.Stats.ChernoffStein.min_doc_len_floor",
+          "Formal.Stats.ChernoffStein.multiclass_union_exp"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Neyman-Pearson optimality, Chernoff-Bhattacharyya overlap ceilings, product exponential decay, minimum document-length floors, and multi-class union bounds."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1098/rsta.1933.0009",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.1214/aoms/1177729330",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "james-stein-shrinkage-dominance",
+      "title": "Empirical-Bayes shrinkage, Baranchik positive-part James-Stein dominance, and target encoding",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact shrinkage-estimation theorems: (1) optimal empirical-Bayes scalar shrinkage a* = sig2/(sig2 + d^2) strictly dominates MLE; (2) Baranchik positive-part truncation of s < 0 strictly lowers Hilbert-space squared error; (3) Stein's risk d sig2 - (d - 2)^2 sig2^2 c strictly beats MLE iff d >= 3 while vanishing at d = 2; (4) smoothed target-encoding MSE is globally minimized at m* = sig2 / tau2; and (5) hierarchical precision pooling strictly reduces variance below both prior and sample variances.",
+      "proof": "results/james-stein-shrinkage-dominance/PROOF.md",
+      "tests": [
+        "test_james_stein.py"
+      ],
+      "implementation": [
+        "solved/james_stein.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/JamesStein.lean"
+        ],
+        "statement_correspondence": "results/james-stein-shrinkage-dominance/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.JamesStein.emp_bayes_opt_shrink",
+          "Formal.Stats.JamesStein.pos_part_dominates",
+          "Formal.Stats.JamesStein.stein_dim3_dominance",
+          "Formal.Stats.JamesStein.target_encode_mse",
+          "Formal.Stats.JamesStein.hier_prior_pooling"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of empirical-Bayes optimal shrinkage, Baranchik positive-part dominance, Stein d >= 3 risk reduction, smoothed target-encoding optimality, and hierarchical precision pooling."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1080/01621459.1975.10479864",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "fano-lecam-minimax-barriers",
+      "title": "Le Cam two-point, Pinsker-KL, Fano, and Assouad minimax lower-bound barriers",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact minimax lower-bound theorems: (1) finite-space Le Cam two-point bound max(E_p, E_q) >= (Delta/2)(1 - TV(p, q)); (2) Le Cam + Pinsker KL floor (Delta/2)(1 - sqrt(KL/2)) > 0 for KL < 2; (3) symmetric Fano error floor Pe >= 1 - (I + ln 2)/ln M for M >= 2; (4) Assouad d-coordinate hypercube additive risk >= d c; and (5) KL tensorization sample wall n >= c0 / (kappa Delta^2).",
+      "proof": "results/fano-lecam-minimax-barriers/PROOF.md",
+      "tests": [
+        "test_fano_lecam.py"
+      ],
+      "implementation": [
+        "solved/fano_lecam.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/FanoLeCam.lean"
+        ],
+        "statement_correspondence": "results/fano-lecam-minimax-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.FanoLeCam.lecam_two_point_lb",
+          "Formal.Stats.FanoLeCam.lecam_pinsker_kl",
+          "Formal.Stats.FanoLeCam.fano_sym_error_lb",
+          "Formal.Stats.FanoLeCam.assouad_hypercube_lb",
+          "Formal.Stats.FanoLeCam.kl_tensor_sample_wall"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the finite-space Le Cam two-point bound, Le Cam + Pinsker KL floor, symmetric Fano inequality, Assouad hypercube separation, and KL-tensorization sample walls."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1214/aos/1193342380",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

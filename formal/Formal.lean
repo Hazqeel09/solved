@@ -78,6 +78,10 @@ import Formal.Stats.LagrangeDual
 import Formal.Stats.MarketImpact
 import Formal.Stats.NashMinimax
 import Formal.Stats.CRNVariance
+import Formal.Stats.LedoitWolf
+import Formal.Stats.ChernoffStein
+import Formal.Stats.JamesStein
+import Formal.Stats.FanoLeCam
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom

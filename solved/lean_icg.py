@@ -1349,6 +1349,34 @@ GENERAL = {
         "Formal.Physics.AnytimeLockstep.portfolio_avg_gap",
         "Formal.Physics.AnytimeLockstep.episode_time_alloc",
     ],
+    "formal/Formal/Stats/LedoitWolf.lean": [
+        "Formal.Stats.LedoitWolf.lw_opt_shrinkage",
+        "Formal.Stats.LedoitWolf.shrink_cond_contract",
+        "Formal.Stats.LedoitWolf.sample_cov_rank_wall",
+        "Formal.Stats.LedoitWolf.marchenko_pastur_cond",
+        "Formal.Stats.LedoitWolf.reg_lda_snr_floor",
+    ],
+    "formal/Formal/Stats/ChernoffStein.lean": [
+        "Formal.Stats.ChernoffStein.neyman_pearson_opt",
+        "Formal.Stats.ChernoffStein.chernoff_t_ceiling",
+        "Formal.Stats.ChernoffStein.product_exp_decay",
+        "Formal.Stats.ChernoffStein.min_doc_len_floor",
+        "Formal.Stats.ChernoffStein.multiclass_union_exp",
+    ],
+    "formal/Formal/Stats/JamesStein.lean": [
+        "Formal.Stats.JamesStein.emp_bayes_opt_shrink",
+        "Formal.Stats.JamesStein.pos_part_dominates",
+        "Formal.Stats.JamesStein.stein_dim3_dominance",
+        "Formal.Stats.JamesStein.target_encode_mse",
+        "Formal.Stats.JamesStein.hier_prior_pooling",
+    ],
+    "formal/Formal/Stats/FanoLeCam.lean": [
+        "Formal.Stats.FanoLeCam.lecam_two_point_lb",
+        "Formal.Stats.FanoLeCam.lecam_pinsker_kl",
+        "Formal.Stats.FanoLeCam.fano_sym_error_lb",
+        "Formal.Stats.FanoLeCam.assouad_hypercube_lb",
+        "Formal.Stats.FanoLeCam.kl_tensor_sample_wall",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

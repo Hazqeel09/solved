@@ -136,6 +136,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Minimax weak duality, cyclic RPS equilibrium, 2x2 saddles, and replicator KL conservation](results/nash-minimax-replicator-barriers/PROOF.md) | [✅ Complete](results/nash-minimax-replicator-barriers/FORMALIZATION.md) |
 | [Common random numbers variance reduction, antithetic coupling, seat swapping, and stratification](results/crn-paired-seed-variance-barriers/PROOF.md) | [✅ Complete](results/crn-paired-seed-variance-barriers/FORMALIZATION.md) |
 | [Real-time lockstep grid lag, Zilberstein anytime stopping, and clamped score sensitivity](results/realtime-anytime-lockstep-barriers/PROOF.md) | [✅ Complete](results/realtime-anytime-lockstep-barriers/FORMALIZATION.md) |
+| [Ledoit-Wolf optimal covariance shrinkage, condition contraction, and Marchenko-Pastur walls](results/ledoit-wolf-shrinkage-barriers/PROOF.md) | [✅ Complete](results/ledoit-wolf-shrinkage-barriers/FORMALIZATION.md) |
+| [Neyman-Pearson likelihood-ratio optimality, Chernoff exponents, and document-length walls](results/chernoff-stein-attribution-barriers/PROOF.md) | [✅ Complete](results/chernoff-stein-attribution-barriers/FORMALIZATION.md) |
+| [Empirical-Bayes shrinkage, Baranchik positive-part James-Stein dominance, and target encoding](results/james-stein-shrinkage-dominance/PROOF.md) | [✅ Complete](results/james-stein-shrinkage-dominance/FORMALIZATION.md) |
+| [Le Cam two-point, Pinsker-KL, Fano, and Assouad minimax lower-bound barriers](results/fano-lecam-minimax-barriers/PROOF.md) | [✅ Complete](results/fano-lecam-minimax-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

@@ -2584,6 +2584,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Physics.AnytimeLockstep.episode_time_alloc
 
+/-- info: 'Formal.Stats.LedoitWolf.lw_opt_shrinkage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LedoitWolf.lw_opt_shrinkage
+
+/-- info: 'Formal.Stats.LedoitWolf.shrink_cond_contract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LedoitWolf.shrink_cond_contract
+
+/-- info: 'Formal.Stats.LedoitWolf.sample_cov_rank_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LedoitWolf.sample_cov_rank_wall
+
+/-- info: 'Formal.Stats.LedoitWolf.marchenko_pastur_cond' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LedoitWolf.marchenko_pastur_cond
+
+/-- info: 'Formal.Stats.LedoitWolf.reg_lda_snr_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LedoitWolf.reg_lda_snr_floor
+
+/-- info: 'Formal.Stats.ChernoffStein.neyman_pearson_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ChernoffStein.neyman_pearson_opt
+
+/-- info: 'Formal.Stats.ChernoffStein.chernoff_t_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ChernoffStein.chernoff_t_ceiling
+
+/-- info: 'Formal.Stats.ChernoffStein.product_exp_decay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ChernoffStein.product_exp_decay
+
+/-- info: 'Formal.Stats.ChernoffStein.min_doc_len_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ChernoffStein.min_doc_len_floor
+
+/-- info: 'Formal.Stats.ChernoffStein.multiclass_union_exp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.ChernoffStein.multiclass_union_exp
+
+/-- info: 'Formal.Stats.JamesStein.emp_bayes_opt_shrink' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.JamesStein.emp_bayes_opt_shrink
+
+/-- info: 'Formal.Stats.JamesStein.pos_part_dominates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.JamesStein.pos_part_dominates
+
+/-- info: 'Formal.Stats.JamesStein.stein_dim3_dominance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.JamesStein.stein_dim3_dominance
+
+/-- info: 'Formal.Stats.JamesStein.target_encode_mse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.JamesStein.target_encode_mse
+
+/-- info: 'Formal.Stats.JamesStein.hier_prior_pooling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.JamesStein.hier_prior_pooling
+
+/-- info: 'Formal.Stats.FanoLeCam.lecam_two_point_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FanoLeCam.lecam_two_point_lb
+
+/-- info: 'Formal.Stats.FanoLeCam.lecam_pinsker_kl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FanoLeCam.lecam_pinsker_kl
+
+/-- info: 'Formal.Stats.FanoLeCam.fano_sym_error_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FanoLeCam.fano_sym_error_lb
+
+/-- info: 'Formal.Stats.FanoLeCam.assouad_hypercube_lb' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FanoLeCam.assouad_hypercube_lb
+
+/-- info: 'Formal.Stats.FanoLeCam.kl_tensor_sample_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FanoLeCam.kl_tensor_sample_wall
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

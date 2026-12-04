@@ -250,6 +250,10 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Three-axis data-parameter-noise risk floors, ridge DoF, and Mallows Cp identities](results/three-axis-noise-scaling-barriers/PROOF.md) | proof-draft | complete |
 | [Noisy binary search, Fan-Grama-Liu e-process log-wealth floors, and exposure-ledger barriers](results/noisy-bisect-eprocess-power/PROOF.md) | proof-draft | complete |
 | [Common random numbers variance reduction, antithetic coupling, seat swapping, and stratification](results/crn-paired-seed-variance-barriers/PROOF.md) | proof-draft | complete |
+| [Ledoit-Wolf optimal covariance shrinkage, condition contraction, and Marchenko-Pastur walls](results/ledoit-wolf-shrinkage-barriers/PROOF.md) | proof-draft | complete |
+| [Neyman-Pearson likelihood-ratio optimality, Chernoff exponents, and document-length walls](results/chernoff-stein-attribution-barriers/PROOF.md) | proof-draft | complete |
+| [Empirical-Bayes shrinkage, Baranchik positive-part James-Stein dominance, and target encoding](results/james-stein-shrinkage-dominance/PROOF.md) | proof-draft | complete |
+| [Le Cam two-point, Pinsker-KL, Fano, and Assouad minimax lower-bound barriers](results/fano-lecam-minimax-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
