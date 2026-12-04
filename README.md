@@ -140,6 +140,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Neyman-Pearson likelihood-ratio optimality, Chernoff exponents, and document-length walls](results/chernoff-stein-attribution-barriers/PROOF.md) | [✅ Complete](results/chernoff-stein-attribution-barriers/FORMALIZATION.md) |
 | [Empirical-Bayes shrinkage, Baranchik positive-part James-Stein dominance, and target encoding](results/james-stein-shrinkage-dominance/PROOF.md) | [✅ Complete](results/james-stein-shrinkage-dominance/FORMALIZATION.md) |
 | [Le Cam two-point, Pinsker-KL, Fano, and Assouad minimax lower-bound barriers](results/fano-lecam-minimax-barriers/PROOF.md) | [✅ Complete](results/fano-lecam-minimax-barriers/FORMALIZATION.md) |
+| [L-smooth gradient descent, Polyak-Lojasiewicz convergence, and Nesterov acceleration barriers](results/smooth-pl-nesterov-barriers/PROOF.md) | [✅ Complete](results/smooth-pl-nesterov-barriers/FORMALIZATION.md) |
+| [Online gradient descent telescoping regret, AdaGrad bounds, and strongly-convex schedules](results/online-convex-regret-barriers/PROOF.md) | [✅ Complete](results/online-convex-regret-barriers/FORMALIZATION.md) |
+| [Renyi differential privacy composition, optimal conversion order, and utility variance floors](results/renyi-dp-composition-barriers/PROOF.md) | [✅ Complete](results/renyi-dp-composition-barriers/FORMALIZATION.md) |
+| [Federated client drift, Top-k compression contraction, and error-feedback barriers](results/federated-drift-compression-barriers/PROOF.md) | [✅ Complete](results/federated-drift-compression-barriers/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |

@@ -6103,6 +6103,162 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "smooth-pl-nesterov-barriers",
+      "title": "L-smooth gradient descent, Polyak-Lojasiewicz convergence, and Nesterov acceleration barriers",
+      "subject": "Convex optimization",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact first-order optimization theorems: (1) L-smooth descent factor eta - (L/2) eta^2 is uniquely maximized at eta* = 1/L achieving 1/(2L); (2) Polyak-Lojasiewicz recursion gives e_k <= (1 - mu/L)^k e_0 <= exp(-k mu/L) e_0; (3) quadratic step stability |1 - eta L| < 1 holds iff 0 < eta < 2/L with strict amplification for eta > 2/L; (4) exp(-k/kappa) <= eps iff k >= kappa ln(1/eps); and (5) Nesterov rate (sqrt(kappa) - 1)/(sqrt(kappa) + 1) strictly beats GD rate (kappa - 1)/(kappa + 1) for all kappa > 1.",
+      "proof": "results/smooth-pl-nesterov-barriers/PROOF.md",
+      "tests": [
+        "test_smooth_pl_opt.py"
+      ],
+      "implementation": [
+        "solved/smooth_pl_opt.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/SmoothPLOpt.lean"
+        ],
+        "statement_correspondence": "results/smooth-pl-nesterov-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.SmoothPLOpt.smooth_descent_opt",
+          "Formal.Stats.SmoothPLOpt.pl_geom_convergence",
+          "Formal.Stats.SmoothPLOpt.quad_step_instab",
+          "Formal.Stats.SmoothPLOpt.cond_iter_floor",
+          "Formal.Stats.SmoothPLOpt.nesterov_accel_rate"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of L-smooth optimal step size, Polyak-Lojasiewicz convergence, quadratic 2/L instability, iteration floors, and Nesterov acceleration dominance."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1016/0041-5553(63)90382-3",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-1-4419-8853-9",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "online-convex-regret-barriers",
+      "title": "Online gradient descent telescoping regret, AdaGrad bounds, and strongly-convex schedules",
+      "subject": "Convex optimization",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact online-optimization theorems: (1) Hilbert-space OGD obeys exact T-round telescoping regret <= ||x_0 - u||^2 / (2 eta) + (eta / 2) sum ||g_t||^2; (2) optimal step size eta* = D / (G sqrt(T)) achieves exact D G sqrt(T) regret ceiling; (3) non-expansive convex projection preserves the exact one-step OGD inequality; (4) Duchi-Hazan-Singer AdaGrad telescoping gives sum a_k / sqrt(S_{k+1}) <= 2(sqrt(S_T) - sqrt(S_0)); and (5) Hazan-Agarwal-Kale step eta_t = 1/(mu t) cancels 1/eta_t - 1/eta_{t-1} - mu = 0 identically.",
+      "proof": "results/online-convex-regret-barriers/PROOF.md",
+      "tests": [
+        "test_online_convex.py"
+      ],
+      "implementation": [
+        "solved/online_convex.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/OnlineConvex.lean"
+        ],
+        "statement_correspondence": "results/online-convex-regret-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.OnlineConvex.ogd_regret_telescope",
+          "Formal.Stats.OnlineConvex.ogd_opt_stepsize",
+          "Formal.Stats.OnlineConvex.proj_ogd_preserve",
+          "Formal.Stats.OnlineConvex.adagrad_telescope",
+          "Formal.Stats.OnlineConvex.strong_conv_step"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Hilbert-space OGD telescoping regret, optimal D/(G sqrt(T)) step size, projected OGD preservation, AdaGrad telescoping, and strongly-convex 1/(mu t) step cancellation."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/s10994-007-5016-8",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "renyi-dp-composition-barriers",
+      "title": "Renyi differential privacy composition, optimal conversion order, and utility variance floors",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact differential-privacy theorems: (1) Gaussian mechanism RDP alpha Delta^2 / (2 sigma^2) is positive and strictly decreases in sigma; (2) T-fold sequential RDP composition sums linearly <= T eps_0; (3) Mironov RDP-to-(eps, delta) conversion alpha B + L/(alpha - 1) attains exact global minimum B + 2 sqrt(B L) at alpha* = 1 + sqrt(L / B); (4) privacy-utility noise variance floor sigma^2 >= T alpha Delta^2 / (2 eps); and (5) post-processing and order monotonicity preserve RDP guarantees.",
+      "proof": "results/renyi-dp-composition-barriers/PROOF.md",
+      "tests": [
+        "test_renyi_dp.py"
+      ],
+      "implementation": [
+        "solved/renyi_dp.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/RenyiDP.lean"
+        ],
+        "statement_correspondence": "results/renyi-dp-composition-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.RenyiDP.gaussian_rdp_exact",
+          "Formal.Stats.RenyiDP.rdp_additive_comp",
+          "Formal.Stats.RenyiDP.rdp_to_dp_opt_alpha",
+          "Formal.Stats.RenyiDP.privacy_utility_var",
+          "Formal.Stats.RenyiDP.rdp_postproc_mono"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Gaussian RDP scaling, T-fold additive composition, Mironov optimal conversion order, privacy-utility variance floors, and post-processing monotonicity."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1109/CSF.2017.11",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "federated-drift-compression-barriers",
+      "title": "Federated client drift, Top-k compression contraction, and error-feedback barriers",
+      "subject": "Convex optimization",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact distributed-optimization theorems: (1) Top-k sparsifier discards at most (1 - k/d) fraction of total squared norm on any finite index set; (2) averaging M independent unbiased omega-compressed gradients lowers excess variance to (omega/M) G^2; (3) Hilbert-space client-drift decomposition sum ||g_i||^2 = M ||g_bar||^2 + sum ||g_i - g_bar||^2; (4) error-feedback residual obeys invariant absorbing ball e_t <= ((1 - delta)/delta) G; and (5) communication-computation trade-off t_comm/H + c H >= 2 sqrt(c t_comm) is minimized at H* = sqrt(t_comm / c).",
+      "proof": "results/federated-drift-compression-barriers/PROOF.md",
+      "tests": [
+        "test_fed_compress.py"
+      ],
+      "implementation": [
+        "solved/fed_compress.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/FedCompress.lean"
+        ],
+        "statement_correspondence": "results/federated-drift-compression-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.FedCompress.topk_contraction",
+          "Formal.Stats.FedCompress.unbiased_parallel_var",
+          "Formal.Stats.FedCompress.client_drift_decomp",
+          "Formal.Stats.FedCompress.error_feedback_decay",
+          "Formal.Stats.FedCompress.comm_comp_pareto"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of exact Top-k contraction, parallel unbiased variance averaging, Hilbert-space client-drift decomposition, error-feedback absorbing balls, and communication-computation Pareto optimality."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.48550/arXiv.1809.07599",
+          "recorded": "2026-12-04"
+        },
+        {
+          "url": "https://doi.org/10.48550/arXiv.1910.06378",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

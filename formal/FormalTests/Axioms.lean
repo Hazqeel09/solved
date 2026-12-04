@@ -2664,6 +2664,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.FanoLeCam.kl_tensor_sample_wall
 
+/-- info: 'Formal.Stats.SmoothPLOpt.smooth_descent_opt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SmoothPLOpt.smooth_descent_opt
+
+/-- info: 'Formal.Stats.SmoothPLOpt.pl_geom_convergence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SmoothPLOpt.pl_geom_convergence
+
+/-- info: 'Formal.Stats.SmoothPLOpt.quad_step_instab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SmoothPLOpt.quad_step_instab
+
+/-- info: 'Formal.Stats.SmoothPLOpt.cond_iter_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SmoothPLOpt.cond_iter_floor
+
+/-- info: 'Formal.Stats.SmoothPLOpt.nesterov_accel_rate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.SmoothPLOpt.nesterov_accel_rate
+
+/-- info: 'Formal.Stats.OnlineConvex.ogd_regret_telescope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OnlineConvex.ogd_regret_telescope
+
+/-- info: 'Formal.Stats.OnlineConvex.ogd_opt_stepsize' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OnlineConvex.ogd_opt_stepsize
+
+/-- info: 'Formal.Stats.OnlineConvex.proj_ogd_preserve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OnlineConvex.proj_ogd_preserve
+
+/-- info: 'Formal.Stats.OnlineConvex.adagrad_telescope' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OnlineConvex.adagrad_telescope
+
+/-- info: 'Formal.Stats.OnlineConvex.strong_conv_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.OnlineConvex.strong_conv_step
+
+/-- info: 'Formal.Stats.RenyiDP.gaussian_rdp_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.RenyiDP.gaussian_rdp_exact
+
+/-- info: 'Formal.Stats.RenyiDP.rdp_additive_comp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.RenyiDP.rdp_additive_comp
+
+/-- info: 'Formal.Stats.RenyiDP.rdp_to_dp_opt_alpha' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.RenyiDP.rdp_to_dp_opt_alpha
+
+/-- info: 'Formal.Stats.RenyiDP.privacy_utility_var' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.RenyiDP.privacy_utility_var
+
+/-- info: 'Formal.Stats.RenyiDP.rdp_postproc_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.RenyiDP.rdp_postproc_mono
+
+/-- info: 'Formal.Stats.FedCompress.topk_contraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FedCompress.topk_contraction
+
+/-- info: 'Formal.Stats.FedCompress.unbiased_parallel_var' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FedCompress.unbiased_parallel_var
+
+/-- info: 'Formal.Stats.FedCompress.client_drift_decomp' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FedCompress.client_drift_decomp
+
+/-- info: 'Formal.Stats.FedCompress.error_feedback_decay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FedCompress.error_feedback_decay
+
+/-- info: 'Formal.Stats.FedCompress.comm_comp_pareto' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.FedCompress.comm_comp_pareto
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

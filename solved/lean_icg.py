@@ -1377,6 +1377,34 @@ GENERAL = {
         "Formal.Stats.FanoLeCam.assouad_hypercube_lb",
         "Formal.Stats.FanoLeCam.kl_tensor_sample_wall",
     ],
+    "formal/Formal/Stats/SmoothPLOpt.lean": [
+        "Formal.Stats.SmoothPLOpt.smooth_descent_opt",
+        "Formal.Stats.SmoothPLOpt.pl_geom_convergence",
+        "Formal.Stats.SmoothPLOpt.quad_step_instab",
+        "Formal.Stats.SmoothPLOpt.cond_iter_floor",
+        "Formal.Stats.SmoothPLOpt.nesterov_accel_rate",
+    ],
+    "formal/Formal/Stats/OnlineConvex.lean": [
+        "Formal.Stats.OnlineConvex.ogd_regret_telescope",
+        "Formal.Stats.OnlineConvex.ogd_opt_stepsize",
+        "Formal.Stats.OnlineConvex.proj_ogd_preserve",
+        "Formal.Stats.OnlineConvex.adagrad_telescope",
+        "Formal.Stats.OnlineConvex.strong_conv_step",
+    ],
+    "formal/Formal/Stats/RenyiDP.lean": [
+        "Formal.Stats.RenyiDP.gaussian_rdp_exact",
+        "Formal.Stats.RenyiDP.rdp_additive_comp",
+        "Formal.Stats.RenyiDP.rdp_to_dp_opt_alpha",
+        "Formal.Stats.RenyiDP.privacy_utility_var",
+        "Formal.Stats.RenyiDP.rdp_postproc_mono",
+    ],
+    "formal/Formal/Stats/FedCompress.lean": [
+        "Formal.Stats.FedCompress.topk_contraction",
+        "Formal.Stats.FedCompress.unbiased_parallel_var",
+        "Formal.Stats.FedCompress.client_drift_decomp",
+        "Formal.Stats.FedCompress.error_feedback_decay",
+        "Formal.Stats.FedCompress.comm_comp_pareto",
+    ],
 }
 FAMILIES = "formal/Formal/ICG/EvenFamilies.lean"
 

@@ -1319,6 +1319,46 @@
       ]
     },
     {
+      "file": "formal/Formal/Stats/SmoothPLOpt.lean",
+      "theorems": [
+        "Formal.Stats.SmoothPLOpt.smooth_descent_opt",
+        "Formal.Stats.SmoothPLOpt.pl_geom_convergence",
+        "Formal.Stats.SmoothPLOpt.quad_step_instab",
+        "Formal.Stats.SmoothPLOpt.cond_iter_floor",
+        "Formal.Stats.SmoothPLOpt.nesterov_accel_rate"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/OnlineConvex.lean",
+      "theorems": [
+        "Formal.Stats.OnlineConvex.ogd_regret_telescope",
+        "Formal.Stats.OnlineConvex.ogd_opt_stepsize",
+        "Formal.Stats.OnlineConvex.proj_ogd_preserve",
+        "Formal.Stats.OnlineConvex.adagrad_telescope",
+        "Formal.Stats.OnlineConvex.strong_conv_step"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/RenyiDP.lean",
+      "theorems": [
+        "Formal.Stats.RenyiDP.gaussian_rdp_exact",
+        "Formal.Stats.RenyiDP.rdp_additive_comp",
+        "Formal.Stats.RenyiDP.rdp_to_dp_opt_alpha",
+        "Formal.Stats.RenyiDP.privacy_utility_var",
+        "Formal.Stats.RenyiDP.rdp_postproc_mono"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/FedCompress.lean",
+      "theorems": [
+        "Formal.Stats.FedCompress.topk_contraction",
+        "Formal.Stats.FedCompress.unbiased_parallel_var",
+        "Formal.Stats.FedCompress.client_drift_decomp",
+        "Formal.Stats.FedCompress.error_feedback_decay",
+        "Formal.Stats.FedCompress.comm_comp_pareto"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",

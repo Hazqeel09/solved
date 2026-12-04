@@ -82,6 +82,10 @@ import Formal.Stats.LedoitWolf
 import Formal.Stats.ChernoffStein
 import Formal.Stats.JamesStein
 import Formal.Stats.FanoLeCam
+import Formal.Stats.SmoothPLOpt
+import Formal.Stats.OnlineConvex
+import Formal.Stats.RenyiDP
+import Formal.Stats.FedCompress
 import Formal.Geometry.SphericalSeparation
 import Formal.Geometry.ParetoRMSD
 import Formal.Geometry.DistGeom
