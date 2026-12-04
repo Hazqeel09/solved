@@ -2424,6 +2424,86 @@ and `Quot.sound`: no `sorryAx`, and no `Lean.ofReduceBool` from `native_decide`.
 #guard_msgs in
 #print axioms Formal.Stats.NoisyBisect.exposure_bonferroni
 
+/-- info: 'Formal.Geometry.SubspaceAngle.proj_frob_principal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SubspaceAngle.proj_frob_principal
+
+/-- info: 'Formal.Geometry.SubspaceAngle.two_donor_min_norm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SubspaceAngle.two_donor_min_norm
+
+/-- info: 'Formal.Geometry.SubspaceAngle.mahalanobis_invar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SubspaceAngle.mahalanobis_invar
+
+/-- info: 'Formal.Geometry.SubspaceAngle.ortho_donor_resid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SubspaceAngle.ortho_donor_resid
+
+/-- info: 'Formal.Geometry.SubspaceAngle.collinear_blowup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.SubspaceAngle.collinear_blowup
+
+/-- info: 'Formal.Geometry.LLLLattice.lovasz_2d_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.LLLLattice.lovasz_2d_bound
+
+/-- info: 'Formal.Geometry.LLLLattice.lll_approx_factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.LLLLattice.lll_approx_factor
+
+/-- info: 'Formal.Geometry.LLLLattice.hadamard_gs_vol' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.LLLLattice.hadamard_gs_vol
+
+/-- info: 'Formal.Geometry.LLLLattice.gauss_2d_minkowski' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.LLLLattice.gauss_2d_minkowski
+
+/-- info: 'Formal.Geometry.LLLLattice.lovasz_swap_drop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Geometry.LLLLattice.lovasz_swap_drop
+
+/-- info: 'Formal.Stats.AdditionChain.chain_doubling_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AdditionChain.chain_doubling_cap
+
+/-- info: 'Formal.Stats.AdditionChain.chain_log2_floor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AdditionChain.chain_log2_floor
+
+/-- info: 'Formal.Stats.AdditionChain.binary_method_ceil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AdditionChain.binary_method_ceil
+
+/-- info: 'Formal.Stats.AdditionChain.non_pow2_extra_step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AdditionChain.non_pow2_extra_step
+
+/-- info: 'Formal.Stats.AdditionChain.slp_degree_doubling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.AdditionChain.slp_degree_doubling
+
+/-- info: 'Formal.Stats.LagrangeDual.weak_duality_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LagrangeDual.weak_duality_exact
+
+/-- info: 'Formal.Stats.LagrangeDual.comp_slack_cert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LagrangeDual.comp_slack_cert
+
+/-- info: 'Formal.Stats.LagrangeDual.bnb_prune_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LagrangeDual.bnb_prune_sound
+
+/-- info: 'Formal.Stats.LagrangeDual.polyak_step_contract' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LagrangeDual.polyak_step_contract
+
+/-- info: 'Formal.Stats.LagrangeDual.dual_concavity_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Formal.Stats.LagrangeDual.dual_concavity_bound
+
 /-- info: 'Solved.ICG.Families.energy_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Solved.ICG.Families.energy_1_1

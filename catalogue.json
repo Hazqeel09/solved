@@ -5651,6 +5651,154 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "subspace-principal-angle-imprint",
+      "title": "Subspace principal angles, two-donor minimum-norm edits, and collinear blow-up barriers",
+      "subject": "Linear algebra",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact Hilbert-space linear-edit theorems: (1) rank-1 projectors obey ||u u^T - v v^T||_F^2 = 2(1 - <u, v>^2); (2) simultaneous constraints <w, u> = a and <w, v> = b with c = <u, v>, c^2 < 1 have unique minimum-norm solution w* with ||w*||^2 = (a^2 + b^2 - 2 a b c)/(1 - c^2) and exact Pythagorean excess ||w - w*||^2; (3) whitened cosine similarity is invariant under positive scaling; (4) Gram-Schmidt residual v_perp = v - <v, u> u obeys ||v||^2 = <v, u>^2 + ||v_perp||^2; and (5) opposing constraints (1, -1) blow up as 2/(1 - c) > 2.",
+      "proof": "results/subspace-principal-angle-imprint/PROOF.md",
+      "tests": [
+        "test_subspace_angle.py"
+      ],
+      "implementation": [
+        "solved/subspace_angle.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/SubspaceAngle.lean"
+        ],
+        "statement_correspondence": "results/subspace-principal-angle-imprint/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.SubspaceAngle.proj_frob_principal",
+          "Formal.Geometry.SubspaceAngle.two_donor_min_norm",
+          "Formal.Geometry.SubspaceAngle.mahalanobis_invar",
+          "Formal.Geometry.SubspaceAngle.ortho_donor_resid",
+          "Formal.Geometry.SubspaceAngle.collinear_blowup"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of rank-1 projector Frobenius distance, two-donor minimum-norm edit optimality, cosine scale invariance, Gram-Schmidt Pythagoras, and collinear opposing-edit blow-up."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1090/S0025-5718-1973-0348991-3",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "lll-lattice-reduction-barriers",
+      "title": "LLL lattice reduction Lovasz bounds, 2^(n-1) SVP factors, and 2D Hermite-Minkowski barriers",
+      "subject": "Geometry of numbers",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact lattice-reduction theorems: (1) 2D Lovasz condition with |mu| <= 1/2 yields (delta - 1/4) ||b1*||^2 <= ||b2*||^2 (and 1/2 at delta = 3/4); (2) inductive chain alpha s_k <= s_{k+1} gives s_0 <= (1/alpha)^j s_j; (3) Hadamard Gram-Schmidt inequality prod ||b_i*||^2 <= prod ||b_i||^2; (4) 2D Gauss-reduced basis satisfies sharp Hermite constant ||b1*||^2 <= (2 / sqrt(3)) sqrt(||b1*||^2 ||b2*||^2); and (5) Lovasz swap strictly contracts potential ratio below delta < 1.",
+      "proof": "results/lll-lattice-reduction-barriers/PROOF.md",
+      "tests": [
+        "test_lll_lattice.py"
+      ],
+      "implementation": [
+        "solved/lll_lattice.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/LLLLattice.lean"
+        ],
+        "statement_correspondence": "results/lll-lattice-reduction-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Geometry.LLLLattice.lovasz_2d_bound",
+          "Formal.Geometry.LLLLattice.lll_approx_factor",
+          "Formal.Geometry.LLLLattice.hadamard_gs_vol",
+          "Formal.Geometry.LLLLattice.gauss_2d_minkowski",
+          "Formal.Geometry.LLLLattice.lovasz_swap_drop"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of 2D Lovasz bounds, inductive LLL SVP approximation factors, Hadamard volume inequality, 2D Gauss-reduced Hermite-Minkowski bound, and Lovasz swap potential drop."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1007/BF01457454",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "addition-chain-slp-barriers",
+      "title": "Addition-chain doubling ceilings, log2 length floors, and straight-line program degree walls",
+      "subject": "Combinatorics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact algebraic-circuit complexity theorems: (1) every addition chain from a_0 = 1 obeys a_k <= 2^k; (2) computing a_L = N >= 1 forces L >= ln N / ln 2; (3) double-and-add binary bound 2m <= 2 log_2 N for 2^m <= N; (4) non-power-of-two target 2^m < N forces L >= m + 1; and (5) straight-line program multiplicative degree starting at d_0 = 1 obeys d_k <= 2^k.",
+      "proof": "results/addition-chain-slp-barriers/PROOF.md",
+      "tests": [
+        "test_addition_chain.py"
+      ],
+      "implementation": [
+        "solved/addition_chain.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/AdditionChain.lean"
+        ],
+        "statement_correspondence": "results/addition-chain-slp-barriers/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.AdditionChain.chain_doubling_cap",
+          "Formal.Stats.AdditionChain.chain_log2_floor",
+          "Formal.Stats.AdditionChain.binary_method_ceil",
+          "Formal.Stats.AdditionChain.non_pow2_extra_step",
+          "Formal.Stats.AdditionChain.slp_degree_doubling"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of addition-chain doubling ceilings, logarithmic lower floors, binary method upper bounds, non-power-of-two extra-step walls, and SLP degree doubling."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1090/S0002-9904-1939-07068-7",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "lagrangian-duality-branch-bound",
+      "title": "Lagrangian weak duality, complementary slackness, branch-and-bound pruning, and Polyak steps",
+      "subject": "Convex optimization",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Five exact optimization duality theorems: (1) primal feasibility g_i(x*) <= 0 and lam_i >= 0 imply weak duality d <= L(x*, lam) <= f(x*); (2) global Lagrangian minimization plus complementary slackness lam_i g_i(x*) = 0 certifies global primal optimality; (3) branch lower bound >= incumbent objective soundly prunes the branch; (4) Polyak step size eta = (f(x) - f*)/||g||^2 strictly contracts squared distance by at least (f(x) - f*)^2 / ||g||^2; and (5) dual lower bounds obey pointwise concavity under convex multiplier combinations.",
+      "proof": "results/lagrangian-duality-branch-bound/PROOF.md",
+      "tests": [
+        "test_lagrange_dual.py"
+      ],
+      "implementation": [
+        "solved/lagrange_dual.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/LagrangeDual.lean"
+        ],
+        "statement_correspondence": "results/lagrangian-duality-branch-bound/FORMALIZATION.md",
+        "theorems": [
+          "Formal.Stats.LagrangeDual.weak_duality_exact",
+          "Formal.Stats.LagrangeDual.comp_slack_cert",
+          "Formal.Stats.LagrangeDual.bnb_prune_sound",
+          "Formal.Stats.LagrangeDual.polyak_step_contract",
+          "Formal.Stats.LagrangeDual.dual_concavity_bound"
+        ],
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Lagrangian weak duality, complementary-slackness optimality certificates, branch-and-bound pruning soundness, Polyak step contraction, and dual concavity."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1017/CBO9780511804441",
+          "recorded": "2026-12-04"
+        }
+      ],
+      "dependencies": []
     }
   ]
 }

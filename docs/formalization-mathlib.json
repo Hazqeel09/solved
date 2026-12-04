@@ -1199,6 +1199,46 @@
       ]
     },
     {
+      "file": "formal/Formal/Geometry/SubspaceAngle.lean",
+      "theorems": [
+        "Formal.Geometry.SubspaceAngle.proj_frob_principal",
+        "Formal.Geometry.SubspaceAngle.two_donor_min_norm",
+        "Formal.Geometry.SubspaceAngle.mahalanobis_invar",
+        "Formal.Geometry.SubspaceAngle.ortho_donor_resid",
+        "Formal.Geometry.SubspaceAngle.collinear_blowup"
+      ]
+    },
+    {
+      "file": "formal/Formal/Geometry/LLLLattice.lean",
+      "theorems": [
+        "Formal.Geometry.LLLLattice.lovasz_2d_bound",
+        "Formal.Geometry.LLLLattice.lll_approx_factor",
+        "Formal.Geometry.LLLLattice.hadamard_gs_vol",
+        "Formal.Geometry.LLLLattice.gauss_2d_minkowski",
+        "Formal.Geometry.LLLLattice.lovasz_swap_drop"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/AdditionChain.lean",
+      "theorems": [
+        "Formal.Stats.AdditionChain.chain_doubling_cap",
+        "Formal.Stats.AdditionChain.chain_log2_floor",
+        "Formal.Stats.AdditionChain.binary_method_ceil",
+        "Formal.Stats.AdditionChain.non_pow2_extra_step",
+        "Formal.Stats.AdditionChain.slp_degree_doubling"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/LagrangeDual.lean",
+      "theorems": [
+        "Formal.Stats.LagrangeDual.weak_duality_exact",
+        "Formal.Stats.LagrangeDual.comp_slack_cert",
+        "Formal.Stats.LagrangeDual.bnb_prune_sound",
+        "Formal.Stats.LagrangeDual.polyak_step_contract",
+        "Formal.Stats.LagrangeDual.dual_concavity_bound"
+      ]
+    },
+    {
       "file": "formal/Formal/ICG/EvenFamilies.lean",
       "theorems": [
         "Solved.ICG.Families.energy_1_1",

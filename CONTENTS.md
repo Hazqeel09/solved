@@ -59,6 +59,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Taped DAG Sethi-Ullman pebbling, cut-glue invariance, and Griewank checkpointing barriers](results/tape-dag-pebble-memory-barriers/PROOF.md) | proof-draft | complete |
+| [Addition-chain doubling ceilings, log2 length floors, and straight-line program degree walls](results/addition-chain-slp-barriers/PROOF.md) | proof-draft | complete |
 
 ## Combinatorics and information theory
 
@@ -91,6 +92,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Alternating convex projections (POCS), Friedrichs contraction, and infeasible limit-cycle gaps](results/pocs-alternating-projection-barriers/PROOF.md) | proof-draft | complete |
+
+## Convex optimization
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Lagrangian weak duality, complementary slackness, branch-and-bound pruning, and Polyak steps](results/lagrangian-duality-branch-bound/PROOF.md) | proof-draft | complete |
 
 ## Discrete and projective geometry
 
@@ -151,11 +158,23 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Multi-beam converging Gaussian optics, voxel fluence contrast, and pointing-jitter bounds](results/multi-beam-voxel-safety-bounds/PROOF.md) | proof-draft | complete |
 
+## Geometry of numbers
+
+| Result | Status | Formalization |
+|---|---|---|
+| [LLL lattice reduction Lovasz bounds, 2^(n-1) SVP factors, and 2D Hermite-Minkowski barriers](results/lll-lattice-reduction-barriers/PROOF.md) | proof-draft | complete |
+
 ## Graph algorithms
 
 | Result | Status | Formalization |
 |---|---|---|
 | [Exact register requirements for a fixed one-shot DAG](results/one-shot-registers/PROOF.md) | proof-draft | none |
+
+## Linear algebra
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Subspace principal angles, two-donor minimum-norm edits, and collinear blow-up barriers](results/subspace-principal-angle-imprint/PROOF.md) | proof-draft | complete |
 
 ## Linear algebra and optimization
 
