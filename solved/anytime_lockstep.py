@@ -1,4 +1,4 @@
-"""Exact rational and numerical oracles for lockstep grids, anytime stopping, and clamped scores."""
+"""Oracles for lockstep grids, anytime stopping, water-filling allocation, and clamped scores."""
 
 from __future__ import annotations
 
@@ -42,3 +42,27 @@ def proportional_time_allocation(
         raise ValueError("positive weights and positive total_budget required")
     total_w = sum(weights, Fraction(0, 1))
     return [total_budget * w / total_w for w in weights]
+
+
+def waterfilling_allocation(q: Sequence[float], lam: Sequence[float], mu: float) -> list[float]:
+    """Equal-marginal-return allocation t_i = ln(lam_i q_i / mu) / lam_i (may be negative).
+
+    The allocation is feasible for a budget problem only if every entry is >= 0.
+    """
+    if len(q) != len(lam) or not q:
+        raise ValueError("q and lam must be nonempty and of equal length")
+    if mu <= 0.0 or any(x <= 0.0 for x in q) or any(x <= 0.0 for x in lam):
+        raise ValueError("q, lam and mu must be positive")
+    return [math.log(li * qi / mu) / li for qi, li in zip(q, lam)]
+
+
+def total_quality(q: Sequence[float], lam: Sequence[float], t: Sequence[float]) -> float:
+    """Sum of exponential profiles q_i (1 - exp(-lam_i t_i))."""
+    if not (len(q) == len(lam) == len(t)):
+        raise ValueError("length mismatch")
+    return sum(qi * (1.0 - math.exp(-li * ti)) for qi, li, ti in zip(q, lam, t))
+
+
+def clipped_waterfilling(q: Sequence[float], lam: Sequence[float], mu: float) -> list[float]:
+    """Clipped water-filling allocation max(0, ln(lam_i q_i / mu) / lam_i) (floating point)."""
+    return [max(0.0, t) for t in waterfilling_allocation(q, lam, mu)]

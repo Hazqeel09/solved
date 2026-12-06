@@ -725,17 +725,20 @@
         "Formal.Physics.AnytimeLockstep.anytime_opt_stop",
         "Formal.Physics.AnytimeLockstep.clamped_score_lip",
         "Formal.Physics.AnytimeLockstep.portfolio_avg_gap",
-        "Formal.Physics.AnytimeLockstep.episode_time_alloc"
+        "Formal.Physics.AnytimeLockstep.episode_time_alloc",
+        "Formal.Physics.AnytimeLockstep.anytime_waterfilling"
       ]
     },
     {
       "file": "formal/Formal/Physics/BatterySag.lean",
       "theorems": [
         "Formal.Physics.BatterySag.max_power_transfer",
+        "Formal.Physics.BatterySag.max_power_transfer_load",
         "Formal.Physics.BatterySag.elec_efficiency_law",
         "Formal.Physics.BatterySag.thrust_sag_collapse",
         "Formal.Physics.BatterySag.peukert_cap_decay",
-        "Formal.Physics.BatterySag.sprint_hover_trade"
+        "Formal.Physics.BatterySag.sprint_hover_trade",
+        "Formal.Physics.BatterySag.peukert_constant_current_optimal"
       ]
     },
     {
@@ -1680,8 +1683,14 @@
     {
       "file": "formal/Formal/Stats/PerchQueue.lean",
       "theorems": [
+        "Formal.Stats.PerchQueue.erlangB_pos",
+        "Formal.Stats.PerchQueue.erlangB_zero",
+        "Formal.Stats.PerchQueue.erlangB_succ",
+        "Formal.Stats.PerchQueue.erlangB_strictAnti",
+        "Formal.Stats.PerchQueue.erlangB_strictMono_load",
+        "Formal.Stats.PerchQueue.erlangB_one",
+        "Formal.Stats.PerchQueue.erlangB_two",
         "Formal.Stats.PerchQueue.perch_energy_reduction",
-        "Formal.Stats.PerchQueue.erlang_b_blocking_exact",
         "Formal.Stats.PerchQueue.alternating_zero_block",
         "Formal.Stats.PerchQueue.peclet_flux_concentration",
         "Formal.Stats.PerchQueue.ambush_sortie_capacity"

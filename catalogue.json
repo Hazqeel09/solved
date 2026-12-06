@@ -5033,11 +5033,11 @@
     },
     {
       "id": "perch-ambush-queueing-bounds",
-      "title": "Perch-and-ambush energy reduction, Erlang-B blocking, alternating recharge, and Peclet flux",
+      "title": "Erlang-B blocking probability: recursion, monotonicity in servers and load, and elementary perch-queue algebra",
       "subject": "Queueing theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact queueing and drift-diffusion theorems for intermittent perched agents: (1) exact duty-cycle power reduction ratio rho + (1 - rho)(P_idle / P_fly) strictly below 1 for rho < 1; (2) exact 1- vs. 2-server Erlang-B blocking dominance B_2(a) < B_1(a) with quadratic low-traffic collapse B_2(a) <= (a/2) B_1(a); (3) zero-downtime alternating-agent arrival-rate ceiling lambda <= N P_chg / E = P_chg / E_s; (4) sharp global Peclet flux concentration sandwich max(1, Pe) < Pe / (1 - exp(-Pe)) < 1 + Pe for all Pe > 0; and (5) exact usable-energy sortie count ceiling under reserve fraction eta_res.",
+      "statement": "Define B(n,a) = (a^n/n!)/sum_{k<=n} a^k/k! for integer n >= 0, real a > 0. Proved from this definition: B(0,a) = 1; B(n+1,a) = a B(n,a)/(n+1+a B(n,a)); 0 < B(n+1,a) < B(n,a); B(n,a) < B(n,b) for n >= 1 and 0 < a < b; B(1,a) = a/(1+a); B(2,a) = (a^2/2)/(1+a+a^2/2). Four elementary algebraic facts (duty-cycle power ratio, recharge rate threshold, Peclet flux inequalities 1 < G, Pe < G < 1+Pe, reserve sortie count) are kept as relabelled leftovers. Convexity of B in n (Messerli 1972; Jagerman 1974) is cited, not formalized.",
       "proof": "results/perch-ambush-queueing-bounds/PROOF.md",
       "tests": [
         "test_perch_queue.py"
@@ -5050,23 +5050,46 @@
         "files": [
           "formal/Formal/Stats/PerchQueue.lean"
         ],
-        "statement_correspondence": "results/perch-ambush-queueing-bounds/FORMALIZATION.md",
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Erlang-B recursion, strict monotonicity in servers and in load, and the one- and two-server closed forms, all derived from the defining formula; plus four elementary algebraic leftovers. Convexity in the number of servers is not formalized.",
         "theorems": [
+          "Formal.Stats.PerchQueue.erlangB_zero",
+          "Formal.Stats.PerchQueue.erlangB_succ",
+          "Formal.Stats.PerchQueue.erlangB_pos",
+          "Formal.Stats.PerchQueue.erlangB_strictAnti",
+          "Formal.Stats.PerchQueue.erlangB_strictMono_load",
+          "Formal.Stats.PerchQueue.erlangB_one",
+          "Formal.Stats.PerchQueue.erlangB_two",
           "Formal.Stats.PerchQueue.perch_energy_reduction",
-          "Formal.Stats.PerchQueue.erlang_b_blocking_exact",
           "Formal.Stats.PerchQueue.alternating_zero_block",
           "Formal.Stats.PerchQueue.peclet_flux_concentration",
           "Formal.Stats.PerchQueue.ambush_sortie_capacity"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of perch-and-ambush power reduction, exact 1- vs. 2-server Erlang-B blocking dominance, zero-downtime alternating-agent recharge threshold, sharp Peclet flux concentration sandwich, and battery reserve sortie capacity."
+        "statement_correspondence": "results/perch-ambush-queueing-bounds/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
-          "recorded": "2026-12-02"
+          "url": "https://doi.org/10.1002/j.1538-7305.1974.tb02756.x",
+          "recorded": "2026-12-06",
+          "title": "Some Properties of the Erlang Loss Function"
+        },
+        {
+          "url": "https://doi.org/10.1002/j.1538-7305.1972.tb01956.x",
+          "recorded": "2026-12-06",
+          "title": "Proof of a Convexity Property of the Erlang B Formula"
+        },
+        {
+          "url": "https://doi.org/10.1287/opre.38.3.499",
+          "recorded": "2026-12-06",
+          "title": "Convexity Properties of the Erlang Loss Formula"
+        },
+        {
+          "url": "https://doi.org/10.1287/opre.1110.0957",
+          "recorded": "2026-12-06",
+          "title": "Convexity Results for the Erlang Delay and Loss Formulae When the Server Utilization Is Held Constant"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "multi-beam-voxel-safety-bounds",
@@ -7026,11 +7049,11 @@
     },
     {
       "id": "battery-sag-peukert-barriers",
-      "title": "Internal-resistance voltage sag, maximum power transfer, and Peukert capacity barriers",
+      "title": "Maximum power transfer with uniqueness and constant-current optimality under Peukert's law",
       "subject": "Classical physics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact electrochemical discharge theorems: (1) resistive source load power obeys P(I) = Voc^2/(4 Rint) - Rint (I - Voc/(2 Rint))^2 <= P_max; (2) electrical efficiency eta(I) = 1 - I Rint / Voc strictly decreases and equals exact 1/2 at maximum power; (3) quadratic thrust under voltage sag s in (0, 1) loses exact fraction s(2 - s) > s; (4) Peukert effective capacity C0 (I0 / I)^(k - 1) strictly decays for k > 1 and I > I0; and (5) hover-vs-sprint energy Ph(T - ts) + Ps ts scales linearly between Ph T and Ps T.",
+      "statement": "For a Thevenin source (Voc, Rint > 0): load power P(I) = I(Voc - I Rint) equals Voc^2/(4Rint) - Rint (I - Voc/(2Rint))^2, so P(I) <= Voc^2/(4Rint) with equality iff I = Voc/(2Rint); in load-resistance form Voc^2 R/(R+Rint)^2 <= Voc^2/(4Rint) with equality iff R = Rint, efficiency R/(R+Rint) = 1/2 there and strictly increasing in R. Writing T = sum tau_i and Q = sum tau_i I_i, under the Peukert drain model (rate I^k, k > 1, a modelling assumption), for slot lengths tau_i > 0 and currents I_i >= 0, sum tau_i I_i^k >= T (Q/T)^k with equality iff all currents are equal (Jensen). Efficiency decay, thrust-sag, Peukert capacity decay and hover/sprint affine energy are kept as relabelled elementary facts.",
       "proof": "results/battery-sag-peukert-barriers/PROOF.md",
       "tests": [
         "test_battery_sag.py"
@@ -7043,23 +7066,32 @@
         "files": [
           "formal/Formal/Physics/BatterySag.lean"
         ],
-        "statement_correspondence": "results/battery-sag-peukert-barriers/FORMALIZATION.md",
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of maximum power transfer with attainment and uniqueness (current and load form), constant-current optimality under the Peukert drain model via strict Jensen, and four elementary algebraic leftovers.",
         "theorems": [
           "Formal.Physics.BatterySag.max_power_transfer",
+          "Formal.Physics.BatterySag.max_power_transfer_load",
+          "Formal.Physics.BatterySag.peukert_constant_current_optimal",
           "Formal.Physics.BatterySag.elec_efficiency_law",
           "Formal.Physics.BatterySag.thrust_sag_collapse",
           "Formal.Physics.BatterySag.peukert_cap_decay",
           "Formal.Physics.BatterySag.sprint_hover_trade"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of maximum power transfer, electrical efficiency decay, quadratic voltage-sag thrust collapse, Peukert capacity decay, and hover-vs-sprint mission energy trade-offs."
+        "statement_correspondence": "results/battery-sag-peukert-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1016/j.jpowsour.2005.04.030",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "A critical review of using the Peukert equation for determining the remaining capacity of lead-acid and lithium-ion batteries"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF02418571",
+          "recorded": "2026-12-06",
+          "title": "Sur les fonctions convexes et les inégalités entre les valeurs moyennes"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "optical-bloom-strobe-barriers",
@@ -7679,11 +7711,11 @@
     },
     {
       "id": "realtime-anytime-lockstep-barriers",
-      "title": "Real-time lockstep grid lag, Zilberstein anytime stopping, and clamped score sensitivity",
+      "title": "Anytime stopping and water-filling time allocation (given a feasible level mu): Lagrangian optimality with uniqueness, plus lockstep quantization",
       "subject": "Control theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact real-time decision and scoring theorems: (1) lockstep tick snapping obeys t <= ceil(t / Delta) Delta < t + Delta; (2) Zilberstein exponential anytime utility Q_max(1 - exp(-lam t)) - L t is globally maximized at t* = (1/lam) ln(lam Q_max / L) when L < lam Q_max and at t* = 0 when lam Q_max <= L; (3) clamped normalized score in [0, 1] is globally 1/(r - f)-Lipschitz; (4) visible/hidden portfolio average obeys exact swing width 1 - w; and (5) proportional time allocation t_i* = T w_i / W globally maximizes sum w_i ln(t_i).",
+      "statement": "For the exponential profile Q(1-e^{-lam t}) with linear delay cost L t: if L < lam Q, t* = ln(lam Q/L)/lam is the unique global maximizer of net utility over R; if lam Q <= L, 0 is the unique maximizer over t >= 0. For tasks with profiles Q_i(1-e^{-lam_i t_i}), multiplier mu > 0 and ts_i = max(0, ln(lam_i Q_i/mu)/lam_i) with sum ts_i = T (hypothesis; existence of such mu is not proved), ts is the unique maximizer of total quality over all t >= 0 with sum t_i = T. Gibbs: sum w_i ln t_i over positive t with sum t_i = T is maximized exactly at t_i = T w_i/W (equality case proved). Lockstep ceiling bounds, the clamped-score Lipschitz bound and the portfolio convex-combination bound are kept as relabelled elementary facts.",
       "proof": "results/realtime-anytime-lockstep-barriers/PROOF.md",
       "tests": [
         "test_anytime_lockstep.py"
@@ -7696,23 +7728,36 @@
         "files": [
           "formal/Formal/Physics/AnytimeLockstep.lean"
         ],
-        "statement_correspondence": "results/realtime-anytime-lockstep-barriers/FORMALIZATION.md",
+        "scope": "Complete Lean 4.34.1 / Mathlib formalization of anytime stopping with uniqueness, constrained (t >= 0, clipped) water-filling allocation with uniqueness under the hypothesis sum ts_i = T, Gibbs-type logarithmic allocation with equality case, and three elementary leftovers. Existence of the multiplier mu for a given T is not formalized.",
         "theorems": [
-          "Formal.Physics.AnytimeLockstep.lockstep_grid_lag",
           "Formal.Physics.AnytimeLockstep.anytime_opt_stop",
+          "Formal.Physics.AnytimeLockstep.anytime_waterfilling",
+          "Formal.Physics.AnytimeLockstep.episode_time_alloc",
+          "Formal.Physics.AnytimeLockstep.lockstep_grid_lag",
           "Formal.Physics.AnytimeLockstep.clamped_score_lip",
-          "Formal.Physics.AnytimeLockstep.portfolio_avg_gap",
-          "Formal.Physics.AnytimeLockstep.episode_time_alloc"
+          "Formal.Physics.AnytimeLockstep.portfolio_avg_gap"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of lockstep frame-grid quantization lag, Zilberstein anytime optimal stopping, clamped normalized-score Lipschitz sensitivity, visible/hidden portfolio envelopes, and proportional logarithmic episode time allocation."
+        "statement_correspondence": "results/realtime-anytime-lockstep-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1609/aimag.v17i3.1232",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Using Anytime Algorithms in Intelligent Systems"
+        },
+        {
+          "url": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/1232",
+          "recorded": "2026-12-06",
+          "title": "Using Anytime Algorithms in Intelligent Systems"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9780511804441",
+          "recorded": "2026-12-06",
+          "title": "Convex Optimization"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "ledoit-wolf-shrinkage-barriers",

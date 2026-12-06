@@ -58,7 +58,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Internal-resistance voltage sag, maximum power transfer, and Peukert capacity barriers](results/battery-sag-peukert-barriers/PROOF.md) | proof-draft | complete |
+| [Maximum power transfer with uniqueness and constant-current optimality under Peukert's law](results/battery-sag-peukert-barriers/PROOF.md) | proof-draft | complete |
 
 ## Coding theory
 
@@ -105,7 +105,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Discrete-time control barrier functions: forward invariance with sharp rate and threshold, standoff kinematics, sampling margin, and the CBF-QP half-space filter](results/dynamic-geofence-safety-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete-time Lyapunov decay, ISS tubes, one-step scalar LQR, actuator-saturation escape, and deadzone steps](results/lyapunov-stability-control/PROOF.md) | proof-draft | complete |
 | [Rate-limited tilt: extremal endpoints and exact blind-window lateral miss floor, with elementary thrust-vectoring lemmas](results/underactuated-thrust-intercept-barriers/PROOF.md) | proof-draft | complete |
-| [Real-time lockstep grid lag, Zilberstein anytime stopping, and clamped score sensitivity](results/realtime-anytime-lockstep-barriers/PROOF.md) | proof-draft | complete |
+| [Anytime stopping and water-filling time allocation (given a feasible level mu): Lagrangian optimality with uniqueness, plus lockstep quantization](results/realtime-anytime-lockstep-barriers/PROOF.md) | proof-draft | complete |
 
 ## Convex geometry
 
@@ -357,7 +357,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Perch-and-ambush energy reduction, Erlang-B blocking, alternating recharge, and Peclet flux](results/perch-ambush-queueing-bounds/PROOF.md) | proof-draft | complete |
+| [Erlang-B blocking probability: recursion, monotonicity in servers and load, and elementary perch-queue algebra](results/perch-ambush-queueing-bounds/PROOF.md) | proof-draft | complete |
 | [Little's law on finite sample paths and the algebra of the Pollaczek-Khinchine, Kingman and speed-up formulas](results/mg1-queue-heavy-traffic-barriers/PROOF.md) | proof-draft | supporting-lemmas |
 
 ## Signal processing and wave physics

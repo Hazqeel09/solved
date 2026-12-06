@@ -1,8 +1,9 @@
-"""Exact rational and numerical oracles for battery sag, max power, and Peukert decay."""
+"""Exact rational oracles for battery maximum power transfer and Peukert-law discharge."""
 
 from __future__ import annotations
 
 from fractions import Fraction
+from typing import Sequence
 
 
 def max_power_point(voc: Fraction, r_int: Fraction) -> tuple[Fraction, Fraction, Fraction]:
@@ -53,3 +54,31 @@ def mission_energy(
     ):
         raise ValueError("invalid power or time parameters")
     return p_hover * (total_time - sprint_time) + p_sprint * sprint_time
+
+
+def load_resistance_power(voc: Fraction, r_int: Fraction, r_load: Fraction) -> Fraction:
+    """Power Voc^2 R / (R + Rint)^2 delivered to a resistive load R by a Thevenin source."""
+    if voc <= 0 or r_int <= 0 or r_load <= 0:
+        raise ValueError("voc, r_int and r_load must be positive")
+    return voc * voc * r_load / (r_load + r_int) ** 2
+
+
+def peukert_drain(durations: Sequence[Fraction], currents: Sequence[Fraction], k: int) -> Fraction:
+    """Peukert drain sum tau_i * I_i^k (integer k >= 2 so the value is exact)."""
+    if len(durations) != len(currents) or not durations:
+        raise ValueError("durations and currents must be nonempty and of equal length")
+    if not isinstance(k, int) or isinstance(k, bool) or k < 2:
+        raise ValueError("k must be an integer >= 2")
+    if any(t <= 0 for t in durations) or any(i < 0 for i in currents):
+        raise ValueError("durations must be positive and currents nonnegative")
+    return sum((t * i**k for t, i in zip(durations, currents)), Fraction(0))
+
+
+def constant_current_drain(
+    durations: Sequence[Fraction], currents: Sequence[Fraction], k: int
+) -> Fraction:
+    """Lower bound T (Q/T)^k: the drain of the constant-current profile delivering the same charge."""
+    peukert_drain(durations, currents, k)  # validates inputs
+    total_t = sum(durations, Fraction(0))
+    charge = sum((t * i for t, i in zip(durations, currents)), Fraction(0))
+    return total_t * (charge / total_t) ** k

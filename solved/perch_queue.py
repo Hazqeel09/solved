@@ -1,4 +1,4 @@
-"""Exact perch-and-ambush energy reduction, Erlang-B blocking, and Peclet flux bounds."""
+"""Erlang-B blocking probability (exact, from its definition) and elementary perch-queue algebra."""
 
 from __future__ import annotations
 
@@ -15,16 +15,42 @@ def perch_power_ratio(duty_rho: Fraction, p_fly: Fraction, p_idle: Fraction) -> 
     return duty_rho + (1 - duty_rho) * (p_idle / p_fly)
 
 
-def erlang_b_blocking(servers: int, offered_traffic: Fraction) -> Fraction:
-    """Exact rational Erlang-B blocking probability for k = 1 or k = 2 servers."""
+def erlang_b(servers: int, offered_traffic: Fraction) -> Fraction:
+    """Exact Erlang-B blocking probability from the definition.
+
+    B(n, a) = (a^n / n!) / sum_{k=0}^{n} a^k / k!, for integer n >= 0 and a > 0.
+    """
+    if not isinstance(servers, int) or isinstance(servers, bool) or servers < 0:
+        raise ValueError("servers must be a nonnegative integer")
     if offered_traffic <= 0:
         raise ValueError("offered_traffic must be strictly positive")
-    if servers == 1:
-        return offered_traffic / (1 + offered_traffic)
-    if servers == 2:
-        half_sq = (offered_traffic * offered_traffic) / 2
-        return half_sq / (1 + offered_traffic + half_sq)
-    raise ValueError("servers must be 1 or 2")
+    a = Fraction(offered_traffic)
+    term = Fraction(1)
+    total = Fraction(1)
+    for k in range(1, servers + 1):
+        term = term * a / k
+        total += term
+    return term / total
+
+
+def erlang_b_recursive(servers: int, offered_traffic: Fraction) -> Fraction:
+    """Erlang-B via the recursion B(n) = a B(n-1) / (n + a B(n-1)), B(0) = 1."""
+    if not isinstance(servers, int) or isinstance(servers, bool) or servers < 0:
+        raise ValueError("servers must be a nonnegative integer")
+    if offered_traffic <= 0:
+        raise ValueError("offered_traffic must be strictly positive")
+    a = Fraction(offered_traffic)
+    b = Fraction(1)
+    for n in range(1, servers + 1):
+        b = a * b / (n + a * b)
+    return b
+
+
+def erlang_b_blocking(servers: int, offered_traffic: Fraction) -> Fraction:
+    """Erlang-B blocking probability for 1 or 2 servers (delegates to :func:`erlang_b`)."""
+    if servers not in (1, 2):
+        raise ValueError("servers must be 1 or 2")
+    return erlang_b(servers, offered_traffic)
 
 
 def alternating_zero_downtime_rate(
@@ -37,7 +63,7 @@ def alternating_zero_downtime_rate(
 
 
 def peclet_flux_gain(peclet: float) -> float:
-    """Exact drift-diffusion Peclet flux enhancement G(Pe) = Pe / (1 - exp(-Pe))."""
+    """Floating-point (non-certificate) evaluation of G(Pe) = Pe / (1 - exp(-Pe))."""
     if peclet <= 0.0:
         raise ValueError("peclet number must be strictly positive")
     return peclet / (1.0 - math.exp(-peclet))
