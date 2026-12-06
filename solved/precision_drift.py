@@ -1,10 +1,12 @@
-"""Exact floating-point precision, hybrid trunk-denoiser drift, and sub-ULP barriers."""
+"""Exact rational models of rounding: a finite floating-point format, uniform grids, recurrences."""
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from fractions import Fraction
+from functools import cached_property
 from math import floor
-from typing import Sequence
+from typing import Callable, Sequence
 
 
 def higham_gamma_bound(k: int, u: Fraction) -> Fraction:
@@ -71,7 +73,7 @@ def contractive_error_envelope(
 
 
 def nearest_grid_point(x: Fraction, spacing: Fraction) -> Fraction:
-    """Round x to the nearest integer multiple of spacing (ties to upper)."""
+    """Round x to the nearest multiple of ``spacing`` on the abstract grid spacing*Z (ties up)."""
     if spacing <= 0:
         raise ValueError("spacing must be positive")
     q = x / spacing
@@ -80,7 +82,11 @@ def nearest_grid_point(x: Fraction, spacing: Fraction) -> Fraction:
 
 
 def double_rounding_witness(delta_coarse: Fraction, delta_fine: Fraction) -> dict[str, Fraction]:
-    """Construct an exact witness attaining |x_2 - x| = (Delta + delta) / 2 > Delta / 2."""
+    """Real numbers x, x1, x2 with |x1-x| <= delta/2, |x2-x1| <= Delta/2, |x2-x| = (Delta+delta)/2.
+
+    Only the two error bounds are asserted; for a witness whose steps are genuine round-to-nearest
+    operations on nested grids use ``double_rounding_grid_witness``.
+    """
     if delta_coarse <= 0 or delta_fine <= 0:
         raise ValueError("grid spacings must be positive")
     x = delta_coarse / 2 - delta_fine / 2
@@ -95,3 +101,83 @@ def double_rounding_witness(delta_coarse: Fraction, delta_fine: Fraction) -> dic
         "total_err": abs(x2 - x),
         "single_bound": delta_coarse / 2,
     }
+
+
+def double_rounding_grid_witness(delta: Fraction, m: int) -> dict[str, Fraction]:
+    """Witness of the Lean theorem ``double_rounding_grid_witness`` (coarse = 2*m*delta).
+
+    x = Delta/2 - delta/2, x1 = Delta/2 (a nearest point of delta*Z, a tie), x2 = Delta (a nearest
+    point of Delta*Z to x1, a tie): total error (Delta+delta)/2 against Delta/2 for one rounding.
+    """
+    if delta <= 0 or m < 1:
+        raise ValueError("delta must be positive and m >= 1")
+    coarse = 2 * m * delta
+    x = coarse / 2 - delta / 2
+    return {"coarse": coarse, "x": x, "x1": coarse / 2, "x2": coarse}
+
+
+@dataclass(frozen=True)
+class FPFormat:
+    """Radix-beta format with precision p and exponent range [emin, emax].
+
+    Finite numbers are m * beta^(e-p) with |m| < beta^p and emin <= e <= emax (normal and
+    subnormal). Matches the Lean structure ``FPFormat``; no infinities, NaNs or signed zeros.
+    """
+
+    beta: int
+    p: int
+    emin: int
+    emax: int
+
+    def __post_init__(self) -> None:
+        if self.beta < 2 or self.p < 1 or self.emin > self.emax:
+            raise ValueError("need beta >= 2, p >= 1 and emin <= emax")
+
+    @cached_property
+    def values(self) -> tuple[Fraction, ...]:
+        """All finite numbers of the format, sorted (brute-force enumeration)."""
+        out: set[Fraction] = set()
+        top = self.beta**self.p
+        for e in range(self.emin, self.emax + 1):
+            ulp = Fraction(self.beta) ** (e - self.p)
+            for m in range(-(top - 1), top):
+                out.add(m * ulp)
+        return tuple(sorted(out))
+
+    @property
+    def unit_roundoff(self) -> Fraction:
+        """u = beta^(1-p)/2."""
+        return Fraction(self.beta) ** (1 - self.p) / 2
+
+    def in_normal(self, x: Fraction) -> bool:
+        """beta^(emin-1) <= |x| < beta^(emax-1)."""
+        b = Fraction(self.beta)
+        return b ** (self.emin - 1) <= abs(x) < b ** (self.emax - 1)
+
+    def is_float(self, x: Fraction) -> bool:
+        return x in set(self.values)
+
+    def nearest(self, x: Fraction) -> list[Fraction]:
+        """Every element of the format at minimal distance from x (all tie choices), brute force."""
+        best = min(abs(x - y) for y in self.values)
+        return [y for y in self.values if abs(x - y) == best]
+
+
+def fl_product(
+    fmt: FPFormat,
+    factors: Sequence[Fraction],
+    pick: Callable[[list[Fraction]], Fraction] = lambda c: c[0],
+) -> list[Fraction]:
+    """Partial products P_0 = a_0, P_{i+1} = fl(P_i * a_{i+1}); ``pick`` resolves ties.
+
+    Raises ValueError unless every exact intermediate product lies in the normal range.
+    """
+    if not factors:
+        raise ValueError("need at least one factor")
+    partial = [factors[0]]
+    for a in factors[1:]:
+        exact = partial[-1] * a
+        if not fmt.in_normal(exact):
+            raise ValueError("exact intermediate product outside the normal range")
+        partial.append(pick(fmt.nearest(exact)))
+    return partial

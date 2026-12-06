@@ -4402,11 +4402,11 @@
     },
     {
       "id": "precision-diffusion-barriers",
-      "title": "Floating-point precision drift, hybrid trunk-denoiser bounds, sub-ULP walls, and double rounding",
+      "title": "Rounding-error bounds in a floating-point format model, with abstract-grid and recurrence lemmas",
       "subject": "Numerical analysis",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact non-asymptotic bounds for finite-precision arithmetic and iterative schemes: (1) Higham's multiplicative rounding bound |prod (1 + delta_k) - 1| <= K u / (1 - K u) whenever |delta_k| <= u and K u < 1; (2) exact two-stage hybrid trunk-denoiser error amplification e_S <= eps_1 prod L_j + u_2 sum M_s prod_{j>s} L_j; (3) sub-ULP stagnation proving |Delta| < u/2 makes w + Delta strictly closer to w than to every nonzero grid multiple w + k u; (4) contractive fixed-point noise envelope e_K <= rho^K e_0 + ((1 - rho^K)/(1 - rho)) eta <= rho^K e_0 + eta/(1 - rho); and (5) single-grid Delta/2 bound vs. two-stage (Delta + delta)/2 bound with an exact constructive witness attaining (Delta + delta)/2 > Delta/2.",
+      "statement": "In a radix-beta format with precision p and exponent range (round-to-nearest, any tie rule, normal range beta^(emin-1) <= |x| < beta^(emax-1); the top binade |x| >= beta^(emax-1), subnormals and overflow are excluded): the standard model |fl(x) - x| <= u|x| with u = beta^(1-p)/2, stagnation of w + Delta for |Delta| < beta^(k-p)/2 when |w| >= beta^k, the error bound n u/(1-n u) for a floating-point product, and the double-rounding relative bound u' + u + u'u. Also: Higham's Lemma 3.1 (rho = +1) for reals, two real-recurrence unrollings, and, on abstract uniform grids, stagnation below half the spacing and a round-to-nearest double-rounding witness with error (Delta+delta)/2.",
       "proof": "results/precision-diffusion-barriers/PROOF.md",
       "tests": [
         "test_precision_drift.py"
@@ -4419,23 +4419,31 @@
         "files": [
           "formal/Formal/Stats/PrecisionDrift.lean"
         ],
-        "statement_correspondence": "results/precision-diffusion-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: a floating-point format model (precision, exponent range, round-to-nearest with arbitrary ties) with the standard model, stagnation, product error and double-rounding bounds on the normal range (no overflow, subnormals, infinities or NaN), plus real-analysis lemmas and abstract-grid statements.",
         "theorems": [
+          "Formal.Stats.PrecisionDrift.FPFormat.rn_relative_error",
+          "Formal.Stats.PrecisionDrift.FPFormat.rn_standard_model",
+          "Formal.Stats.PrecisionDrift.FPFormat.stagnation",
+          "Formal.Stats.PrecisionDrift.FPFormat.fl_product_error",
+          "Formal.Stats.PrecisionDrift.FPFormat.double_rounding_relative",
           "Formal.Stats.PrecisionDrift.higham_gamma_error_bound",
-          "Formal.Stats.PrecisionDrift.hybrid_trunk_diffusion_drift",
-          "Formal.Stats.PrecisionDrift.sub_ulp_stagnation_wall",
+          "Formal.Stats.PrecisionDrift.two_stage_error_recurrence",
           "Formal.Stats.PrecisionDrift.contractive_fixed_point_err",
-          "Formal.Stats.PrecisionDrift.double_vs_single_rounding"
+          "Formal.Stats.PrecisionDrift.uniform_grid_stagnation",
+          "Formal.Stats.PrecisionDrift.double_vs_single_grid_rounding",
+          "Formal.Stats.PrecisionDrift.double_rounding_grid_witness"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Higham Lemma 3.1 multiplicative rounding bounds, hybrid trunk-denoiser precision drift propagation, sub-ULP round-to-nearest stagnation, contractive fixed-point noise ceilings, and sharp double-rounding degradation."
+        "statement_correspondence": "results/precision-diffusion-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1137/1.9780898718027",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "Accuracy and Stability of Numerical Algorithms"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "steric-packing-barriers",
@@ -4487,11 +4495,11 @@
     },
     {
       "id": "generator-selector-barriers",
-      "title": "Generator-vs-selector regret decomposition, Best-of-K sample walls, and scorer noise bounds",
+      "title": "Generator/selector bookkeeping, Best-of-K thresholds, diminishing returns, and scorer-noise regret",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact distribution-free barriers for sample-and-rerank pipelines: (1) exact nonnegative additive decomposition of total shortfall 1 - E[q_sel] into generator ceiling gap 1 - E[q_max] and selector regret E[q_max] - E[q_sel]; (2) exact Best-of-K hit-probability threshold K* = ln(1/delta)/(-ln(1 - p)) with two-sided sandwich ((1 - p)/p) ln(1/delta) <= K* <= (1/p) ln(1/delta); (3) monotone diminishing returns and universal 1/(K + 1) marginal ceiling on Best-of-K expected maximum for any discrete distribution on [0, 1]; (4) normalized capture fraction kappa in [0, 1] and irreducible generator-spread ceiling; and (5) sharp 2 eps top-1 selection regret bound under uniform scorer error <= eps, strict > 2 eps unique identification margin, and constructive attainment witness.",
+      "statement": "Elementary statements for sample-and-rerank pipelines: (1) the bookkeeping identity 1 - E[q_sel] = (1 - E[q_max]) + (E[q_max] - E[q_sel]) with both terms nonnegative; (2) under independent draws with hit probability p, 1-(1-p)^K >= 1-delta iff K >= K* = ln(1/delta)/(-ln(1-p)) (real K), the sandwich ((1-p)/p) ln(1/delta) <= K* <= (1/p) ln(1/delta), and the integer form ceil(K*) <= n; (3) diminishing returns of the layer-cake expected maximum with (K+1) g(K) <= mu(K+1) <= 1; (4) capture-fraction algebra; (5) uniform scorer error eps gives top-1 regret <= 2 eps, identification when gaps exceed 2 eps, and an instance with regret exactly 2 eps.",
       "proof": "results/generator-selector-barriers/PROOF.md",
       "tests": [
         "test_generator_selector.py"
@@ -4504,23 +4512,31 @@
         "files": [
           "formal/Formal/Stats/GenSelect.lean"
         ],
-        "statement_correspondence": "results/generator-selector-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of elementary statements; theorem 1 is a bookkeeping identity; independence of draws and the layer-cake form are modelling assumptions.",
         "theorems": [
           "Formal.Stats.GenSelect.gen_select_regret_decomp",
           "Formal.Stats.GenSelect.best_of_k_hit_sample_wall",
+          "Formal.Stats.GenSelect.best_of_k_nat_threshold",
           "Formal.Stats.GenSelect.oracle_diminishing_returns",
           "Formal.Stats.GenSelect.capture_fraction_bounds",
           "Formal.Stats.GenSelect.scorer_noise_regret_bound"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of generator-vs-selector regret decomposition, Best-of-K hit-rate sample-complexity sandwich, discrete Best-of-K diminishing returns and 1/(K+1) ceiling, capture-fraction bounds, and sharp 2 eps scorer-noise top-1 regret."
+        "statement_correspondence": "results/generator-selector-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1002/0471722162",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "Order Statistics"
+        },
+        {
+          "url": "https://arxiv.org/abs/2107.03374",
+          "recorded": "2026-12-06",
+          "title": "Evaluating Large Language Models Trained on Code"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "crn-lyapunov-barriers",
@@ -4588,11 +4604,11 @@
     },
     {
       "id": "spectral-graph-barriers",
-      "title": "Spectral graph Laplacian, Easy and Hard Cheeger bounds, and edge-weight monotonicity",
-      "subject": "Metric geometry",
+      "title": "Weighted-graph Laplacian identities and Cheeger's inequality with a variational lambda_2",
+      "subject": "Spectral graph theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact algebraic theorems for symmetric nonnegative weighted graphs: (1) exact Laplacian energy identity x^T L x = (1/2) sum_{i,j} w_{ij} (x_i - x_j)^2 >= 0 with zero-energy rigidity; (2) Easy Cheeger degree-centered cut indicator orthogonality and exact Rayleigh quotient cut(S)(1/vol(S) + 1/vol(S^c)) <= 2 phi(S); (3) normalized Laplacian ceiling E_w(x) <= 2 sum_i d_i x_i^2 with exact bipartite rigidity x_i + x_j = 0 on positive edges; (4) Rayleigh edge-weight monotonicity 0 <= w <= w' implies E_w(x) <= E_{w'}(x); and (5) the Hard Cheeger inequality phi^2 / 2 <= E_w(f) / (sum_i d_i f_i^2) via discrete Abel coarea and Cauchy-Schwarz over sweep cuts.",
+      "statement": "For a finite weighted graph (symmetric nonnegative weights): the Laplacian energy identity with zero-energy characterization; the Rayleigh quotient of the degree-centred cut indicator; E(x) <= 2 sum d x^2 with equality characterization; edge-weight monotonicity of the energy; a sweep lemma (discrete coarea plus Cauchy-Schwarz); and Cheeger's inequality lambda2/2 <= h <= sqrt(2 lambda2), where lambda2 is the variational infimum of the Rayleigh quotient (attainment not proved) over vectors orthogonal to the degree vector and h is the Cheeger constant (assuming an admissible set exists).",
       "proof": "results/spectral-graph-barriers/PROOF.md",
       "tests": [
         "test_spectral_graph.py"
@@ -4603,37 +4619,49 @@
       "formalization": {
         "status": "complete",
         "files": [
-          "formal/Formal/Geometry/SpectralGraph.lean"
+          "formal/Formal/Geometry/SpectralGraph.lean",
+          "formal/Formal/Geometry/SpectralCheeger.lean"
         ],
-        "statement_correspondence": "results/spectral-graph-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib formalization on Fin n of the Laplacian identities, the cut-indicator Rayleigh quotient, a sweep lemma, and both directions of Cheeger's inequality with lambda_2 defined variationally (infimum (attainment not proved) of the Rayleigh quotient over vectors orthogonal to the degree vector). Identification of lambda_2 with an eigenvalue (Courant-Fischer) is not formalized.",
         "theorems": [
           "Formal.Geometry.SpectralGraph.laplacian_quadratic_psd",
-          "Formal.Geometry.SpectralGraph.fiedler_cut_upper_bound",
+          "Formal.Geometry.SpectralGraph.cut_indicator_rayleigh",
           "Formal.Geometry.SpectralGraph.normalized_laplacian_le2",
           "Formal.Geometry.SpectralGraph.rayleigh_edge_monotone",
-          "Formal.Geometry.SpectralGraph.cheeger_coarea_sweep"
+          "Formal.Geometry.SpectralGraph.cheeger_coarea_sweep",
+          "Formal.Geometry.SpectralCheeger.cheeger_easy",
+          "Formal.Geometry.SpectralCheeger.cheeger_hard",
+          "Formal.Geometry.SpectralCheeger.cheeger_inequality"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the graph Laplacian quadratic identity and PSD rigidity, Easy Cheeger cut indicator upper bound, normalized Laplacian spectral ceiling <= 2 with bipartite rigidity, Rayleigh edge-weight monotonicity, and the Hard Cheeger coarea sweep-cut inequality."
+        "statement_correspondence": "results/spectral-graph-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1016/0095-8956(85)90092-9",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "λ1, Isoperimetric inequalities for graphs, and superconcentrators"
         },
         {
           "url": "https://doi.org/10.1090/cbms/092",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "Spectral Graph Theory"
+        },
+        {
+          "url": "https://doi.org/10.1090/S0002-9947-1984-0743744-X",
+          "recorded": "2026-12-06",
+          "title": "Difference equations, isoperimetric inequality and transience of certain random walks"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "mirror-descent-barriers",
-      "title": "Bregman mirror descent, Hoeffding MGF, Hedge regret, and curvature-sharpened submodular greedy",
+      "title": "Bregman identity, Hoeffding's lemma, Hedge, Gibbs mirror step, and greedy submodular maximization with curvature",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact non-asymptotic theorems for online mirror descent and combinatorial optimization: (1) the exact Bregman three-point identity D_psi(x, y) + D_psi(y, z) - D_psi(x, z) = <grad(z) - grad(y), x - y> in any real inner product space; (2) first-principles Hoeffding's Lemma sum_i p_i exp(s (x_i - mu)) <= exp(s^2 / 8) and log MGF <= s^2 / 8 for finite distributions on [0, 1]; (3) Freund-Schapire (1997) Hedge exponential-weights regret bound <= (ln K)/eta + (eta T)/8 over T rounds; (4) exact Gibbs-update optimality and KL excess (1/eta) D_KL(p || p*) >= 0 for entropic mirror descent; and (5) Conforti-Cornuejols (1984) curvature-sharpened greedy bound g_k >= ((1 - (1 - c/k)^k)/c) OPT >= ((1 - e^(-c))/c) OPT for curvature c in (0, 1].",
+      "statement": "(1) Bregman three-point identity; (2) Hoeffding's lemma on [0,1] for finite distributions; (3) exponential-weights (Hedge) regret <= ln K/eta + eta T/8; (4) Gibbs optimality of the entropic mirror step with KL gap; (5) for a normalized monotone submodular function with the curvature property, a greedy trajectory of length k and an optimum set disjoint from the greedy prefixes, the recurrence f(G_{t+1}) - f(G_t) >= (1/k)(f(O) - c f(G_t)) is derived and unrolled to ((1-(1-c/k)^k)/c) f(O) <= f(G_k). The unconditional Conforti-Cornuejols bound is not proved.",
       "proof": "results/mirror-descent-barriers/PROOF.md",
       "tests": [
         "test_mirror_descent.py"
@@ -4642,31 +4670,55 @@
         "solved/mirror_descent.py"
       ],
       "formalization": {
-        "status": "complete",
+        "status": "supporting-lemmas",
         "files": [
           "formal/Formal/Stats/MirrorDescent.lean"
         ],
-        "statement_correspondence": "results/mirror-descent-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of results 1-4 and of the curvature-greedy bound under the hypothesis that the optimum set is disjoint from the greedy prefixes. The general Conforti-Cornuejols theorem (arbitrary optimum set) is not formalized, hence supporting-lemmas. Attempts at the general case (overlapping optimum) failed; see PROOF.md Scope.",
         "theorems": [
           "Formal.Stats.MirrorDescent.bregman_three_point_id",
           "Formal.Stats.MirrorDescent.hoeffding_bounded_mgf",
           "Formal.Stats.MirrorDescent.hedge_exp_weights_regret",
           "Formal.Stats.MirrorDescent.kl_mirror_step_opt",
-          "Formal.Stats.MirrorDescent.curvature_submod_bound"
+          "Formal.Stats.MirrorDescent.greedy_recurrence_unroll",
+          "Formal.Stats.MirrorDescent.greedy_curvature_bound"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Bregman three-point identity, Hoeffding's bounded-MGF lemma, Freund-Schapire Hedge exponential-weights regret, entropic KL mirror-descent Gibbs optimality, and Conforti-Cornuejols curvature-sharpened submodular greedy bounds."
+        "statement_correspondence": "results/mirror-descent-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1006/jcss.1997.1504",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting"
         },
         {
           "url": "https://doi.org/10.1016/0166-218X(84)90003-9",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "Submodular set functions, matroids and the greedy algorithm: Tight worst-case bounds and some generalizations of the Rado-Edmonds theorem"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9780511546921",
+          "recorded": "2026-12-06",
+          "title": "Prediction, Learning, and Games"
+        },
+        {
+          "url": "https://doi.org/10.1080/01621459.1963.10500830",
+          "recorded": "2026-12-06",
+          "title": "Probability Inequalities for Sums of Bounded Random Variables"
+        },
+        {
+          "url": "https://doi.org/10.1137/0803026",
+          "recorded": "2026-12-06",
+          "title": "Convergence Analysis of a Proximal-Like Minimization Algorithm Using Bregman Functions"
+        },
+        {
+          "url": "https://doi.org/10.1016/S0167-6377(02)00231-6",
+          "recorded": "2026-12-06",
+          "title": "Mirror descent and nonlinear projected subgradient methods for convex optimization"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "viral-moran-barriers",

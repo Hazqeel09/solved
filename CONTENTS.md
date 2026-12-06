@@ -255,8 +255,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [RMSNorm orthogonal gauge invariance, optimal scalar rescaling, transport consistency, FFN-to-GLU identity, and linear CKA invariance and decoupling](results/orthogonal-gauge-transfer/PROOF.md) | proof-draft | complete |
 | [Online e-LOND FDR control under arbitrary dependence](results/online-elond-barriers/PROOF.md) | proof-draft | complete |
 | [Attention window truncation, softmax stability, iterated Dobrushin contraction, and the rank-d linear-attention wall](results/attention-geometry-barriers/PROOF.md) | proof-draft | complete |
-| [Generator-vs-selector regret decomposition, Best-of-K sample walls, and scorer noise bounds](results/generator-selector-barriers/PROOF.md) | proof-draft | complete |
-| [Bregman mirror descent, Hoeffding MGF, Hedge regret, and curvature-sharpened submodular greedy](results/mirror-descent-barriers/PROOF.md) | proof-draft | complete |
+| [Generator/selector bookkeeping, Best-of-K thresholds, diminishing returns, and scorer-noise regret](results/generator-selector-barriers/PROOF.md) | proof-draft | complete |
+| [Bregman identity, Hoeffding's lemma, Hedge, Gibbs mirror step, and greedy submodular maximization with curvature](results/mirror-descent-barriers/PROOF.md) | proof-draft | supporting-lemmas |
 | [Event-stream spectral discrimination, Nyquist aliasing, frequency CRLB, and Wald stopping barriers](results/event-spectral-discrimination-barriers/PROOF.md) | proof-draft | complete |
 | [Knowledge distillation KL decomposition, finite-corpus ceilings, and retrieval variance reduction](results/distillation-corpus-barriers/PROOF.md) | proof-draft | complete |
 | [Kalman filter Joseph optimality, DARE steady-state variance, and information-form sensor fusion](results/kalman-fusion-barriers/PROOF.md) | proof-draft | complete |
@@ -299,14 +299,13 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Fixed-bond-length chains: reachability bounds, two-link closure, three-bond span, and the discrete Fenchel theorem](results/backbone-kinematics-barriers/PROOF.md) | proof-draft | complete |
 | [SE(d) local frames: FAPE invariance, chirality, softmax Invariant Point Attention equivariance, and the additive-versus-pairwise obstruction](results/se3-frame-equivariance/PROOF.md) | proof-draft | complete |
 | [Steric packing: radius-of-gyration floor and its attainment, excluded-volume wall from disjoint balls, Lennard-Jones minimum, clash repair with attainment, and cosine/simplex ceilings](results/steric-packing-barriers/PROOF.md) | proof-draft | complete |
-| [Spectral graph Laplacian, Easy and Hard Cheeger bounds, and edge-weight monotonicity](results/spectral-graph-barriers/PROOF.md) | proof-draft | complete |
 
 ## Numerical analysis
 
 | Result | Status | Formalization |
 |---|---|---|
 | [Weight-perturbation bounds: Schur norm certificate, layer and depth propagation, quantization ceiling, Net2WiderNet widening, and argmax margin stability](results/weight-perturbation-barriers/PROOF.md) | proof-draft | complete |
-| [Floating-point precision drift, hybrid trunk-denoiser bounds, sub-ULP walls, and double rounding](results/precision-diffusion-barriers/PROOF.md) | proof-draft | complete |
+| [Rounding-error bounds in a floating-point format model, with abstract-grid and recurrence lemmas](results/precision-diffusion-barriers/PROOF.md) | proof-draft | complete |
 | [Sterbenz exact subtraction, Boldo-Melquiond round-to-odd, and quantization margin barriers](results/ieee-round-to-odd-sterbenz/PROOF.md) | proof-draft | complete |
 
 ## Numerical analysis and optimization
@@ -381,6 +380,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Maximal-energy integral circulant graphs of order 2^a p^b](results/icg-energy-even-orders/PROOF.md) | proof-draft | complete |
 | [Maximal-energy integral circulant graphs with two symbolic primes](results/icg-energy-two-symbolic-primes/PROOF.md) | proof-draft | complete |
 | [The maximal energy of integral circulant graphs of order 2p^b](results/icg-energy-2pb/PROOF.md) | proof-draft | complete |
+| [Weighted-graph Laplacian identities and Cheeger's inequality with a variational lambda_2](results/spectral-graph-barriers/PROOF.md) | proof-draft | complete |
 
 ## Statistical certification
 

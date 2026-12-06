@@ -360,10 +360,18 @@
       ]
     },
     {
+      "file": "formal/Formal/Geometry/SpectralCheeger.lean",
+      "theorems": [
+        "Formal.Geometry.SpectralCheeger.cheeger_easy",
+        "Formal.Geometry.SpectralCheeger.cheeger_hard",
+        "Formal.Geometry.SpectralCheeger.cheeger_inequality"
+      ]
+    },
+    {
       "file": "formal/Formal/Geometry/SpectralGraph.lean",
       "theorems": [
         "Formal.Geometry.SpectralGraph.laplacian_quadratic_psd",
-        "Formal.Geometry.SpectralGraph.fiedler_cut_upper_bound",
+        "Formal.Geometry.SpectralGraph.cut_indicator_rayleigh",
         "Formal.Geometry.SpectralGraph.normalized_laplacian_le2",
         "Formal.Geometry.SpectralGraph.rayleigh_edge_monotone",
         "Formal.Geometry.SpectralGraph.cheeger_coarea_sweep"
@@ -1197,7 +1205,8 @@
         "Formal.Stats.GenSelect.best_of_k_hit_sample_wall",
         "Formal.Stats.GenSelect.oracle_diminishing_returns",
         "Formal.Stats.GenSelect.capture_fraction_bounds",
-        "Formal.Stats.GenSelect.scorer_noise_regret_bound"
+        "Formal.Stats.GenSelect.scorer_noise_regret_bound",
+        "Formal.Stats.GenSelect.best_of_k_nat_threshold"
       ]
     },
     {
@@ -1347,7 +1356,8 @@
         "Formal.Stats.MirrorDescent.hoeffding_bounded_mgf",
         "Formal.Stats.MirrorDescent.hedge_exp_weights_regret",
         "Formal.Stats.MirrorDescent.kl_mirror_step_opt",
-        "Formal.Stats.MirrorDescent.curvature_submod_bound"
+        "Formal.Stats.MirrorDescent.greedy_recurrence_unroll",
+        "Formal.Stats.MirrorDescent.greedy_curvature_bound"
       ]
     },
     {
@@ -1473,10 +1483,16 @@
       "file": "formal/Formal/Stats/PrecisionDrift.lean",
       "theorems": [
         "Formal.Stats.PrecisionDrift.higham_gamma_error_bound",
-        "Formal.Stats.PrecisionDrift.hybrid_trunk_diffusion_drift",
-        "Formal.Stats.PrecisionDrift.sub_ulp_stagnation_wall",
+        "Formal.Stats.PrecisionDrift.two_stage_error_recurrence",
+        "Formal.Stats.PrecisionDrift.uniform_grid_stagnation",
         "Formal.Stats.PrecisionDrift.contractive_fixed_point_err",
-        "Formal.Stats.PrecisionDrift.double_vs_single_rounding"
+        "Formal.Stats.PrecisionDrift.double_vs_single_grid_rounding",
+        "Formal.Stats.PrecisionDrift.double_rounding_grid_witness",
+        "Formal.Stats.PrecisionDrift.FPFormat.rn_relative_error",
+        "Formal.Stats.PrecisionDrift.FPFormat.rn_standard_model",
+        "Formal.Stats.PrecisionDrift.FPFormat.stagnation",
+        "Formal.Stats.PrecisionDrift.FPFormat.fl_product_error",
+        "Formal.Stats.PrecisionDrift.FPFormat.double_rounding_relative"
       ]
     },
     {

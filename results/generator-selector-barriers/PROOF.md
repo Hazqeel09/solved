@@ -1,22 +1,31 @@
-# Generator-vs-Selector Regret Decomposition, Best-of-K Sample Walls, Diminishing Returns, and Scorer Noise Bounds
+# Generator/selector bookkeeping, Best-of-K thresholds, diminishing returns, and scorer-noise regret
 
-## 1. Statement of the Problem
+All results are elementary; the entry is a careful formalization, not new mathematics.
 
-Sample-and-rerank (Best-of-$K$) inference pipelines couple a candidate generator with a scoring/ranking selector. Diagnosing whether performance is bottlenecked by candidate generation or by reranking accuracy requires exact separation bounds. We prove five distribution-free theorems:
+## Setting
 
-1. **Generator-Ceiling vs. Selector-Regret Exact Decomposition:** Over any finite target distribution $w$ ($\sum w_m = 1$) with selected quality $q_{\mathrm{sel}}(m) \le q_{\max}(m) \le 1$, total shortfall from perfection splits into two exact nonnegative terms:
-   $$1 - \mathbb{E}[q_{\mathrm{sel}}] = \underbrace{\bigl(1 - \mathbb{E}[q_{\max}]\bigr)}_{\text{generator ceiling gap } \ge 0} + \underbrace{\bigl(\mathbb{E}[q_{\max}] - \mathbb{E}[q_{\mathrm{sel}}]\bigr)}_{\text{selector regret } \ge 0}.$$
-2. **Best-of-$K$ Hit-Rate Sample-Complexity Sandwich:** For per-sample success probability $p \in (0, 1)$ and failure tolerance $\delta \in (0, 1)$, achieving $1 - (1 - p)^K \ge 1 - \delta$ is equivalent to $K \ge K^* = \frac{\ln(1/\delta)}{-\ln(1 - p)}$, which obeys the exact two-sided sandwich
-   $$\frac{1 - p}{p}\ln\frac{1}{\delta} \le K^* \le \frac{1}{p}\ln\frac{1}{\delta}.$$
-3. **Best-of-$K$ Oracle Diminishing Returns & $1/(K + 1)$ Ceiling:** For any discrete distribution on $[0, 1]$ expressed via layer-cake increments $\Delta_j \ge 0$ ($\sum_j \Delta_j \le 1$) and CDF values $F_j \in [0, 1]$, the Best-of-$K$ expected maximum $\mu(K) = \sum_j \Delta_j(1 - F_j^K)$ has nonnegative, monotonically nonincreasing marginal gains $g(K) = \mu(K + 1) - \mu(K)$ satisfying
-   $$(K + 1)\,g(K) \le \mu(K + 1) \le 1 \qquad (\forall K \ge 0).$$
-4. **Normalized Capture Fraction & Generator-Spread Ceiling:** Whenever $\mu_{\mathrm{rand}} \le \mu_{\mathrm{sel}} \le \mu_{\mathrm{oracle}}$ with $\mu_{\mathrm{rand}} < \mu_{\mathrm{oracle}}$, the capture fraction $\kappa = (\mu_{\mathrm{sel}} - \mu_{\mathrm{rand}})/(\mu_{\mathrm{oracle}} - \mu_{\mathrm{rand}}) \in [0, 1]$ exactly reconstructs $\mu_{\mathrm{sel}} = \mu_{\mathrm{rand}} + \kappa(\mu_{\mathrm{oracle}} - \mu_{\mathrm{rand}})$ and enforces $\mu_{\mathrm{sel}} - \mu_{\mathrm{rand}} \le \varepsilon$ whenever generator spread $\mu_{\mathrm{oracle}} - \mu_{\mathrm{rand}} \le \varepsilon$.
-5. **Bounded-Error Scorer Top-1 Regret & Identification Margin:** If a noisy scorer satisfies $|\hat{s}_k - q_k| \le \varepsilon$ uniformly across $K$ candidates and chooses $k_{\mathrm{sel}} \in \arg\max_k \hat{s}_k$, then $q_{k_{\mathrm{opt}}} - q_{k_{\mathrm{sel}}} \le 2\varepsilon$; if every suboptimal candidate lags by strictly more than $2\varepsilon$, then $k_{\mathrm{sel}} = k_{\mathrm{opt}}$ uniquely; and for every $\varepsilon \ge 0$, a 2-candidate witness attains $q_{k_{\mathrm{opt}}} - q_{k_{\mathrm{sel}}} = 2\varepsilon$.
+(1) `w` a probability vector on `M` instances, `q_sel <= q_max <= 1`. (2) `K` independent draws, each a hit with probability `p in (0,1)` (**modelling assumption**: this gives hit probability `1-(1-p)^K`), tolerance `delta in (0,1)`. (3) Layer-cake form `mu(K) = sum_j Delta_j (1 - F_j^K)` with `Delta_j >= 0`, `sum Delta_j <= 1`, `F_j in [0,1]`; for a finite distribution on `[0,1]` with sorted values `v_1<...<v_n`, `v_0 = 0`, `Delta_j = v_j - v_{j-1}`, `F_j = P(X <= v_{j-1})`, this is the expected maximum of `K` i.i.d. draws (checked by enumeration in the tests; **not derived in Lean**). (4) reals `mu_rand <= mu_sel <= mu_oracle`, `mu_rand < mu_oracle`. (5) `|s_k - q_k| <= eps`, `k_sel` any maximizer of `s`.
 
-## 2. Proofs
+## Results
 
-Theorem 1 applies monotonicity of nonnegative weighted sums. Theorem 2 takes logarithms of $(1 - p)^K \le \delta$ and bounds $-\ln(1 - p)$ on both sides using $\ln t \le t - 1$ at $t = 1 - p$ and $t = (1 - p)^{-1}$. Theorem 3 expands $g(K) = \sum_j \Delta_j F_j^K (1 - F_j) \ge 0$, uses $F_j^{K+1} \le F_j^K$ for monotonicity, and telescopes $\mu(K + 1) = \sum_{k=0}^K g(k) \ge (K + 1) g(K)$. Theorem 4 is direct algebra. Theorem 5 combines $q_{k_{\mathrm{opt}}} \le \hat{s}_{k_{\mathrm{opt}}} + \varepsilon \le \hat{s}_{k_{\mathrm{sel}}} + \varepsilon \le q_{k_{\mathrm{sel}}} + 2\varepsilon$ with the constructive witness $q = (2\varepsilon, 0), \hat{s} = (\varepsilon, \varepsilon)$.
+1. (Bookkeeping identity; holds by `ring` plus monotonicity of weighted sums) `1 - E[q_sel] = (1 - E[q_max]) + (E[q_max] - E[q_sel])`, both terms `>= 0`. `Formal.Stats.GenSelect.gen_select_regret_decomp`.
+2. `1-(1-p)^K >= 1-delta` iff `K >= K* = ln(1/delta)/(-ln(1-p))` for real `K > 0`, and `((1-p)/p) ln(1/delta) <= K* <= (1/p) ln(1/delta)`. `...best_of_k_hit_sample_wall`. Integer form: for `n : N`, the condition holds iff `ceil(K*) <= n`. `...best_of_k_nat_threshold`. (Pass@k form: Chen et al. 2021, arXiv:2107.03374.)
+3. `g(K) = mu(K+1) - mu(K) >= 0`, `g(K+1) <= g(K)`, `(K+1) g(K) <= mu(K+1) <= 1`. `...oracle_diminishing_returns`. (Order statistics: David and Nagaraja 2003.)
+4. `kappa = (mu_sel - mu_rand)/(mu_oracle - mu_rand) in [0,1]`, `mu_sel = mu_rand + kappa(mu_oracle - mu_rand)`, and `mu_oracle - mu_rand <= eps` implies `mu_sel - mu_rand <= eps`. `...capture_fraction_bounds`.
+5. Top-1 regret `q_opt - q_sel <= 2 eps`; if every other candidate is more than `2 eps` below `q_opt` then `k_sel = k_opt`; and for every `eps >= 0` there is a two-candidate instance with `q_0 - q_1 = 2 eps` and `k_sel = 1` (argmax tie). `...scorer_noise_regret_bound`.
 
-## 3. Literature Context
+## Proofs
 
-Order-statistic expectations, diminishing returns of Best-of-$K$ sampling, and extreme-value sample complexity follow David and Nagaraja (2003, *Order Statistics*, 3rd ed., Wiley, [doi:10.1002/0471722162](https://doi.org/10.1002/0471722162)).
+1. Monotone weighted sums. 2. Take logs: `(1-p)^K <= delta` iff `K (-ln(1-p)) >= ln(1/delta)`; use `ln t <= t-1` at `t = 1-p` and `t = 1/(1-p)`. 3. `g(K) = sum_j Delta_j F_j^K (1 - F_j) >= 0`, decreasing since `F_j^{K+1} <= F_j^K`; telescope `mu(K+1) = sum_{k<=K} g(k) >= (K+1) g(K)`. 4. Algebra. 5. `q_opt <= s_opt + eps <= s_sel + eps <= q_sel + 2 eps`; strict margin contradicts it for `k_sel != k_opt`; the instance exists by choosing scores equal.
+
+## Novelty and prior work
+
+Known/elementary. Order statistics and extreme values: David and Nagaraja, *Order Statistics*, 3rd ed., doi:10.1002/0471722162; pass@k estimator `1-(1-p)^k`: Chen et al., "Evaluating Large Language Models Trained on Code", arXiv:2107.03374; the `2 eps` bound is the standard approximate-argmax argument. No novelty is claimed and no search for earlier "generator-selector" decompositions was conducted beyond these references.
+
+## Verification
+
+Lean `formal/Formal/Stats/GenSelect.lean`. Python `tests/test_generator_selector.py`: exact integer search for the least sufficient `n` against `ceil(K*)` (mpmath interval enclosures), brute-force enumeration of all `K`-tuples versus the layer-cake form, exhaustive scorer/tie search on a grid, degenerate cases (point mass, `p` near 1, `delta` near 1) and validation.
+
+## Scope and limitations
+
+Independence of draws and the layer-cake identification are modelling assumptions. No claim about LLM pipelines beyond motivation. The attained `2 eps` instance has tied scores; strictly broken ties in favour of the best candidate give regret 0.

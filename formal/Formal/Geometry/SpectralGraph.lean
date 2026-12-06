@@ -2,30 +2,33 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Data.Fin.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Tactic
 
 /-!
-# Spectral Graph Laplacian, Easy and Hard Cheeger Bounds, and Edge Monotonicity
+# Weighted-graph Laplacian identities, a cut-indicator Rayleigh quotient, and a sweep lemma
 
-Five exact algebraic theorems for symmetric nonnegative weighted graphs:
-1. `laplacian_quadratic_psd`: Exact Laplacian energy identity
-   `∑_i x_i ∑_j w_{ij} (x_i - x_j) = (1/2) ∑_{i,j} w_{ij} (x_i - x_j)^2 ≥ 0` with zero-energy
-   characterization.
-2. `fiedler_cut_upper_bound`: Easy Cheeger inequality: the degree-centered cut indicator `x_S`
-   is orthogonal to `d` and attains Rayleigh quotient `cut(S) * (1/vol(S) + 1/vol(Sᶜ)) ≤ 2 φ(S)`.
-3. `normalized_laplacian_le2`: Exact identity proving `E(x) ≤ 2 ∑_i d_i x_i^2`, with equality
-   iff `x_i + x_j = 0` on every positive-weight edge (bipartite top-eigenvalue rigidity).
-4. `rayleigh_edge_monotone`: Edge-weight monotonicity `0 ≤ w ≤ w' → E_w(x) ≤ E_{w'}(x)`.
-5. `cheeger_coarea_sweep`: Hard Cheeger sweep-cut inequality via discrete Abel coarea and
-   Cauchy-Schwarz: if every prefix cut of a sorted nonnegative vector `f` (`f_{n-1} = 0`) has
-   conductance `≥ φ`, then `φ^2 / 2 ≤ E(f) / (∑_i d_i f_i^2)`.
+For symmetric nonnegative weights on `Fin n`:
+1. `laplacian_quadratic_psd`: `∑_i x_i ∑_j w_{ij}(x_i - x_j) = (1/2) ∑_{i,j} w_{ij}(x_i - x_j)^2 ≥ 0`,
+   with the zero-energy characterization.
+2. `cut_indicator_rayleigh`: the degree-centred cut indicator `x_S` is orthogonal to `d`, has
+   `∑ d x_S² = 1/vol(S) + 1/vol(Sᶜ)` and Rayleigh quotient `cut(S)(1/vol(S) + 1/vol(Sᶜ))`,
+   which is `≤ 2 cut(S)/min(vol S, vol Sᶜ)`. (Test vector used for the easy Cheeger direction.)
+3. `normalized_laplacian_le2`: `E(x) ≤ 2 ∑ d_i x_i²`, with equality iff `x_i + x_j = 0` on every
+   positive-weight edge.
+4. `rayleigh_edge_monotone`: `w ≤ w'` entrywise implies `E_w(x) ≤ E_{w'}(x)`.
+5. `cheeger_coarea_sweep`: sweep lemma (discrete coarea + Cauchy–Schwarz): for a nonincreasing
+   nonnegative `f` with `f_last = 0`, if `φ vol(S_k) ≤ cut(S_k)` for every prefix `S_k` at which
+   `f` strictly drops, then `φ²/2 ≤ E(f)/∑ d f²`.
+The Cheeger inequalities themselves (with `λ₂` and the Cheeger constant) are in
+`Formal.Geometry.SpectralCheeger`.
 -/
 
 namespace Formal.Geometry.SpectralGraph
 
 open scoped BigOperators
 
-/-- **Theorem 1 (Graph Laplacian Quadratic Form Identity and PSD Characterization).**
+/-- **Theorem 1 (Laplacian quadratic form identity and zero-energy characterization).**
 For symmetric nonnegative weights `w : Fin n → Fin n → ℝ`,
 `∑ i, x i * (∑ j, w i j * (x i - x j)) = (1/2) * ∑ i, ∑ j, w i j * (x i - x j)^2 ≥ 0`,
 and the energy vanishes iff `x i = x j` across every edge with `0 < w i j`. -/
@@ -94,12 +97,12 @@ theorem laplacian_quadratic_psd {n : ℕ} (w : Fin n → Fin n → ℝ)
       · rw [hconst i j hwpos, sub_self, sq, mul_zero, mul_zero]
     rw [hsum0, mul_zero]
 
-/-- **Theorem 2 (Easy Cheeger Cut Upper Bound via Degree-Centered Indicator).**
+/-- **Theorem 2 (Rayleigh quotient of the degree-centred cut indicator).**
 For symmetric nonnegative weights `w`, vertex degrees `d i = ∑ j, w i j`, and a cut `S` with
 positive volumes `volS = ∑ i ∈ S, d i > 0` and `volSc = ∑ i ∈ Sᶜ, d i > 0`, the test vector
 `xS i = if i ∈ S then 1 / volS else -1 / volSc` is orthogonal to `d` and achieves
 `E(xS) / (∑ i, d i * (xS i)^2) = cut(S) * (1 / volS + 1 / volSc) ≤ 2 * (cut(S) / min volS volSc)`. -/
-theorem fiedler_cut_upper_bound {n : ℕ} (w : Fin n → Fin n → ℝ)
+theorem cut_indicator_rayleigh {n : ℕ} (w : Fin n → Fin n → ℝ)
     (hw_nn : ∀ i j, 0 ≤ w i j) (hw_sym : ∀ i j, w i j = w j i) (S : Finset (Fin n))
     (hvolS : 0 < ∑ i ∈ S, ∑ j : Fin n, w i j)
     (hvolSc : 0 < ∑ i ∈ Sᶜ, ∑ j : Fin n, w i j) :
@@ -111,6 +114,7 @@ theorem fiedler_cut_upper_bound {n : ℕ} (w : Fin n → Fin n → ℝ)
     let E : ℝ := (1 / 2) * ∑ i : Fin n, ∑ j : Fin n, w i j * (xS i - xS j) ^ 2
     let D : ℝ := ∑ i : Fin n, d i * (xS i) ^ 2
     (∑ i : Fin n, d i * xS i) = 0 ∧
+      D = 1 / volS + 1 / volSc ∧
       E / D = cutS * (1 / volS + 1 / volSc) ∧
       E / D ≤ 2 * (cutS / min volS volSc) := by
   intro d volS volSc cutS xS E D
@@ -207,7 +211,7 @@ theorem fiedler_cut_upper_bound {n : ℕ} (w : Fin n → Fin n → ℝ)
     rw [hE_eq, hD_eq]
     have hne : 1 / volS + 1 / volSc ≠ 0 := ne_of_gt (by rw [← hD_eq]; exact hD_pos)
     field_simp [hne]
-  refine ⟨horth, hquot, ?_⟩
+  refine ⟨horth, hD_eq, hquot, ?_⟩
   rw [hquot]
   have hcut_nn : 0 ≤ cutS :=
     Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => hw_nn i j
@@ -300,13 +304,14 @@ theorem rayleigh_edge_monotone {n : ℕ} (w w' : Fin n → Fin n → ℝ)
   exact Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
     mul_le_mul_of_nonneg_right (hle i j) (sq_nonneg _)
 
-/-- **Theorem 5 (Hard Cheeger Inequality via Discrete Coarea Sweep Cuts).**
+/-- **Theorem 5 (Sweep lemma via discrete coarea and Cauchy–Schwarz).**
 Let `w : Fin (m + 1) → Fin (m + 1) → ℝ` be symmetric nonnegative weights with degrees
 `d i = ∑ j, w i j`. Let `f : Fin (m + 1) → ℝ` be nonnegative, nonincreasing
 (`i ≤ j → f j ≤ f i`), with `f (Fin.last m) = 0` and `0 < ∑ i, d i * (f i)^2`.
-If every prefix sweep cut `S_k = {i | i.val ≤ k}` (`k < m`) has conductance at least `φ ≥ 0`:
+If every prefix sweep cut `S_k = {i | i.val ≤ k}` (`k < m`) at which `f` strictly drops
+(`f (k+1) < f k`) satisfies, for `φ ≥ 0`,
 `φ * (∑ i with i.val ≤ k, d i) ≤ ∑ i with i.val ≤ k, ∑ j with k < j.val, w i j`,
-then the Rayleigh quotient satisfies the Hard Cheeger lower bound
+then the Rayleigh quotient satisfies the lower bound
 `φ^2 / 2 ≤ ((1 / 2) * ∑ i, ∑ j, w i j * (f i - f j)^2) / (∑ i, d i * (f i)^2)`. -/
 theorem cheeger_coarea_sweep {m : ℕ} (w : Fin (m + 1) → Fin (m + 1) → ℝ)
     (hw_nn : ∀ i j, 0 ≤ w i j) (hw_sym : ∀ i j, w i j = w j i)
@@ -315,7 +320,7 @@ theorem cheeger_coarea_sweep {m : ℕ} (w : Fin (m + 1) → Fin (m + 1) → ℝ)
     (hf_last : f (Fin.last m) = 0)
     {φ : ℝ} (hφ : 0 ≤ φ)
     (hD_pos : 0 < ∑ i : Fin (m + 1), (∑ j : Fin (m + 1), w i j) * (f i) ^ 2)
-    (hsweep : ∀ k : Fin m,
+    (hsweep : ∀ k : Fin m, f k.succ < f k.castSucc →
       φ * (∑ i : Fin (m + 1), if i.val ≤ k.val then ∑ j : Fin (m + 1), w i j else 0) ≤
         ∑ i : Fin (m + 1), ∑ j : Fin (m + 1),
           if i.val ≤ k.val ∧ k.val < j.val then w i j else 0) :
@@ -461,9 +466,16 @@ theorem cheeger_coarea_sweep {m : ℕ} (w : Fin (m + 1) → Fin (m + 1) → ℝ)
     rw [hcoarea_vol, hcoarea_cut, Finset.mul_sum]
     apply Finset.sum_le_sum
     intro k _
-    have hk := hsweep k
-    have hmul := mul_le_mul_of_nonneg_left hk (hgap_nn k)
-    linarith
+    by_cases hlt : f k.succ < f k.castSucc
+    · have hk := hsweep k hlt
+      have hmul := mul_le_mul_of_nonneg_left hk (hgap_nn k)
+      linarith
+    · have hle : f k.castSucc ≤ f k.succ := not_lt.mp hlt
+      have hge : f k.succ ≤ f k.castSucc := hf_anti k.castSucc k.succ (Fin.castSucc_le_succ k)
+      have heq : f k.succ = f k.castSucc := le_antisymm hge hle
+      have hg0 : gap k = 0 := by dsimp [gap]; rw [heq]; ring
+      rw [hg0]
+      simp
   -- Cauchy-Schwarz over pairs (i, j) with i < j
   let A_sum : ℝ := ∑ i : Fin (m + 1), ∑ j : Fin (m + 1),
     if i.val < j.val then w i j * (f i - f j) ^ 2 else 0

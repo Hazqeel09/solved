@@ -71,12 +71,11 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [RMSNorm orthogonal gauge invariance, optimal scalar rescaling, transport consistency, FFN-to-GLU identity, and linear CKA invariance and decoupling](results/orthogonal-gauge-transfer/PROOF.md) | [✅ Complete](results/orthogonal-gauge-transfer/FORMALIZATION.md) |
 | [Online e-LOND FDR control under arbitrary dependence](results/online-elond-barriers/PROOF.md) | [✅ Complete](results/online-elond-barriers/FORMALIZATION.md) |
 | [Attention window truncation, softmax stability, iterated Dobrushin contraction, and the rank-d linear-attention wall](results/attention-geometry-barriers/PROOF.md) | [✅ Complete](results/attention-geometry-barriers/FORMALIZATION.md) |
-| [Floating-point precision drift, hybrid trunk-denoiser bounds, sub-ULP walls, and double rounding](results/precision-diffusion-barriers/PROOF.md) | [✅ Complete](results/precision-diffusion-barriers/FORMALIZATION.md) |
+| [Rounding-error bounds in a floating-point format model, with abstract-grid and recurrence lemmas](results/precision-diffusion-barriers/PROOF.md) | [✅ Complete](results/precision-diffusion-barriers/FORMALIZATION.md) |
 | [Steric packing: radius-of-gyration floor and its attainment, excluded-volume wall from disjoint balls, Lennard-Jones minimum, clash repair with attainment, and cosine/simplex ceilings](results/steric-packing-barriers/PROOF.md) | [✅ Complete](results/steric-packing-barriers/FORMALIZATION.md) |
-| [Generator-vs-selector regret decomposition, Best-of-K sample walls, and scorer noise bounds](results/generator-selector-barriers/PROOF.md) | [✅ Complete](results/generator-selector-barriers/FORMALIZATION.md) |
+| [Generator/selector bookkeeping, Best-of-K thresholds, diminishing returns, and scorer-noise regret](results/generator-selector-barriers/PROOF.md) | [✅ Complete](results/generator-selector-barriers/FORMALIZATION.md) |
 | [Mass-action reaction networks: Horn-Jackson Lyapunov function and uniqueness of the complex-balanced steady state per compatibility class](results/crn-lyapunov-barriers/PROOF.md) | [✅ Complete](results/crn-lyapunov-barriers/FORMALIZATION.md) |
-| [Spectral graph Laplacian, Easy and Hard Cheeger bounds, and edge-weight monotonicity](results/spectral-graph-barriers/PROOF.md) | [✅ Complete](results/spectral-graph-barriers/FORMALIZATION.md) |
-| [Bregman mirror descent, Hoeffding MGF, Hedge regret, and curvature-sharpened submodular greedy](results/mirror-descent-barriers/PROOF.md) | [✅ Complete](results/mirror-descent-barriers/FORMALIZATION.md) |
+| [Weighted-graph Laplacian identities and Cheeger's inequality with a variational lambda_2](results/spectral-graph-barriers/PROOF.md) | [✅ Complete](results/spectral-graph-barriers/FORMALIZATION.md) |
 | [SIR peak from the ODE, Michaelis-Menten exposure, antiviral threshold algebra, and the Moran fixation probability as the unique solution of the first-step equations](results/viral-moran-barriers/PROOF.md) | [✅ Complete](results/viral-moran-barriers/FORMALIZATION.md) |
 | [Actuator-disc rotor inflow, Stokes relaxation, suction funneling, and bluff-body deflection](results/rotor-inflow-capture-barriers/PROOF.md) | [✅ Complete](results/rotor-inflow-capture-barriers/FORMALIZATION.md) |
 | [Shared-frame stereo triangulation, common-mode cancellation, and sub-pixel log-contrast floors](results/shared-frame-stereo-bounds/PROOF.md) | [✅ Complete](results/shared-frame-stereo-bounds/FORMALIZATION.md) |
@@ -160,6 +159,7 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Directed recovery from monotone polynomial intervals](results/directed-monotone-recovery/PROOF.md) | 🟡 Supporting lemmas |
 | [Square-root reconstruction in low-defect sectors](results/root-closure-sectors/PROOF.md) | 🟡 Supporting lemmas |
 | [Ranking-metric ceilings under total variation overlap](results/separability-ceiling/PROOF.md) | 🟡 Supporting lemmas |
+| [Bregman identity, Hoeffding's lemma, Hedge, Gibbs mirror step, and greedy submodular maximization with curvature](results/mirror-descent-barriers/PROOF.md) | 🟡 Supporting lemmas |
 | [At most two assignments from an informative arithmetic cycle](results/informative-cycles/PROOF.md) | ⬜ Not formalized |
 | [Complete bounded enumeration of two-small-step AM chains](results/bounded-am-chains/PROOF.md) | ⬜ Not formalized |
 | [Exact affine root domains in balanced components](results/affine-domains/PROOF.md) | ⬜ Not formalized |

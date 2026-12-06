@@ -1,9 +1,10 @@
-"""Exact Bregman three-point identity, Hoeffding MGF, Hedge regret, and curvature greedy."""
+"""Bregman identity, Hoeffding MGF, Hedge regret, and greedy on submodular set functions."""
 
 from __future__ import annotations
 
 import math
 from fractions import Fraction
+from itertools import combinations
 from typing import Callable, Sequence
 
 
@@ -34,7 +35,7 @@ def hoeffding_log_mgf(probs: Sequence[float], values: Sequence[float], s: float)
 
 
 def hedge_run(losses: Sequence[Sequence[float]], eta: float) -> dict[str, float]:
-    """Run exact exponential weights (Hedge) and compare regret against Freund-Schapire bound."""
+    """Run exact exponential weights (Hedge) and compare regret against the ln K/eta + eta T/8 bound (Cesa-Bianchi-Lugosi 2006, Thm 2.2)."""
     if eta <= 0.0:
         raise ValueError("eta must be positive")
     if not losses or not losses[0]:
@@ -89,3 +90,61 @@ def curvature_greedy_ratios(k: int, curvature: Fraction) -> tuple[Fraction, floa
     c_float = float(curvature)
     continuous_ratio = (1.0 - math.exp(-c_float)) / c_float
     return finite_ratio, continuous_ratio
+
+
+SetFunction = Callable[[frozenset[int]], Fraction]
+
+
+def coverage_function(
+    covers: Sequence[frozenset[int]], weights: dict[int, Fraction]
+) -> SetFunction:
+    """Weighted coverage f(S) = total weight of the union of covers[i], i in S (monotone submodular)."""
+    if any(w < 0 for w in weights.values()):
+        raise ValueError("weights must be non-negative")
+    if any(u not in weights for c in covers for u in c):
+        raise ValueError("every covered item needs a weight")
+
+    def f(subset: frozenset[int]) -> Fraction:
+        covered: set[int] = set()
+        for i in subset:
+            covered |= covers[i]
+        return sum((weights[u] for u in covered), Fraction(0))
+
+    return f
+
+
+def total_curvature(f: SetFunction, ground: int) -> Fraction:
+    """c = 1 - min_j (f(V) - f(V - j)) / f({j}) over j with f({j}) > 0 (0 if none)."""
+    full = frozenset(range(ground))
+    ratios = [
+        (f(full) - f(full - {j})) / f(frozenset({j}))
+        for j in range(ground)
+        if f(frozenset({j})) > 0
+    ]
+    return 1 - min(ratios) if ratios else Fraction(0)
+
+
+def greedy_trajectories(f: SetFunction, ground: int, k: int) -> list[list[frozenset[int]]]:
+    """All greedy trajectories G_0 < ... < G_k, resolving every tie in every possible way."""
+    if k < 1 or k > ground:
+        raise ValueError("need 1 <= k <= ground")
+    out: list[list[frozenset[int]]] = []
+
+    def extend(path: list[frozenset[int]]) -> None:
+        if len(path) == k + 1:
+            out.append(path)
+            return
+        cur = path[-1]
+        rest = [j for j in range(ground) if j not in cur]
+        best = max(f(cur | {j}) for j in rest)
+        for j in rest:
+            if f(cur | {j}) == best:
+                extend([*path, cur | {j}])
+
+    extend([frozenset()])
+    return out
+
+
+def best_subsets(f: SetFunction, ground: int, k: int) -> list[frozenset[int]]:
+    """All subsets of size at most k (brute force)."""
+    return [frozenset(c) for size in range(k + 1) for c in combinations(range(ground), size)]

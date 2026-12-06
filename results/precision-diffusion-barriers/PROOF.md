@@ -1,23 +1,41 @@
-# Floating-Point Precision, Hybrid Trunk-Denoiser Drift, Sub-ULP Stagnation, and Double-Rounding Barriers
+# Rounding-error bounds in a floating-point format model, with abstract-grid and recurrence lemmas
 
-## 1. Statement of the Problem
+## Setting
 
-Mixed-precision numerical pipelines and iterative refinement/denoising schemes suffer cumulative rounding drift, sub-ULP update absorption, and double-rounding amplification. We establish five exact non-asymptotic bounds:
+**Format model** (Higham 2002, Sec. 2.1): `F = (beta, p, emin, emax)`, `beta >= 2`, `p >= 1`. Finite numbers are `m beta^(e-p)` with integer `|m| < beta^p`, `emin <= e <= emax` (normal and subnormal). `IsRN(x, r)`: `r` is a finite number at least as close to `x` as every finite number (any tie-breaking; no overflow rule). Unit roundoff `u = beta^(1-p)/2`. Normal range: `beta^(emin-1) <= |x| < beta^(emax-1)` (the top binade is excluded for simplicity). **Not modelled:** infinities, NaN, signed zero, overflow, subnormal relative error, hardware tie rules.
 
-1. **Higham's Multiplicative Rounding Error Bound (Lemma 3.1):** If relative rounding perturbations satisfy $|\delta_k| \le u$ for $k = 1, \dots, K$ with $u \ge 0$ and $K u < 1$, then
-   $$\Bigl|\prod_{k=1}^K (1 + \delta_k) - 1\Bigr| \le \frac{K u}{1 - K u}.$$
-2. **Hybrid Trunk + Iterative-Denoiser Precision Drift Decomposition:** In a two-stage pipeline with stage-1 error $e_0 \le \varepsilon_1$ followed by $S$ iterative steps obeying $e_{s+1} \le L_s e_s + u_2 M_s$ ($L_s \ge 0$), the final error obeys
-   $$e_S \le \varepsilon_1 \prod_{j=0}^{S-1} L_j + u_2 \sum_{s=0}^{S-1} M_s \prod_{j=s+1}^{S-1} L_j.$$
-   Thus stage-1 precision error propagates multiplicatively through $\prod L_j$, whereas stage-2 rounding unit $u_2$ accumulates linearly across suffix products.
-3. **Sub-ULP Update Stagnation Wall:** On a uniform floating-point grid of spacing $u > 0$ around a representable value $w$, any update $\Delta$ satisfying $|\Delta| < u / 2$ leaves $w + \Delta$ strictly closer to $w$ than to every other grid point $w + k u$ ($k \in \mathbb{Z} \setminus \{0\}$). Hence round-to-nearest absorbs every sub-half-ULP update identically to zero.
-4. **Contractive Fixed-Point Iterative Noise Ceiling:** If $0 \le \rho < 1$, $\eta \ge 0$, and $e_{k+1} \le \rho e_k + \eta$ for all $k$, then for every $K \ge 0$,
-   $$e_K \le \rho^K e_0 + \frac{1 - \rho^K}{1 - \rho}\eta \le \rho^K e_0 + \frac{\eta}{1 - \rho}.$$
-5. **Double Rounding vs. Single Rounding Sharp Degradation:** Single rounding to spacing $\Delta > 0$ always achieves error $\le \Delta / 2$, whereas two-stage rounding through spacing $\delta > 0$ obeys $|x_2 - x| \le (\Delta + \delta) / 2$ and admits an explicit exact witness $x = (\Delta - \delta)/2, x_1 = \Delta/2, x_2 = \Delta$ attaining $|x_2 - x| = (\Delta + \delta)/2 > \Delta / 2$.
+**Abstract grid**: `u Z` for a spacing `u > 0`; "ULP" there is only this spacing, not an IEEE quantity.
 
-## 2. Proofs
+## Results
 
-Theorem 1 proceeds by induction on $K$, factoring $P_{K+1} - 1 = (P_K - 1)(1 + \delta_K) + \delta_K$, observing the exact algebraic cancellation $\frac{K u}{1 - K u}(1 + u) + u = \frac{(K + 1) u}{1 - K u}$, and bounding the denominator below by $1 - (K + 1) u > 0$. Theorem 2 proceeds by induction on $S$ using suffix-product reindexing. Theorem 3 uses $|k| \ge 1$ for $k \in \mathbb{Z} \setminus \{0\}$ and the reverse triangle inequality $|(w + \Delta) - (w + k u)| = |k u - \Delta| \ge |k| u - |\Delta| \ge u - |\Delta| > |\Delta|$. Theorem 4 unfolds the geometric series inductively and uses $\rho^K \ge 0$. Theorem 5 uses $\mathrm{round}(x / \Delta)$ for single rounding, the triangle inequality for two-stage rounding, and direct evaluation at $x = (\Delta - \delta)/2$.
+A. Format model (`Formal.Stats.PrecisionDrift.FPFormat.*`)
+1. (Higham 2002, Thm 2.2) standard model: normal `x`, `IsRN x r` implies `|r - x| <= u|x|` and `r = x(1+delta)`, `|delta| <= u`. `rn_relative_error`, `rn_standard_model`.
+2. (Elementary; no specific reference) Stagnation: `w` finite with `|w| >= beta^k`, `|Delta| < beta^(k-p)/2`, `IsRN (w + Delta) r` implies `r = w`. `stagnation`. (`beta^(k-p)` is the spacing just *below* `beta^k`, so the threshold is conservative above `w`; that it cannot be enlarged at `w = beta^k` is shown by a tie in the Python tests, not proved in Lean.)
+3. (Higham 2002, Sec. 3.1 with Lemma 3.1) floating-point product: if `P_0 = a_0`, `P_{i+1}` is a round-to-nearest of `P_i a_{i+1}`, all exact intermediate products are in the normal range and `n u < 1`, then `|P_n - prod_{i<=n} a_i| <= (n u/(1-n u)) |prod a_i|`. `fl_product_error`.
+4. (Elementary consequence of 1) Double rounding, relative form: `x` normal for `F'`, first rounding `x1` of `x` in `F'`, normal for `F`, `x2` a rounding of `x1` in `F`: `|x2 - x| <= (u' + u + u'u)|x|`. `double_rounding_relative`.
 
-## 3. Literature Context
+B. Real-analysis lemmas (no rounding model)
+5. (Higham 2002, Lemma 3.1, case rho_k = +1) `|delta_k| <= u`, `K u < 1` implies `|prod(1+delta_k) - 1| <= K u/(1-K u)`. `higham_gamma_error_bound`.
+6. (Standard recurrence unrolling) `e_0 <= eps_1`, `e_{s+1} <= L_s e_s + u_2 M_s`, `L_s >= 0` implies `e_S <= eps_1 prod L + u_2 sum M_s prod_{j>s} L_j`. `two_stage_error_recurrence`.
+7. (Standard geometric-series bound) `e_{k+1} <= rho e_k + eta`, `0 <= rho < 1` implies `e_K <= rho^K e_0 + (1-rho^K)/(1-rho) eta <= rho^K e_0 + eta/(1-rho)`. `contractive_fixed_point_err`.
 
-Multiplicative rounding-error analysis ($\gamma_n = n u / (1 - n u)$) and floating-point backward/forward stability are established in Higham (2002, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., SIAM, [doi:10.1137/1.9780898718027](https://doi.org/10.1137/1.9780898718027)).
+C. Abstract uniform grid
+8. (Elementary) `|Delta| < u/2` implies `w + Delta` is strictly closer to `w` than to any other `w + k u`, `k` a nonzero integer. `uniform_grid_stagnation` (renamed from `sub_ulp_stagnation_wall`).
+9. (Elementary) For spacings `Delta, delta > 0`: single rounding to `Delta Z` has error `<= Delta/2`; two stages with errors `<= delta/2`, `<= Delta/2` give `<= (Delta+delta)/2`; and there exist reals meeting the two error bounds with total error `(Delta+delta)/2 > Delta/2`. `double_vs_single_grid_rounding` (renamed). These reals are only constrained by the error bounds.
+10. (Elementary; new witness computation, no novelty claimed) Round-to-nearest witness: for integer `M >= 1`, `delta > 0`, `Delta = 2 M delta`, `x = Delta/2 - delta/2`: `x1 = Delta/2` is a nearest point of `delta Z` to `x`, `x2 = Delta` a nearest point of `Delta Z` to `x1`, `|x2 - x| = (Delta+delta)/2` (both steps are ties). `double_rounding_grid_witness`.
+
+## Proofs
+
+1. Choose `k` with `beta^k <= |x| < beta^(k+1)` (`Int.log`); `y = round(x/s) s` with `s = beta^(k+1-p)` is within `s/2` of `x`, and is a finite number (if `|round(x/s)| = beta^p` it equals `+-beta^(p-1) beta^(k+2-p)`, using `k+2 <= emax`); `IsRN` gives `|x - r| <= |x - y| <= s/2 <= u|x|` since `|x| >= beta^k`. 2. Finite numbers with `|y| >= beta^(k-1)` are integer multiples of `beta^(k-p)`; two distinct ones differ by `>= beta^(k-p)`; if `|y| < beta^(k-1)` then `|y - w| > beta^k - beta^(k-1) >= beta^(k-p)`. A different nearest point `r` would be at distance `> beta^(k-p)/2 > |Delta|` from `w + Delta`, contradicting that `w` is finite. 3. Standard model at each step, induction `P_m = prod_{i<=m} a_i prod_{i<m}(1+delta_i)`, then (5). 4. Two applications of (1) and `|delta' + delta + delta' delta| <= u' + u + u'u`. 5. Induction on `K`: `|P(1+d) - 1| <= |P-1|(1+u) + u`. 6, 7. Induction. 8. Triangle inequality. 9. Triangle inequality; witness `x = Delta/2 - delta/2`, `x1 = Delta/2`, `x2 = Delta`. 10. Distances to integer grid points are computed directly.
+
+## Novelty and prior work
+
+Known: Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed. (2002), doi:10.1137/1.9780898718027: Thm 2.2, Lemma 3.1, Sec. 3.1; double rounding is a classical phenomenon (no specific reference verified here). Everything is a re-derivation in a stated model; no novelty is claimed. Mathlib's `Mathlib/Data/FP/Basic.lean` is a computational float implementation without error-bound theorems, so it was not reusable (checked 2026-12-06).
+
+## Verification
+
+Lean `formal/Formal/Stats/PrecisionDrift.lean`. Python `tests/test_precision_drift.py` enumerates every number of small formats (`beta = 2, 10`) and finds nearest elements by brute force (all tie choices), checking the standard model, stagnation (including the tie at `w = beta^k` showing the threshold is not improvable there), floating-point product error with exact Fraction arithmetic, relative double-rounding bounds for nested formats, a case where double rounding differs from single rounding, the grid witness and recurrence closed forms against iterated recurrences.
+
+## Scope and limitations
+
+Format model only as stated above; the normal range excludes `|x| >= beta^(emax-1)` and the subnormal range; sharpness of the standard-model bound and of the gamma bound is not claimed (tests show it is not attained at `delta_k = u`). Double rounding result 4 is an upper bound, not shown attained in the floating-point model; attainment is shown only on abstract grids (10).

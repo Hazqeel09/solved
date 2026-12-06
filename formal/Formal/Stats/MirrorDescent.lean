@@ -11,20 +11,20 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 
 /-!
-# Bregman Mirror Descent, Hoeffding MGF, Hedge Exponential Weights, and Curvature Submodularity
+# Bregman identity, Hoeffding's lemma, Hedge, Gibbs update, greedy with curvature
 
-Five exact non-asymptotic theorems for online mirror descent and greedy optimization:
-1. `bregman_three_point_id`: Exact Bregman divergence three-point identity
-   `D_ψ(x, y) + D_ψ(y, z) - D_ψ(x, z) = ⟨∇ψ(z) - ∇ψ(y), x - y⟩`.
-2. `hoeffding_bounded_mgf`: Exact Hoeffding's Lemma on `[0, 1]`:
-   `∑_i p_i exp(s (x_i - μ)) ≤ exp(s^2 / 8)` and `ln(∑_i p_i exp(s (x_i - μ))) ≤ s^2 / 8`.
-3. `hedge_exp_weights_regret`: Freund-Schapire (1997) exact Hedge / exponential-weights regret
-   bound `∑_{t < T} ⟨p_t, ℓ_t⟩ - ∑_{t < T} ℓ_t(i*) ≤ (ln K) / η + (η T) / 8`, specializing to
-   `√((T ln K) / 2)` at optimal `η* = √(8 ln K / T)`.
-4. `kl_mirror_step_opt`: Exact global optimality of the KL mirror-descent Gibbs update
-   `p*_i ∝ q_i exp(-η g_i)` with exact excess `(1 / η) D_KL(p ‖ p*) ≥ 0`.
-5. `curvature_submod_bound`: Conforti-Cornuéjols (1984) curvature-sharpened greedy bound
-   `g_k ≥ ((1 - (1 - c/k)^k) / c) OPT ≥ ((1 - e^(-c)) / c) OPT` for curvature `c ∈ (0, 1]`.
+1. `bregman_three_point_id`: `D(x,y) + D(y,z) - D(x,z) = ⟨∇ψ(z) - ∇ψ(y), x - y⟩` (Chen–Teboulle 1993).
+2. `hoeffding_bounded_mgf`: Hoeffding's lemma on `[0,1]` for a finite distribution (Hoeffding 1963).
+3. `hedge_exp_weights_regret`: exponential weights with losses in `[0,1]` has regret
+   `≤ ln K/η + η T/8` (Hoeffding-lemma analysis of Cesa-Bianchi–Lugosi 2006, Thm 2.2; Hedge is due
+   to Freund–Schapire 1997).
+4. `kl_mirror_step_opt`: the entropic mirror step minimizer is the Gibbs update, with objective gap
+   `(1/η) KL(p ‖ p*)`.
+5. `greedy_curvature_bound`: for a normalized monotone submodular `f` with curvature `c`, a greedy
+   trajectory and an optimum set `O` disjoint from the greedy prefixes, the recurrence
+   `g_{t+1} - g_t ≥ (1/k)(f(O) - c g_t)` is *derived* and unrolled to the
+   Conforti–Cornuéjols-type bound `((1-(1-c/k)^k)/c) f(O) ≤ f(G_k)`.
+   `greedy_recurrence_unroll` is the arithmetic unrolling alone (recurrence as hypothesis).
 -/
 
 namespace Formal.Stats.MirrorDescent
@@ -358,11 +358,14 @@ theorem kl_mirror_step_opt {K : ℕ} (hK : 0 < K) (p q g : Fin K → ℝ)
       _ ≤ ∑ i : Fin K, p i * Real.log (p i / pStar i) := Finset.sum_le_sum fun i _ => hpt i
   exact hkl
 
-/-- **Theorem 5 (Conforti–Cornuéjols 1984 Curvature-Sharpened Submodular Greedy Bound).**
-For budget `k ≥ 1`, curvature `c ∈ (0, 1]`, `OPT ≥ 0`, and greedy trajectory `g : ℕ → ℝ` with
-`g 0 = 0` and `g (t + 1) - g t ≥ (1 / k) * (OPT - c * g t)` for all `t < k`,
-`((1 - exp(-c)) / c) * OPT ≤ ((1 - (1 - c / k)^k) / c) * OPT ≤ g k`. -/
-theorem curvature_submod_bound {k : ℕ} (hk : 0 < k) {c OPT : ℝ}
+/-- **Unrolling of the greedy recurrence (arithmetic lemma).**
+For budget `k ≥ 1`, `c ∈ (0, 1]`, `OPT ≥ 0` and a real sequence `g` with `g 0 = 0` and
+`g (t + 1) - g t ≥ (1 / k) * (OPT - c * g t)` for all `t < k`,
+`((1 - exp(-c)) / c) * OPT ≤ ((1 - (1 - c / k)^k) / c) * OPT ≤ g k`.
+This is only the arithmetic step: the recurrence is a hypothesis here. It is derived from
+monotone submodularity and curvature in `greedy_curvature_bound` below (for an optimal set
+disjoint from the greedy prefixes). -/
+theorem greedy_recurrence_unroll {k : ℕ} (hk : 0 < k) {c OPT : ℝ}
     (hc0 : 0 < c) (hc1 : c ≤ 1) (hOPT : 0 ≤ OPT) (g : ℕ → ℝ) (hg0 : g 0 = 0)
     (hstep : ∀ t : ℕ, t < k → g (t + 1) - g t ≥ (1 / (k : ℝ)) * (OPT - c * g t)) :
     ((1 - Real.exp (-c)) / c) * OPT ≤ ((1 - (1 - c / (k : ℝ)) ^ k) / c) * OPT ∧
@@ -410,5 +413,155 @@ theorem curvature_submod_bound {k : ℕ} (hk : 0 < k) {c OPT : ℝ}
   refine ⟨?_, hgk⟩
   apply mul_le_mul_of_nonneg_right _ hOPT
   exact div_le_div_of_nonneg_right (by linarith) (le_of_lt hc0)
+
+
+/-! ### Greedy maximization of a monotone submodular function with curvature
+
+Set functions are `f : Finset V → ℝ` on a finite ground set `V`. -/
+
+section Greedy
+
+variable {V : Type*} [DecidableEq V]
+
+/-- Normalized monotone submodular set function. -/
+structure MonoSubmod (f : Finset V → ℝ) : Prop where
+  empty : f ∅ = 0
+  mono : ∀ A B, A ⊆ B → f A ≤ f B
+  submod : ∀ A B, f (A ∪ B) + f (A ∩ B) ≤ f A + f B
+
+/-- Curvature property with parameter `c`: every singleton keeps at least a `(1 - c)` fraction of
+its value as marginal gain at every set not containing it. -/
+def Curv (f : Finset V → ℝ) (c : ℝ) : Prop :=
+  ∀ (j : V) (A : Finset V), j ∉ A → (1 - c) * f {j} ≤ f (insert j A) - f A
+
+variable {f : Finset V → ℝ}
+
+/-- Diminishing returns from submodularity. -/
+lemma MonoSubmod.dim_returns (hf : MonoSubmod f) {A B : Finset V} (hAB : A ⊆ B) {j : V}
+    (hj : j ∉ B) : f (insert j B) - f B ≤ f (insert j A) - f A := by
+  have h := hf.submod (insert j A) B
+  have h1 : insert j A ∪ B = insert j B := by
+    rw [Finset.insert_union, Finset.union_eq_right.mpr hAB]
+  have h2 : insert j A ∩ B = A := by
+    rw [Finset.insert_inter_of_notMem hj, Finset.inter_eq_left.mpr hAB]
+  rw [h1, h2] at h
+  linarith
+
+/-- The total-curvature definition `c = 1 - min_j f(j | V∖j)/f(j)` implies the curvature
+property used below (for `V` finite). -/
+lemma curv_of_total [Fintype V] (hf : MonoSubmod f) {c : ℝ}
+    (h : ∀ j : V, (1 - c) * f {j} ≤ f Finset.univ - f (Finset.univ.erase j)) : Curv f c := by
+  intro j A hj
+  have hAB : A ⊆ Finset.univ.erase j := fun x hx =>
+    Finset.mem_erase.mpr ⟨fun hxj => hj (hxj ▸ hx), Finset.mem_univ x⟩
+  have := hf.dim_returns hAB (j := j) (by simp)
+  rw [Finset.insert_erase (Finset.mem_univ j)] at this
+  linarith [h j]
+
+/-- Sum of marginal gains dominates the marginal gain of the union. -/
+lemma MonoSubmod.marginal_sum (hf : MonoSubmod f) (S T : Finset V) :
+    f (S ∪ T) - f S ≤ ∑ o ∈ T, (f (insert o S) - f S) := by
+  induction T using Finset.induction_on with
+  | empty => simp
+  | insert o T ho ih =>
+    rw [Finset.sum_insert ho]
+    by_cases hoS : o ∈ S
+    · have h1 : S ∪ insert o T = S ∪ T := by
+        ext x; simp only [Finset.mem_union, Finset.mem_insert]
+        constructor
+        · rintro (h | rfl | h)
+          · exact Or.inl h
+          · exact Or.inl hoS
+          · exact Or.inr h
+        · rintro (h | h)
+          · exact Or.inl h
+          · exact Or.inr (Or.inr h)
+      rw [h1, Finset.insert_eq_of_mem hoS]
+      linarith
+    · have hoST : o ∉ S ∪ T := by simp [hoS, ho]
+      have h1 : S ∪ insert o T = insert o (S ∪ T) := by
+        rw [Finset.union_insert]
+      have hd := hf.dim_returns (Finset.subset_union_left (s₂ := T)) hoST
+      rw [h1]
+      linarith
+
+/-- Curvature gives a `(1 - c)` share of the value of a set `S` when it is added to a disjoint
+set `T`. -/
+lemma curv_union (hf : MonoSubmod f) {c : ℝ} (hc1 : c ≤ 1) (hcurv : Curv f c) (T : Finset V) :
+    ∀ S : Finset V, Disjoint S T → (1 - c) * f S ≤ f (S ∪ T) - f T := by
+  intro S
+  induction S using Finset.induction_on with
+  | empty => intro _; simp [hf.empty]
+  | insert j S hjS ih =>
+    intro hd
+    have hdS : Disjoint S T := Finset.disjoint_of_subset_left (Finset.subset_insert j S) hd
+    have hjT : j ∉ T := fun h => Finset.disjoint_left.mp hd (Finset.mem_insert_self j S) h
+    have hjST : j ∉ S ∪ T := by simp [hjS, hjT]
+    have hih := ih hdS
+    have hcj := hcurv j (S ∪ T) hjST
+    have hsub : f (insert j S) ≤ f S + f {j} := by
+      have h := hf.submod S {j}
+      have h1 : S ∪ {j} = insert j S := by rw [Finset.union_comm]; rfl
+      have h2 : S ∩ {j} = ∅ := by
+        rw [Finset.inter_singleton_of_notMem hjS]
+      rw [h1, h2, hf.empty] at h
+      linarith
+    have h1c : 0 ≤ 1 - c := by linarith
+    have hun : insert j S ∪ T = insert j (S ∪ T) := by rw [Finset.insert_union]
+    rw [hun]
+    nlinarith [mul_le_mul_of_nonneg_left hsub h1c]
+
+/-- A greedy trajectory of length `k` for `f`: `G 0 = ∅`, and at each step `t < k` an element
+`j ∉ G t` of maximal marginal gain among elements outside `G t` is added (ties arbitrary). -/
+def IsGreedy (f : Finset V → ℝ) (G : ℕ → Finset V) (k : ℕ) : Prop :=
+  G 0 = ∅ ∧ ∀ t, t < k → ∃ j, j ∉ G t ∧ G (t + 1) = insert j (G t) ∧
+    ∀ x, x ∉ G t → f (insert x (G t)) ≤ f (insert j (G t))
+
+/-- **Greedy for monotone submodular functions with curvature (cardinality constraint).**
+Let `f` be normalized, monotone, submodular with the curvature property for `c ∈ (0, 1]`,
+`G` a greedy trajectory of length `k ≥ 1`, and `O` a set with `|O| ≤ k` disjoint from every
+greedy prefix `G t` (`t < k`). Then the greedy recurrence
+`f (G (t+1)) - f (G t) ≥ (1/k) (f O - c f (G t))` holds, and consequently
+`((1 - e^{-c})/c) f O ≤ ((1 - (1 - c/k)^k)/c) f O ≤ f (G k)`.
+The disjointness hypothesis is used for the curvature step; the case of an optimal set that
+meets the greedy prefixes is not covered. -/
+theorem greedy_curvature_bound {k : ℕ} (hk : 0 < k) (hf : MonoSubmod f) {c : ℝ}
+    (hc0 : 0 < c) (hc1 : c ≤ 1) (hcurv : Curv f c) (G : ℕ → Finset V) (hG : IsGreedy f G k)
+    (O : Finset V) (hOcard : O.card ≤ k) (hOdisj : ∀ t, t < k → Disjoint O (G t)) :
+    (∀ t, t < k → f (G (t + 1)) - f (G t) ≥ (1 / (k : ℝ)) * (f O - c * f (G t))) ∧
+    ((1 - Real.exp (-c)) / c) * f O ≤ ((1 - (1 - c / (k : ℝ)) ^ k) / c) * f O ∧
+      ((1 - (1 - c / (k : ℝ)) ^ k) / c) * f O ≤ f (G k) := by
+  have hk_pos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
+  have hOpt : 0 ≤ f O := by
+    have := hf.mono ∅ O (Finset.empty_subset O)
+    rwa [hf.empty] at this
+  have hstep : ∀ t, t < k → f (G (t + 1)) - f (G t) ≥ (1 / (k : ℝ)) * (f O - c * f (G t)) := by
+    intro t ht
+    obtain ⟨j, hjG, hGt, hmax⟩ := hG.2 t ht
+    rw [hGt]
+    set a := f (insert j (G t)) - f (G t) with ha
+    have ha_nn : 0 ≤ a := by
+      have := hf.mono (G t) (insert j (G t)) (Finset.subset_insert j _)
+      linarith
+    have hOd := hOdisj t ht
+    have hterm : ∀ o ∈ O, f (insert o (G t)) - f (G t) ≤ a := by
+      intro o ho
+      have hoG : o ∉ G t := fun h => Finset.disjoint_left.mp hOd ho h
+      have := hmax o hoG
+      linarith
+    have hsum : ∑ o ∈ O, (f (insert o (G t)) - f (G t)) ≤ (k : ℝ) * a := by
+      calc ∑ o ∈ O, (f (insert o (G t)) - f (G t)) ≤ ∑ _o ∈ O, a := Finset.sum_le_sum hterm
+        _ = (O.card : ℝ) * a := by simp [Finset.sum_const, nsmul_eq_mul]
+        _ ≤ (k : ℝ) * a := mul_le_mul_of_nonneg_right (by exact_mod_cast hOcard) ha_nn
+    have hmarg := hf.marginal_sum (G t) O
+    have hcu := curv_union hf hc1 hcurv O (G t) hOd.symm
+    have hmain : f O - c * f (G t) ≤ (k : ℝ) * a := by linarith
+    rw [ge_iff_le, one_div, inv_mul_le_iff₀ hk_pos]
+    exact hmain
+  have hunroll := greedy_recurrence_unroll hk hc0 hc1 hOpt (fun t => f (G t))
+    (by show f (G 0) = 0; rw [hG.1, hf.empty]) hstep
+  exact ⟨hstep, hunroll⟩
+
+end Greedy
 
 end Formal.Stats.MirrorDescent
