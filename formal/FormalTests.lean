@@ -1,3 +1,5 @@
 import FormalTests.EvenCert
 import FormalTests.EvenPacked
+import FormalTests.AxiomCheck
+import FormalTests.AxiomCheckTests
 import FormalTests.Axioms

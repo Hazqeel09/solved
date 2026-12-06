@@ -162,7 +162,7 @@ class Certificates(unittest.TestCase):
         formal = (ROOT / "formal" / "Formal.lean").read_text()
         self.assertIn("import Formal.ICG.TwoPb.Max", formal)
         audit = (ROOT / "formal" / "FormalTests" / "Axioms.lean").read_text()
-        self.assertIn("#print axioms Solved.ICG.TwoPb.energy_max_all", audit)
+        self.assertIn("#assert_standard_axioms Solved.ICG.TwoPb.energy_max_all", audit)
 
 
 if __name__ == "__main__":

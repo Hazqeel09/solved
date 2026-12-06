@@ -232,8 +232,8 @@ def lean_sources(root):
 def validate_mathlib_registry(root, entries=None):
     """The generated registry and axiom audit match the catalogue, and no source can bypass them.
 
-    The audit itself runs when the Lean project builds: each `#guard_msgs` fails unless the
-    theorem depends exactly on propext, Classical.choice and Quot.sound.
+    The audit itself runs when the Lean project builds: each `#assert_standard_axioms` fails unless
+    the theorem depends on no axiom beyond propext, Classical.choice and Quot.sound.
     """
     if entries is None:
         entries = load_catalogue(root)["entries"]

@@ -465,9 +465,9 @@ class Rendering(unittest.TestCase):
         entries = json.loads((ROOT / "catalogue.json").read_text())["entries"]
         text = render_audit(entries, ROOT)
         for a, b in EVEN:
-            self.assertIn(f"#print axioms Solved.ICG.Families.energy_{a}_{b}\n", text)
+            self.assertIn(f"#assert_standard_axioms Solved.ICG.Families.energy_{a}_{b}\n", text)
         for name in li.family_theorems(RECORDS) + li.multi_theorems(RECORDS):
-            self.assertIn(f"#print axioms {name}\n", text)
+            self.assertIn(f"#assert_standard_axioms {name}\n", text)
 
 
 class Registry(unittest.TestCase):
@@ -499,14 +499,20 @@ class Registry(unittest.TestCase):
         tmp, registry = self.copy()
         audit = tmp / AUDIT
         name = registry["modules"][-1]["theorems"][0]
-        audit.write_text(audit.read_text().replace(f"#print axioms {name}\n", ""))
+        text = audit.read_text()
+        mutated = text.replace(f"#assert_standard_axioms {name}\n", "")
+        self.assertNotEqual(mutated, text)  # the mutation must actually remove a line
+        audit.write_text(mutated)
         with self.assertRaises(ValueError):
             validate_mathlib_registry(tmp)
 
     def test_rejects_weakened_guard(self):
         tmp, _ = self.copy()
         audit = tmp / AUDIT
-        audit.write_text(audit.read_text().replace("Quot.sound]", "Quot.sound, sorryAx]", 1))
+        text = audit.read_text()
+        mutated = text.replace("#assert_standard_axioms ", "#check ", 1)
+        self.assertNotEqual(mutated, text)  # the mutation must actually weaken a check
+        audit.write_text(mutated)
         with self.assertRaises(ValueError):
             validate_mathlib_registry(tmp)
 
