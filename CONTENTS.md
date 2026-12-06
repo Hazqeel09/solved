@@ -110,7 +110,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Alternating convex projections (POCS), Friedrichs contraction, and infeasible limit-cycle gaps](results/pocs-alternating-projection-barriers/PROOF.md) | proof-draft | complete |
+| [Alternating projections between subspaces (von Neumann), Fejer and nonexpansiveness of convex projections](results/pocs-alternating-projection-barriers/PROOF.md) | proof-draft | complete |
 
 ## Convex optimization
 
@@ -178,7 +178,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Symplectic Velocity-Verlet conservation, Euler energy blow-up, and Langevin FDT balance](results/symplectic-verlet-md-barriers/PROOF.md) | proof-draft | complete |
+| [Velocity-Verlet and explicit Euler for the harmonic oscillator, and the variance fixed point of a discrete Ornstein-Uhlenbeck step](results/symplectic-verlet-md-barriers/PROOF.md) | proof-draft | complete |
 
 ## Geometric optics
 
@@ -229,7 +229,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [SIR peak from the ODE, Michaelis-Menten exposure, antiviral threshold algebra, and the Moran fixation probability as the unique solution of the first-step equations](results/viral-moran-barriers/PROOF.md) | proof-draft | complete |
 | [Minnaert bubble resonance and stage-structured Leslie R0: textbook computations](results/bubble-resonance-stage-leverage/PROOF.md) | proof-draft | complete |
 | [One-compartment IV-bolus repeated dosing: accumulation, loading dose, concentration-window interval, and steady-state AUC](results/pk-compartment-dosing-barriers/PROOF.md) | proof-draft | complete |
-| [Solvent-accessible surface inflation, glycan-shield solid angles, and steric probe exclusion](results/glycan-shield-accessibility/PROOF.md) | proof-draft | complete |
+| [Hard-sphere probe accessibility: probe-center locus, cap solid angle, cap union bound and cleft clearance](results/glycan-shield-accessibility/PROOF.md) | proof-draft | complete |
 | [Enzyme inhibition Cheng-Prusoff crossover and oral bioavailability bottleneck barriers](results/enzyme-inhibition-bioavail/PROOF.md) | proof-draft | complete |
 | [Jacobson-Stockmayer loop entropy, Gibbs-Helmholtz maximum stability, and cold denaturation](results/loop-closure-thermostability/PROOF.md) | proof-draft | complete |
 | [Turing diffusion-driven instability thresholds and Fisher-KPP minimum wave speeds](results/turing-fisher-reaction-diffusion/PROOF.md) | proof-draft | complete |
@@ -266,7 +266,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Ensemble blending: Krogh-Vedelsby ambiguity identity, equicorrelated variance, and two-predictor blends](results/ensemble-blending-diversity/PROOF.md) | proof-draft | complete |
 | [Mixture-of-Experts routing: auxiliary-loss range, capacity token drop, collision floor, and top-k renormalization](results/moe-routing-capacity-barriers/PROOF.md) | proof-draft | complete |
 | [Speculative sampling over a finite vocabulary: losslessness, acceptance rate, tokens per round, and a speedup cost model](results/speculative-decoding-barriers/PROOF.md) | proof-draft | complete |
-| [UCB1 and UCT pull ceilings, regret decomposition, alpha-beta soundness, and verifier Bayes lift](results/mcts-uct-search-barriers/PROOF.md) | proof-draft | complete |
+| [UCB1 pull counts on the good event, alpha-beta correctness on finite game trees, and elementary rollout and verifier bounds](results/mcts-uct-search-barriers/PROOF.md) | proof-draft | complete |
 | [MSA covariation effective depth, partial correlation, and Schur precision barriers](results/msa-covariation-precision-barriers/PROOF.md) | proof-draft | complete |
 | [Three-axis data-parameter-noise risk floors, ridge DoF, and Mallows Cp identities](results/three-axis-noise-scaling-barriers/PROOF.md) | proof-draft | complete |
 | [Noisy binary search, Fan-Grama-Liu e-process log-wealth floors, and exposure-ledger barriers](results/noisy-bisect-eprocess-power/PROOF.md) | proof-draft | complete |

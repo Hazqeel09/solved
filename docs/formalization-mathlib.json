@@ -102,9 +102,13 @@
     {
       "file": "formal/Formal/Biophysics/GlycanShield.lean",
       "theorems": [
+        "Formal.Biophysics.GlycanShield.probe_center_locus",
         "Formal.Biophysics.GlycanShield.probe_radius_area",
+        "Formal.Biophysics.GlycanShield.capSolidAngle_eq",
         "Formal.Biophysics.GlycanShield.glycan_cone_solid",
-        "Formal.Biophysics.GlycanShield.multi_glycan_floor",
+        "Formal.Biophysics.GlycanShield.cap_union_bound",
+        "Formal.Biophysics.GlycanShield.cap_union_exact_of_disjoint",
+        "Formal.Biophysics.GlycanShield.glycan_shield_floor",
         "Formal.Biophysics.GlycanShield.steric_probe_wall",
         "Formal.Biophysics.GlycanShield.solv_bsa_monotone"
       ]
@@ -325,10 +329,15 @@
       "file": "formal/Formal/Geometry/POCSProject.lean",
       "theorems": [
         "Formal.Geometry.POCSProject.fejer_proj_contraction",
-        "Formal.Geometry.POCSProject.friedrichs_alt_proj",
-        "Formal.Geometry.POCSProject.infeasible_pocs_gap",
+        "Formal.Geometry.POCSProject.fejer_of_nearest",
+        "Formal.Geometry.POCSProject.geometric_decay_of_step",
+        "Formal.Geometry.POCSProject.alt_proj_gap_antitone",
         "Formal.Geometry.POCSProject.proj_nonexpansive",
-        "Formal.Geometry.POCSProject.relaxed_pocs_rate"
+        "Formal.Geometry.POCSProject.relaxed_pocs_rate",
+        "Formal.Geometry.POCSProject.relaxed_coeff_eq_one_iff",
+        "Formal.Geometry.POCSProject.altRate_lt_one",
+        "Formal.Geometry.POCSProject.alt_proj_geometric_rate",
+        "Formal.Geometry.POCSProject.alt_proj_tendsto"
       ]
     },
     {
@@ -905,7 +914,12 @@
         "Formal.Physics.SymplecticMD.verlet_symplectic_det",
         "Formal.Physics.SymplecticMD.verlet_shadow_invar",
         "Formal.Physics.SymplecticMD.verlet_stab_cutoff",
-        "Formal.Physics.SymplecticMD.langevin_fdt_balance"
+        "Formal.Physics.SymplecticMD.langevin_fdt_balance",
+        "Formal.Physics.SymplecticMD.verletV_eq",
+        "Formal.Physics.SymplecticMD.verlet_shadow_iter",
+        "Formal.Physics.SymplecticMD.euler_energy_iter",
+        "Formal.Physics.SymplecticMD.verlet_unstable_eigen",
+        "Formal.Physics.SymplecticMD.verletIter_eigen"
       ]
     },
     {
@@ -1362,7 +1376,12 @@
       "theorems": [
         "Formal.Stats.MCTSSearch.ucb_subopt_pull_cap",
         "Formal.Stats.MCTSSearch.ucb_regret_decomp",
-        "Formal.Stats.MCTSSearch.alpha_beta_pruning_ok",
+        "Formal.Stats.MCTSSearch.ucb1_step_bound",
+        "Formal.Stats.MCTSSearch.ucb1_pull_count_good_event",
+        "Formal.Stats.MCTSSearch.regret_fiber",
+        "Formal.Stats.MCTSSearch.ucb1_regret_good_event",
+        "Formal.Stats.MCTSSearch.ab_spec",
+        "Formal.Stats.MCTSSearch.alphabeta_root",
         "Formal.Stats.MCTSSearch.rollout_discount_tail",
         "Formal.Stats.MCTSSearch.verifier_bayes_lift"
       ]

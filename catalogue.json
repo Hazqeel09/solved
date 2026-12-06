@@ -6346,11 +6346,11 @@
     },
     {
       "id": "mcts-uct-search-barriers",
-      "title": "UCB1 and UCT pull ceilings, regret decomposition, alpha-beta soundness, and verifier Bayes lift",
+      "title": "UCB1 pull counts on the good event, alpha-beta correctness on finite game trees, and elementary rollout and verifier bounds",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact tree-search and exploration theorems: (1) under UCB confidence events, suboptimal arm i with gap Delta > 0 cannot beat the optimal arm's UCB index once n_i > 4 c^2 L / Delta^2; (2) exact bandit pseudo-regret obeys T mu* - sum n_i mu_i = sum n_i (mu* - mu_i) >= 0; (3) alpha-beta pruning at MIN (inf') and MAX (sup') nodes preserves exact minimax values unconditionally; (4) truncating a gamma-discounted reward stream (|r_t| <= R) at depth H incurs tail error <= R gamma^H / (1 - gamma); and (5) an imperfect search verifier (TPR alpha, FPR beta) strictly improves posterior pass precision above base rate p in (0, 1) iff beta < alpha.",
+      "statement": "(1) Algebraic step: if mu* <= muhat* + rad*, muhat_i <= mu_i + c sqrt(L/n_i), gap Delta > 0 and 4 c^2 L / Delta^2 < n_i, then muhat_i + c sqrt(L/n_i) < muhat* + rad*. (2) UCB1 (round-robin, then greedy in m_j + sqrt(2 ln t / n_j)) on the good event |m_{j,s} - mu_j| <= sqrt(2 ln t / s) for all rounds t >= K and counts 1 <= s <= t, which is a hypothesis whose probability is not treated: every arm i with mu_i < mu_o has n_i(T) <= 8 ln T / Delta_i^2 + 1 for T >= 1 (o an arm of maximal mean) and the regret is at most the sum over suboptimal arms of 8 ln T / Delta_i + Delta_i (deterministic part of Auer, Cesa-Bianchi and Fischer 2002, Theorem 1; no tree, so not UCT). (3) Pseudo-regret identity T mu* - sum n_i mu_i = sum n_i (mu* - mu_i) >= 0. (4) Fail-soft alpha-beta on uniform-depth finite game trees in negamax form satisfies a window specification that implies the correctness conditions (9) of Knuth and Moore 1975, Section 2: with v the negamax value and g the search result in the window alpha < beta, v <= alpha implies v <= g <= alpha, alpha < v < beta implies g = v, beta <= v implies beta <= g <= v; hence the full window returns v. (5) Discounted rollout tail |sum_{k<K} gamma^{H+k} r_{H+k}| <= R gamma^H (1 - gamma^K)/(1 - gamma). (6) A verifier with true-positive rate a > 0 and false-positive rate b >= 0 lifts the base rate p in (0,1) iff b < a.",
       "proof": "results/mcts-uct-search-barriers/PROOF.md",
       "tests": [
         "test_mcts_search.py"
@@ -6363,31 +6363,58 @@
         "files": [
           "formal/Formal/Stats/MCTSSearch.lean"
         ],
-        "statement_correspondence": "results/mcts-uct-search-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of: the UCB1 pull-count and regret bounds on an explicitly assumed good event (the probability of that event and the expected-regret theorem are not formalized; no tree search is formalized); the fail-soft alpha-beta window specification (implying Knuth-Moore conditions (9)) on uniform-depth finite game trees in negamax form (efficiency not formalized); the pseudo-regret identity; the discounted-rollout tail bound; and the Bayes lift criterion for a binary verifier.",
         "theorems": [
           "Formal.Stats.MCTSSearch.ucb_subopt_pull_cap",
+          "Formal.Stats.MCTSSearch.ucb1_step_bound",
+          "Formal.Stats.MCTSSearch.ucb1_pull_count_good_event",
+          "Formal.Stats.MCTSSearch.ucb1_regret_good_event",
+          "Formal.Stats.MCTSSearch.regret_fiber",
           "Formal.Stats.MCTSSearch.ucb_regret_decomp",
-          "Formal.Stats.MCTSSearch.alpha_beta_pruning_ok",
+          "Formal.Stats.MCTSSearch.ab_spec",
+          "Formal.Stats.MCTSSearch.alphabeta_root",
           "Formal.Stats.MCTSSearch.rollout_discount_tail",
           "Formal.Stats.MCTSSearch.verifier_bayes_lift"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of UCB1/UCT suboptimal pull ceilings, exact pseudo-regret decomposition, MIN/MAX alpha-beta pruning soundness, discounted rollout tail bounds, and imperfect verifier Bayes posterior lift."
+        "statement_correspondence": "results/mcts-uct-search-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1023/A:1013689704352",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Finite-time Analysis of the Multiarmed Bandit Problem"
+        },
+        {
+          "url": "https://doi.org/10.1016/0004-3702(75)90019-3",
+          "recorded": "2026-12-06",
+          "title": "An analysis of alpha-beta pruning"
+        },
+        {
+          "url": "https://doi.org/10.1007/11871842_29",
+          "recorded": "2026-12-06",
+          "title": "Bandit Based Monte-Carlo Planning"
+        },
+        {
+          "url": "https://doi.org/10.1145/1056623.1056628",
+          "recorded": "2026-12-06",
+          "title": "Another optimization of alpha-beta search"
+        },
+        {
+          "url": "https://doi.org/10.1080/01621459.1963.10500830",
+          "recorded": "2026-12-06",
+          "title": "Probability Inequalities for Sums of Bounded Random Variables"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "pocs-alternating-projection-barriers",
-      "title": "Alternating convex projections (POCS), Friedrichs contraction, and infeasible limit-cycle gaps",
+      "title": "Alternating projections between subspaces (von Neumann), Fejer and nonexpansiveness of convex projections",
       "subject": "Convex geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact Hilbert-space projection theorems: (1) obtuse-angle variational projection inequality implies Fejer monotonicity ||p - y||^2 + ||x - p||^2 <= ||x - y||^2; (2) alternating subspace projections with Friedrichs cosine c in [0, 1) contract geometrically as e_k <= c^(2k) e_0; (3) disjoint sets separated by delta > 0 enforce ||a_k - b_k|| >= delta > 0 for every alternating pair; (4) mutual projection inequalities imply firm non-expansiveness ||p - q||^2 <= <x - y, p - q> and 1-Lipschitz contraction; and (5) relaxed projection omega in (0, 2) achieves descent factor omega(2 - omega) = 1 - (omega - 1)^2 <= 1, uniquely maximized at omega = 1.",
+      "statement": "In a real inner-product space: (1) the variational inequality <x-p, y-p> <= 0 gives ||p-y||^2 + ||x-p||^2 <= ||x-y||^2, and the same inequality holds for any nearest point p of a convex set C to x and every y in C; (2) the two variational inequalities for p = P_C x and q = P_C y give firm nonexpansiveness ||p-q||^2 <= <x-y, p-q> and ||p-q|| <= ||x-y||; (3) relaxed projection with omega in (0,2) satisfies ||x+ - y||^2 <= ||x-y||^2 - omega(2-omega)||x-p||^2 and omega(2-omega) = 1 iff omega = 1; (4) for two subspaces A, B of a finite-dimensional space, c = ||P_B P_A - P_{A cap B}|| < 1 and ||(P_B P_A)^k x - P_{A cap B} x|| <= c^k ||x||, so alternating projections converge to P_{A cap B} x (von Neumann 1950); (5) for alternating nearest-point maps onto two sets the gap ||P_A b_k - P_B P_A b_k|| is nonincreasing and bounded below by any separation delta; (6) the recursion e_{k+1} <= q e_k gives e_k <= q^k e_0.",
       "proof": "results/pocs-alternating-projection-barriers/PROOF.md",
       "tests": [
         "test_pocs_project.py"
@@ -6400,31 +6427,58 @@
         "files": [
           "formal/Formal/Geometry/POCSProject.lean"
         ],
-        "statement_correspondence": "results/pocs-alternating-projection-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of von Neumann's alternating projection theorem with geometric rate for two subspaces of a finite-dimensional real inner-product space, Fejer and firm nonexpansiveness inequalities for convex projections, the relaxed-projection descent inequality, and monotonicity of the gap of alternating nearest-point maps. Not formalized: the identification of the rate with the Friedrichs cosine, the sharp exponent, infinite dimension, and convergence for general closed convex sets.",
         "theorems": [
           "Formal.Geometry.POCSProject.fejer_proj_contraction",
-          "Formal.Geometry.POCSProject.friedrichs_alt_proj",
-          "Formal.Geometry.POCSProject.infeasible_pocs_gap",
+          "Formal.Geometry.POCSProject.fejer_of_nearest",
           "Formal.Geometry.POCSProject.proj_nonexpansive",
-          "Formal.Geometry.POCSProject.relaxed_pocs_rate"
+          "Formal.Geometry.POCSProject.relaxed_pocs_rate",
+          "Formal.Geometry.POCSProject.relaxed_coeff_eq_one_iff",
+          "Formal.Geometry.POCSProject.altRate_lt_one",
+          "Formal.Geometry.POCSProject.alt_proj_geometric_rate",
+          "Formal.Geometry.POCSProject.alt_proj_tendsto",
+          "Formal.Geometry.POCSProject.alt_proj_gap_antitone",
+          "Formal.Geometry.POCSProject.geometric_decay_of_step"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Fejer projection contraction, Friedrichs alternating-projection geometric rates, infeasible limit-cycle gaps, firm non-expansiveness, and relaxed POCS descent optimality."
+        "statement_correspondence": "results/pocs-alternating-projection-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1137/S0036144593251710",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "On Projection Algorithms for Solving Convex Feasibility Problems"
+        },
+        {
+          "url": "https://doi.org/10.1515/9781400882250",
+          "recorded": "2026-12-06",
+          "title": "Functional Operators (AM-22), Volume 2"
+        },
+        {
+          "url": "https://doi.org/10.1007/bf02551235",
+          "recorded": "2026-12-06",
+          "title": "Error bounds for the method of alternating projections"
+        },
+        {
+          "url": "https://doi.org/10.1006/jmaa.1997.5202",
+          "recorded": "2026-12-06",
+          "title": "The Rate of Convergence for the Method of Alternating Projections, II"
+        },
+        {
+          "url": "https://doi.org/10.1090/S0002-9939-1959-0105008-8",
+          "recorded": "2026-12-06",
+          "title": "Proximity maps for convex sets"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "symplectic-verlet-md-barriers",
-      "title": "Symplectic Velocity-Verlet conservation, Euler energy blow-up, and Langevin FDT balance",
+      "title": "Velocity-Verlet and explicit Euler for the harmonic oscillator, and the variance fixed point of a discrete Ornstein-Uhlenbeck step",
       "subject": "Geometric numerical integration",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact molecular-dynamics numerical integration theorems: (1) explicit Euler amplifies harmonic oscillator energy by exact factor (1 + omega^2 h^2) per step; (2) Velocity-Verlet propagator matrix has exact unit symplectic determinant det M = 1; (3) Velocity-Verlet conserves the modified shadow Hamiltonian (1/2) v^2 + (1/2) omega^2 (1 - omega^2 h^2 / 4) x^2 identically at every step; (4) shadow stiffness > 0 and |tr M| < 2 hold iff omega h < 2 (exponential instability for omega h > 2); and (5) discrete Langevin thermostat preserves thermal velocity variance iff sigma^2 = (1 - gamma^2) v_T > 0.",
+      "statement": "For the one-dimensional unit-mass harmonic oscillator x'' = -omega^2 x only: (1) one explicit Euler step multiplies the energy (v^2 + omega^2 x^2)/2 by 1 + omega^2 h^2, and n steps by (1 + omega^2 h^2)^n; (2) the Velocity-Verlet one-step matrix has determinant 1 and its velocity update equals the defining form v - (h/2) omega^2 (x + x'); (3) Velocity-Verlet conserves v^2/2 + (omega^2/2)(1 - omega^2 h^2/4) x^2 at every step; (4) for omega, h > 0 the trace 2 - omega^2 h^2 satisfies |tr| < 2 iff omega h < 2, the stiffness 1 - omega^2 h^2/4 is positive iff omega h < 2, and for omega h > 2 there is a real eigenvalue lambda with |lambda| > 1 and an explicit eigenvector (h, lambda - c), c = 1 - omega^2 h^2/2; (5) for |gamma| < 1 and v_T > 0, gamma^2 v_T + sigma^2 = v_T iff sigma^2 = (1 - gamma^2) v_T, the fixed point of the variance recursion of v' = gamma v + sigma xi under independent unit-variance noise (independence is a modelling assumption).",
       "proof": "results/symplectic-verlet-md-barriers/PROOF.md",
       "tests": [
         "test_symplectic_md.py"
@@ -6437,31 +6491,43 @@
         "files": [
           "formal/Formal/Physics/SymplecticMD.lean"
         ],
-        "statement_correspondence": "results/symplectic-verlet-md-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs for the one-dimensional harmonic oscillator only: Euler energy growth factor (one step and n steps), Velocity-Verlet unit determinant, conservation of the shadow quadratic form (one step and n steps), the trace criterion omega h < 2 with an explicit growing eigenvector for omega h > 2, and the fixed point of the discrete Ornstein-Uhlenbeck variance recursion. Not formalized: anharmonic or many-body dynamics, behaviour at omega h = 2, independence of the noise, stationary distributions.",
         "theorems": [
           "Formal.Physics.SymplecticMD.euler_energy_blowup",
+          "Formal.Physics.SymplecticMD.euler_energy_iter",
           "Formal.Physics.SymplecticMD.verlet_symplectic_det",
+          "Formal.Physics.SymplecticMD.verletV_eq",
           "Formal.Physics.SymplecticMD.verlet_shadow_invar",
+          "Formal.Physics.SymplecticMD.verlet_shadow_iter",
           "Formal.Physics.SymplecticMD.verlet_stab_cutoff",
+          "Formal.Physics.SymplecticMD.verlet_unstable_eigen",
+          "Formal.Physics.SymplecticMD.verletIter_eigen",
           "Formal.Physics.SymplecticMD.langevin_fdt_balance"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of explicit Euler energy blow-up, Velocity-Verlet exact unit Jacobian and shadow-Hamiltonian invariance, sharp omega h < 2 stability phase transition, and discrete Langevin FDT balance."
+        "statement_correspondence": "results/symplectic-verlet-md-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1007/3-540-30666-8",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Geometric Numerical Integration"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRev.159.98",
+          "recorded": "2026-12-06",
+          "title": "Computer \"Experiments\" on Classical Fluids. I. Thermodynamical Properties of Lennard-Jones Molecules"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "glycan-shield-accessibility",
-      "title": "Solvent-accessible surface inflation, glycan-shield solid angles, and steric probe exclusion",
+      "title": "Hard-sphere probe accessibility: probe-center locus, cap solid angle, cap union bound and cleft clearance",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact surface-accessibility theorems: (1) Lee-Richards rolling probe of radius r_p > 0 expands atom sphere area by exact ratio (1 + r_p / R)^2 > 1; (2) circular glycan cone of half-angle alpha in (0, pi) occludes solid angle 2 pi (1 - cos alpha) in (0, 4 pi), strictly increasing in alpha with hemisphere fraction 1/2 at pi/2; (3) K shielding patches obey union-bound accessible area floor A_tot - sum A_i <= A_free; (4) spherical probe fits through flanking cleft iff R_1 + R_2 + 2 r_p <= D; and (5) linear hydrophobic solvation transfer strictly lowers energy by -gamma(BSA_2 - BSA_1) < 0.",
+      "statement": "In a hard-sphere geometric model (atoms and probe are open balls, the probe is admissible when disjoint from all atoms; no biological claim): (1) in a nontrivial real normed space, B(a,R) and B(c,r) are disjoint iff R + r <= dist(a,c), so probe centers touching an atom lie on the sphere of radius R + r, and the area ratio of that sphere to the atom sphere is (1 + r/R)^2 > 1; (2) with the cone solid angle defined as the polar-coordinate integral of 2 pi sin(theta) over [0, alpha], it equals 2 pi (1 - cos alpha), lies in (0, 4 pi) for alpha in (0, pi) and is strictly increasing; (3) for a probability measure and measurable shields S_i, the unshielded set has measure at least 1 - sum mu(S_i), with equality for pairwise disjoint shields, and at least 1 - sum (1 - cos alpha_i)/2 when mu(S_i) = (1 - cos alpha_i)/2 is assumed; (4) a probe centered on the segment between two atoms of radii R1, R2 and disjoint from both exists iff R1 + R2 + 2 r <= dist(a1, a2); (5) arithmetic of the assumed linear model dG = -gamma BSA (trivial).",
       "proof": "results/glycan-shield-accessibility/PROOF.md",
       "tests": [
         "test_glycan_shield.py"
@@ -6474,23 +6540,34 @@
         "files": [
           "formal/Formal/Biophysics/GlycanShield.lean"
         ],
-        "statement_correspondence": "results/glycan-shield-accessibility/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of the hard-sphere probe-center locus, the sphere area ratio, the cap solid angle as an integral, the measure-theoretic union bound for shields (with equality for disjoint shields), and the segment cleft-clearance criterion. The cap measure (1 - cos alpha)/2 in the floor is a hypothesis; the linear solvation model is assumed and its arithmetic is trivial. No biological or immunological claim is made.",
         "theorems": [
+          "Formal.Biophysics.GlycanShield.probe_center_locus",
           "Formal.Biophysics.GlycanShield.probe_radius_area",
+          "Formal.Biophysics.GlycanShield.capSolidAngle_eq",
           "Formal.Biophysics.GlycanShield.glycan_cone_solid",
-          "Formal.Biophysics.GlycanShield.multi_glycan_floor",
+          "Formal.Biophysics.GlycanShield.cap_union_bound",
+          "Formal.Biophysics.GlycanShield.cap_union_exact_of_disjoint",
+          "Formal.Biophysics.GlycanShield.glycan_shield_floor",
           "Formal.Biophysics.GlycanShield.steric_probe_wall",
           "Formal.Biophysics.GlycanShield.solv_bsa_monotone"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Lee-Richards rolling-probe area inflation, glycan cone solid-angle occlusion, multi-glycan union-bound floors, steric cleft probe walls, and hydrophobic BSA solvation monotonicity."
+        "statement_correspondence": "results/glycan-shield-accessibility/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1016/0022-2836(71)90324-X",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "The interpretation of protein structures: Estimation of static accessibility"
+        },
+        {
+          "url": "https://doi.org/10.1016/0022-2836(73)90011-9",
+          "recorded": "2026-12-06",
+          "title": "Environment and exposure to solvent of protein atoms. Lysozyme and insulin"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "enzyme-inhibition-bioavail",
