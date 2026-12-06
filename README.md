@@ -27,7 +27,7 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 
 <!-- BEGIN GENERATED LEAN STATUS -->
 
-**Catalogue:** 159 entries (153 proof drafts, 6 finite verification records). Lean: 125 complete, 13 supporting lemmas only, 21 not formalized. Novelty: 1 new, 41 mixed, 117 known results. Independently reviewed: 0 of 159.
+**Catalogue:** 160 entries (154 proof drafts, 6 finite verification records). Lean: 125 complete, 13 supporting lemmas only, 22 not formalized. Novelty: 1 new, 42 mixed, 117 known results. Independently reviewed: 0 of 160.
 
 ✅ Complete formalization of the entry's stated main claim · 🟡 Checked supporting lemmas · ⬜ No Lean formalization.
 
@@ -192,6 +192,7 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 | [The maximal-energy divisor set of integral circulant graphs of order p^2q^3](results/icg-energy-p2q3/PROOF.md) | ⬜ Not formalized |
 | [Exact certificates for maximal-energy integral circulant graphs at the primes 2 and 3](results/icg-energy-exceptional-orders/PROOF.md) | ⬜ Not formalized |
 | [A seven-vertex DAG on which no visit rule bounds the pebbling number exactly](results/dag-visit-bound-gap/PROOF.md) | ⬜ Not formalized |
+| [Series decomposition of black pebbling and the pebbling number of stacked transformer DAGs](results/transformer-dag-pebbling/PROOF.md) | ⬜ Not formalized |
 
 <!-- END GENERATED LEAN STATUS -->
 

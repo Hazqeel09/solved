@@ -9623,6 +9623,71 @@
       ],
       "dependencies": [],
       "novelty": "mixed"
+    },
+    {
+      "id": "transformer-dag-pebbling",
+      "title": "Series decomposition of black pebbling and the pebbling number of stacked transformer DAGs",
+      "subject": "Graph algorithms",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "For black pebbling with recomputation on single-sink DAGs: (1) if m is a cut vertex (every vertex is an ancestor or descendant of m, and no ancestor of m other than m has a descendant of m as successor), G1 = m plus its ancestors and G2 = m plus its descendants, then max(p(G1), p(G2)) <= p(G) <= max(p(G1), p_pin(G2)), where p_pin pins the source m, in both the sliding and non-sliding conventions; (2) for the one-shot (no-recompute) model with arbitrary non-negative integer weights the optimum peak equals max(one-shot(G1), one-shot(G2 with m computed first)); (3) residual chains need 2 pebbles with sliding and 3 without, one-shot too; (4) for the stacked pre-norm transformer DAG T(L,H) with H heads (unit weights, forward pass) p_slide = H+2 if L = 1 and H+3 if L >= 2, p = p_slide + 1, while the one-shot optimum is H+3 (sliding) for every L, so one-shot overstates the L = 1 value by one; (5) finite verification: among the 1,397 isomorphism classes of two-terminal series-parallel DAGs with at most nine edges, 278 have recompute pebbling number strictly below every one-shot order (first at five vertices, e.g. edges 0>1 1>2 1>3 2>3 0>4 3>4: 2 against 3). Also recorded, as an observation and a sketch rather than theorems: the unit-weight recompute pebbling number of treewidth-at-most-2 (series-parallel) DAGs of bounded in-degree is decidable in quasi-polynomial time (from the O(k log n) pebble bound of Kumar et al., NeurIPS 2019), and a block-chain dynamic program for weighted forward+backward rematerialisation is exact only over persistent schedules with contiguous backward episodes, with three explicit instances where the all-schedule optimum is strictly lower. Open: a polynomial algorithm or hardness proof for the recompute number on series-parallel DAGs, a weighted version of (4), and adjoint (forward plus backward) graphs. Results 1-4 are elementary and, for the one-shot part, probably contained in the tools of Jin et al.; no priority is claimed.",
+      "proof": "results/transformer-dag-pebbling/PROOF.md",
+      "tests": [
+        "test_transformer_dag_pebbling.py",
+        "test_dag_pebbling.py"
+      ],
+      "implementation": [
+        "solved/dag_pebbling.py",
+        "solved/adjoint_chain.py",
+        "checks/transformer_dag_pebbling.py",
+        "checks/expected/transformer-dag-pebbling.json"
+      ],
+      "formalization": {
+        "status": "none",
+        "files": [],
+        "scope": "No proof-assistant formalization is claimed. Results 1-4 are written proofs; Result 5 and the small-instance checks of Results 3-4 are finite computations."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2312.13526",
+          "recorded": "2026-12-06",
+          "title": "New Tools for Peak Memory Scheduling"
+        },
+        {
+          "url": "https://arxiv.org/abs/1604.05510",
+          "recorded": "2026-12-06",
+          "title": "Pebbling Meets Coloring: Reversible Pebble Game On Trees"
+        },
+        {
+          "url": "https://doi.org/10.1137/0204020",
+          "recorded": "2026-12-06",
+          "title": "Complete Register Allocation Problems"
+        },
+        {
+          "url": "https://doi.org/10.1016/0020-0190(80)90136-2",
+          "recorded": "2026-12-06",
+          "title": "The space complexity of pebble games on trees"
+        },
+        {
+          "url": "https://doi.org/10.4230/LIPIcs.FSTTCS.2022.7",
+          "recorded": "2026-12-06",
+          "title": "The DAG Visit Approach for Pebbling and I/O Lower Bounds"
+        },
+        {
+          "url": "https://papers.nips.cc/paper/9653-efficient-rematerialization-for-deep-networks",
+          "recorded": "2026-12-06",
+          "title": "Efficient Rematerialization for Deep Networks"
+        },
+        {
+          "url": "https://arxiv.org/abs/1911.13214",
+          "recorded": "2026-12-06",
+          "title": "Optimal checkpointing for heterogeneous chains: how to train deep neural networks with limited memory"
+        }
+      ],
+      "dependencies": [
+        "dag-visit-bound-gap"
+      ],
+      "novelty": "mixed"
     }
   ]
 }

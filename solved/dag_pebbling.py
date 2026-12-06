@@ -17,6 +17,7 @@ Python integers; vertex sets are bitmasks.
 Both computations are exponential; they are exact oracles for roughly ``n <= 7``.
 """
 
+import heapq
 from collections import deque
 from itertools import product
 
@@ -27,14 +28,15 @@ def _popcount(x):
     return bin(x).count("1")
 
 
-def validate_dag(n, edges):
+def validate_dag(n, edges, max_vertices=MAX_VERTICES):
     """Return the edge list as tuples after checking that it is a DAG on ``0..n-1``.
 
-    Raises ``ValueError`` for ``n < 1`` or ``n > 10``, non-integer or out-of-range
-    endpoints, loops, repeated edges and directed cycles.
+    Raises ``ValueError`` for ``n < 1`` or ``n > max_vertices`` (10 unless a caller with a
+    cheaper search asks for more), non-integer or out-of-range endpoints, loops, repeated
+    edges and directed cycles.
     """
-    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= MAX_VERTICES:
-        raise ValueError(f"n must be an integer in 1..{MAX_VERTICES}")
+    if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= max_vertices:
+        raise ValueError(f"n must be an integer in 1..{max_vertices}")
     out = []
     for edge in edges:
         if len(edge) != 2:
@@ -118,13 +120,13 @@ def pebbling_number(n, edges, sliding=False):
     return pebbling_schedule(n, edges, sliding)[0]
 
 
-def replay_schedule(n, edges, moves, sliding=False):
+def replay_schedule(n, edges, moves, sliding=False, max_vertices=MAX_VERTICES):
     """Check a schedule move by move; return ``(peak pebbles, every vertex pebbled)``.
 
     Raises ``ValueError`` on an illegal move. Independent of the search in
     ``pebbling_schedule``.
     """
-    edges = validate_dag(n, edges)
+    edges = validate_dag(n, edges, max_vertices)
     preds = [{u for u, v in edges if v == w} for w in range(n)]
     held, ever, peak = set(), set(), 0
     for move in moves:
@@ -281,3 +283,411 @@ def top_boundary_complexity(n, edges):
 def is_visit_tight(n, edges):
     """True iff ``pebbling_number(G) == max_r b_r(G^R) + 1`` (no sliding)."""
     return pebbling_number(n, edges) == max_boundary_complexity(n, edges, allow_empty=False)[0] + 1
+
+
+# --------------------------------------------------------------------------------------------
+# Single-sink DAGs: pebbling the sink, one-shot optimum, and the model families of the
+# ``transformer-dag-pebbling`` entry (series sandwich, residual chains, stacked transformer
+# blocks, series-parallel DAGs).
+# --------------------------------------------------------------------------------------------
+
+MAX_SINK_VERTICES = 64
+
+
+def single_sink(n, edges, max_vertices=MAX_SINK_VERTICES):
+    """Return the unique sink after checking that every vertex is an ancestor of it.
+
+    On such DAGs "the sink carries a pebble at some time" is equivalent to "every vertex has
+    carried a pebble" (placing a vertex needs all its predecessors pebbled at that moment), so
+    the entry-wide pebbling number of ``pebbling_number`` equals ``sink_pebbling_number``.
+    Raises ``ValueError`` otherwise.
+    """
+    edges = validate_dag(n, edges, max_vertices)
+    has_out = {u for u, _ in edges}
+    sinks = [v for v in range(n) if v not in has_out]
+    if len(sinks) != 1:
+        raise ValueError("the DAG must have exactly one sink")
+    preds = [[] for _ in range(n)]
+    for u, v in edges:
+        preds[v].append(u)
+    seen = {sinks[0]}
+    stack = [sinks[0]]
+    while stack:
+        for u in preds[stack.pop()]:
+            if u not in seen:
+                seen.add(u)
+                stack.append(u)
+    if len(seen) != n:
+        raise ValueError("every vertex must be an ancestor of the sink")
+    return sinks[0]
+
+
+def sink_pebbling_number(n, edges, sliding=False, pinned=None, max_vertices=MAX_SINK_VERTICES):
+    """Least peak number of pebbles that puts a pebble on the sink (recomputation allowed).
+
+    Same game as ``pebbling_number`` (sources can always be pebbled, a pebble may be removed at
+    any time, ``sliding`` adds the move of sliding a predecessor's pebble onto the vertex), but
+    the search is a depth-first search over the sets of at most ``k`` pebbles, which is
+    exponentially smaller than the search over (pebbled, ever-pebbled) pairs; it is exact on
+    single-sink DAGs in which every vertex is an ancestor of the sink (see ``single_sink``).
+
+    With ``pinned=m`` (a source) the run starts with a pebble on ``m`` and never removes or
+    slides it: this is ``p_pin`` of the series sandwich. A pinned pebble counts towards ``k``.
+    """
+    sink = single_sink(n, edges, max_vertices)
+    pre = [0] * n
+    preds = [[] for _ in range(n)]
+    for u, v in edges:
+        pre[v] |= 1 << u
+        preds[v].append(u)
+    start = 0
+    keep = 0
+    if pinned is not None:
+        if not isinstance(pinned, int) or isinstance(pinned, bool) or not 0 <= pinned < n:
+            raise ValueError("pinned must be a vertex")
+        if pre[pinned]:
+            raise ValueError("a pinned vertex must be a source")
+        start = keep = 1 << pinned
+    target = 1 << sink
+    for k in range(max(1, _popcount(start)), n + 1):
+        seen = {start}
+        stack = [start]
+        while stack:
+            cfg = stack.pop()
+            if cfg & target:
+                return k
+            size = _popcount(cfg)
+            moves = []
+            removable = cfg & ~keep
+            while removable:
+                low = removable & -removable
+                removable ^= low
+                moves.append(cfg ^ low)
+            for v in range(n):
+                bit = 1 << v
+                if cfg & bit or pre[v] & cfg != pre[v]:
+                    continue
+                if size < k:
+                    moves.append(cfg | bit)
+                if sliding:
+                    for u in preds[v]:
+                        if not keep >> u & 1:
+                            moves.append((cfg | bit) & ~(1 << u))
+            for nxt in moves:
+                if nxt not in seen:
+                    seen.add(nxt)
+                    stack.append(nxt)
+    raise AssertionError("unreachable: n pebbles always suffice")
+
+
+def one_shot_peak(
+    n, edges, sliding=False, weights=None, pinned=None, max_vertices=MAX_SINK_VERTICES
+):
+    """Least peak weight over topological orders that compute every vertex exactly once.
+
+    Model (the one-shot register model, also what ``arah.arch.taped`` computes): a vertex stays
+    live from its computation until all its successors are computed; the sink stays live to the
+    end. Computing ``v`` at total live weight ``L`` costs a peak of ``L + w(v)``; with
+    ``sliding`` the weight of predecessors whose last successor is ``v`` is freed first, so the
+    peak is ``max(L, L - freed + w(v))``. ``weights`` defaults to all ones; with ``pinned=m``
+    (a source) ``m`` is computed first. Dijkstra over the order ideals (computed sets).
+    """
+    sink = single_sink(n, edges, max_vertices)
+    w = [1] * n if weights is None else list(weights)
+    if len(w) != n or any(not isinstance(x, int) or isinstance(x, bool) or x < 0 for x in w):
+        raise ValueError("weights must be n non-negative integers")
+    pre = [0] * n
+    succ = [0] * n
+    for u, v in edges:
+        pre[v] |= 1 << u
+        succ[u] |= 1 << v
+    first = None
+    if pinned is not None:
+        if not isinstance(pinned, int) or isinstance(pinned, bool) or not 0 <= pinned < n:
+            raise ValueError("pinned must be a vertex")
+        if pre[pinned]:
+            raise ValueError("a pinned vertex must be a source")
+        first = pinned
+    full = (1 << n) - 1
+
+    def live_weight(done):
+        total = 0
+        for u in range(n):
+            if done >> u & 1 and (succ[u] & ~done or u == sink):
+                total += w[u]
+        return total
+
+    best = {0: 0}
+    heap = [(0, 0)]
+    while heap:
+        peak, done = heapq.heappop(heap)
+        if best.get(done) != peak:
+            continue
+        if done == full:
+            return peak
+        live = live_weight(done)
+        for v in range(n):
+            bit = 1 << v
+            if done & bit or pre[v] & done != pre[v]:
+                continue
+            if first is not None and done == 0 and v != first:
+                continue
+            nxt = done | bit
+            freed = sum(
+                w[u] for u in range(n) if pre[v] >> u & 1 and not succ[u] & ~nxt and u != sink
+            )
+            step = max(live, live - freed + w[v]) if sliding else live + w[v]
+            cand = max(peak, step)
+            if cand < best.get(nxt, cand + 1):
+                best[nxt] = cand
+                heapq.heappush(heap, (cand, nxt))
+    raise AssertionError("unreachable: the DAG has a topological order")
+
+
+def residual_chain_dag(layers, path_length=1):
+    """``x_{i+1} = x_i + f_i(x_i)`` with ``f_i`` a path of ``path_length`` vertices.
+
+    Returns ``(n, edges)``; vertex 0 is ``x_0`` and the sink is ``x_layers``.
+    """
+    if layers < 1 or path_length < 1:
+        raise ValueError("layers and path_length must be positive")
+    edges = []
+    count = 1
+    x = 0
+    for _ in range(layers):
+        prev = x
+        for _ in range(path_length):
+            edges.append((prev, count))
+            prev = count
+            count += 1
+        edges += [(x, count), (prev, count)]
+        x = count
+        count += 1
+    return count, edges
+
+
+def _transformer_blocks(layers, heads, norm, mlp):
+    if layers < 1 or heads < 1:
+        raise ValueError("layers and heads must be positive")
+    edges = []
+    count = 1
+
+    def add(*parents):
+        nonlocal count
+        for p in parents:
+            edges.append((p, count))
+        count += 1
+        return count - 1
+
+    blocks = []
+    x = 0
+    for _ in range(layers):
+        block = {"x": x}
+        h = add(x) if norm else x
+        block["h"] = h
+        block["heads"] = []
+        for _ in range(heads):
+            q, k, v = add(h), add(h), add(h)
+            block["heads"].append((q, k, v, add(q, k, v)))
+        o = block["o"] = add(*(a for _, _, _, a in block["heads"]))
+        y = block["y"] = add(x, o)
+        if mlp:
+            h2 = block["h2"] = add(y) if norm else y
+            block["u"] = add(h2)
+            block["g"] = add(block["u"])
+            block["d"] = add(block["g"])
+            x = block["z"] = add(y, block["d"])
+        else:
+            x = block["z"] = y
+        blocks.append(block)
+    return count, edges, blocks
+
+
+def transformer_dag(layers, heads=1, norm=True, mlp=True):
+    """Stacked pre-norm transformer blocks as a single-sink DAG (forward pass only).
+
+    Block ``i`` maps ``x`` to ``z``: ``h = LN(x)``; per head ``j`` three vertices ``q_j, k_j,
+    v_j`` (each reads ``h``) and ``a_j`` reading ``q_j, k_j, v_j``; ``o`` reads all ``a_j``;
+    ``y = x + o``; ``h2 = LN(y)``, ``u``, ``g``, ``d`` a path ``h2 > u > g > d``; ``z = y + d``.
+    ``norm=False`` removes ``h`` and ``h2`` (the heads read ``x`` and ``y``); ``mlp=False``
+    removes the second half and ``z = y``. Vertex 0 is the input ``x_0``; returns ``(n, edges)``.
+    With the defaults a block adds ``4 * heads + 8`` vertices.
+    """
+    n, edges, _ = _transformer_blocks(layers, heads, norm, mlp)
+    return n, edges
+
+
+def transformer_schedule(layers, heads=1, sliding=True):
+    """The explicit schedule behind the upper bound of Theorem 3 (default blocks only).
+
+    Returns ``moves`` for ``transformer_dag(layers, heads)`` with peak ``heads + 2`` pebbles if
+    ``layers == 1`` and ``heads + 3`` otherwise (one more for ``sliding=False``, where each
+    slide is replaced by a placement followed by a removal). Replay it with
+    ``replay_schedule(..., max_vertices=...)``.
+    """
+    _, _, blocks = _transformer_blocks(layers, heads, True, True)
+    moves = []
+
+    def slide(u, v):
+        moves.extend([("slide", u, v)] if sliding else [("place", v), ("remove", u)])
+
+    def mlp_part(block):
+        moves.append(("place", block["h2"]))
+        slide(block["h2"], block["u"])
+        slide(block["u"], block["g"])
+        slide(block["g"], block["d"])
+        slide(block["d"], block["z"])
+        moves.append(("remove", block["y"]))
+
+    if layers == 1:
+        block = blocks[0]
+        for q, k, v, a in block["heads"]:
+            moves += [("place", block["x"])]
+            slide(block["x"], block["h"])
+            moves += [("place", q), ("place", k)]
+            slide(block["h"], v)
+            slide(q, a)
+            moves += [("remove", k), ("remove", v)]
+        moves.append(("place", block["x"]))
+        slide(block["heads"][-1][3], block["o"])
+        moves += [("remove", a) for _, _, _, a in block["heads"][:-1]]
+        slide(block["o"], block["y"])
+        moves.append(("remove", block["x"]))
+        mlp_part(block)
+        return moves
+    moves.append(("place", 0))
+    for block in blocks:
+        for q, k, v, a in block["heads"]:
+            moves += [("place", block["h"]), ("place", q), ("place", k)]
+            slide(block["h"], v)
+            slide(q, a)
+            moves += [("remove", k), ("remove", v)]
+        slide(block["heads"][-1][3], block["o"])
+        moves += [("remove", a) for _, _, _, a in block["heads"][:-1]]
+        slide(block["o"], block["y"])
+        moves.append(("remove", block["x"]))
+        mlp_part(block)
+    return moves
+
+
+def _sp_materialise(term):
+    counter = [2]
+    edges = set()
+
+    def rec(t, s, e):
+        if t[0] == "e":
+            edges.add((s, e))
+        elif t[0] == "s":
+            mid = counter[0]
+            counter[0] += 1
+            rec(t[1], s, mid)
+            rec(t[2], mid, e)
+        else:
+            rec(t[1], s, e)
+            rec(t[2], s, e)
+
+    rec(term, 0, 1)
+    return counter[0], edges
+
+
+def _topological_relabel(n, edges):
+    preds = [[] for _ in range(n)]
+    out = [[] for _ in range(n)]
+    for u, v in edges:
+        preds[v].append(u)
+        out[u].append(v)
+    indeg = [len(p) for p in preds]
+    order = []
+    stack = [v for v in range(n) if indeg[v] == 0]
+    while stack:
+        v = stack.pop()
+        order.append(v)
+        for w in out[v]:
+            indeg[w] -= 1
+            if indeg[w] == 0:
+                stack.append(w)
+    pos = {v: i for i, v in enumerate(order)}
+    return sorted((pos[u], pos[v]) for u, v in edges)
+
+
+def _isomorphic(n, edges_a, edges_b):
+    """Exact isomorphism test of two DAGs with topologically numbered vertices."""
+    if len(edges_a) != len(edges_b):
+        return False
+    pa = [[] for _ in range(n)]
+    pb = [set() for _ in range(n)]
+    for u, v in edges_a:
+        pa[v].append(u)
+    for u, v in edges_b:
+        pb[v].add(u)
+    sb = set(edges_b)
+    out_a = [sum(1 for u, _ in edges_a if u == v) for v in range(n)]
+    out_b = [sum(1 for u, _ in edges_b if u == v) for v in range(n)]
+
+    def rec(i, image, used):
+        if i == n:
+            return True
+        for c in range(n):
+            if c in used or len(pa[i]) != len(pb[c]) or out_a[i] != out_b[c]:
+                continue
+            if all((image[u], c) in sb for u in pa[i]):
+                image[i] = c
+                if rec(i + 1, image, used | {c}):
+                    return True
+        return False
+
+    return rec(0, [0] * n, frozenset())
+
+
+def _invariant(n, edges):
+    preds = [[] for _ in range(n)]
+    succ = [[] for _ in range(n)]
+    for u, v in edges:
+        preds[v].append(u)
+        succ[u].append(v)
+    col = [(len(preds[v]), len(succ[v])) for v in range(n)]
+    for _ in range(3):
+        col = [
+            (
+                col[v],
+                tuple(sorted(col[u] for u in preds[v])),
+                tuple(sorted(col[w] for w in succ[v])),
+            )
+            for v in range(n)
+        ]
+    return tuple(sorted(repr(c) for c in col))
+
+
+def series_parallel_dags(max_edges):
+    """All two-terminal series-parallel DAGs built from at most ``max_edges`` edges.
+
+    A term is one edge, a series composition (glue the sink of the first to the source of the
+    second) or a parallel composition (glue both terminals). Repeated parallel edges collapse,
+    so the result is a list of simple DAGs, one per isomorphism class that occurs, as
+    ``(n, edges)`` with vertices numbered topologically (source 0, sink ``n - 1``). The class
+    count grows quickly with ``max_edges``; 9 edges give 1397 classes (see the entry).
+    """
+    if not isinstance(max_edges, int) or isinstance(max_edges, bool) or max_edges < 1:
+        raise ValueError("max_edges must be a positive integer")
+    by_size = {1: [("e",)]}
+    for m in range(2, max_edges + 1):
+        terms = []
+        for i in range(1, m):
+            for a in by_size[i]:
+                for b in by_size[m - i]:
+                    terms.append(("s", a, b))
+                    if i <= m - i:
+                        terms.append(("p", a, b))
+        by_size[m] = terms
+    buckets = {}
+    result = []
+    for m in range(1, max_edges + 1):
+        for term in by_size[m]:
+            n, raw = _sp_materialise(term)
+            edges = _topological_relabel(n, raw)
+            key = (n, len(edges), _invariant(n, edges))
+            if any(_isomorphic(n, edges, other) for other in buckets.get(key, ())):
+                continue
+            buckets.setdefault(key, []).append(edges)
+            result.append((n, edges))
+    return result
