@@ -812,11 +812,14 @@
     {
       "file": "formal/Formal/Physics/InfoThermo.lean",
       "theorems": [
-        "Formal.Physics.InfoThermo.landauer_erasure_lb",
         "Formal.Physics.InfoThermo.carnot_clausius_cap",
         "Formal.Physics.InfoThermo.curzon_ahlborn_maxp",
-        "Formal.Physics.InfoThermo.sagawa_ueda_work_cap",
-        "Formal.Physics.InfoThermo.maxwell_demon_cycle"
+        "Formal.Physics.InfoThermo.landauer_protocol_work",
+        "Formal.Physics.InfoThermo.landauer_bit_protocol",
+        "Formal.Physics.InfoThermo.feedback_work_le",
+        "Formal.Physics.InfoThermo.feedback_work_le_mutualInfo",
+        "Formal.Physics.InfoThermo.feedback_work_eq_mutualInfo_matched",
+        "Formal.Physics.InfoThermo.feedback_work_eq_mutualInfo_positive"
       ]
     },
     {
@@ -914,11 +917,15 @@
     {
       "file": "formal/Formal/Physics/QuantumBounds.lean",
       "theorems": [
-        "Formal.Physics.QuantumBounds.schrodinger_robertson",
-        "Formal.Physics.QuantumBounds.fuchs_van_de_graaf",
-        "Formal.Physics.QuantumBounds.heisenberg_vs_sql",
-        "Formal.Physics.QuantumBounds.no_cloning_overlap",
-        "Formal.Physics.QuantumBounds.depolar_fidelity"
+        "Formal.Physics.QuantumBounds.schrodinger_uncertainty",
+        "Formal.Physics.QuantumBounds.robertson_uncertainty",
+        "Formal.Physics.QuantumBounds.robertson_matrix",
+        "Formal.Physics.QuantumBounds.no_cloning",
+        "Formal.Physics.QuantumBounds.variance_le_quarter_range",
+        "Formal.Physics.QuantumBounds.qfi_le_sq",
+        "Formal.Physics.QuantumBounds.ghz_qfi_attains",
+        "Formal.Physics.QuantumBounds.fuchs_van_de_graaf_classical",
+        "Formal.Physics.QuantumBounds.affine_fidelity_contraction"
       ]
     },
     {
@@ -1163,11 +1170,14 @@
     {
       "file": "formal/Formal/Stats/ContrastiveInfo.lean",
       "theorems": [
-        "Formal.Stats.ContrastiveInfo.infonce_logk_cap",
+        "Formal.Stats.ContrastiveInfo.infonce_sample_loss_basic",
         "Formal.Stats.ContrastiveInfo.align_unif_decomp",
-        "Formal.Stats.ContrastiveInfo.ewc_pareto_opt",
+        "Formal.Stats.ContrastiveInfo.ewc_quadratic_minimizer",
         "Formal.Stats.ContrastiveInfo.kv_cache_logit_err",
-        "Formal.Stats.ContrastiveInfo.attn_sink_floor"
+        "Formal.Stats.ContrastiveInfo.attn_sink_floor",
+        "Formal.Stats.ContrastiveInfo.infonce_lower_bound",
+        "Formal.Stats.ContrastiveInfo.infoNCE_nonneg",
+        "Formal.Stats.ContrastiveInfo.infoNCE_const_critic"
       ]
     },
     {

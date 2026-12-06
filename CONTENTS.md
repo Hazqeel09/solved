@@ -276,7 +276,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Gaussian shrinkage: Stein lemma, the James-Stein risk identity (conditional) and scalar empirical-Bayes closed forms](results/james-stein-shrinkage-dominance/PROOF.md) | proof-draft | supporting-lemmas |
 | [Le Cam, Pinsker, Fano and Assouad minimax lower bounds on finite spaces](results/fano-lecam-minimax-barriers/PROOF.md) | proof-draft | complete |
 | [Renyi divergence on finite spaces: composition, post-processing, order monotonicity, and the Gaussian mechanism](results/renyi-dp-composition-barriers/PROOF.md) | proof-draft | complete |
-| [InfoNCE mutual-information caps, alignment-uniformity, EWC Pareto floors, and KV-cache drift](results/contrastive-ewc-kv-barriers/PROOF.md) | proof-draft | complete |
+| [InfoNCE lower bound on mutual information (finite), with elementary alignment-uniformity, EWC-quadratic, KV-cache and attention-sink identities](results/contrastive-ewc-kv-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -356,7 +356,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Schrodinger-Robertson uncertainty, Fuchs-van de Graaf bounds, Heisenberg metrology, and no-cloning](results/quantum-heisenberg-fidelity-barriers/PROOF.md) | proof-draft | complete |
+| [Robertson and Schrodinger uncertainty, no-cloning, a Heisenberg-scaling bound on phase QFI, and classical Fuchs-van de Graaf](results/quantum-heisenberg-fidelity-barriers/PROOF.md) | proof-draft | complete |
 
 ## Queueing theory
 
@@ -418,4 +418,4 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Landauer erasure, Carnot ceiling, Curzon-Ahlborn max-power efficiency, and Sagawa-Ueda feedback](results/sagawa-ueda-carnot-thermo/PROOF.md) | proof-draft | complete |
+| [Clausius-Carnot, Curzon-Ahlborn, and finite-state Landauer-type and Sagawa-Ueda-type work bounds](results/sagawa-ueda-carnot-thermo/PROOF.md) | proof-draft | complete |
