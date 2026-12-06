@@ -24,7 +24,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Compressed sensing Null-Space Property, robust rho-NSP l1 stability, and RIP barriers](results/compressed-sensing-nsp-barriers/PROOF.md) | proof-draft | complete |
+| [Compressed sensing: null-space property, stable (noiseless) l1 stability, RIP injectivity, and the spark / measurement lower bound](results/compressed-sensing-nsp-barriers/PROOF.md) | proof-draft | complete |
 
 ## Arithmetic complexity
 
@@ -337,7 +337,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Markov chain L2 spectral contraction, Cauchy-Schwarz TV bridge, and Cheeger relaxation bounds](results/markov-mixing-spectral-gap/PROOF.md) | proof-draft | complete |
+| [Finite reversible Markov chains: L2(pi) contraction, total-variation mixing bound, and Cheeger inequality](results/markov-mixing-spectral-gap/PROOF.md) | proof-draft | complete |
 
 ## Program synthesis
 
@@ -363,7 +363,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Perch-and-ambush energy reduction, Erlang-B blocking, alternating recharge, and Peclet flux](results/perch-ambush-queueing-bounds/PROOF.md) | proof-draft | complete |
-| [Little's Law, Pollaczek-Khinchine M/G/1 waiting times, Kingman variability, and pooling](results/mg1-queue-heavy-traffic-barriers/PROOF.md) | proof-draft | complete |
+| [Little's law on finite sample paths and the algebra of the Pollaczek-Khinchine, Kingman and speed-up formulas](results/mg1-queue-heavy-traffic-barriers/PROOF.md) | proof-draft | supporting-lemmas |
 
 ## Signal processing and wave physics
 

@@ -388,11 +388,15 @@
     {
       "file": "formal/Formal/Geometry/SparseNSP.lean",
       "theorems": [
-        "Formal.Geometry.SparseNSP.nsp_unique_recovery",
-        "Formal.Geometry.SparseNSP.robust_nsp_l1_stab",
-        "Formal.Geometry.SparseNSP.rip_two_sided_sand",
+        "Formal.Geometry.SparseNSP.nsp_recovery",
+        "Formal.Geometry.SparseNSP.nsp_of_unique_l1",
+        "Formal.Geometry.SparseNSP.robust_nsp_stability",
         "Formal.Geometry.SparseNSP.l1_l2_sparsity_cap",
-        "Formal.Geometry.SparseNSP.min_meas_2s_floor"
+        "Formal.Geometry.SparseNSP.rip_injective",
+        "Formal.Geometry.SparseNSP.l0_unique_iff_no_sparse_kernel",
+        "Formal.Geometry.SparseNSP.l0_unique_of_rip",
+        "Formal.Geometry.SparseNSP.measurements_lower_bound",
+        "Formal.Geometry.SparseNSP.measurements_lower_bound_of_rip"
       ]
     },
     {
@@ -1478,13 +1482,30 @@
       ]
     },
     {
+      "file": "formal/Formal/Stats/MarkovCheeger.lean",
+      "theorems": [
+        "Formal.Stats.MarkovCheeger.gapVar_eq_lambda2",
+        "Formal.Stats.MarkovCheeger.chain_cheeger",
+        "Formal.Stats.MarkovCheeger.chain_relaxation_sandwich"
+      ]
+    },
+    {
       "file": "formal/Formal/Stats/MarkovMixing.lean",
       "theorems": [
-        "Formal.Stats.MarkovMixing.l2_spectral_contract",
+        "Formal.Stats.MarkovMixing.l2_step_contraction",
+        "Formal.Stats.MarkovMixing.l2_contraction_pow",
         "Formal.Stats.MarkovMixing.tv_l2_cauchy_schwarz",
+        "Formal.Stats.MarkovMixing.tv_bound_pow",
         "Formal.Stats.MarkovMixing.mixing_time_ceiling",
-        "Formal.Stats.MarkovMixing.two_state_lazy_gap",
-        "Formal.Stats.MarkovMixing.cheeger_relax_bound"
+        "Formal.Stats.MarkovMixing.tv_mixing_time",
+        "Formal.Stats.MarkovMixing.dirichlet_eq",
+        "Formal.Stats.MarkovMixing.lazy_ip_nonneg",
+        "Formal.Stats.MarkovMixing.gapVar_nonneg",
+        "Formal.Stats.MarkovMixing.gapVar_le_dirichlet",
+        "Formal.Stats.MarkovMixing.lazy_spectral_bound",
+        "Formal.Stats.MarkovMixing.lazy_tv_mixing_time",
+        "Formal.Stats.MarkovMixing.two_state_eigen",
+        "Formal.Stats.MarkovMixing.two_state_gap"
       ]
     },
     {
@@ -1673,11 +1694,14 @@
     {
       "file": "formal/Formal/Stats/QueueTraffic.lean",
       "theorems": [
-        "Formal.Stats.QueueTraffic.littles_law_stab",
+        "Formal.Stats.QueueTraffic.littles_law_finite_trace",
+        "Formal.Stats.QueueTraffic.little_time_average",
+        "Formal.Stats.QueueTraffic.pkWait_of_mean_value",
         "Formal.Stats.QueueTraffic.pk_md1_vs_mm1_half",
+        "Formal.Stats.QueueTraffic.pkWait_mm1",
         "Formal.Stats.QueueTraffic.heavy_traffic_blow",
-        "Formal.Stats.QueueTraffic.kingman_gg1_mono",
-        "Formal.Stats.QueueTraffic.pooling_wait_drop"
+        "Formal.Stats.QueueTraffic.pkWait_speedup",
+        "Formal.Stats.QueueTraffic.kingmanApprox_mono"
       ]
     },
     {

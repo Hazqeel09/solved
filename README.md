@@ -141,9 +141,8 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Renyi divergence on finite spaces: composition, post-processing, order monotonicity, and the Gaussian mechanism](results/renyi-dp-composition-barriers/PROOF.md) | [✅ Complete](results/renyi-dp-composition-barriers/FORMALIZATION.md) |
 | [Top-k contraction, error feedback, client-drift decomposition and compressed averaging](results/federated-drift-compression-barriers/PROOF.md) | [✅ Complete](results/federated-drift-compression-barriers/FORMALIZATION.md) |
 | [Singleton, binary Plotkin, Hamming and Gilbert-Varshamov bounds for block codes](results/coding-singleton-plotkin-hamming/PROOF.md) | [✅ Complete](results/coding-singleton-plotkin-hamming/FORMALIZATION.md) |
-| [Markov chain L2 spectral contraction, Cauchy-Schwarz TV bridge, and Cheeger relaxation bounds](results/markov-mixing-spectral-gap/PROOF.md) | [✅ Complete](results/markov-mixing-spectral-gap/FORMALIZATION.md) |
-| [Compressed sensing Null-Space Property, robust rho-NSP l1 stability, and RIP barriers](results/compressed-sensing-nsp-barriers/PROOF.md) | [✅ Complete](results/compressed-sensing-nsp-barriers/FORMALIZATION.md) |
-| [Little's Law, Pollaczek-Khinchine M/G/1 waiting times, Kingman variability, and pooling](results/mg1-queue-heavy-traffic-barriers/PROOF.md) | [✅ Complete](results/mg1-queue-heavy-traffic-barriers/FORMALIZATION.md) |
+| [Finite reversible Markov chains: L2(pi) contraction, total-variation mixing bound, and Cheeger inequality](results/markov-mixing-spectral-gap/PROOF.md) | [✅ Complete](results/markov-mixing-spectral-gap/FORMALIZATION.md) |
+| [Compressed sensing: null-space property, stable (noiseless) l1 stability, RIP injectivity, and the spark / measurement lower bound](results/compressed-sensing-nsp-barriers/PROOF.md) | [✅ Complete](results/compressed-sensing-nsp-barriers/FORMALIZATION.md) |
 | [Landauer erasure, Carnot ceiling, Curzon-Ahlborn max-power efficiency, and Sagawa-Ueda feedback](results/sagawa-ueda-carnot-thermo/PROOF.md) | [✅ Complete](results/sagawa-ueda-carnot-thermo/FORMALIZATION.md) |
 | [Schrodinger-Robertson uncertainty, Fuchs-van de Graaf bounds, Heisenberg metrology, and no-cloning](results/quantum-heisenberg-fidelity-barriers/PROOF.md) | [✅ Complete](results/quantum-heisenberg-fidelity-barriers/FORMALIZATION.md) |
 | [InfoNCE mutual-information caps, alignment-uniformity, EWC Pareto floors, and KV-cache drift](results/contrastive-ewc-kv-barriers/PROOF.md) | [✅ Complete](results/contrastive-ewc-kv-barriers/FORMALIZATION.md) |
@@ -160,6 +159,7 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Bregman identity, Hoeffding's lemma, Hedge, Gibbs mirror step, and greedy submodular maximization with curvature](results/mirror-descent-barriers/PROOF.md) | 🟡 Supporting lemmas |
 | [Diffusion log-SNR schedules, finite-mixture Tweedie identity, additive-noise-channel Wiener risk, and uniform log-SNR discretization](results/diffusion-snr-schedule-barriers/PROOF.md) | 🟡 Supporting lemmas |
 | [Gaussian shrinkage: Stein lemma, the James-Stein risk identity (conditional) and scalar empirical-Bayes closed forms](results/james-stein-shrinkage-dominance/PROOF.md) | 🟡 Supporting lemmas |
+| [Little's law on finite sample paths and the algebra of the Pollaczek-Khinchine, Kingman and speed-up formulas](results/mg1-queue-heavy-traffic-barriers/PROOF.md) | 🟡 Supporting lemmas |
 | [At most two assignments from an informative arithmetic cycle](results/informative-cycles/PROOF.md) | ⬜ Not formalized |
 | [Complete bounded enumeration of two-small-step AM chains](results/bounded-am-chains/PROOF.md) | ⬜ Not formalized |
 | [Exact affine root domains in balanced components](results/affine-domains/PROOF.md) | ⬜ Not formalized |

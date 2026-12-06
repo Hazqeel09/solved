@@ -8126,11 +8126,11 @@
     },
     {
       "id": "markov-mixing-spectral-gap",
-      "title": "Markov chain L2 spectral contraction, Cauchy-Schwarz TV bridge, and Cheeger relaxation bounds",
+      "title": "Finite reversible Markov chains: L2(pi) contraction, total-variation mixing bound, and Cheeger inequality",
       "subject": "Probability theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact Markov-mixing theorems: (1) reversible L2(pi) contraction obeys e_t <= lam^t e_0 <= exp(-t(1 - lam)) e_0; (2) Cauchy-Schwarz bridges total variation to chi-square divergence (2 TV)^2 <= sum pi_i (mu_i/pi_i - 1)^2; (3) spectral mixing ceiling exp(-t gamma)/(2 sqrt(pi_min)) <= eps iff t >= ln(1/(2 eps sqrt(pi_min)))/gamma; (4) lazy 2-state chain has exact second eigenvalue 1 - 2p and gap 2p; and (5) Cheeger conductance bounds enforce 1/(2 Phi) <= 1/gamma <= 2/Phi^2.",
+      "statement": "For a finite reversible Markov chain (row-stochastic P on n states, stationary pi > 0, detailed balance) and the variational spectral bound |<g,Pg>_pi| <= c ||g||_pi^2 on mean-zero g: (1) ||P^t f - pi f||_pi^2 <= c^(2t) ||f - pi f||_pi^2; (2) by Cauchy-Schwarz, (sum_y |P^t(x,y) - pi_y|)^2 <= c^(2t) (1/pi_x - 1); (3) if 0 < gamma <= 1, c = 1 - gamma and t >= ln(1/(2 eps sqrt(pmin)))/gamma then TV(P^t(x,.), pi) <= eps; (4) for lazy chains (P_ii >= 1/2) the variational Dirichlet gap gamma gives c = 1 - gamma; (5) the lazy two-state chain has eigenvalues 1 and 1 - 2p and variational gap exactly 2p; (6) for n >= 2, with Phi* the bottleneck ratio, gamma/2 <= Phi* <= sqrt(2 gamma) and, if Phi*, gamma > 0, 1/(2 Phi*) <= 1/gamma <= 2/Phi*^2 (via the weighted-graph Cheeger inequality of Formal.Geometry.SpectralCheeger). The spectral radius is variational; equality with eigenvalues and irreducibility are not formalized.",
       "proof": "results/markov-mixing-spectral-gap/PROOF.md",
       "tests": [
         "test_markov_mixing.py"
@@ -8141,33 +8141,75 @@
       "formalization": {
         "status": "complete",
         "files": [
-          "formal/Formal/Stats/MarkovMixing.lean"
+          "formal/Formal/Stats/MarkovMixing.lean",
+          "formal/Formal/Stats/MarkovCheeger.lean"
         ],
-        "statement_correspondence": "results/markov-mixing-spectral-gap/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib formalization for finite reversible chains on Fin n (RevChain: row-stochastic matrix, positive stationary vector, detailed balance): L2(pi) contraction from a variational spectral-radius bound, the Cauchy-Schwarz total-variation bound and mixing-time bound, the Dirichlet-form gap for lazy chains, the exact gap 2p of the two-state chain, and the Cheeger inequality for chains obtained from the weighted-graph Cheeger inequality in Formal.Geometry.SpectralCheeger. Not formalized: equality of the variational gap with 1 minus the second eigenvalue, irreducibility implies positive gap, convergence to stationarity, infinite or continuous state spaces.",
         "theorems": [
-          "Formal.Stats.MarkovMixing.l2_spectral_contract",
+          "Formal.Stats.MarkovMixing.l2_step_contraction",
+          "Formal.Stats.MarkovMixing.l2_contraction_pow",
           "Formal.Stats.MarkovMixing.tv_l2_cauchy_schwarz",
+          "Formal.Stats.MarkovMixing.tv_bound_pow",
           "Formal.Stats.MarkovMixing.mixing_time_ceiling",
-          "Formal.Stats.MarkovMixing.two_state_lazy_gap",
-          "Formal.Stats.MarkovMixing.cheeger_relax_bound"
+          "Formal.Stats.MarkovMixing.tv_mixing_time",
+          "Formal.Stats.MarkovMixing.dirichlet_eq",
+          "Formal.Stats.MarkovMixing.lazy_ip_nonneg",
+          "Formal.Stats.MarkovMixing.gapVar_nonneg",
+          "Formal.Stats.MarkovMixing.gapVar_le_dirichlet",
+          "Formal.Stats.MarkovMixing.lazy_spectral_bound",
+          "Formal.Stats.MarkovMixing.lazy_tv_mixing_time",
+          "Formal.Stats.MarkovMixing.two_state_eigen",
+          "Formal.Stats.MarkovMixing.two_state_gap",
+          "Formal.Stats.MarkovCheeger.gapVar_eq_lambda2",
+          "Formal.Stats.MarkovCheeger.chain_cheeger",
+          "Formal.Stats.MarkovCheeger.chain_relaxation_sandwich"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of reversible L2 spectral contraction, Cauchy-Schwarz TV-to-chi-square bridge, mixing-time ceiling, 2-state lazy spectral gap, and Cheeger relaxation sandwich."
+        "statement_correspondence": "results/markov-mixing-spectral-gap/FORMALIZATION.md"
       },
       "sources": [
         {
+          "url": "https://doi.org/10.1090/mbk/107",
+          "recorded": "2026-12-06",
+          "title": "Markov Chains and Mixing Times"
+        },
+        {
+          "url": "https://doi.org/10.1090/S0002-9947-1988-0930082-9",
+          "recorded": "2026-12-06",
+          "title": "Bounds on the 𝐿² spectrum for Markov chains and Markov processes: a generalization of Cheeger’s inequality"
+        },
+        {
+          "url": "https://doi.org/10.1016/0890-5401(89)90067-9",
+          "recorded": "2026-12-06",
+          "title": "Approximate counting, uniform generation and rapidly mixing Markov chains"
+        },
+        {
           "url": "https://doi.org/10.1017/S0963548300000390",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Improved Bounds for Mixing Rates of Markov Chains and Multicommodity Flow"
+        },
+        {
+          "url": "https://doi.org/10.1214/aoap/1177005980",
+          "recorded": "2026-12-06",
+          "title": "Geometric Bounds for Eigenvalues of Markov Chains"
+        },
+        {
+          "url": "https://doi.org/10.1016/0095-8956(85)90092-9",
+          "recorded": "2026-12-06",
+          "title": "λ1, Isoperimetric inequalities for graphs, and superconcentrators"
         }
       ],
-      "dependencies": []
+      "dependencies": [
+        "spectral-graph-barriers"
+      ],
+      "novelty": "known"
     },
     {
       "id": "compressed-sensing-nsp-barriers",
-      "title": "Compressed sensing Null-Space Property, robust rho-NSP l1 stability, and RIP barriers",
+      "title": "Compressed sensing: null-space property, stable (noiseless) l1 stability, RIP injectivity, and the spark / measurement lower bound",
       "subject": "Applied harmonic analysis",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact sparse-recovery theorems: (1) strict Null-Space Property ||h_S||_1 < ||h_{S^c}||_1 implies strict l1 recovery ||x||_1 < ||x + h||_1; (2) Cohen-Dahmen-DeVore robust rho-NSP guarantees ||xHat - x||_1 <= ((1 + rho)/(1 - rho)) * 2 ||x_{S^c}||_1; (3) 2s-RIP with delta < 1 implies injectivity and [1 - delta, 1 + delta] squared energy ratio; (4) Cauchy-Schwarz enforces ||x_S||_1 <= sqrt(|S|) ||x_S||_2; and (5) any nonzero u - v in ker A constructively yields distinct vectors with A u = A v.",
+      "statement": "For a real sensing matrix A (rows kappa, columns iota) and sparsity s: (1) if A has the strict null-space property of order s (||h_S||_1 < ||h_Sc||_1 for all nonzero h in ker A, |S| <= s) then every s-sparse x is the unique l1-minimiser of {z : A z = A x}; (2) conversely unique l1 recovery of every s-sparse vector implies the NSP; (3) under the stable rho-NSP (no noise term) (0 <= rho < 1), any xHat with A xHat = A x and ||xHat||_1 <= ||x||_1 satisfies ||xHat - x||_1 <= ((1 + rho)/(1 - rho)) 2 ||x_{S^c}||_1 for |S| <= s; (4) RIP of order 2s with delta < 1 makes A injective on 2s-sparse vectors and so every s-sparse vector is determined by A x; (5) that l0-uniqueness is equivalent to no nonzero 2s-sparse vector in ker A (spark > 2s) and forces min(2s, |iota|) <= |kappa|; (6) l1 <= sqrt(|S|) l2 on S. RIP implies NSP is not formalized.",
       "proof": "results/compressed-sensing-nsp-barriers/PROOF.md",
       "tests": [
         "test_sparse_nsp.py"
@@ -8180,35 +8222,72 @@
         "files": [
           "formal/Formal/Geometry/SparseNSP.lean"
         ],
-        "statement_correspondence": "results/compressed-sensing-nsp-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib formalization stated for an explicit real matrix A : Matrix kappa iota R: NSP implies unique l1 recovery and its converse, stable-NSP (noiseless) l1 error bound, RIP of order 2s with delta < 1 implies injectivity on 2s-sparse vectors and l0 uniqueness, l0 uniqueness iff no nonzero 2s-sparse kernel vector, and the measurement lower bound min(2s, N) <= m by rank-nullity. RIP implies NSP, noisy recovery and random-matrix constructions are not formalized.",
         "theorems": [
-          "Formal.Geometry.SparseNSP.nsp_unique_recovery",
-          "Formal.Geometry.SparseNSP.robust_nsp_l1_stab",
-          "Formal.Geometry.SparseNSP.rip_two_sided_sand",
-          "Formal.Geometry.SparseNSP.l1_l2_sparsity_cap",
-          "Formal.Geometry.SparseNSP.min_meas_2s_floor"
+          "Formal.Geometry.SparseNSP.nsp_recovery",
+          "Formal.Geometry.SparseNSP.nsp_of_unique_l1",
+          "Formal.Geometry.SparseNSP.robust_nsp_stability",
+          "Formal.Geometry.SparseNSP.rip_injective",
+          "Formal.Geometry.SparseNSP.l0_unique_of_rip",
+          "Formal.Geometry.SparseNSP.l0_unique_iff_no_sparse_kernel",
+          "Formal.Geometry.SparseNSP.measurements_lower_bound",
+          "Formal.Geometry.SparseNSP.measurements_lower_bound_of_rip",
+          "Formal.Geometry.SparseNSP.l1_l2_sparsity_cap"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of exact NSP unique l1 recovery, robust rho-NSP l1 stability, 2s-RIP sandwich, l1/l2 sparsity ratio, and constructive 2s-spark collision."
+        "statement_correspondence": "results/compressed-sensing-nsp-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1109/TIT.2005.862083",
-          "recorded": "2026-12-04"
+          "url": "https://doi.org/10.1007/978-0-8176-4948-7",
+          "recorded": "2026-12-06",
+          "title": "A Mathematical Introduction to Compressive Sensing"
         },
         {
           "url": "https://doi.org/10.1090/S0894-0347-08-00610-3",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Compressed sensing and best 𝑘-term approximation"
+        },
+        {
+          "url": "https://doi.org/10.1109/TIT.2005.862083",
+          "recorded": "2026-12-06",
+          "title": "Robust uncertainty principles: exact signal reconstruction from highly incomplete frequency information"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.crma.2008.03.014",
+          "recorded": "2026-12-06",
+          "title": "The restricted isometry property and its implications for compressed sensing"
+        },
+        {
+          "url": "https://doi.org/10.1109/TIT.2003.820031",
+          "recorded": "2026-12-06",
+          "title": "Sparse representations in unions of bases"
+        },
+        {
+          "url": "https://doi.org/10.1073/pnas.0437847100",
+          "recorded": "2026-12-06",
+          "title": "Optimally sparse representation in general (nonorthogonal) dictionaries via ℓ 1 minimization"
+        },
+        {
+          "url": "https://doi.org/10.1109/TIT.2005.858979",
+          "recorded": "2026-12-06",
+          "title": "Decoding by Linear Programming"
+        },
+        {
+          "url": "https://doi.org/10.1109/18.959265",
+          "recorded": "2026-12-06",
+          "title": "Uncertainty principles and ideal atomic decomposition"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "mg1-queue-heavy-traffic-barriers",
-      "title": "Little's Law, Pollaczek-Khinchine M/G/1 waiting times, Kingman variability, and pooling",
+      "title": "Little's law on finite sample paths and the algebra of the Pollaczek-Khinchine, Kingman and speed-up formulas",
       "subject": "Queueing theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact queueing-theory theorems: (1) Little's Law L = lam W and stability rho = lam E[S] < 1 iff lam < 1/E[S]; (2) Pollaczek-Khinchine M/G/1 wait proves exact 2x M/D/1 vs. M/M/1 superiority and strict increase in service variability C_S^2; (3) heavy-traffic slack 1 - rho <= eps forces waiting-time explosion >= rho E[S](1 + C_S^2)/(2 eps); (4) Kingman G/G/1 waiting time increases strictly in arrival variance C_a^2 and utilization rho; and (5) pooling k > 1 rate-mu servers cuts waiting time by exact factor k.",
+      "statement": "(1) For m customers with arrival and departure times 0 <= a_i <= d_i <= T, the integral over [0,T] of the number in system equals sum_i (d_i - a_i); hence the time-average number in system equals (m/T) times the mean sojourn time (Little's law on a finite trace). (2) If lambda E[S] < 1, Lq = lambda Wq and Wq = Lq E[S] + lambda E[S^2]/2 (mean-value equations, taken as hypotheses), then Wq = rho E[S](1 + cs2)/(2(1 - rho)). (3) Properties of the closed-form expressions, which are definitions and not theorems about queues: pkWait at cs2 = 0 is half of pkWait at cs2 = 1 and increases strictly with cs2; pkWait with E[S] = 1/mu and cs2 = 1 equals rho/(mu(1-rho)); 1 - rho <= eps gives pkWait >= rho E[S](1+cs2)/(2 eps); dividing E[S] by k > 1 divides pkWait by k; Kingman's approximation increases strictly in the arrival variability and in rho. The P-K formula and Kingman's formula are not proved to describe M/G/1 or G/G/1 queues.",
       "proof": "results/mg1-queue-heavy-traffic-barriers/PROOF.md",
       "tests": [
         "test_queue_traffic.py"
@@ -8217,31 +8296,57 @@
         "solved/queue_traffic.py"
       ],
       "formalization": {
-        "status": "complete",
+        "status": "supporting-lemmas",
         "files": [
           "formal/Formal/Stats/QueueTraffic.lean"
         ],
-        "statement_correspondence": "results/mg1-queue-heavy-traffic-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: Little's law as a sample-path integral identity on finite traces (genuine), the Pollaczek-Khinchine mean-wait expression as the solution of two mean-value equations that are hypotheses, and monotonicity and scaling properties of the closed-form P-K and Kingman expressions. The stochastic M/G/1 and G/G/1 statements (embedded chain, PASTA, stationary Little's law) are not formalized.",
         "theorems": [
-          "Formal.Stats.QueueTraffic.littles_law_stab",
+          "Formal.Stats.QueueTraffic.littles_law_finite_trace",
+          "Formal.Stats.QueueTraffic.little_time_average",
+          "Formal.Stats.QueueTraffic.pkWait_of_mean_value",
           "Formal.Stats.QueueTraffic.pk_md1_vs_mm1_half",
+          "Formal.Stats.QueueTraffic.pkWait_mm1",
           "Formal.Stats.QueueTraffic.heavy_traffic_blow",
-          "Formal.Stats.QueueTraffic.kingman_gg1_mono",
-          "Formal.Stats.QueueTraffic.pooling_wait_drop"
+          "Formal.Stats.QueueTraffic.pkWait_speedup",
+          "Formal.Stats.QueueTraffic.kingmanApprox_mono"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Little's Law stability, exact 2x Pollaczek-Khinchine M/D/1 vs. M/M/1 dominance, heavy-traffic explosion, Kingman G/G/1 monotonicity, and multi-server pooling speedup."
+        "statement_correspondence": "results/mg1-queue-heavy-traffic-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1287/opre.9.3.383",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "A Proof for the Queuing Formula: L = λW"
+        },
+        {
+          "url": "https://doi.org/10.1287/opre.22.2.417",
+          "recorded": "2026-12-06",
+          "title": "Technical Note—A Last Word on L = λW"
         },
         {
           "url": "https://doi.org/10.1017/S0305004100036094",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "The single server queue in heavy traffic"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.2517-6161.1962.tb00465.x",
+          "recorded": "2026-12-06",
+          "title": "On Queues in Heavy Traffic"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9781139226424",
+          "recorded": "2026-12-06",
+          "title": "Performance Modeling and Design of Computer Systems"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-1-4615-5721-0",
+          "recorded": "2026-12-06",
+          "title": "Sample-Path Analysis of Queueing Systems"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "sagawa-ueda-carnot-thermo",
