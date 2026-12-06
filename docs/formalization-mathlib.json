@@ -33,11 +33,16 @@
     {
       "file": "formal/Formal/Biophysics/BubbleStage.lean",
       "theorems": [
-        "Formal.Biophysics.BubbleStage.minnaert_resonance_law",
-        "Formal.Biophysics.BubbleStage.cavity_off_res_safety",
-        "Formal.Biophysics.BubbleStage.leslie_net_reprod_r0",
-        "Formal.Biophysics.BubbleStage.juvenile_vs_adult_elast",
-        "Formal.Biophysics.BubbleStage.leslie_growth_monotone"
+        "Formal.Biophysics.BubbleStage.minnaert_stiffness_derivative",
+        "Formal.Biophysics.BubbleStage.minnaert_wall_force_derivative",
+        "Formal.Biophysics.BubbleStage.minnaert_frequency",
+        "Formal.Biophysics.BubbleStage.minnaert_sweep_band",
+        "Formal.Biophysics.BubbleStage.magnification_bounds",
+        "Formal.Biophysics.BubbleStage.drive_ratio_of_radius",
+        "Formal.Biophysics.BubbleStage.leslie_r0_geometric",
+        "Formal.Biophysics.BubbleStage.leslie_r0_juvenile_scaling",
+        "Formal.Biophysics.BubbleStage.r0_elasticities",
+        "Formal.Biophysics.BubbleStage.euler_lotka_root"
       ]
     },
     {
@@ -1086,8 +1091,10 @@
         "Formal.Stats.DistillCorpus.kd_kl_risk_decomp",
         "Formal.Stats.DistillCorpus.finite_corpus_gen_floor",
         "Formal.Stats.DistillCorpus.retrieval_var_reduction",
-        "Formal.Stats.DistillCorpus.temp_softmax_entropy",
-        "Formal.Stats.DistillCorpus.rate_distort_compress"
+        "Formal.Stats.DistillCorpus.softmax_log_odds",
+        "Formal.Stats.DistillCorpus.softmax_temperature_gap_contraction",
+        "Formal.Stats.DistillCorpus.pigeonhole_quantisation_error_floor",
+        "Formal.Stats.DistillCorpus.pigeonhole_floor_attained"
       ]
     },
     {
@@ -1266,7 +1273,11 @@
         "Formal.Stats.KalmanFusion.dare_steady_state_exact",
         "Formal.Stats.KalmanFusion.info_form_sensor_fusion",
         "Formal.Stats.KalmanFusion.delayed_meas_inflation",
-        "Formal.Stats.KalmanFusion.nis_mahalanobis_gate"
+        "Formal.Stats.KalmanFusion.kalman_update_nis_identity",
+        "Formal.Stats.KalmanFusion.kalman_gain_unique_and_precision",
+        "Formal.Stats.KalmanFusion.dare_unique_stabilising_convergent",
+        "Formal.Stats.KalmanFusion.sequential_update_equals_information_form",
+        "Formal.Stats.KalmanFusion.nis_strictly_decreasing_in_R"
       ]
     },
     {
@@ -1420,7 +1431,11 @@
         "Formal.Stats.NullspaceEdit.min_norm_rank1_edit",
         "Formal.Stats.NullspaceEdit.null_proj_rank1_edit",
         "Formal.Stats.NullspaceEdit.seq_edit_orthogonality",
-        "Formal.Stats.NullspaceEdit.edit_capacity_wall"
+        "Formal.Stats.NullspaceEdit.edit_capacity_wall",
+        "Formal.Stats.NullspaceEdit.min_norm_rank1_unique",
+        "Formal.Stats.NullspaceEdit.null_proj_rank1_optimal",
+        "Formal.Stats.NullspaceEdit.seq_edit_zero_drift_iff",
+        "Formal.Stats.NullspaceEdit.null_proj_rank1_unique"
       ]
     },
     {

@@ -5,21 +5,18 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 
 /-!
-# Null-Space Constrained Weight Editing, Minimum-Norm Rank-One Edits, and Capacity Walls
+# Null-space constrained weight editing: elementary inner-product-space facts
 
-Five exact linear-algebraic theorems for direct weight editing with activation preservation:
-1. `nullspace_zero_drift`: Any linear update `Δ ∘ P` whose projector `P` annihilates every
-   preserved input `x_i` (`P x_i = 0`) leaves all preserved outputs identically unchanged.
-2. `min_norm_rank1_edit`: Unique minimum-norm rank-1 edit `w* = w + ((v - ⟨w, k⟩) / ‖k‖^2) • k`
-   satisfying `⟨w*, k⟩ = v` with exact Pythagorean excess `‖w' - w‖^2 = ‖w* - w‖^2 + ‖w' - w*‖^2`.
-3. `null_proj_rank1_edit`: Null-space-projected rank-1 edit along `k_perp` (`k_perp ⊥ span{p_j}`)
-   simultaneously preserves every `⟨w, p_j⟩`, hits `⟨w*, k⟩ = v`, and incurs exact norm-squared
-   inflation factor `‖k‖^2 / ‖k_perp‖^2 ≥ 1`.
-4. `seq_edit_orthogonality`: Sequential rank-1 edit cross-interference `α₂ ⟨u₂, k₁⟩` vanishes
-   iff `u₂ ⊥ k₁`, with exact Pythagorean norm decomposition when `u₁ ⊥ u₂`.
-5. `edit_capacity_wall`: Linear consistency impossibility: whenever `k ∈ span{p_j}`, every
-   preservation-respecting weight `w'` is forced to satisfy `⟨w', k⟩ = ⟨w, k⟩`, making any
-   `v ≠ ⟨w, k⟩` impossible.
+Textbook linear algebra (least-norm solutions of linear constraints; Luenberger 1969, ch. 3, projection theorem), all
+`known`.  Weight-editing methods (ROME, Meng et al. 2022; AlphaEdit, Fang et al. 2024) are
+motivation only; nothing here models a language model.
+* `nullspace_zero_drift`: preserved inputs in `ker P` are unchanged by `W + Δ∘P`.
+* `min_norm_rank1_edit`, `min_norm_rank1_unique`: minimum-norm solution of `⟨w',k⟩ = v`.
+* `null_proj_rank1_edit`, `null_proj_rank1_optimal`, `null_proj_rank1_unique`: with `kPerp` the component of `k` orthogonal to
+  the preserved keys, the edit along `kPerp` is the unique minimum-norm edit preserving all keys,
+  at cost `‖k‖²/‖kPerp‖²` times the unconstrained minimum.
+* `seq_edit_orthogonality`, `seq_edit_zero_drift_iff`: interference of sequential rank-one edits.
+* `edit_capacity_wall`: `k ∈ span p` forces `⟨w',k⟩ = ⟨w,k⟩` (one direction only).
 -/
 
 namespace Formal.Stats.NullspaceEdit
@@ -149,5 +146,99 @@ theorem edit_capacity_wall {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
   apply Finset.sum_congr rfl
   intro j _
   rw [inner_smul_right, inner_smul_right, hpres j]
+
+/-- **Uniqueness of the minimum-norm rank-one edit.**  With `wStar` as in `min_norm_rank1_edit`,
+any `w'` with `⟨w', k⟩ = v` and `‖w' - w‖ ≤ ‖wStar - w‖` equals `wStar`. -/
+theorem min_norm_rank1_unique {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (w k : E) (hk : 0 < ‖k‖ ^ 2) (v : ℝ) (w' : E) (hw' : @inner ℝ E _ w' k = v)
+    (hle : ‖w' - w‖ ≤ ‖w + ((v - @inner ℝ E _ w k) / ‖k‖ ^ 2) • k - w‖) :
+    w' = w + ((v - @inner ℝ E _ w k) / ‖k‖ ^ 2) • k := by
+  obtain ⟨_, h⟩ := min_norm_rank1_edit w k hk v
+  obtain ⟨hp, _⟩ := h w' hw'
+  have h0 := norm_nonneg (w' - w)
+  have h1 : ‖w' - w‖ ^ 2 ≤ ‖w + ((v - @inner ℝ E _ w k) / ‖k‖ ^ 2) • k - w‖ ^ 2 :=
+    pow_le_pow_left₀ h0 hle 2
+  have h2 : ‖w' - (w + ((v - @inner ℝ E _ w k) / ‖k‖ ^ 2) • k)‖ ^ 2 = 0 := by
+    nlinarith [sq_nonneg ‖w' - (w + ((v - @inner ℝ E _ w k) / ‖k‖ ^ 2) • k)‖]
+  have h3 := pow_eq_zero_iff (two_ne_zero) |>.mp h2
+  exact sub_eq_zero.mp (norm_eq_zero.mp h3)
+
+/-- **Constrained minimum-norm edit** (least-norm solution of linear constraints; Luenberger 1969,
+ch. 3 projection theorem).  Let `k = kPar + kPerp` with `kPar = ∑ c j • p j` in the span of the preserved keys,
+`kPerp ⟂ p j` for all `j`, and `kPerp ≠ 0`.  Put `δ = v - ⟨w,k⟩` and
+`wStar = w + (δ / ‖kPerp‖²) • kPerp`.  Then `wStar` preserves every `⟨·, p j⟩`, hits `⟨wStar,k⟩ = v`,
+and for EVERY `w'` meeting all these constraints
+`‖w' - w‖² = ‖wStar - w‖² + ‖w' - wStar‖²` (so `wStar` is the minimiser; uniqueness is `null_proj_rank1_unique`).  Moreover
+`‖wStar - w‖² · ‖kPerp‖² = δ²`, i.e. the cost relative to the unconstrained minimum `δ²/‖k‖²`
+is exactly `‖k‖²/‖kPerp‖²`. -/
+theorem null_proj_rank1_optimal {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {m : ℕ} (w k kPar kPerp : E) (p : Fin m → E) (c : Fin m → ℝ) (v : ℝ)
+    (hsplit : k = kPar + kPerp) (hpar : kPar = ∑ j : Fin m, c j • p j)
+    (hnull : ∀ j : Fin m, @inner ℝ E _ kPerp (p j) = 0) (hkp : 0 < ‖kPerp‖ ^ 2) :
+    let wStar : E := w + ((v - @inner ℝ E _ w k) / ‖kPerp‖ ^ 2) • kPerp
+    (∀ j, @inner ℝ E _ wStar (p j) = @inner ℝ E _ w (p j)) ∧ @inner ℝ E _ wStar k = v ∧
+      (∀ w' : E, (∀ j, @inner ℝ E _ w' (p j) = @inner ℝ E _ w (p j)) → @inner ℝ E _ w' k = v →
+        ‖w' - w‖ ^ 2 = ‖wStar - w‖ ^ 2 + ‖w' - wStar‖ ^ 2) ∧
+      ‖wStar - w‖ ^ 2 * ‖kPerp‖ ^ 2 = (v - @inner ℝ E _ w k) ^ 2 ∧
+      ‖wStar - w‖ ^ 2 * ‖k‖ ^ 2 = (‖k‖ ^ 2 / ‖kPerp‖ ^ 2) * (v - @inner ℝ E _ w k) ^ 2 := by
+  intro wStar
+  have hkp0 : ‖kPerp‖ ≠ 0 := by intro h; rw [h] at hkp; norm_num at hkp
+  have horth : @inner ℝ E _ kPar kPerp = 0 := by
+    rw [hpar, sum_inner]
+    exact Finset.sum_eq_zero fun j _ => by
+      rw [inner_smul_left, real_inner_comm, hnull j]; simp
+  obtain ⟨hpres, hhit, hnorm, _⟩ := null_proj_rank1_edit w k kPar kPerp p v hsplit horth hnull hkp
+  have hdiff : wStar - w = ((v - @inner ℝ E _ w k) / ‖kPerp‖ ^ 2) • kPerp := by
+    dsimp [wStar]; abel
+  refine ⟨hpres, hhit, ?_, ?_, ?_⟩
+  · intro w' hp hv
+    have hd1 : @inner ℝ E _ (w' - wStar) k = 0 := by
+      rw [inner_sub_left, hv, hhit, sub_self]
+    have hd2 : @inner ℝ E _ (w' - wStar) kPar = 0 := by
+      rw [hpar, inner_sum]
+      exact Finset.sum_eq_zero fun j _ => by
+        rw [inner_smul_right, inner_sub_left, hp j, hpres j, sub_self, mul_zero]
+    have hd3 : @inner ℝ E _ (w' - wStar) kPerp = 0 := by
+      have : @inner ℝ E _ (w' - wStar) k =
+          @inner ℝ E _ (w' - wStar) kPar + @inner ℝ E _ (w' - wStar) kPerp := by
+        rw [hsplit, inner_add_right]
+      linarith
+    have hdec : w' - w = (wStar - w) + (w' - wStar) := by abel
+    rw [hdec, norm_add_sq_real, hdiff, inner_smul_left, real_inner_comm (w' - wStar) kPerp, hd3]
+    simp
+  · rw [hnorm]; field_simp
+  · have hk_norm : ‖k‖ ^ 2 = ‖kPar‖ ^ 2 + ‖kPerp‖ ^ 2 := by
+      rw [hsplit, norm_add_sq_real, horth]; ring
+    rw [hnorm]; field_simp
+
+/-- **Sequential-edit key drift vanishes iff the second edit is inert or orthogonal to the key.**
+For `w₂ = w₁ + α₂ • u₂`, `⟨w₂,k₁⟩ = ⟨w₁,k₁⟩ ↔ α₂ = 0 ∨ ⟨u₂,k₁⟩ = 0`. -/
+theorem seq_edit_zero_drift_iff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (w₁ u₂ k₁ : E) (α₂ : ℝ) :
+    @inner ℝ E _ (w₁ + α₂ • u₂) k₁ = @inner ℝ E _ w₁ k₁ ↔
+      α₂ = 0 ∨ @inner ℝ E _ u₂ k₁ = 0 := by
+  rw [inner_add_left, inner_smul_left]
+  simp only [conj_trivial]
+  constructor
+  · intro h; exact mul_eq_zero.mp (by linarith)
+  · rintro (h | h) <;> simp [h]
+
+/-- **Constrained uniqueness.**  Under the hypotheses of `null_proj_rank1_optimal`, any feasible `w'`
+(preserving every `p j` and hitting `⟨w',k⟩ = v`) with `‖w' - w‖ ≤ ‖wStar - w‖` equals `wStar`. -/
+theorem null_proj_rank1_unique {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {m : ℕ} (w k kPar kPerp : E) (p : Fin m → E) (c : Fin m → ℝ) (v : ℝ)
+    (hsplit : k = kPar + kPerp) (hpar : kPar = ∑ j : Fin m, c j • p j)
+    (hnull : ∀ j : Fin m, @inner ℝ E _ kPerp (p j) = 0) (hkp : 0 < ‖kPerp‖ ^ 2)
+    (w' : E) (hp : ∀ j, @inner ℝ E _ w' (p j) = @inner ℝ E _ w (p j))
+    (hv : @inner ℝ E _ w' k = v)
+    (hle : ‖w' - w‖ ≤ ‖w + ((v - @inner ℝ E _ w k) / ‖kPerp‖ ^ 2) • kPerp - w‖) :
+    w' = w + ((v - @inner ℝ E _ w k) / ‖kPerp‖ ^ 2) • kPerp := by
+  obtain ⟨_, _, hpy, _⟩ := null_proj_rank1_optimal w k kPar kPerp p c v hsplit hpar hnull hkp
+  have h := hpy w' hp hv
+  have h1 : ‖w' - w‖ ^ 2 ≤ ‖w + ((v - @inner ℝ E _ w k) / ‖kPerp‖ ^ 2) • kPerp - w‖ ^ 2 :=
+    pow_le_pow_left₀ (norm_nonneg _) hle 2
+  have h2 : ‖w' - (w + ((v - @inner ℝ E _ w k) / ‖kPerp‖ ^ 2) • kPerp)‖ ^ 2 = 0 := by
+    nlinarith [sq_nonneg ‖w' - (w + ((v - @inner ℝ E _ w k) / ‖kPerp‖ ^ 2) • kPerp)‖]
+  exact sub_eq_zero.mp (norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp h2))
 
 end Formal.Stats.NullspaceEdit

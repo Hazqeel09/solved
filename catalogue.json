@@ -5045,11 +5045,11 @@
     },
     {
       "id": "bubble-resonance-stage-leverage",
-      "title": "Acoustic bubble Minnaert resonance, off-resonance safety, and stage-structured Leslie leverage",
+      "title": "Minnaert bubble resonance and stage-structured Leslie R0: textbook computations",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact acoustics and stage-structured population-dynamics theorems: (1) Minnaert inverse-radius resonance invariant f_M(R) R = C_M and bijective swept frequency band [C_M / R_max, C_M / R_min]; (2) linearized Rayleigh-Plesset harmonic magnification 1/(2 zeta) at resonance vs. quadratic 1/(k^2 - 1) off-resonance safety attenuation for larger cavities R >= k R_res; (3) exact stage-structured net reproduction number R_0 = F (prod s_j) / (1 - s_A) with collapse threshold and linear juvenile-mortality scaling; (4) exact juvenile-to-adult survival elasticity ratio (1 - s_A)/s_A with sharp phase transition at s_A = 1/2; and (5) strict monotonicity of the Euler-Lotka function proving lambda_1 < 1 iff R_0 < 1.",
+      "statement": "Textbook results, formalized. Acoustics (Minnaert 1933): the wall force 4 pi (R+x)^2 (p(x)-P0) with polytropic p has stiffness 12 pi gamma P0 R (derived), which with the assumed liquid mass 4 pi rho R^3 gives f R = C_M = sqrt(3 gamma P0/rho)/(2 pi); R -> C_M/R maps [Rmin,Rmax] onto [C_M/Rmax, C_M/Rmin]; the damped-oscillator magnification factor H satisfies H(1) = 1/(2 zeta) and H(r) <= 1/(k^2-1) for r >= k > 1 (not claimed sharp; H(1) is not the maximum). Demography (Leslie 1945; Caswell 2001): R0 = sum_t F S s_A^t = F S/(1-s_A) for 0 <= s_A < 1 with the juvenile-mortality scaling; elasticities of R0 are 1 (juvenile survival) and s_A/(1-s_A) (adult survival), equal iff s_A = 1/2; the Euler-Lotka function is strictly decreasing with a unique positive root whose position relative to 1 matches Phi(1) relative to 1. The force = area x pressure-excess model, the effective mass 4 pi rho R^3, the oscillator magnification formula and the Leslie-matrix link to the Euler-Lotka root are modelling inputs, not derived.",
       "proof": "results/bubble-resonance-stage-leverage/PROOF.md",
       "tests": [
         "test_bubble_stage.py"
@@ -5062,35 +5062,58 @@
         "files": [
           "formal/Formal/Biophysics/BubbleStage.lean"
         ],
-        "statement_correspondence": "results/bubble-resonance-stage-leverage/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: stiffness derived from the polytropic law via the wall force, Minnaert frequency from that stiffness and an assumed mass, sweep-band bijection, oscillator magnification bound, Leslie R0 as a geometric series, R0 elasticities, and existence/uniqueness of the Euler-Lotka root. Not formalized: the radial kinetic-energy integral, derivation of H, identification of the root with a Leslie-matrix eigenvalue, elasticity of the growth rate.",
         "theorems": [
-          "Formal.Biophysics.BubbleStage.minnaert_resonance_law",
-          "Formal.Biophysics.BubbleStage.cavity_off_res_safety",
-          "Formal.Biophysics.BubbleStage.leslie_net_reprod_r0",
-          "Formal.Biophysics.BubbleStage.juvenile_vs_adult_elast",
-          "Formal.Biophysics.BubbleStage.leslie_growth_monotone"
+          "Formal.Biophysics.BubbleStage.minnaert_stiffness_derivative",
+          "Formal.Biophysics.BubbleStage.minnaert_wall_force_derivative",
+          "Formal.Biophysics.BubbleStage.minnaert_frequency",
+          "Formal.Biophysics.BubbleStage.minnaert_sweep_band",
+          "Formal.Biophysics.BubbleStage.magnification_bounds",
+          "Formal.Biophysics.BubbleStage.drive_ratio_of_radius",
+          "Formal.Biophysics.BubbleStage.leslie_r0_geometric",
+          "Formal.Biophysics.BubbleStage.leslie_r0_juvenile_scaling",
+          "Formal.Biophysics.BubbleStage.r0_elasticities",
+          "Formal.Biophysics.BubbleStage.euler_lotka_root"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Minnaert acoustic bubble resonance and sweep-band bijection, linearized Rayleigh-Plesset off-resonance safety attenuation, stage-structured Leslie R0, juvenile-vs-adult elasticity phase transition at s_A = 1/2, and Euler-Lotka monotonicity."
+        "statement_correspondence": "results/bubble-resonance-stage-leverage/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1080/14786443309462277",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "XVI. On musical air-bubbles and the sounds of running water"
         },
         {
           "url": "https://doi.org/10.1093/biomet/33.3.183",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "ON THE USE OF MATRICES IN CERTAIN POPULATION MATHEMATICS"
+        },
+        {
+          "url": "https://doi.org/10.1080/14786440408637050",
+          "recorded": "2026-12-06",
+          "title": "A problem in age-distribution"
+        },
+        {
+          "url": "https://doi.org/10.1126/science.26.653.21-a",
+          "recorded": "2026-12-06",
+          "title": "Relation between birth rates and death rates"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.1939-7445.1994.tb00188.x",
+          "recorded": "2026-12-06",
+          "title": "THE NET REPRODUCTIVE VALUE AND STABILITY IN MATRIX POPULATION MODELS"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "nullspace-edit-barriers",
-      "title": "Null-space projected rank-one weight editing, interference bounds, and capacity walls",
+      "title": "Null-space constrained linear edits: least-norm solutions of linear constraints",
       "subject": "Linear algebra and optimization",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact real inner-product-space theorems for localized linear weight editing: (1) any perturbation Delta in the null space of preserved keys K preserves W(k) with exact zero drift; (2) the minimum-norm rank-1 edit Delta* = ((v* - <w, k>) / ||k||^2) k satisfies the exact Pythagorean identity ||Delta||^2 = ||Delta*||^2 + ||Delta - Delta*||^2; (3) projecting onto the orthogonal complement of preserved keys yields zero preservation drift at exact cost inflation ||k||^2 / ||k_perp||^2; (4) sequential rank-1 edits decouple iff <u_1, u_2> = 0 with exact interference drift alpha_2 <u_2, u_1>; and (5) when the edit key lies in the preserved span (k_perp = 0) with v* != <w, k>, no zero-drift linear edit exists.",
+      "statement": "Textbook linear algebra in a real inner-product space (weight editing such as ROME and AlphaEdit is motivation only). (1) Updates D∘P with P killing the preserved inputs leave them unchanged; (2) the rank-one edit w* = w + ((v-<w,k>)/||k||^2)k is the unique minimum-norm solution of <w',k> = v, with the Pythagorean identity; (3)-(4) if k = kPar + kPerp with kPar in span of the preserved keys and kPerp orthogonal to them, the edit along kPerp is the unique minimum-norm edit that preserves every key and hits the target, with cost ||k||^2/||kPerp||^2 times the unconstrained minimum; (5) sequential rank-one edits: key drift alpha_2<u_2,k_1> vanishes iff alpha_2 = 0 or <u_2,k_1> = 0; (6) if k lies in the span of preserved keys no preserving edit reaches a target different from <w,k> (one direction only).",
       "proof": "results/nullspace-edit-barriers/PROOF.md",
       "tests": [
         "test_nullspace_edit.py"
@@ -5103,31 +5126,42 @@
         "files": [
           "formal/Formal/Stats/NullspaceEdit.lean"
         ],
-        "statement_correspondence": "results/nullspace-edit-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: all stated results (known linear algebra). The decomposition k = kPar + kPerp is a hypothesis; feasibility when k is outside the span and any neural-network statement are not formalized.",
         "theorems": [
           "Formal.Stats.NullspaceEdit.nullspace_zero_drift",
           "Formal.Stats.NullspaceEdit.min_norm_rank1_edit",
+          "Formal.Stats.NullspaceEdit.min_norm_rank1_unique",
           "Formal.Stats.NullspaceEdit.null_proj_rank1_edit",
+          "Formal.Stats.NullspaceEdit.null_proj_rank1_optimal",
+          "Formal.Stats.NullspaceEdit.null_proj_rank1_unique",
           "Formal.Stats.NullspaceEdit.seq_edit_orthogonality",
+          "Formal.Stats.NullspaceEdit.seq_edit_zero_drift_iff",
           "Formal.Stats.NullspaceEdit.edit_capacity_wall"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of null-space zero-drift invariance, Pythagorean minimum-norm rank-1 editing, orthogonal-complement cost inflation, sequential-edit interference orthogonality, and exact zero-drift capacity impossibility."
+        "statement_correspondence": "results/nullspace-edit-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/2202.05262",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Locating and Editing Factual Associations in GPT"
+        },
+        {
+          "url": "https://arxiv.org/abs/2410.02355",
+          "recorded": "2026-12-06",
+          "title": "AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "distillation-corpus-barriers",
-      "title": "Knowledge distillation KL decomposition, finite-corpus ceilings, and retrieval variance reduction",
+      "title": "Distillation cross-entropy identity, corpus-coverage arithmetic, optimal blending, softmax temperature, pigeonhole quantisation floor",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact statistical theorems for knowledge distillation, retrieval blending, and compression: (1) exact cross-entropy KL decomposition H(p, q_S) = H(p, q_T) + KL(p || q_S) - KL(p || q_T) with triangle identity when q_S = q_T; (2) finite-corpus coverage floor R_tot >= (1 - p_seen) R_ood and exact sandwich R_in <= R_tot <= R_ood; (3) optimal linear retrieval blending weight w* = (sigma_0^2 - rho sigma_0 sigma_r) / D attaining strictly positive minimum variance V(w*) = sigma_0^2 sigma_r^2 (1 - rho^2) / D <= min(sigma_0^2, sigma_r^2) with exact quadratic excess; (4) softmax temperature scaling 0 < T_1 < T_2 strictly contracts nonzero logit gaps |z_1 - z_2|/T_2 < |z_1 - z_2|/T_1; and (5) lossy quantization distortion bound |f(x) - f(q(x))| <= L ||x - q(x)||.",
+      "statement": "Textbook identities, formalized. (1) H(p,q_S) = H(p) + KL(p||q_S), KL >= 0, and H(p,q_S) - H(p,q_T) = KL(p||q_S) - KL(p||q_T); (2) for the mixture R_tot = p_seen R_in + (1-p_seen) R_ood, (1-p_seen) R_ood <= R_tot with R_in <= R_tot <= R_ood; (3) V(w) = V(w*) + D(w-w*)^2 with w* = (s0^2 - rho s0 sr)/D and V(w*) = s0^2 sr^2 (1-rho^2)/D <= min(s0^2, sr^2) (Bates-Granger); (4) for the actual softmax outputs, log(p_i/p_j) = (z_i - z_j)/T (T != 0), and for 0 < T1 < T2 and distinct logits |log(p_i/p_j)| strictly decreases with sign preserved; (5) a pigeonhole plus triangle-inequality floor: M points delta-separated and K < M codewords force a reconstruction error >= delta/2, attained in some cases (points 0,1,2 with K = 2; also {0,1,3}) and slack in others. Item (5) is not a Shannon rate-distortion theorem.",
       "proof": "results/distillation-corpus-barriers/PROOF.md",
       "tests": [
         "test_distill_corpus.py"
@@ -5140,31 +5174,45 @@
         "files": [
           "formal/Formal/Stats/DistillCorpus.lean"
         ],
-        "statement_correspondence": "results/distillation-corpus-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: all stated results. The mixture model of total risk and the variance formula V(w) are taken as definitions; entropy monotonicity in T and Shannon rate-distortion are not formalized.",
         "theorems": [
           "Formal.Stats.DistillCorpus.kd_kl_risk_decomp",
           "Formal.Stats.DistillCorpus.finite_corpus_gen_floor",
           "Formal.Stats.DistillCorpus.retrieval_var_reduction",
-          "Formal.Stats.DistillCorpus.temp_softmax_entropy",
-          "Formal.Stats.DistillCorpus.rate_distort_compress"
+          "Formal.Stats.DistillCorpus.softmax_log_odds",
+          "Formal.Stats.DistillCorpus.softmax_temperature_gap_contraction",
+          "Formal.Stats.DistillCorpus.pigeonhole_quantisation_error_floor",
+          "Formal.Stats.DistillCorpus.pigeonhole_floor_attained"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of knowledge-distillation cross-entropy KL decomposition, finite-corpus OOD risk floor, optimal retrieval-augmented linear variance reduction, softmax temperature logit contraction, and Lipschitz compression distortion."
+        "statement_correspondence": "results/distillation-corpus-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/1503.02531",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Distilling the Knowledge in a Neural Network"
+        },
+        {
+          "url": "https://doi.org/10.1057/jors.1969.103",
+          "recorded": "2026-12-06",
+          "title": "The Combination of Forecasts"
+        },
+        {
+          "url": "https://doi.org/10.1002/047174882X",
+          "recorded": "2026-12-06",
+          "title": "Elements of Information Theory"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "kalman-fusion-barriers",
-      "title": "Kalman filter Joseph optimality, DARE steady-state variance, and information-form sensor fusion",
+      "title": "Scalar Kalman filter: Joseph-form gain, Riccati fixed point and information-form fusion",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact estimation and sensor-fusion theorems: (1) Joseph-form posterior variance P_+(K) = (1 - K)^2 P + K^2 R decomposes exactly as P_+(K*) + (P + R)(K - K*)^2 with unique global minimum K* = P/(P + R) and precision identity P_+(K*)^(-1) = P^(-1) + R^(-1); (2) scalar random-walk DARE P = P R / (P + R) + Q has unique positive fixed point P* = (Q + sqrt(Q^2 + 4 Q R)) / 2 obeying Q < P* < Q + sqrt(Q R); (3) fusing m independent sensors adds precisions P_post^(-1) = P_0^(-1) + sum_i R_i^(-1) with strict variance drop; (4) open-loop measurement delay d_1 < d_2 strictly inflates forecast variance by Q(d_2 - d_1); and (5) Normalized Innovation Squared nu^2 / (P + R) is nonnegative and strictly decreasing in R.",
+      "statement": "Textbook results for the scalar random-walk filter, formalized. (1) V(K) = (1-K)^2 P + K^2 R equals PR/(P+R) + (P+R)(K-K*)^2 with K* = P/(P+R), K* is the unique minimiser and 1/V(K*) = 1/P + 1/R; (2) P* = (Q + sqrt(Q^2+4QR))/2 satisfies P = PR/(P+R) + Q with Q < P* < Q + sqrt(QR); every positive fixed point equals P*, the other root of P^2 - QP - QR is negative, the closed loop 1-K* = R/(P*+R) is in (0,1), and the exact Riccati iteration converges to P* from every P0 >= 0 at rate c = R^2/(Q+R)^2 < 1; (3) fused variance is 1/(1/P0 + sum 1/R_k), at most P0 (strictly below with at least one sensor) and strictly below every R_k, and equals sequential optimal updates in any order; (4) open-loop prediction variance grows by Q per step; (5) the NIS identity dx^2 = (P^2/S) NIS and NIS strictly decreasing in R for nonzero innovation. The Joseph form is taken as the definition of the update variance; the chi-square law of NIS is not formalized.",
       "proof": "results/kalman-fusion-barriers/PROOF.md",
       "tests": [
         "test_kalman_fusion.py"
@@ -5177,23 +5225,34 @@
         "files": [
           "formal/Formal/Stats/KalmanFusion.lean"
         ],
-        "statement_correspondence": "results/kalman-fusion-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: all stated results for the scalar model. Not formalized: derivation of the Joseph form from random variables, matrix Riccati equations, chi-square law of NIS.",
         "theorems": [
           "Formal.Stats.KalmanFusion.kalman_gain_opt_var",
+          "Formal.Stats.KalmanFusion.kalman_gain_unique_and_precision",
           "Formal.Stats.KalmanFusion.dare_steady_state_exact",
+          "Formal.Stats.KalmanFusion.dare_unique_stabilising_convergent",
           "Formal.Stats.KalmanFusion.info_form_sensor_fusion",
+          "Formal.Stats.KalmanFusion.sequential_update_equals_information_form",
           "Formal.Stats.KalmanFusion.delayed_meas_inflation",
-          "Formal.Stats.KalmanFusion.nis_mahalanobis_gate"
+          "Formal.Stats.KalmanFusion.kalman_update_nis_identity",
+          "Formal.Stats.KalmanFusion.nis_strictly_decreasing_in_R"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Joseph-form Kalman gain global optimality, closed-form scalar DARE fixed point, information-form multi-sensor fusion, delayed-measurement variance inflation, and NIS innovation gating."
+        "statement_correspondence": "results/kalman-fusion-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1115/1.3662552",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "A New Approach to Linear Filtering and Prediction Problems"
+        },
+        {
+          "url": "https://doi.org/10.1002/0471221279",
+          "recorded": "2026-12-06",
+          "title": "Estimation with Applications to Tracking and Navigation"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "phasor-beamforming-barriers",

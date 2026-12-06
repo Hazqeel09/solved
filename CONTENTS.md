@@ -208,7 +208,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Null-space projected rank-one weight editing, interference bounds, and capacity walls](results/nullspace-edit-barriers/PROOF.md) | proof-draft | complete |
+| [Null-space constrained linear edits: least-norm solutions of linear constraints](results/nullspace-edit-barriers/PROOF.md) | proof-draft | complete |
 | [Low-rank adapter subspace merging, task-vector orthogonality, and sign-conflict loss](results/lora-subspace-merge-barriers/PROOF.md) | proof-draft | complete |
 
 ## Mathematical biophysics
@@ -227,7 +227,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Morrison tight-binding kinetics, pulse-plus-washout occupancy, a toy delayed-suppression model, and periodic dosing](results/kinetics-residence-barriers/PROOF.md) | proof-draft | complete |
 | [Mass-action reaction networks: Horn-Jackson Lyapunov function and uniqueness of the complex-balanced steady state per compatibility class](results/crn-lyapunov-barriers/PROOF.md) | proof-draft | complete |
 | [SIR peak from the ODE, Michaelis-Menten exposure, antiviral threshold algebra, and the Moran fixation probability as the unique solution of the first-step equations](results/viral-moran-barriers/PROOF.md) | proof-draft | complete |
-| [Acoustic bubble Minnaert resonance, off-resonance safety, and stage-structured Leslie leverage](results/bubble-resonance-stage-leverage/PROOF.md) | proof-draft | complete |
+| [Minnaert bubble resonance and stage-structured Leslie R0: textbook computations](results/bubble-resonance-stage-leverage/PROOF.md) | proof-draft | complete |
 | [Multi-dose pharmacokinetic steady-state accumulation, loading doses, and therapeutic windows](results/pk-compartment-dosing-barriers/PROOF.md) | proof-draft | complete |
 | [Solvent-accessible surface inflation, glycan-shield solid angles, and steric probe exclusion](results/glycan-shield-accessibility/PROOF.md) | proof-draft | complete |
 | [Enzyme inhibition Cheng-Prusoff crossover and oral bioavailability bottleneck barriers](results/enzyme-inhibition-bioavail/PROOF.md) | proof-draft | complete |
@@ -258,8 +258,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Generator/selector bookkeeping, Best-of-K thresholds, diminishing returns, and scorer-noise regret](results/generator-selector-barriers/PROOF.md) | proof-draft | complete |
 | [Bregman identity, Hoeffding's lemma, Hedge, Gibbs mirror step, and greedy submodular maximization with curvature](results/mirror-descent-barriers/PROOF.md) | proof-draft | supporting-lemmas |
 | [Event-stream spectral discrimination, Nyquist aliasing, frequency CRLB, and Wald stopping barriers](results/event-spectral-discrimination-barriers/PROOF.md) | proof-draft | complete |
-| [Knowledge distillation KL decomposition, finite-corpus ceilings, and retrieval variance reduction](results/distillation-corpus-barriers/PROOF.md) | proof-draft | complete |
-| [Kalman filter Joseph optimality, DARE steady-state variance, and information-form sensor fusion](results/kalman-fusion-barriers/PROOF.md) | proof-draft | complete |
+| [Distillation cross-entropy identity, corpus-coverage arithmetic, optimal blending, softmax temperature, pigeonhole quantisation floor](results/distillation-corpus-barriers/PROOF.md) | proof-draft | complete |
+| [Scalar Kalman filter: Joseph-form gain, Riccati fixed point and information-form fusion](results/kalman-fusion-barriers/PROOF.md) | proof-draft | complete |
 | [Bradley-Terry and Elo transitivity, intransitive cycle walls, NLL convexity, and sample floors](results/bradley-terry-elo-barriers/PROOF.md) | proof-draft | complete |
 | [Cross-validation vs. public holdout variance, shake-up floors, and adaptive probing ceilings](results/leaderboard-overfit-barriers/PROOF.md) | proof-draft | complete |
 | [Strictly proper scoring rules, Brier calibration decomposition, clipping regret, and ECE sandwiches](results/proper-scoring-calibration/PROOF.md) | proof-draft | complete |

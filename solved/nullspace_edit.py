@@ -64,3 +64,63 @@ def sequential_edit_interference(
         + 2 * alpha1 * alpha2 * dot(u1, u2)
     )
     return drift, total_sq
+
+
+def _solve_exact(a: list[list[Fraction]], b: list[Fraction]) -> list[Fraction]:
+    """Exact Gauss-Jordan solve of a square nonsingular system."""
+    n = len(a)
+    m = [list(row) + [b[i]] for i, row in enumerate(a)]
+    for c in range(n):
+        piv = next((r for r in range(c, n) if m[r][c] != 0), None)
+        if piv is None:
+            raise ValueError("singular system")
+        m[c], m[piv] = m[piv], m[c]
+        m[c] = [x / m[c][c] for x in m[c]]
+        for r in range(n):
+            if r != c and m[r][c] != 0:
+                f = m[r][c]
+                m[r] = [x - f * y for x, y in zip(m[r], m[c], strict=True)]
+    return [m[i][n] for i in range(n)]
+
+
+def project_out_span(
+    key: Sequence[Fraction], preserved: Sequence[Sequence[Fraction]]
+) -> list[Fraction]:
+    """Component of `key` orthogonal to span(preserved), via the exact Gram system.
+
+    The preserved keys must be linearly independent (nonsingular Gram matrix).
+    """
+    if not key or any(len(p) != len(key) for p in preserved):
+        raise ValueError("preserved keys must have the dimension of key")
+    if not preserved:
+        return list(key)
+    gram = [[dot(p, q) for q in preserved] for p in preserved]
+    coeffs = _solve_exact(gram, [dot(p, key) for p in preserved])
+    return [
+        ki - sum(c * p[i] for c, p in zip(coeffs, preserved, strict=True))
+        for i, ki in enumerate(key)
+    ]
+
+
+def constrained_min_norm_edit(
+    w: Sequence[Fraction],
+    key: Sequence[Fraction],
+    preserved: Sequence[Sequence[Fraction]],
+    target_v: Fraction,
+) -> tuple[list[Fraction], Fraction]:
+    """Minimum-norm edit w* of w with <w*, key> = target_v and <w*, p> = <w, p> for each preserved
+    key p (independent). Returns (w*, ||w* - w||^2 = delta^2 / ||key_perp||^2).
+
+    Raises ValueError if key lies in span(preserved) and target_v != <w, key> (infeasible).
+    """
+    if len(w) != len(key):
+        raise ValueError("w and key must have equal dimension")
+    k_perp = project_out_span(key, preserved)
+    kp_sq = dot(k_perp, k_perp)
+    delta = target_v - dot(w, key)
+    if kp_sq == 0:
+        if delta != 0:
+            raise ValueError("key in span of preserved keys: target is infeasible")
+        return list(w), Fraction(0)
+    coeff = delta / kp_sq
+    return [wi + coeff * q for wi, q in zip(w, k_perp, strict=True)], delta * delta / kp_sq
