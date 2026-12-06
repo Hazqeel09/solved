@@ -6,10 +6,10 @@ import Mathlib.Tactic
 /-!
 # Coding-Theoretic Singleton, Plotkin, Hamming, and Gilbert-Varshamov Barriers
 
-Kernel-checked Lean 4.34.1 / Mathlib theorems for the exact Singleton bound via
-prefix-truncation injectivity, exact binary Plotkin bound via double counting,
-Hamming sphere-packing bound, Gilbert-Varshamov covering bound, and unique
-error-correction decoding radius 2t < d.
+Singleton bound (prefix truncation), binary Plotkin bound (double counting), the Hamming
+sphere-packing bound and the Gilbert-Varshamov existence bound for `q`-ary Hamming balls in
+`Fin n → Fin q` with the explicit volume `∑_{i ≤ r} C(n,i)(q-1)^i`, and the unique-decoding
+radius `2t < d`. Two abstract packing/covering lemmas are used by the Hamming and GV proofs.
 -/
 
 namespace Formal.Stats.CodingBounds
@@ -20,7 +20,7 @@ open scoped BigOperators
 def hammingDist {n : ℕ} {Alph : Type*} [DecidableEq Alph] (u v : Fin n → Alph) : ℕ :=
   (Finset.univ.filter (fun i : Fin n => u i ≠ v i)).card
 
-/-- Theorem 1 (Exact Singleton Bound via Prefix-Truncation Injectivity):
+/-- Theorem 1 (Singleton bound, 1964, via prefix-truncation injectivity):
 For a `q`-ary block code `C` of length `n` and minimum Hamming distance `d`
 (`1 ≤ d ≤ n`), truncating to the first `n - d + 1` symbols is injective on `C`,
 yielding `|C| ≤ q^(n - d + 1)` (both in `ℕ` and `ℝ`). -/
@@ -67,7 +67,7 @@ theorem singleton_bound {n d : ℕ} {Alph : Type*} [Fintype Alph] [DecidableEq A
   rw [Finset.card_univ, Fintype.card_fun, Fintype.card_fin] at hcard_le
   exact ⟨hcard_le, by exact_mod_cast hcard_le⟩
 
-/-- Theorem 2 (Exact Binary Plotkin Bound via Double Counting):
+/-- Theorem 2 (binary Plotkin bound, via double counting; the classical form without the integer-part refinement):
 For a binary code `C` of length `n` with minimum distance `d` obeying `n < 2 d`,
 double-counting pairwise Hamming distances yields
 `(2 d - n) * |C| ≤ 2 d` and `|C| ≤ 2 d / (2 d - n)`. -/
@@ -202,10 +202,9 @@ theorem plotkin_binary_bound {n d : ℕ}
       linarith
     exact ⟨hmain, (le_div_iff₀ hden).mpr (by linarith)⟩
 
-/-- Theorem 3 (Hamming Sphere-Packing Bound):
-If codewords `C` have pairwise disjoint decoding balls `B u` each of size at
-least `V` inside a finite space of size `Q = |α|`, then `|C| * V ≤ Q`. -/
-theorem hamming_sphere_pack {α : Type*} [Fintype α] [DecidableEq α]
+/-- Abstract packing lemma (not specific to Hamming balls): if sets `B u` (`u ∈ C`) are pairwise
+disjoint, each of size at least `V`, inside a finite type of size `Q`, then `|C| * V ≤ Q`. -/
+theorem disjoint_sets_pack {α : Type*} [Fintype α] [DecidableEq α]
     (C : Finset α) (B : α → Finset α) (V : ℕ)
     (hdisj : ∀ u ∈ C, ∀ v ∈ C, u ≠ v → Disjoint (B u) (B v))
     (hvol : ∀ u ∈ C, V ≤ (B u).card) :
@@ -221,10 +220,9 @@ theorem hamming_sphere_pack {α : Type*} [Fintype α] [DecidableEq α]
   have hnat : C.card * V ≤ Fintype.card α := le_trans h1 (h2 ▸ h3)
   exact ⟨hnat, by exact_mod_cast hnat⟩
 
-/-- Theorem 4 (Gilbert-Varshamov Maximal-Code Covering Bound):
-If every ambient word lies in some ball `B u` (`u ∈ C`) of size at most `V`,
-then `Q ≤ |C| * V` (guaranteeing existence of codes of size `≥ Q / V`). -/
-theorem gilbert_varshamov_lb {α : Type*} [Fintype α] [DecidableEq α]
+/-- Abstract covering lemma (not specific to Hamming balls): if the sets `B u` (`u ∈ C`) cover a
+finite type and each has size at most `V`, then `Q ≤ |C| * V`. -/
+theorem covering_sets_bound {α : Type*} [Fintype α] [DecidableEq α]
     (C : Finset α) (B : α → Finset α) (V : ℕ)
     (hcov : ∀ x : α, ∃ u ∈ C, x ∈ B u)
     (hvol : ∀ u ∈ C, (B u).card ≤ V) :
@@ -243,6 +241,189 @@ theorem gilbert_varshamov_lb {α : Type*} [Fintype α] [DecidableEq α]
   have hnat : Fintype.card α ≤ C.card * V := le_trans h1 (le_trans h2 h3)
   exact ⟨hnat, by exact_mod_cast hnat⟩
 
+/-! ### Hamming balls over `Fin n → Fin q` -/
+
+/-- Hamming distance is symmetric. -/
+theorem hammingDist_comm {n : ℕ} {A : Type*} [DecidableEq A] (u v : Fin n → A) :
+    hammingDist u v = hammingDist v u := by
+  unfold hammingDist
+  congr 1
+  ext i
+  simp [ne_comm]
+
+/-- Hamming distance obeys the triangle inequality. -/
+theorem hammingDist_triangle {n : ℕ} {A : Type*} [DecidableEq A] (u v w : Fin n → A) :
+    hammingDist u w ≤ hammingDist u v + hammingDist v w := by
+  unfold hammingDist
+  calc (Finset.univ.filter (fun i : Fin n => u i ≠ w i)).card
+      ≤ (Finset.univ.filter (fun i : Fin n => u i ≠ v i) ∪
+          Finset.univ.filter (fun i : Fin n => v i ≠ w i)).card := by
+        apply Finset.card_le_card
+        intro i hi
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union] at hi ⊢
+        by_contra h
+        push Not at h
+        exact hi (h.1.trans h.2)
+    _ ≤ _ := Finset.card_union_le _ _
+
+/-- Hamming ball of radius `r` around `u` in `Fin n → Fin q`. -/
+def hammingBall {n q : ℕ} (u : Fin n → Fin q) (r : ℕ) : Finset (Fin n → Fin q) :=
+  Finset.univ.filter (fun v => hammingDist u v ≤ r)
+
+/-- The `q`-ary Hamming ball volume `∑_{i ≤ r} C(n, i) (q - 1)^i`. -/
+def ballVol (q n r : ℕ) : ℕ := ∑ i ∈ Finset.range (r + 1), n.choose i * (q - 1) ^ i
+
+/-- Words whose set of differing coordinates from `u` is exactly `S`: there are `(q - 1)^|S|`. -/
+theorem card_diff_fiber {n q : ℕ} (u : Fin n → Fin q) (S : Finset (Fin n)) :
+    (Finset.univ.filter (fun v : Fin n → Fin q =>
+        Finset.univ.filter (fun i : Fin n => u i ≠ v i) = S)).card = (q - 1) ^ S.card := by
+  have h : Finset.univ.filter (fun v : Fin n → Fin q =>
+        Finset.univ.filter (fun i : Fin n => u i ≠ v i) = S) =
+      Fintype.piFinset (fun j => if j ∈ S then Finset.univ.erase (u j) else {u j}) := by
+    ext v
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fintype.mem_piFinset,
+      Finset.ext_iff]
+    constructor
+    · intro h j
+      have hj := h j
+      by_cases hS : j ∈ S
+      · simp only [hS, if_true, Finset.mem_erase, Finset.mem_univ, and_true]
+        simp only [hS, iff_true, Finset.mem_filter, Finset.mem_univ, true_and] at hj
+        exact fun e => hj e.symm
+      · simp only [hS, if_false, Finset.mem_singleton]
+        simp only [hS, iff_false, Finset.mem_filter, Finset.mem_univ, true_and, not_not] at hj
+        exact hj.symm
+    · intro h j
+      have hj := h j
+      by_cases hS : j ∈ S
+      · simp only [hS, if_true, Finset.mem_erase, Finset.mem_univ, and_true] at hj
+        simp only [hS, iff_true, Finset.mem_filter, Finset.mem_univ, true_and]
+        exact fun e => hj e.symm
+      · simp only [hS, if_false, Finset.mem_singleton] at hj
+        simp only [hS, iff_false, Finset.mem_filter, Finset.mem_univ, true_and, not_not]
+        exact hj.symm
+  rw [h, Fintype.card_piFinset]
+  have hc : ∀ j : Fin n, (if j ∈ S then Finset.univ.erase (u j) else {u j} :
+      Finset (Fin q)).card = if j ∈ S then q - 1 else 1 := by
+    intro j
+    by_cases hS : j ∈ S
+    · simp [hS, Finset.card_erase_of_mem]
+    · simp [hS]
+  simp_rw [hc]
+  rw [Finset.prod_ite, Finset.prod_const, Finset.prod_const_one, mul_one]
+  congr 1
+  simp [Finset.filter_mem_eq_inter]
+
+/-- The Hamming ball has exactly `∑_{i ≤ r} C(n, i) (q - 1)^i` words. -/
+theorem card_hammingBall {n q : ℕ} (u : Fin n → Fin q) (r : ℕ) :
+    (hammingBall u r).card = ballVol q n r := by
+  classical
+  set T : Finset (Finset (Fin n)) := (Finset.univ : Finset (Finset (Fin n))).filter
+    (fun S => S.card ≤ r) with hT
+  have hmaps : ∀ v ∈ hammingBall u r,
+      (Finset.univ.filter (fun i : Fin n => u i ≠ v i)) ∈ T := by
+    intro v hv
+    simp only [hammingBall, Finset.mem_filter, Finset.mem_univ, true_and] at hv
+    simp only [hT, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact hv
+  rw [Finset.card_eq_sum_card_fiberwise hmaps]
+  have hfib : ∀ S ∈ T, ((hammingBall u r).filter (fun v =>
+        Finset.univ.filter (fun i : Fin n => u i ≠ v i) = S)).card = (q - 1) ^ S.card := by
+    intro S hS
+    rw [← card_diff_fiber u S]
+    congr 1
+    ext v
+    simp only [hammingBall, Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · exact fun h => h.2
+    · intro h
+      refine ⟨?_, h⟩
+      have hSr : S.card ≤ r := by simpa [hT] using hS
+      have : hammingDist u v = S.card := by rw [hammingDist, h]
+      omega
+  rw [Finset.sum_congr rfl hfib]
+  have hsplit := Finset.sum_fiberwise_of_maps_to (s := T) (t := Finset.range (r + 1))
+    (g := Finset.card) (f := fun S : Finset (Fin n) => (q - 1) ^ S.card) (by
+      intro S hS
+      simp only [hT, Finset.mem_filter, Finset.mem_univ, true_and] at hS
+      exact Finset.mem_range.mpr (by omega))
+  rw [← hsplit]
+  unfold ballVol
+  refine Finset.sum_congr rfl fun i hi => ?_
+  have hir : i ≤ r := by simpa [Nat.lt_succ_iff] using hi
+  have : (T.filter (fun S => S.card = i)) = Finset.powersetCard i (Finset.univ : Finset (Fin n)) := by
+    ext S
+    simp only [hT, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_powersetCard,
+      Finset.subset_univ]
+    constructor
+    · exact fun h => h.2
+    · intro h; exact ⟨by omega, h⟩
+  rw [Finset.sum_congr rfl (fun S hS => by rw [(Finset.mem_filter.mp hS).2]), this]
+  simp
+
+/-- Hamming (sphere-packing) bound, 1950: a `q`-ary code of length `n` with minimum distance
+`d > 2t` satisfies `|C| * ∑_{i ≤ t} C(n, i) (q - 1)^i ≤ q^n`. -/
+theorem hamming_bound {n q d t : ℕ} (C : Finset (Fin n → Fin q)) (ht : 2 * t < d)
+    (hdist : ∀ u ∈ C, ∀ v ∈ C, u ≠ v → d ≤ hammingDist u v) :
+    C.card * ballVol q n t ≤ q ^ n := by
+  have hdisj : ∀ u ∈ C, ∀ v ∈ C, u ≠ v → Disjoint (hammingBall u t) (hammingBall v t) := by
+    intro u hu v hv hne
+    rw [Finset.disjoint_left]
+    intro w hwu hwv
+    simp only [hammingBall, Finset.mem_filter, Finset.mem_univ, true_and] at hwu hwv
+    have h1 := hammingDist_triangle u w v
+    have h2 := hdist u hu v hv hne
+    rw [hammingDist_comm w v] at h1
+    omega
+  have := (disjoint_sets_pack C (fun u => hammingBall u t) (ballVol q n t) hdisj
+    (fun u _ => (card_hammingBall u t).ge)).1
+  simpa using this
+
+/-- Gilbert-Varshamov bound, 1952/1957: for `d ≥ 1` there is a `q`-ary code of length `n` and
+minimum distance at least `d` with `q^n ≤ |C| * ∑_{i ≤ d-1} C(n, i) (q - 1)^i`. The code `C` is
+chosen of maximum cardinality among codes with pairwise distances `≥ d`; non-extendability makes the radius-`d-1` balls
+cover the space. -/
+theorem gilbert_varshamov {n q d : ℕ} (hd : 1 ≤ d) :
+    ∃ C : Finset (Fin n → Fin q),
+      (∀ u ∈ C, ∀ v ∈ C, u ≠ v → d ≤ hammingDist u v) ∧
+      q ^ n ≤ C.card * ballVol q n (d - 1) := by
+  classical
+  let good : Finset (Fin n → Fin q) → Prop :=
+    fun C => ∀ u ∈ C, ∀ v ∈ C, u ≠ v → d ≤ hammingDist u v
+  obtain ⟨C, hCmem, hCmax⟩ := Finset.exists_max_image
+    ((Finset.univ : Finset (Finset (Fin n → Fin q))).filter good) Finset.card
+    ⟨∅, by simp [good]⟩
+  have hC : good C := (Finset.mem_filter.mp hCmem).2
+  refine ⟨C, hC, ?_⟩
+  have hcov : ∀ x : Fin n → Fin q, ∃ u ∈ C, x ∈ hammingBall u (d - 1) := by
+    intro x
+    by_contra hno
+    push Not at hno
+    have hfar : ∀ c ∈ C, d ≤ hammingDist c x := by
+      intro c hc
+      have := hno c hc
+      simp only [hammingBall, Finset.mem_filter, Finset.mem_univ, true_and] at this
+      omega
+    have hxC : x ∉ C := by
+      intro hx
+      have := hfar x hx
+      simp [hammingDist] at this
+      omega
+    have hgood : good (insert x C) := by
+      intro u hu v hv hne
+      rw [Finset.mem_insert] at hu hv
+      rcases hu with rfl | hu <;> rcases hv with rfl | hv
+      · exact absurd rfl hne
+      · rw [hammingDist_comm]; exact hfar v hv
+      · exact hfar u hu
+      · exact hC u hu v hv hne
+    have := hCmax (insert x C) (by simpa using hgood)
+    rw [Finset.card_insert_of_notMem hxC] at this
+    omega
+  have := (covering_sets_bound C (fun u => hammingBall u (d - 1)) (ballVol q n (d - 1)) hcov
+    (fun u _ => (card_hammingBall u (d - 1)).le)).1
+  simpa using this
+
 /-- Theorem 5 (Unique Error-Correction Radius 2t < d):
 In any symmetric metric obeying the triangle inequality, if distinct codewords
 `c1, c2` satisfy `d ≤ dist c1 c2` and `2 t < d`, no received word `y` can lie
@@ -257,5 +438,14 @@ theorem unique_decode_radius {α : Type*} (dist : α → α → ℝ)
   have hle : dist c1 c2 ≤ dist c1 y + dist y c2 := htri c1 y c2
   rw [hsym c1 y] at hle
   linarith
+
+/-- Instance of Theorem 5 for Hamming distance (symmetric, triangle inequality): a word `y` cannot
+be within Hamming distance `t` of two distinct codewords at distance `≥ d > 2t`. -/
+theorem hamming_unique_decode {n : ℕ} {A : Type*} [DecidableEq A] (c1 c2 y : Fin n → A)
+    (d t : ℕ) (hsep : d ≤ hammingDist c1 c2) (hrad : 2 * t < d)
+    (h1 : hammingDist y c1 ≤ t) (h2 : hammingDist y c2 ≤ t) : False := by
+  have := hammingDist_triangle c1 y c2
+  rw [hammingDist_comm c1 y] at this
+  omega
 
 end Formal.Stats.CodingBounds

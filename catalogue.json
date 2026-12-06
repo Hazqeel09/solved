@@ -7912,11 +7912,11 @@
     },
     {
       "id": "online-convex-regret-barriers",
-      "title": "Online gradient descent telescoping regret, AdaGrad bounds, and strongly-convex schedules",
+      "title": "Online gradient descent regret bounds, strongly convex logarithmic regret, and a scalar AdaGrad lemma",
       "subject": "Convex optimization",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact online-optimization theorems: (1) Hilbert-space OGD obeys exact T-round telescoping regret <= ||x_0 - u||^2 / (2 eta) + (eta / 2) sum ||g_t||^2; (2) optimal step size eta* = D / (G sqrt(T)) achieves exact D G sqrt(T) regret ceiling; (3) non-expansive convex projection preserves the exact one-step OGD inequality; (4) Duchi-Hazan-Singer AdaGrad telescoping gives sum a_k / sqrt(S_{k+1}) <= 2(sqrt(S_T) - sqrt(S_0)); and (5) Hazan-Agarwal-Kale step eta_t = 1/(mu t) cancels 1/eta_t - 1/eta_{t-1} - mu = 0 identically.",
+      "statement": "In a real inner product space, for online gradient descent x_{t+1} = x_t - eta_t g_t (or its metric projection onto a convex set K): (1) the linearized regret sum <g_t, x_t - u> <= ||x_0-u||^2/(2 eta) + (eta/2) sum ||g_t||^2; (2) projection onto a convex K does not increase the distance to u in K, and any step with ||x'-u||^2 <= ||(x-eta g)-u||^2 satisfies the one-step inequality; (3) under the subgradient inequality f_t(x_t) + <g_t, u - x_t> <= f_t(u) the loss regret obeys the same ceiling, also for projected OGD (Zinkevich 2003); (4) D^2/(2 eta) + (eta/2) T G^2 >= D G sqrt(T) with equality iff eta = D/(G sqrt T), and with that step the regret is <= D G sqrt(T) when ||x_0-u|| <= D, ||g_t|| <= G; (5) under the mu-strong-convexity subgradient inequality and eta_t = 1/(mu (t+1)) the regret is <= sum ||g_t||^2/(2 mu (t+1)) <= G^2 (1 + log T)/(2 mu) (Hazan-Agarwal-Kale 2007); (6) the scalar inequality sum a_k/sqrt(S_{k+1}) <= 2 (sqrt(S_T) - sqrt(S_0)) used in the AdaGrad analysis (Duchi-Hazan-Singer 2011), not the AdaGrad regret theorem. Convexity enters only through the stated subgradient inequalities.",
       "proof": "results/online-convex-regret-barriers/PROOF.md",
       "tests": [
         "test_online_convex.py"
@@ -7929,31 +7929,48 @@
         "files": [
           "formal/Formal/Stats/OnlineConvex.lean"
         ],
-        "statement_correspondence": "results/online-convex-regret-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs, in a real inner product space, of: the linearized OGD regret telescoping bound; non-expansiveness of the metric projection onto a convex set toward points of the set (from Mathlib's variational characterisation); the one-step OGD inequality under a step-contraction hypothesis; loss regret under the explicit subgradient inequality (unprojected via the contraction hypothesis, projected with the projection characterisation as hypothesis); the D G sqrt(T) step-size calculus with uniqueness of the minimizing step and the resulting regret bound; logarithmic regret for the strong-convexity subgradient inequality with steps 1/(mu (t+1)) (via telescoping of (mu t/2)||x_t-u||^2 and the harmonic bound H_T <= 1 + log T); and the scalar AdaGrad telescoping inequality. Convexity of f_t is used only through the stated subgradient inequalities. Not formalized: the AdaGrad algorithm and its regret bound, stochastic or bandit feedback, lower bounds.",
         "theorems": [
           "Formal.Stats.OnlineConvex.ogd_regret_telescope",
+          "Formal.Stats.OnlineConvex.proj_step_contracts",
+          "Formal.Stats.OnlineConvex.ogd_step_inequality",
+          "Formal.Stats.OnlineConvex.ogd_convex_regret",
+          "Formal.Stats.OnlineConvex.projected_ogd_regret",
           "Formal.Stats.OnlineConvex.ogd_opt_stepsize",
-          "Formal.Stats.OnlineConvex.proj_ogd_preserve",
-          "Formal.Stats.OnlineConvex.adagrad_telescope",
-          "Formal.Stats.OnlineConvex.strong_conv_step"
+          "Formal.Stats.OnlineConvex.ogd_regret_sqrtT",
+          "Formal.Stats.OnlineConvex.ogd_strongly_convex_regret",
+          "Formal.Stats.OnlineConvex.ogd_strongly_convex_log_regret",
+          "Formal.Stats.OnlineConvex.sum_div_sqrt_cumsum_le"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Hilbert-space OGD telescoping regret, optimal D/(G sqrt(T)) step size, projected OGD preservation, AdaGrad telescoping, and strongly-convex 1/(mu t) step cancellation."
+        "statement_correspondence": "results/online-convex-regret-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
+          "url": "https://aaai.org/Papers/ICML/2003/ICML03-120.pdf",
+          "recorded": "2026-12-06",
+          "title": "Online Convex Programming and Generalized Infinitesimal Gradient Ascent"
+        },
+        {
           "url": "https://doi.org/10.1007/s10994-007-5016-8",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Logarithmic regret algorithms for online convex optimization"
+        },
+        {
+          "url": "https://jmlr.org/papers/v12/duchi11a.html",
+          "recorded": "2026-12-06",
+          "title": "Adaptive Subgradient Methods for Online Learning and Stochastic Optimization"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "renyi-dp-composition-barriers",
-      "title": "Renyi differential privacy composition, optimal conversion order, and utility variance floors",
+      "title": "Renyi divergence on finite spaces: composition, post-processing, order monotonicity, and the Gaussian mechanism",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact differential-privacy theorems: (1) Gaussian mechanism RDP alpha Delta^2 / (2 sigma^2) is positive and strictly decreases in sigma; (2) T-fold sequential RDP composition sums linearly <= T eps_0; (3) Mironov RDP-to-(eps, delta) conversion alpha B + L/(alpha - 1) attains exact global minimum B + 2 sqrt(B L) at alpha* = 1 + sqrt(L / B); (4) privacy-utility noise variance floor sigma^2 >= T alpha Delta^2 / (2 eps); and (5) post-processing and order monotonicity preserve RDP guarantees.",
+      "statement": "With S_a(p||q) = sum p_x (p_x/q_x)^(a-1) and D_a = log S_a/(a-1) on finite spaces (q of full support): (1) for Gaussians, the integral of phi_{mu1,v} (phi_{mu1,v}/phi_{mu2,v})^(a-1) equals exp(a(a-1)(mu1-mu2)^2/(2v)), so D_a(N(mu1,v)||N(mu2,v)) = a (mu1-mu2)^2/(2v) for a > 1, v != 0, and the Gaussian mechanism with sensitivity Delta has D_a <= a Delta^2/(2v); (2) D_a is additive on product laws, D_a(p^n||q^n) = n D_a(p||q); (3) two-fold adaptive composition: D_a(p1||q1) <= eps1 and D_a(p2(x)||q2(x)) <= eps2 for all x imply D_a(joint) <= eps1 + eps2; (4) data processing: D_a(Kp||Kq) <= D_a(p||q) for a Markov kernel K; (5) D_a is nondecreasing in a > 1; (6) arithmetic facts: a Delta^2/(2 sigma^2) is strictly decreasing in sigma, per-step budgets sum to at most T eps0, a B + L/(a-1) >= B + 2 sqrt(B L) with equality at a = 1 + sqrt(L/B), and T a Delta^2/(2 sigma^2) <= eps iff T a Delta^2/(2 eps) <= sigma^2. Results (2)-(5) are finite-space statements and give no composition or post-processing for Gaussian (continuous) mechanisms. The conversion of RDP to (eps, delta)-DP and T-fold adaptive composition are not formalized.",
       "proof": "results/renyi-dp-composition-barriers/PROOF.md",
       "tests": [
         "test_renyi_dp.py"
@@ -7966,31 +7983,44 @@
         "files": [
           "formal/Formal/Stats/RenyiDP.lean"
         ],
-        "statement_correspondence": "results/renyi-dp-composition-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of: the Renyi divergence of two equal-variance Gaussians as an integral of Mathlib's gaussianPDFReal (completing the square and the Gaussian integral), with the sensitivity corollary; tensorization of the Renyi sum and divergence on products and i.i.d. laws (reusing iidLaw from Formal.Stats.Divergence); two-fold adaptive composition; data processing for finite Markov kernels by Jensen's inequality; monotonicity in the order by the power-mean inequality; and four arithmetic facts about the formulas (not statements about divergences). Finite spaces with full-support reference laws throughout the discrete results. Not formalized: composition/post-processing of continuous (including Gaussian) laws, T-fold adaptive composition, conversion of RDP to (epsilon, delta)-DP, subsampling, mixed discrete/continuous mechanisms.",
         "theorems": [
           "Formal.Stats.RenyiDP.gaussian_rdp_exact",
-          "Formal.Stats.RenyiDP.rdp_additive_comp",
-          "Formal.Stats.RenyiDP.rdp_to_dp_opt_alpha",
-          "Formal.Stats.RenyiDP.privacy_utility_var",
-          "Formal.Stats.RenyiDP.rdp_postproc_mono"
+          "Formal.Stats.RenyiDP.gaussian_mechanism_rdp_le",
+          "Formal.Stats.RenyiDP.renyiDiv_prod",
+          "Formal.Stats.RenyiDP.renyiDiv_iid",
+          "Formal.Stats.RenyiDP.rdp_adaptive_composition",
+          "Formal.Stats.RenyiDP.rdp_postprocessing",
+          "Formal.Stats.RenyiDP.rdp_order_monotone",
+          "Formal.Stats.RenyiDP.gaussian_rdp_formula_strictAnti",
+          "Formal.Stats.RenyiDP.rdp_budget_sum_le",
+          "Formal.Stats.RenyiDP.conversion_bound_min",
+          "Formal.Stats.RenyiDP.noise_variance_floor_iff"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Gaussian RDP scaling, T-fold additive composition, Mironov optimal conversion order, privacy-utility variance floors, and post-processing monotonicity."
+        "statement_correspondence": "results/renyi-dp-composition-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1109/CSF.2017.11",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Rényi Differential Privacy"
+        },
+        {
+          "url": "https://doi.org/10.1109/TIT.2014.2320500",
+          "recorded": "2026-12-06",
+          "title": "Rényi Divergence and Kullback-Leibler Divergence"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "federated-drift-compression-barriers",
-      "title": "Federated client drift, Top-k compression contraction, and error-feedback barriers",
+      "title": "Top-k contraction, error feedback, client-drift decomposition and compressed averaging",
       "subject": "Convex optimization",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact distributed-optimization theorems: (1) Top-k sparsifier discards at most (1 - k/d) fraction of total squared norm on any finite index set; (2) averaging M independent unbiased omega-compressed gradients lowers excess variance to (omega/M) G^2; (3) Hilbert-space client-drift decomposition sum ||g_i||^2 = M ||g_bar||^2 + sum ||g_i - g_bar||^2; (4) error-feedback residual obeys invariant absorbing ball e_t <= ((1 - delta)/delta) G; and (5) communication-computation trade-off t_comm/H + c H >= 2 sqrt(c t_comm) is minimized at H* = sqrt(t_comm / c).",
+      "statement": "(1) Top-k: if S indexes the k largest squared coordinates of x in R^d then the discarded energy is <= (1 - k/d) ||x||^2; (2) for M clients with unbiased omega-compressors (variance <= omega ||m_i||^2, ||m_i||^2 <= G2) whose fluctuations are pairwise uncorrelated on a finite probability space, E||avg(Y_i) - avg(m_i)||^2 = (1/M^2) sum_i Var_i <= (omega/M) G2; (3) sum ||g_i||^2 = M ||gbar||^2 + sum ||g_i - gbar||^2 in a real inner product space; (4) for a delta-contractive compressor C and the error-feedback recursion e_{t+1} = (e_t + g_t) - C(e_t + g_t) with ||g_t|| <= G and ||e_0|| <= rho G/(1-rho), rho = sqrt(1-delta), every ||e_t|| <= rho G/(1-rho); (5) 2 sqrt(c t_comm) <= t_comm/H + c H with equality iff H = sqrt(t_comm/c) (AM-GM for a stylized cost model).",
       "proof": "results/federated-drift-compression-barriers/PROOF.md",
       "tests": [
         "test_fed_compress.py"
@@ -8003,35 +8033,48 @@
         "files": [
           "formal/Formal/Stats/FedCompress.lean"
         ],
-        "statement_correspondence": "results/federated-drift-compression-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of: the Top-k contraction inequality for any index set holding the largest squared coordinates; the variance identity and bound for the average of M compressed gradients on a finite probability space under the omega-compressor and pairwise-uncorrelated hypotheses; the Hilbert-space bias/variance (client drift) decomposition; the error-feedback residual bound derived from the EF update rule for a delta-contractive compressor; and AM-GM with uniqueness for the cost model tComm/H + c H. Not formalized: convergence rates of compressed/federated SGD, independence of client randomness, construction of Top-k and rand-k as Lean functions.",
         "theorems": [
           "Formal.Stats.FedCompress.topk_contraction",
-          "Formal.Stats.FedCompress.unbiased_parallel_var",
+          "Formal.Stats.FedCompress.parallel_compression_variance",
           "Formal.Stats.FedCompress.client_drift_decomp",
-          "Formal.Stats.FedCompress.error_feedback_decay",
-          "Formal.Stats.FedCompress.comm_comp_pareto"
+          "Formal.Stats.FedCompress.error_feedback_residual_bound",
+          "Formal.Stats.FedCompress.comm_comp_amgm"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of exact Top-k contraction, parallel unbiased variance averaging, Hilbert-space client-drift decomposition, error-feedback absorbing balls, and communication-computation Pareto optimality."
+        "statement_correspondence": "results/federated-drift-compression-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.48550/arXiv.1809.07599",
-          "recorded": "2026-12-04"
+          "url": "https://arxiv.org/abs/1809.07599",
+          "recorded": "2026-12-06",
+          "title": "Sparsified SGD with Memory"
         },
         {
-          "url": "https://doi.org/10.48550/arXiv.1910.06378",
-          "recorded": "2026-12-04"
+          "url": "https://arxiv.org/abs/1901.09847",
+          "recorded": "2026-12-06",
+          "title": "Error Feedback Fixes SignSGD and other Gradient Compression Schemes"
+        },
+        {
+          "url": "https://arxiv.org/abs/1910.06378",
+          "recorded": "2026-12-06",
+          "title": "SCAFFOLD: Stochastic Controlled Averaging for Federated Learning"
+        },
+        {
+          "url": "https://arxiv.org/abs/2002.12410",
+          "recorded": "2026-12-06",
+          "title": "On Biased Compression for Distributed Learning"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "coding-singleton-plotkin-hamming",
-      "title": "Coding-theoretic Singleton, binary Plotkin, Hamming sphere-packing, and Gilbert-Varshamov bounds",
+      "title": "Singleton, binary Plotkin, Hamming and Gilbert-Varshamov bounds for block codes",
       "subject": "Coding theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact combinatorial coding-theory theorems: (1) Singleton bound |C| <= q^(n - d + 1) via prefix-truncation injectivity; (2) exact binary Plotkin bound |C| <= 2d / (2d - n) for 2d > n via coordinate double counting; (3) Hamming disjoint-ball sphere-packing bound |C| V <= Q; (4) Gilbert-Varshamov maximal-code covering bound Q <= |C| V; and (5) unique error-correction radius 2t < d in any metric space.",
+      "statement": "For a code C of length n over an alphabet of size q with minimum Hamming distance >= d: (1) Singleton, |C| <= q^(n-d+1) for 1 <= d <= n; (2) binary Plotkin, (2d - n)|C| <= 2d when n < 2d; (3) every Hamming ball of radius r in Fin q^n has sum_{i<=r} C(n,i)(q-1)^i words; (4) Hamming sphere-packing bound |C| * V_q(n,t) <= q^n when 2t < d; (5) Gilbert-Varshamov: for d >= 1 there is a code with minimum distance >= d and q^n <= |C| * V_q(n,d-1); (6) no word lies within radius t of two codewords at distance >= d > 2t, for Hamming distance and any metric.",
       "proof": "results/coding-singleton-plotkin-hamming/PROOF.md",
       "tests": [
         "test_coding_bounds.py"
@@ -8044,27 +8087,42 @@
         "files": [
           "formal/Formal/Stats/CodingBounds.lean"
         ],
-        "statement_correspondence": "results/coding-singleton-plotkin-hamming/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of the Singleton bound (prefix truncation), the classical binary Plotkin bound (double counting), the exact cardinality sum_{i<=r} C(n,i)(q-1)^i of a Hamming ball in Fin n -> Fin q, the Hamming sphere-packing bound and the Gilbert-Varshamov existence bound for those balls (existence of a code of maximum cardinality, which is non-extendable and hence covers the space by radius d-1 balls), and the unique-decoding radius for an abstract metric and for Hamming distance. Not formalized: Varshamov's linear-code bound, q-ary or refined Plotkin, asymptotic or linear-programming bounds, existence of perfect or MDS codes.",
         "theorems": [
           "Formal.Stats.CodingBounds.singleton_bound",
           "Formal.Stats.CodingBounds.plotkin_binary_bound",
-          "Formal.Stats.CodingBounds.hamming_sphere_pack",
-          "Formal.Stats.CodingBounds.gilbert_varshamov_lb",
-          "Formal.Stats.CodingBounds.unique_decode_radius"
+          "Formal.Stats.CodingBounds.card_hammingBall",
+          "Formal.Stats.CodingBounds.hamming_bound",
+          "Formal.Stats.CodingBounds.gilbert_varshamov",
+          "Formal.Stats.CodingBounds.unique_decode_radius",
+          "Formal.Stats.CodingBounds.hamming_unique_decode"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Singleton bound, double-counting binary Plotkin bound, Hamming sphere-packing ceiling, Gilbert-Varshamov covering bound, and unique decoding radius."
+        "statement_correspondence": "results/coding-singleton-plotkin-hamming/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Error Detecting and Error Correcting Codes"
         },
         {
           "url": "https://doi.org/10.1109/TIT.1964.1053661",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Maximum distanceq-nary codes"
+        },
+        {
+          "url": "https://doi.org/10.1109/TIT.1960.1057584",
+          "recorded": "2026-12-06",
+          "title": "Binary codes with specified minimum distance"
+        },
+        {
+          "url": "https://doi.org/10.1002/j.1538-7305.1952.tb01393.x",
+          "recorded": "2026-12-06",
+          "title": "A Comparison of Signalling Alphabets"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "markov-mixing-spectral-gap",

@@ -64,7 +64,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Coding-theoretic Singleton, binary Plotkin, Hamming sphere-packing, and Gilbert-Varshamov bounds](results/coding-singleton-plotkin-hamming/PROOF.md) | proof-draft | complete |
+| [Singleton, binary Plotkin, Hamming and Gilbert-Varshamov bounds for block codes](results/coding-singleton-plotkin-hamming/PROOF.md) | proof-draft | complete |
 
 ## Combinatorics
 
@@ -118,8 +118,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Lagrangian weak duality, complementary slackness, pruning, Polyak steps, and dual concavity](results/lagrangian-duality-branch-bound/PROOF.md) | proof-draft | complete |
 | [L-smooth gradient descent, Polyak-Lojasiewicz convergence and Nesterov acceleration for strongly convex functions](results/smooth-pl-nesterov-barriers/PROOF.md) | proof-draft | complete |
-| [Online gradient descent telescoping regret, AdaGrad bounds, and strongly-convex schedules](results/online-convex-regret-barriers/PROOF.md) | proof-draft | complete |
-| [Federated client drift, Top-k compression contraction, and error-feedback barriers](results/federated-drift-compression-barriers/PROOF.md) | proof-draft | complete |
+| [Online gradient descent regret bounds, strongly convex logarithmic regret, and a scalar AdaGrad lemma](results/online-convex-regret-barriers/PROOF.md) | proof-draft | complete |
+| [Top-k contraction, error feedback, client-drift decomposition and compressed averaging](results/federated-drift-compression-barriers/PROOF.md) | proof-draft | complete |
 
 ## Discrete and projective geometry
 
@@ -275,7 +275,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Neyman-Pearson lemma, Chernoff bound for i.i.d. tests, and a finite-n Stein converse](results/chernoff-stein-attribution-barriers/PROOF.md) | proof-draft | complete |
 | [Gaussian shrinkage: Stein lemma, the James-Stein risk identity (conditional) and scalar empirical-Bayes closed forms](results/james-stein-shrinkage-dominance/PROOF.md) | proof-draft | supporting-lemmas |
 | [Le Cam, Pinsker, Fano and Assouad minimax lower bounds on finite spaces](results/fano-lecam-minimax-barriers/PROOF.md) | proof-draft | complete |
-| [Renyi differential privacy composition, optimal conversion order, and utility variance floors](results/renyi-dp-composition-barriers/PROOF.md) | proof-draft | complete |
+| [Renyi divergence on finite spaces: composition, post-processing, order monotonicity, and the Gaussian mechanism](results/renyi-dp-composition-barriers/PROOF.md) | proof-draft | complete |
 | [InfoNCE mutual-information caps, alignment-uniformity, EWC Pareto floors, and KV-cache drift](results/contrastive-ewc-kv-barriers/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory

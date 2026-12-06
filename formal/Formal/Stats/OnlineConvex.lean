@@ -1,22 +1,32 @@
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+import Mathlib.NumberTheory.Harmonic.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic
 
 /-!
-# Online Gradient Descent Regret, AdaGrad Telescoping, and Strongly-Convex Steps
+# Online Gradient Descent: Regret Bounds and a Scalar AdaGrad Lemma
 
-Kernel-checked Lean 4.34.1 / Mathlib theorems for exact Hilbert-space OGD
-telescoping regret, optimal D / (G sqrt(T)) step size, projected OGD
-preservation, Duchi-Hazan-Singer AdaGrad telescoping inequality, and
-Hazan-Agarwal-Kale 1 / (mu t) strongly-convex step cancellation.
+Lean 4 / Mathlib statements, in a real inner product space `E`:
+
+* linearized OGD regret for the iteration `x (t+1) = x t - η g t` (Zinkevich 2003, proof of Thm 1);
+* the same bound for the *loss* regret under the explicit subgradient inequality, also for a
+  projected step (the projection is the Mathlib metric projection onto a convex set `K`,
+  characterised by `norm_eq_iInf_iff_real_inner_le_zero`);
+* the choice `η = D / (G √T)` gives regret `≤ D G √T`, and the bound `D²/(2η) + η T G²/2` is
+  minimised exactly there;
+* strongly convex losses with `η_t = 1/(μ (t+1))` give regret `≤ ∑ ‖g_t‖²/(2 μ (t+1))`, hence
+  `≤ G² (1 + log T)/(2 μ)` (Hazan-Agarwal-Kale 2007);
+* a scalar telescoping inequality `∑ a_k/√S_{k+1} ≤ 2 √S_T` used in the AdaGrad analysis
+  (Duchi-Hazan-Singer 2011). The AdaGrad regret theorem itself is not formalized.
 -/
 
 namespace Formal.Stats.OnlineConvex
 
 open scoped BigOperators
 
-/-- Theorem 1 (Exact Hilbert-Space OGD Telescoping Regret Bound):
+/-- Linearized OGD regret (Zinkevich 2003, proof of Thm 1), unprojected step:
 For iterates `x : ℕ → E` obeying `x (t + 1) = x t - η • g t` (`η > 0`) and any
 comparator `u : E`, `T`-round linearized regret obeys
 `∑ t ∈ Finset.range T, inner ℝ (g t) (x t - u) ≤ ‖x 0 - u‖^2 / (2 η) + (η / 2) ∑ ‖g t‖^2`. -/
@@ -52,15 +62,16 @@ theorem ogd_regret_telescope {E : Type*} [NormedAddCommGroup E] [InnerProductSpa
   rw [sub_div]
   linarith
 
-/-- Theorem 2 (Optimal OGD Step Size D / (G sqrt(T)) and D G sqrt(T) Regret):
-For `D, G, T, η > 0`, the OGD ceiling `D^2 / (2 η) + (η / 2) T G^2` obeys
-`D * G * √T ≤ D^2 / (2 η) + (η / 2) T G^2`, uniquely attained at `η* = D / (G √T)`. -/
+/-- Step-size calculus: for `D, G, T, η > 0`, the OGD ceiling `D²/(2η) + (η/2) T G²` is at least
+`D G √T` (AM-GM), equals `D G √T` at `η* = D/(G √T)`, and only there. This is arithmetic about the
+ceiling; the regret bound it applies to is `ogd_regret_sqrtT`. -/
 theorem ogd_opt_stepsize (D G T eta : ℝ)
     (hD : 0 < D) (hG : 0 < G) (hT : 0 < T) (heta : 0 < eta) :
     let etaStar := D / (G * Real.sqrt T)
     let bound := fun e => D ^ 2 / (2 * e) + (e / 2) * T * G ^ 2
     (D * G * Real.sqrt T ≤ bound eta) ∧
-    (bound etaStar = D * G * Real.sqrt T) := by
+    (bound etaStar = D * G * Real.sqrt T) ∧
+    (bound eta = D * G * Real.sqrt T → eta = etaStar) := by
   dsimp only
   have hsT : 0 < Real.sqrt T := Real.sqrt_pos.mpr hT
   have hsT_sq : Real.sqrt T ^ 2 = T := Real.sq_sqrt (le_of_lt hT)
@@ -80,12 +91,22 @@ theorem ogd_opt_stepsize (D G T eta : ℝ)
       (D / (G * Real.sqrt T) / 2) * T * G ^ 2 = D * G * Real.sqrt T := by
     field_simp [ne_of_gt hD, ne_of_gt hG, ne_of_gt hsT]
     nlinarith [hsT_sq]
-  exact ⟨hle, hatt⟩
+  refine ⟨hle, hatt, ?_⟩
+  intro heq
+  have h0 : (D - eta * G * Real.sqrt T) ^ 2 / (2 * eta) = 0 := by linarith
+  have h1 : (D - eta * G * Real.sqrt T) ^ 2 = 0 := by
+    rcases div_eq_zero_iff.mp h0 with h | h
+    · exact h
+    · exact absurd h (by positivity)
+  have h2 : D = eta * G * Real.sqrt T := by nlinarith [pow_eq_zero_iff (two_ne_zero) |>.mp h1]
+  field_simp [ne_of_gt hG, ne_of_gt hsT]
+  linarith
 
-/-- Theorem 3 (Projected OGD One-Step Preservation):
-If convex projection contracts distance `‖xNext - u‖^2 ≤ ‖(x - η • g) - u‖^2`
-(`η > 0`), the single-step OGD regret inequality still holds unchanged. -/
-theorem proj_ogd_preserve {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+/-- One-step OGD inequality under a step-contraction hypothesis: if
+`‖xNext - u‖^2 ≤ ‖(x - η • g) - u‖^2` (`η > 0`; equality for the unprojected step, `≤` for a
+projected step, see `proj_step_contracts`), then
+`⟪g, x - u⟫ ≤ (‖x - u‖^2 - ‖xNext - u‖^2)/(2 η) + (η/2) ‖g‖^2`. -/
+theorem ogd_step_inequality {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (x xNext g u : E) (eta : ℝ) (heta : 0 < eta)
     (hproj : ‖xNext - u‖ ^ 2 ≤ ‖(x - eta • g) - u‖ ^ 2) :
     inner ℝ g (x - u) ≤
@@ -106,11 +127,12 @@ theorem proj_ogd_preserve {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 
     field_simp [ne_of_gt heta]
   linarith
 
-/-- Theorem 4 (Duchi-Hazan-Singer AdaGrad Scalar Telescoping Inequality):
+/-- Scalar telescoping inequality used in the AdaGrad analysis (cf. Duchi-Hazan-Singer 2011,
+Lemma 4 in its scalar form; this is not the AdaGrad regret theorem):
 For nonnegative squared gradients `a : ℕ → ℝ` and cumulative sums `S : ℕ → ℝ`
 with `0 ≤ S 0`, `S (k + 1) = S k + a k`, and `0 < S (k + 1)` for all `k < T`,
 `∑ k ∈ Finset.range T, a k / √(S (k + 1)) ≤ 2 * (√(S T) - √(S 0)) ≤ 2 * √(S T)`. -/
-theorem adagrad_telescope (a S : ℕ → ℝ) (T : ℕ)
+theorem sum_div_sqrt_cumsum_le (a S : ℕ → ℝ) (T : ℕ)
     (ha : ∀ k, 0 ≤ a k) (hS0 : 0 ≤ S 0)
     (hrec : ∀ k, S (k + 1) = S k + a k)
     (hpos : ∀ k < T, 0 < S (k + 1)) :
@@ -156,22 +178,173 @@ theorem adagrad_telescope (a S : ℕ → ℝ) (T : ℕ)
   rw [htel] at hsum
   exact ⟨hsum, by linarith [Real.sqrt_nonneg (S 0)]⟩
 
-/-- Theorem 5 (Hazan-Agarwal-Kale Strongly-Convex 1 / (mu t) Step Cancellation):
-For strong convexity `μ > 0` and step size `η_t = 1 / (μ t)` (`t ≥ 1`), the
-inverse-step increment cancels strong convexity identically:
-`1 / η_t - 1 / η_{t - 1} - μ = 0`. -/
-theorem strong_conv_step (mu : ℝ) (t : ℕ) (hmu : 0 < mu) (ht : 1 ≤ t) :
-    let eta := fun k : ℕ => 1 / (mu * (k : ℝ))
-    1 / eta t - 1 / eta (t - 1) - mu = 0 := by
-  dsimp only
-  have hcast : ((t - 1 : ℕ) : ℝ) = (t : ℝ) - 1 := by simpa using Nat.cast_sub (R := ℝ) ht
-  have htpos : (0 : ℝ) < (t : ℝ) := Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one ht)
-  rw [hcast]
-  have h1 : 1 / (1 / (mu * (t : ℝ))) = mu * (t : ℝ) := one_div_one_div _
-  have h2 : 1 / (1 / (mu * ((t : ℝ) - 1))) = mu * ((t : ℝ) - 1) := one_div_one_div _
-  rw [h1, h2]
-  have _ := hmu
-  have _ := htpos
-  ring
+/-- Projection onto a convex set is non-expansive toward points of the set: if `y ∈ K` is the
+metric projection of `z` onto the convex set `K` (`‖z - y‖ = ⨅ w : K, ‖z - w‖`) and `u ∈ K`, then
+`‖y - u‖² ≤ ‖z - u‖²`. Proof from the variational characterisation
+`⟪z - y, w - y⟫ ≤ 0` (Mathlib `norm_eq_iInf_iff_real_inner_le_zero`). -/
+theorem proj_step_contracts {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {K : Set E} (hK : Convex ℝ K) {z y u : E} (hy : y ∈ K) (hu : u ∈ K)
+    (hproj : ‖z - y‖ = ⨅ w : K, ‖z - w‖) :
+    ‖y - u‖ ^ 2 ≤ ‖z - u‖ ^ 2 := by
+  have h := (norm_eq_iInf_iff_real_inner_le_zero hK hy).mp hproj u hu
+  have hzu : z - u = (z - y) + (y - u) := by abel
+  have hsq : ‖z - u‖ ^ 2 = ‖z - y‖ ^ 2 + 2 * inner ℝ (z - y) (y - u) + ‖y - u‖ ^ 2 := by
+    rw [hzu, norm_add_sq_real]
+  have hneg : inner ℝ (z - y) (y - u) = - inner ℝ (z - y) (u - y) := by
+    rw [← inner_neg_right]; congr 1; abel
+  nlinarith [sq_nonneg ‖z - y‖]
+
+/-- Loss regret of OGD (Zinkevich 2003, proof of Thm 1, constant-step case) for a fixed comparator `u`.
+Modelling hypotheses: `hsub` is the subgradient inequality of `f t` at `x t` evaluated at `u`
+(this holds when `f t` is convex and `g t ∈ ∂ f t (x t)`); `hstep` says the step does not move
+away from `u` compared with the plain gradient step (equality for unprojected OGD, and
+`proj_step_contracts` for projection onto a convex `K ∋ u`). -/
+theorem ogd_convex_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (f : ℕ → E → ℝ) (x g : ℕ → E) (u : E) (eta : ℝ) (T : ℕ) (heta : 0 < eta)
+    (hsub : ∀ t, f t (x t) + inner ℝ (g t) (u - x t) ≤ f t u)
+    (hstep : ∀ t, ‖x (t + 1) - u‖ ^ 2 ≤ ‖(x t - eta • g t) - u‖ ^ 2) :
+    ∑ t ∈ Finset.range T, (f t (x t) - f t u) ≤
+      ‖x 0 - u‖ ^ 2 / (2 * eta) + (eta / 2) * ∑ t ∈ Finset.range T, ‖g t‖ ^ 2 := by
+  have hone : ∀ t : ℕ, f t (x t) - f t u ≤
+      (‖x t - u‖ ^ 2 - ‖x (t + 1) - u‖ ^ 2) / (2 * eta) + (eta / 2) * ‖g t‖ ^ 2 := by
+    intro t
+    have h1 := ogd_step_inequality (x t) (x (t + 1)) (g t) u eta heta (hstep t)
+    have h2 : inner ℝ (g t) (u - x t) = - inner ℝ (g t) (x t - u) := by
+      rw [← inner_neg_right]; congr 1; abel
+    have h3 := hsub t
+    linarith
+  calc ∑ t ∈ Finset.range T, (f t (x t) - f t u)
+      ≤ ∑ t ∈ Finset.range T, ((‖x t - u‖ ^ 2 - ‖x (t + 1) - u‖ ^ 2) / (2 * eta) +
+          (eta / 2) * ‖g t‖ ^ 2) := Finset.sum_le_sum fun t _ => hone t
+    _ = (‖x 0 - u‖ ^ 2 - ‖x T - u‖ ^ 2) / (2 * eta) +
+          (eta / 2) * ∑ t ∈ Finset.range T, ‖g t‖ ^ 2 := by
+        rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_div,
+          Finset.sum_range_sub' (fun t => ‖x t - u‖ ^ 2)]
+    _ ≤ _ := by
+        have hnn : 0 ≤ ‖x T - u‖ ^ 2 / (2 * eta) := div_nonneg (sq_nonneg _) (by linarith)
+        rw [sub_div]
+        linarith
+
+/-- Projected OGD (Zinkevich 2003, proof of Thm 1, constant-step case) for a fixed comparator `u ∈ K`, `K` convex: iterates
+`x t ∈ K`, each `x (t+1)` is the metric projection onto `K` of `x t - η g t`
+(`hproj`, in the form of Mathlib's `norm_eq_iInf_iff_real_inner_le_zero`), and `hsub` is the
+subgradient inequality at `u`. The regret bound of `ogd_convex_regret` follows. -/
+theorem projected_ogd_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {K : Set E} (hK : Convex ℝ K) (f : ℕ → E → ℝ) (x g : ℕ → E) (u : E) (eta : ℝ) (T : ℕ)
+    (heta : 0 < eta) (hu : u ∈ K) (hxK : ∀ t, x t ∈ K)
+    (hproj : ∀ t, ‖(x t - eta • g t) - x (t + 1)‖ = ⨅ w : K, ‖(x t - eta • g t) - w‖)
+    (hsub : ∀ t, f t (x t) + inner ℝ (g t) (u - x t) ≤ f t u) :
+    ∑ t ∈ Finset.range T, (f t (x t) - f t u) ≤
+      ‖x 0 - u‖ ^ 2 / (2 * eta) + (eta / 2) * ∑ t ∈ Finset.range T, ‖g t‖ ^ 2 :=
+  ogd_convex_regret f x g u eta T heta hsub
+    (fun t => proj_step_contracts hK (hxK (t + 1)) hu (hproj t))
+
+/-- `O(D G √T)` regret: under the hypotheses of `ogd_convex_regret` with `‖x 0 - u‖ ≤ D` and
+`‖g t‖ ≤ G`, step size `η = D/(G √T)` (`T ≥ 1`) gives loss regret `≤ D G √T`. -/
+theorem ogd_regret_sqrtT {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (f : ℕ → E → ℝ) (x g : ℕ → E) (u : E) (D G : ℝ) (T : ℕ)
+    (hD : 0 < D) (hG : 0 < G) (hT : 0 < T)
+    (hx0 : ‖x 0 - u‖ ≤ D) (hg : ∀ t, ‖g t‖ ≤ G)
+    (hsub : ∀ t, f t (x t) + inner ℝ (g t) (u - x t) ≤ f t u)
+    (hstep : ∀ t, ‖x (t + 1) - u‖ ^ 2 ≤
+      ‖(x t - (D / (G * Real.sqrt T)) • g t) - u‖ ^ 2) :
+    ∑ t ∈ Finset.range T, (f t (x t) - f t u) ≤ D * G * Real.sqrt T := by
+  have hTr : (0 : ℝ) < T := Nat.cast_pos.mpr hT
+  have hsT : 0 < Real.sqrt T := Real.sqrt_pos.mpr hTr
+  have heta : 0 < D / (G * Real.sqrt T) := by positivity
+  have h1 := ogd_convex_regret f x g u (D / (G * Real.sqrt T)) T heta hsub hstep
+  have hsum : ∑ t ∈ Finset.range T, ‖g t‖ ^ 2 ≤ (T : ℝ) * G ^ 2 := by
+    have := Finset.sum_le_sum (s := Finset.range T) (f := fun t => ‖g t‖ ^ 2)
+      (g := fun _ => G ^ 2) (fun t _ => pow_le_pow_left₀ (norm_nonneg _) (hg t) 2)
+    simpa using this
+  have hD2 : ‖x 0 - u‖ ^ 2 ≤ D ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hx0 2
+  have hopt := (ogd_opt_stepsize D G (T : ℝ) (D / (G * Real.sqrt T)) hD hG hTr heta).2.1
+  dsimp only at hopt
+  have hep : 0 ≤ D / (G * Real.sqrt T) / 2 := by positivity
+  have h2 : ‖x 0 - u‖ ^ 2 / (2 * (D / (G * Real.sqrt T))) ≤
+      D ^ 2 / (2 * (D / (G * Real.sqrt T))) :=
+    div_le_div_of_nonneg_right hD2 (by positivity)
+  have h3 : (D / (G * Real.sqrt T) / 2) * ∑ t ∈ Finset.range T, ‖g t‖ ^ 2 ≤
+      (D / (G * Real.sqrt T) / 2) * ((T : ℝ) * G ^ 2) := mul_le_mul_of_nonneg_left hsum hep
+  linarith
+
+/-- Strongly convex losses (Hazan-Agarwal-Kale 2007, Thm 1; here for the step `η_t = 1/(μ(t+1))`
+indexed from `t = 0`): if each `f t` satisfies the `μ`-strong-convexity subgradient inequality at
+`x t` evaluated at `u` and the step contracts as in `ogd_convex_regret`, then
+`∑_{t<T} (f t (x t) - f t u) ≤ ∑_{t<T} ‖g t‖² / (2 μ (t+1))`. The proof telescopes
+`b_t = (μ t / 2) ‖x t - u‖²`; no division by `η_0` occurs. -/
+theorem ogd_strongly_convex_regret {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (f : ℕ → E → ℝ) (x g : ℕ → E) (u : E) (mu : ℝ) (T : ℕ) (hmu : 0 < mu)
+    (hsc : ∀ t, f t (x t) + inner ℝ (g t) (u - x t) + mu / 2 * ‖u - x t‖ ^ 2 ≤ f t u)
+    (hstep : ∀ t, ‖x (t + 1) - u‖ ^ 2 ≤
+      ‖(x t - (1 / (mu * ((t : ℝ) + 1))) • g t) - u‖ ^ 2) :
+    ∑ t ∈ Finset.range T, (f t (x t) - f t u) ≤
+      ∑ t ∈ Finset.range T, ‖g t‖ ^ 2 / (2 * mu * ((t : ℝ) + 1)) := by
+  set b : ℕ → ℝ := fun t => mu * (t : ℝ) / 2 * ‖x t - u‖ ^ 2 with hb
+  have hone : ∀ t : ℕ, f t (x t) - f t u ≤ (b t - b (t + 1)) + ‖g t‖ ^ 2 / (2 * mu * ((t : ℝ) + 1)) := by
+    intro t
+    have htpos : 0 < (t : ℝ) + 1 := by positivity
+    have hη : 0 < 1 / (mu * ((t : ℝ) + 1)) := by positivity
+    have h1 := ogd_step_inequality (x t) (x (t + 1)) (g t) u _ hη (hstep t)
+    have h2 : inner ℝ (g t) (u - x t) = - inner ℝ (g t) (x t - u) := by
+      rw [← inner_neg_right]; congr 1; abel
+    have h3 := hsc t
+    have h4 : ‖u - x t‖ = ‖x t - u‖ := norm_sub_rev _ _
+    rw [h4] at h3
+    have e1 : (‖x t - u‖ ^ 2 - ‖x (t + 1) - u‖ ^ 2) / (2 * (1 / (mu * ((t : ℝ) + 1)))) =
+        (‖x t - u‖ ^ 2 - ‖x (t + 1) - u‖ ^ 2) * (mu * ((t : ℝ) + 1) / 2) := by
+      field_simp
+    have e2 : (1 / (mu * ((t : ℝ) + 1))) / 2 * ‖g t‖ ^ 2 =
+        ‖g t‖ ^ 2 / (2 * mu * ((t : ℝ) + 1)) := by
+      field_simp
+    rw [e1, e2] at h1
+    have e3 : b t - b (t + 1) = (‖x t - u‖ ^ 2 - ‖x (t + 1) - u‖ ^ 2) * (mu * ((t : ℝ) + 1) / 2)
+        - mu / 2 * ‖x t - u‖ ^ 2 := by
+      simp only [hb]; push_cast; ring
+    rw [e3]
+    linarith
+  calc ∑ t ∈ Finset.range T, (f t (x t) - f t u)
+      ≤ ∑ t ∈ Finset.range T, ((b t - b (t + 1)) + ‖g t‖ ^ 2 / (2 * mu * ((t : ℝ) + 1))) :=
+        Finset.sum_le_sum fun t _ => hone t
+    _ = (b 0 - b T) + ∑ t ∈ Finset.range T, ‖g t‖ ^ 2 / (2 * mu * ((t : ℝ) + 1)) := by
+        rw [Finset.sum_add_distrib, Finset.sum_range_sub']
+    _ ≤ _ := by
+        have hb0 : b 0 = 0 := by simp [hb]
+        have hbT : 0 ≤ b T := by simp only [hb]; positivity
+        linarith
+
+/-- Logarithmic regret: under the hypotheses of `ogd_strongly_convex_regret` with `‖g t‖ ≤ G`,
+`∑_{t<T} (f t (x t) - f t u) ≤ G² (1 + log T) / (2 μ)`. -/
+theorem ogd_strongly_convex_log_regret {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E]
+    (f : ℕ → E → ℝ) (x g : ℕ → E) (u : E) (mu G : ℝ) (T : ℕ) (hmu : 0 < mu)
+    (hg : ∀ t, ‖g t‖ ≤ G)
+    (hsc : ∀ t, f t (x t) + inner ℝ (g t) (u - x t) + mu / 2 * ‖u - x t‖ ^ 2 ≤ f t u)
+    (hstep : ∀ t, ‖x (t + 1) - u‖ ^ 2 ≤
+      ‖(x t - (1 / (mu * ((t : ℝ) + 1))) • g t) - u‖ ^ 2) :
+    ∑ t ∈ Finset.range T, (f t (x t) - f t u) ≤ G ^ 2 * (1 + Real.log T) / (2 * mu) := by
+  have h1 := ogd_strongly_convex_regret f x g u mu T hmu hsc hstep
+  have h2 : ∑ t ∈ Finset.range T, ‖g t‖ ^ 2 / (2 * mu * ((t : ℝ) + 1)) ≤
+      ∑ t ∈ Finset.range T, G ^ 2 / (2 * mu) * (1 / ((t : ℝ) + 1)) := by
+    refine Finset.sum_le_sum fun t _ => ?_
+    have htpos : 0 < (t : ℝ) + 1 := by positivity
+    have hgt : ‖g t‖ ^ 2 ≤ G ^ 2 := pow_le_pow_left₀ (norm_nonneg _) (hg t) 2
+    rw [show G ^ 2 / (2 * mu) * (1 / ((t : ℝ) + 1)) = G ^ 2 / (2 * mu * ((t : ℝ) + 1)) by
+      field_simp]
+    exact div_le_div_of_nonneg_right hgt (by positivity)
+  have h3 : ∑ t ∈ Finset.range T, G ^ 2 / (2 * mu) * (1 / ((t : ℝ) + 1)) =
+      G ^ 2 / (2 * mu) * ((harmonic T : ℚ) : ℝ) := by
+    rw [← Finset.mul_sum]
+    congr 1
+    simp [harmonic]
+  have h4 := harmonic_le_one_add_log T
+  have hc : 0 ≤ G ^ 2 / (2 * mu) := by positivity
+  have h5 : G ^ 2 / (2 * mu) * ((harmonic T : ℚ) : ℝ) ≤ G ^ 2 / (2 * mu) * (1 + Real.log T) :=
+    mul_le_mul_of_nonneg_left h4 hc
+  calc _ ≤ _ := h1
+    _ ≤ _ := h2
+    _ = _ := h3
+    _ ≤ _ := h5
+    _ = _ := by ring
 
 end Formal.Stats.OnlineConvex

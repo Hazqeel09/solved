@@ -1115,9 +1115,11 @@
       "theorems": [
         "Formal.Stats.CodingBounds.singleton_bound",
         "Formal.Stats.CodingBounds.plotkin_binary_bound",
-        "Formal.Stats.CodingBounds.hamming_sphere_pack",
-        "Formal.Stats.CodingBounds.gilbert_varshamov_lb",
-        "Formal.Stats.CodingBounds.unique_decode_radius"
+        "Formal.Stats.CodingBounds.card_hammingBall",
+        "Formal.Stats.CodingBounds.hamming_bound",
+        "Formal.Stats.CodingBounds.gilbert_varshamov",
+        "Formal.Stats.CodingBounds.unique_decode_radius",
+        "Formal.Stats.CodingBounds.hamming_unique_decode"
       ]
     },
     {
@@ -1272,10 +1274,10 @@
       "file": "formal/Formal/Stats/FedCompress.lean",
       "theorems": [
         "Formal.Stats.FedCompress.topk_contraction",
-        "Formal.Stats.FedCompress.unbiased_parallel_var",
+        "Formal.Stats.FedCompress.parallel_compression_variance",
         "Formal.Stats.FedCompress.client_drift_decomp",
-        "Formal.Stats.FedCompress.error_feedback_decay",
-        "Formal.Stats.FedCompress.comm_comp_pareto"
+        "Formal.Stats.FedCompress.error_feedback_residual_bound",
+        "Formal.Stats.FedCompress.comm_comp_amgm"
       ]
     },
     {
@@ -1583,9 +1585,14 @@
       "theorems": [
         "Formal.Stats.OnlineConvex.ogd_regret_telescope",
         "Formal.Stats.OnlineConvex.ogd_opt_stepsize",
-        "Formal.Stats.OnlineConvex.proj_ogd_preserve",
-        "Formal.Stats.OnlineConvex.adagrad_telescope",
-        "Formal.Stats.OnlineConvex.strong_conv_step"
+        "Formal.Stats.OnlineConvex.ogd_step_inequality",
+        "Formal.Stats.OnlineConvex.sum_div_sqrt_cumsum_le",
+        "Formal.Stats.OnlineConvex.proj_step_contracts",
+        "Formal.Stats.OnlineConvex.ogd_convex_regret",
+        "Formal.Stats.OnlineConvex.projected_ogd_regret",
+        "Formal.Stats.OnlineConvex.ogd_regret_sqrtT",
+        "Formal.Stats.OnlineConvex.ogd_strongly_convex_regret",
+        "Formal.Stats.OnlineConvex.ogd_strongly_convex_log_regret"
       ]
     },
     {
@@ -1713,11 +1720,17 @@
     {
       "file": "formal/Formal/Stats/RenyiDP.lean",
       "theorems": [
+        "Formal.Stats.RenyiDP.renyiDiv_prod",
+        "Formal.Stats.RenyiDP.renyiDiv_iid",
+        "Formal.Stats.RenyiDP.rdp_adaptive_composition",
+        "Formal.Stats.RenyiDP.rdp_postprocessing",
+        "Formal.Stats.RenyiDP.rdp_order_monotone",
         "Formal.Stats.RenyiDP.gaussian_rdp_exact",
-        "Formal.Stats.RenyiDP.rdp_additive_comp",
-        "Formal.Stats.RenyiDP.rdp_to_dp_opt_alpha",
-        "Formal.Stats.RenyiDP.privacy_utility_var",
-        "Formal.Stats.RenyiDP.rdp_postproc_mono"
+        "Formal.Stats.RenyiDP.gaussian_mechanism_rdp_le",
+        "Formal.Stats.RenyiDP.gaussian_rdp_formula_strictAnti",
+        "Formal.Stats.RenyiDP.rdp_budget_sum_le",
+        "Formal.Stats.RenyiDP.conversion_bound_min",
+        "Formal.Stats.RenyiDP.noise_variance_floor_iff"
       ]
     },
     {
