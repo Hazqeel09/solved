@@ -1,3 +1,4 @@
+import ast
 import copy
 import json
 import tempfile
@@ -268,3 +269,86 @@ class SourceTitleTests(unittest.TestCase):
         self.assertEqual(ARXIV.match("https://arxiv.org/abs/2407.14503v2").group(1), "2407.14503")
         self.assertEqual(ARXIV.match("https://arxiv.org/pdf/2407.14503.pdf").group(1), "2407.14503")
         self.assertIsNone(DOI.match("https://example.org/10.1214/x"))
+
+
+# Files exempt from the guard below.  Intentionally empty: no file may assign mpmath precision.
+PRECISION_GUARD_SKIPPED_FILES: tuple[str, ...] = ()
+PRECISION_GUARD_DIRECTORIES = ("tests", "solved", "scripts", "checks")
+PRECISION_ATTRIBUTES = frozenset({"dps", "prec"})
+
+
+def global_precision_assignments(source: str, filename: str = "<string>") -> list[int]:
+    """Line numbers of assignments to a ``.dps`` or ``.prec`` attribute (plain, annotated or
+    augmented, including tuple and starred targets).  mpmath precision is process-global, so
+    assigning it leaks across modules; use ``mpmath.workdps``/``workprec`` or
+    ``solved.mpmath_scope.iv_workdps``/``iv_workprec`` instead."""
+
+    def attribute_targets(node: ast.expr):
+        if isinstance(node, ast.Attribute):
+            yield node
+        elif isinstance(node, (ast.Tuple, ast.List)):
+            for element in node.elts:
+                yield from attribute_targets(element)
+        elif isinstance(node, ast.Starred):
+            yield from attribute_targets(node.value)
+
+    lines = []
+    for node in ast.walk(ast.parse(source, filename)):
+        if isinstance(node, ast.Assign):
+            targets = node.targets
+        elif isinstance(node, (ast.AugAssign, ast.AnnAssign)):
+            targets = [node.target]
+        else:
+            continue
+        for target in targets:
+            lines.extend(
+                t.lineno for t in attribute_targets(target) if t.attr in PRECISION_ATTRIBUTES
+            )
+    return sorted(lines)
+
+
+class PrecisionIsolationTests(unittest.TestCase):
+    def test_guard_detects_global_precision_assignments(self):
+        source = (
+            "import mpmath\n"
+            "from mpmath import iv, mp\n"
+            "iv.dps = 40\n"
+            "def f():\n"
+            "    mp.prec = 80\n"
+            "    mpmath.mp.dps = 30\n"
+            "    mpmath.iv.prec += 1\n"
+            "    mp.mp.dps: int = 5\n"
+            "    iv.dps, x = 3, 4\n"
+        )
+        self.assertEqual(global_precision_assignments(source), [3, 5, 6, 7, 8, 9])
+
+    def test_guard_accepts_scoped_precision_and_reads(self):
+        source = (
+            "import mpmath\n"
+            "from mpmath import iv, mp\n"
+            "from solved.mpmath_scope import iv_workdps\n"
+            "@mpmath.workdps(30)\n"
+            "def f():\n"
+            "    with iv_workdps(40):\n"
+            "        d = iv.dps + mp.prec\n"
+            "    obj.digits = 3\n"
+            "    return d\n"
+        )
+        self.assertEqual(global_precision_assignments(source), [])
+
+    def test_no_global_mpmath_precision_assignment_in_repository(self):
+        offenders = []
+        for directory in PRECISION_GUARD_DIRECTORIES:
+            for path in sorted((ROOT / directory).glob("*.py")):
+                relative = path.relative_to(ROOT).as_posix()
+                if relative in PRECISION_GUARD_SKIPPED_FILES:
+                    continue
+                offenders.extend(
+                    f"{relative}:{line}"
+                    for line in global_precision_assignments(path.read_text(), relative)
+                )
+        self.assertEqual(
+            offenders,
+            [],
+            "assign no mpmath precision globally; use workdps/workprec/iv_workdps scopes",
+        )
