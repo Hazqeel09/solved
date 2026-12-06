@@ -490,7 +490,7 @@
     },
     {
       "id": "am-defect-slices",
-      "title": "The proposed sharp type of each bounded AM-defect slice",
+      "title": "The order type ω^k of each bounded AM-defect slice",
       "subject": "Order theory and arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",

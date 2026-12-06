@@ -1,4 +1,4 @@
-# The proposed sharp type of each bounded AM-defect slice
+# The order type ω^k of each bounded AM-defect slice
 
 **Status: research proof draft; independent mathematical review pending.** Automated evidence is scoped below and does not certify the complete argument.
 

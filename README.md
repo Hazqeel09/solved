@@ -2,21 +2,32 @@
 
 A growing collection of mathematical problems, constructions, proof drafts and reproducible checks. Entries are organized by subject and can extend to any area of mathematics.
 
-**Current catalogue:** 157 entries, comprising 152 research proof drafts and 5 finite verification records (129 with complete Lean formalizations). Twenty-seven core Lean 4.8.0 modules (`lean/`) include supporting lemmas and complete formalizations of the squaring counterexample, the main additive subtraction-gap theorem, its computable-threshold extension, and the obstruction to marked-root reconstruction. A separate Lean 4.34.1 / Mathlib project, `formal/` (see the [verification guide](docs/verification.md#mathlib-project)), kernel-checks maximal-energy theorems for integral circulant graphs (orders $2^ap^b$, $2p^b$ for all $b$ and odd primes $p$, and twenty two-symbolic-prime regions including prime-dependent maximisers of $2p^2q$ and $2p^3q$), mathematical statistics, numerical analysis, estimation, search, and optimization (certification, ranking envelopes, threshold screening, portfolio bounds, variational Goodhart theory, active experimental design, distribution shift, weighted conformal prediction, consensus scoring, reliability attenuation, anytime-valid $e$-values, arbitrary-dependence $e$-BH FDR and $e$-Bonferroni FWER, Arnold–Groeneveld and sub-Gaussian winner's-curse ceilings, surrogate-paradox and Simpson cones, Manski partial identification, Smith-rule screening cascades, multi-fidelity control variates, right-censoring and VoI stopping, combinatorial group testing with Dorfman/Ungar cutoffs and $d$-disjunct decoding, scaffold-split leakage, Y-randomization projection floors, McShane–Whitney minimax envelopes, LOO leverage, compositional weight-perturbation propagation, Schur spectral bounds, quantization/widening and argmax stability, ridge global optimality, Sherman–Morrison rank-one inversion, OBS pruning, Eckart–Young–Mirsky rank-capacity floors, RMSNorm orthogonal gauge invariance and scaled Procrustes transport, online $e$-LOND arbitrary-dependence FDR with Amdahl/Roofline/successive-halving ceilings, attention truncation/Dobrushin collapse and linear-attention rank walls, Higham multiplicative precision drift and sub-ULP/double-rounding walls, generator-vs-selector Best-of-$K$ regret and scorer-noise bounds, Bregman mirror descent, Hoeffding MGF, Hedge regret, Conforti–Cornuéjols curvature submodularity, event-stream spectral discrimination and Wald SPRT barriers, perch-and-ambush Erlang-B queueing and Péclet flux envelopes, null-space projected rank-one weight editing, knowledge-distillation KL decomposition and retrieval variance reduction, Kalman Joseph optimality and information-form fusion, low-rank adapter subspace merging and sign-conflict bounds, multi-target Hungarian assignment and safe occlusion horizons, Bradley–Terry/Elo transitivity and cycle walls, CV-vs-holdout shake-up and adaptive probing ceilings, strictly proper Brier/log-loss calibration and ECE sandwiches, Krogh–Vedelsby ensemble diversity floors, Mixture-of-Experts load-balancing and token-drop bounds, lossless speculative decoding acceptance–TV duality and speedup crossovers, Hessian/GPTQ Schur quantization and AM–GM bit allocation, UCB1/UCT pull ceilings, alpha–beta soundness, and verifier Bayes lift, MSA covariation precision shrinkage, three-axis noise-scaling variance laws, IEEE round-to-odd and Sterbenz exact subtraction, noisy bisection and anytime $e$-process power, addition-chain and SLP lower bounds, Lagrangian duality and branch-and-bound certificates, newsvendor and Cournot/Almgren–Chriss market impact, von Neumann minimax and replicator monotonicity, common-random-numbers paired-seed variance reduction, Ledoit–Wolf covariance shrinkage, Chernoff–Stein error exponents, James–Stein shrinkage dominance, Fano and Le Cam minimax risk bounds, $L$-smooth/Polyak–Łojasiewicz and Nesterov optimization, online convex regret, Rényi differential-privacy composition, federated drift and unbiased sparsification variance, Singleton/Plotkin/Hamming coding ceilings, reversible Markov-chain spectral-gap mixing, Pollaczek–Khinchin M/G/1 heavy-traffic queues, and InfoNCE $\ln K$ mutual-information caps, EWC Fisher–Pareto optimality, and KV-cache logit-drift/attention-sink floors in `Formal/Stats/*`), metric, convex, projective, and contact geometry (spherical separation obstructions, bipartite reconciliation duality, Pareto scalarization completeness, 2D hypervolume monotonicity, sharp dRMSD–Procrustes alignment, Schoenberg Euclidean distance geometry, metric triangle repair, simplex dimension obstructions, sharp two-sided TM-score–RMSD and four-threshold GDT-TS layer-cake envelopes, superposition objective conflict, kinematic chain reachability, loop closure, dimension-free discrete Fenchel total-turning-angle rigidity, dihedral lever-arm bounds, $\mathrm{SE}(3)$ local-frame equivariance with FAPE/IPA/chiral reflection/1D-Monge obstructions, steric packing $R_g$/excluded-volume/Lennard-Jones/clash-repair/Rankin ceilings, spectral graph Laplacian with Easy and Hard Cheeger sweep-cut bounds, shared-frame stereo triangulation and common-mode cancellation, dynamic geofence standoff and discrete-time CBF-QP invariance, Kabsch–Umeyama algebraic $\mathrm{SO}(3)$ chiral $4\sigma_3$ rigidity, Cayley–Menger triangle-closure and rank-1 expressivity separation, rigid marker-constellation $4\varepsilon$ identifiability and epipolar ghost elimination, conical funnel friction self-jamming and magnetic capture basins, Welch (1974) coherence and Donoho–Elad sparse-recovery superposition bounds, POCS alternating-projection contraction, DAG pebbling and Strahler register-memory barriers, principal-angle subspace imprints, LLL lattice-reduction length ceilings, and compressed-sensing null-space property and RIP recovery in `Formal/Geometry/*`), mathematical biophysics (Hopfield barriers, nonequilibrium response, kinetic proofreading, Wyman pH linkage, preorganization, MWC/KNF/EAM allostery, epistasis Fourier landscapes, multi-drug resistance, three-body hook-effect and multivalent avidity barriers, tight-binding Morrison kinetics, residence-time conservation, dosing horizons, Horn–Jackson complex-balanced CRN Lyapunov dissipation and Birch equilibrium uniqueness, within-host antiviral $R_0$ clearance, Kermack–McKendrick SIR peak invariant, Michaelis–Menten super-proportional AUC, Moran fixation, Minnaert acoustic bubble resonance with stage-structured Leslie elasticity leverage, multi-dose pharmacokinetic steady-state accumulation, loading doses, and therapeutic interval walls, glycan-shield steric accessibility envelopes, competitive/uncompetitive enzyme inhibition and bioavailability ceilings, Jacobson–Stockmayer loop-closure entropy and cyclization thermostability, and Turing diffusion-driven instability with Fisher–KPP wave speed in `Formal/Biophysics/*`), and non-asymptotic statistical physics, wave optics, fluid mechanics, quantum information, and control theory (Jarzynski/BAR free-energy perturbation, Feynman–Kac / SMC steering, discrete-time thermodynamic uncertainty relations, enthalpy–entropy compensation and Gibbs–Bogoliubov reorganization, Potts zero-sum gauge and Chow–Liu tree KL optimality, discrete Transition Path Theory Dirichlet/Thomson duality and REMD overlap ceilings, Kantorovich/Sinkhorn optimal transport and Gaussian-mixture score-matching blindness, actuator-disc rotor inflow and Stokes relaxation capture envelopes, delayed-intercept miss-distance and ZEM barriers, multi-beam converging Gaussian voxel optics, coherent phasor array Dirichlet beampatterns and spatial Nyquist bounds, diffusion log-SNR schedules with Tweedie score and Gaussian I-MMSE identities, discrete-time Lyapunov contraction, ISS disturbance tubes, LQR Riccati optimality, and actuator-saturation escape walls, underactuated thrust-tilt Pareto envelopes and ceiling-suction escape walls, structured state-space ZOH/Tustin stability and BIBO memory horizons, Benamou–Brenier flow-matching straightness and CFM objective equivalence, symplectic Störmer–Verlet phase-space preservation, Debye–Hückel electrostatic screening, bluff-body drag and finite-disk inflow coupling, acoustic startle-threshold stealth windows, Peukert discharge and voltage-sag ceilings, Gaussian optical blooming and strobe motion-blur ceilings, real-time anytime-deadline and lockstep stability, Landauer/Carnot/Curzon–Ahlborn/Sagawa–Ueda information thermodynamics, and Schrödinger–Robertson uncertainty, Fuchs–van de Graaf fidelity sandwiches, Heisenberg vs. SQL scaling, no-cloning, and depolarizing channel contraction in `Formal/Physics/*`). Independent mathematical review remains pending.
+The entries fall into three groups. The arithmetic-complexity entries study addition-multiplication (AM) programs, the minimum number of +,× instructions computing an integer from 1, together with straight-line programs and related arithmetic constraint problems; their Lean lemmas live in the core project `lean/`. The integral-circulant-graph entries determine maximal-energy divisor sets for families of orders, formalized in the Mathlib project `formal/`. The remaining entries collect finite-dimensional inequalities, identities and extremal statements from statistics, optimization, information theory, numerical analysis and mathematical physics, each stated with explicit hypotheses and checked in `formal/`. Most of these are known results re-proved in Lean; each manuscript says which of its claims are new, and a novelty label records a dated literature search that may be incomplete.
 
 [Browse the catalogue](CONTENTS.md) · [Verification guide](docs/verification.md) · [Open questions](docs/open-questions.md) · [Contributing](CONTRIBUTING.md)
 
-## Work awaiting Lean verification (27 November 2026)
+## Work awaiting Lean verification
 
-These are exact computer certificates in Python. They are **not claimed as results** until each has a Lean formalization and a statement correspondence. That work is in progress.
+These entries rest on exact computer certificates in Python, not on Lean proofs.
 
-- [Integral circulant graphs at the primes 2 and 3](results/icg-energy-exceptional-orders/PROOF.md): certificates for 49 order families. The 19 families $3^ap^b$ reproduce known theorems (Jiang–Yang, Dong). No earlier treatment was found for the other 30, which include every even order listed and a ratio-dependent maximiser for $2p^2q$. The 19 families $2^ap^b$ among them are now [Lean-verified](results/icg-energy-even-orders/PROOF.md), and so are the orders with two symbolic primes ([entry](results/icg-energy-two-symbolic-primes/PROOF.md)), including the ratio-dependent maximisers of $2p^2q$ and $2p^3q$.
-- [Roldán's conjecture for ICG(p²q³)](results/icg-energy-p2q3/PROOF.md): an independent re-verification of a result already proved by Park, Schreib, Jiang–Yang and Dong.
-- [Matroid polynomial checks on q-uniform matroids](results/q-uniform-matroid-checks/PROOF.md): negative evidence on 9,371 matroids for open conjectures.
+- [Roldán's conjecture for ICG(p²q³)](results/icg-energy-p2q3/PROOF.md): an exact certificate
+  for a known result (Jiang–Yang for q ≥ 5; Dong, with a Lean formalization; Park and Schreib in
+  unreviewed repository manuscripts).
+- [Integral circulant graphs at the primes 2 and 3](results/icg-energy-exceptional-orders/PROOF.md):
+  certificates for 49 order families. The 19 families 2^a p^b and the two-symbolic-prime orders
+  are Lean-verified in their own entries; the 19 families 3^a p^b reproduce known theorems; the
+  3·5·7·p family is Python-only. For the other 30 families no earlier treatment was found, except
+  that W. Garcia's Zenodo preprint (2 December 2026) independently proves the 3pq maximiser; the
+  search may be incomplete.
+- [Matroid polynomial checks on q-uniform matroids](results/q-uniform-matroid-checks/PROOF.md):
+  an exact computation on 9,371 matroids that finds no counterexample to four open conjectures in
+  that range. This is finite evidence, not a proof.
 
 ## Results
 
 <!-- BEGIN GENERATED LEAN STATUS -->
+
+**Catalogue:** 158 entries (153 proof drafts, 5 finite verification records). Lean: 125 complete, 13 supporting lemmas only, 20 not formalized. Novelty: 1 new, 40 mixed, 117 known results. Independently reviewed: 0 of 158.
 
 ✅ Complete formalization of the entry's stated main claim · 🟡 Checked supporting lemmas · ⬜ No Lean formalization.
 
@@ -150,7 +161,7 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |
-| [The proposed sharp type of each bounded AM-defect slice](results/am-defect-slices/PROOF.md) | 🟡 Supporting lemmas |
+| [The order type ω^k of each bounded AM-defect slice](results/am-defect-slices/PROOF.md) | 🟡 Supporting lemmas |
 | [Extremal values and optimal simultaneous cancellation](results/signed-growth/PROOF.md) | 🟡 Supporting lemmas |
 | [Unique integer recovery from narrow product intervals](results/narrow-products/PROOF.md) | 🟡 Supporting lemmas |
 | [Directed recovery from monotone polynomial intervals](results/directed-monotone-recovery/PROOF.md) | 🟡 Supporting lemmas |
@@ -187,26 +198,39 @@ Each entry has an exact statement, assumptions, manuscript, primary references, 
 
 ## Reproduce
 
-Use Python 3.12 or newer and Lean 4.8.0. From a fresh checkout:
+The checks need Python 3.12 or newer. The core project `lean/` uses Lean 4.8.0 and the Mathlib
+project `formal/` uses Lean 4.34.1; each pins its toolchain. From a fresh checkout:
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -e .
+python -m pip install -e ".[dev]"
 python -m scripts.check_catalogue
+python -m scripts.lean_registry --check
+python -m scripts.lean_icg_families --check
 python -m scripts.verify all
 python -m scripts.check_certificates
-python -m scripts.check_formalization
+python -m scripts.check_formalization        # needs Lean 4.8.0 on PATH
+(cd formal && lake exe cache get && lake build)
 ```
 
-The Python checks need only the dependency declared in [pyproject.toml](pyproject.toml). The Lean library uses Lean core. Installation, expected evidence and audit limitations are described in the [verification guide](docs/verification.md). CI runs the same checks.
+The Python dependencies are pinned in [pyproject.toml](pyproject.toml). Installation, expected
+evidence and audit limitations are described in the [verification guide](docs/verification.md).
+CI runs these steps on every push and pull request.
 
 ## Layout
 
-- `results/`: self-contained mathematical manuscripts.
+- `results/`: self-contained mathematical manuscripts, with a statement correspondence for each
+  Lean formalization.
 - `catalogue.json` and `CONTENTS.md`: structured records and generated navigation.
-- `solved/`, `checks/` and `tests/`: exact arithmetic implementations, independent enumerations and differential tests.
-- `lean/`: formal lemmas, with a [theorem registry](docs/formalization.json).
+- `solved/`, `checks/` and `tests/`: exact arithmetic implementations, independent enumerations
+  and differential tests.
+- `lean/`: Lean 4.8.0 core lemmas, with a hand-maintained
+  [theorem registry](docs/formalization.json).
+- `formal/`: the Lean 4.34.1 / Mathlib project. Its
+  [theorem registry](docs/formalization-mathlib.json) and the axiom audit
+  `formal/FormalTests/Axioms.lean` are generated from the catalogue by `scripts.lean_registry`.
+- `scripts/`: the catalogue, registry, certificate and source checks.
 - `docs/`: evidence standards, open questions and provenance.
 
 This collection uses the [MIT license](LICENSE). Its catalogue-and-verification organization takes inspiration from [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures). That reference is organizational inspiration, not mathematical evidence. The initial research was developed with assistance from OpenAI Codex and Anthropic Claude; independent mathematical review is pending.

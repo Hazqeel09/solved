@@ -3,13 +3,21 @@
 import argparse
 import json
 import re
+from collections import Counter
 from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from scripts.catalogue_io import ROOT, dump_catalogue, load_catalogue, unique_object
 from scripts.lean_decls import declarations, forbidden_constructs
-from scripts.lean_registry import AUDIT, REGISTRY, cited_theorems, render_audit, render_registry
+from scripts.lean_registry import (
+    AUDIT,
+    REGISTRY,
+    cited_theorems,
+    render_audit,
+    render_registry,
+    unreachable_modules,
+)
 
 __all__ = ["ROOT", "REGISTRIES", "unique_object", "validate", "validate_mathlib_registry"]
 
@@ -33,16 +41,17 @@ ENTRY_KEYS = {
         "formalization",
         "sources",
         "dependencies",
+        "novelty",
     },
     # source_digest: SHA-256 of the private manuscript an entry was imported from (provenance;
     # see docs/verification.md). The input itself stays outside the repository.
-    "optional": {"review_links", "novelty", "source_digest"},
+    "optional": {"review_links", "source_digest"},
 }
 FORMAL_KEYS = {
     "required": {"status", "files", "scope"},
     "optional": {"theorems", "statement_correspondence"},
 }
-SOURCE_KEYS = {"required": {"url", "recorded"}, "optional": {"title"}}
+SOURCE_KEYS = {"required": {"url", "recorded", "title"}, "optional": set()}
 LEAN_BEGIN = "<!-- BEGIN GENERATED LEAN STATUS -->"
 LEAN_END = "<!-- END GENERATED LEAN STATUS -->"
 # Theorem registries: the Lean 4.8 core project lean/ (maintained by hand) and the Mathlib
@@ -165,7 +174,7 @@ def validate(data, root):
             r"[0-9a-f]{64}", str(item["source_digest"])
         ):
             raise ValueError(f"{slug}: source_digest must be a lowercase SHA-256 hex digest")
-        if "novelty" in item and item["novelty"] not in NOVELTY:
+        if item["novelty"] not in NOVELTY:
             raise ValueError(f"{slug}: novelty must be one of {sorted(NOVELTY)}")
         if item["proof"] != f"results/{slug}/PROOF.md":
             raise ValueError(f"{slug}: proof path must match id")
@@ -195,8 +204,7 @@ def validate(data, root):
                 date.fromisoformat(source["recorded"])
             except (TypeError, ValueError):
                 raise ValueError(f"{slug}: source recorded date must be YYYY-MM-DD") from None
-            if "title" in source:
-                nonempty_text(f"{slug}: source title", source["title"])
+            nonempty_text(f"{slug}: source title", source["title"])
     active, finished = set(), set()
 
     def visit(slug):
@@ -245,6 +253,11 @@ def validate_mathlib_registry(root, entries=None):
         raise ValueError(f"{REGISTRY} is stale; run python -m scripts.lean_registry")
     if local_file(root, AUDIT).read_text() != render_audit(entries, root):
         raise ValueError(f"{AUDIT} is stale; run python -m scripts.lean_registry")
+    missing = unreachable_modules(root)
+    if missing:
+        raise ValueError(
+            f"formal/Formal.lean does not import (even indirectly): {', '.join(missing)}"
+        )
 
 
 def check_links(root):
@@ -282,6 +295,49 @@ def contents(entries):
     return "\n".join(rows)
 
 
+def count_phrase(counts, names):
+    """`counts` rendered in the order of `names`, omitting zero counts."""
+    return ", ".join(
+        f"{counts.get(key, 0)} {name}" for key, name in names.items() if counts.get(key, 0)
+    )
+
+
+def catalogue_summary(entries):
+    """One generated sentence of catalogue counts, so the README cannot drift from the records."""
+
+    status = count_phrase(
+        Counter(e["status"] for e in entries),
+        {
+            "proof-draft": "proof drafts",
+            "finite-verification": "finite verification records",
+            "reviewed-proof": "reviewed proofs",
+            "open": "open problems",
+            "withdrawn": "withdrawn entries",
+        },
+    )
+    formal = count_phrase(
+        Counter(e["formalization"]["status"] for e in entries),
+        {
+            "complete": "complete",
+            "supporting-lemmas": "supporting lemmas only",
+            "none": "not formalized",
+        },
+    )
+    novelty = count_phrase(
+        Counter(e["novelty"] for e in entries),
+        {
+            "new": "new",
+            "mixed": "mixed",
+            "known": "known results",
+        },
+    )
+    reviewed = sum(e["review"] == "independently-reviewed" for e in entries)
+    return (
+        f"**Catalogue:** {len(entries)} entries ({status}). Lean: {formal}. Novelty: {novelty}. "
+        f"Independently reviewed: {reviewed} of {len(entries)}."
+    )
+
+
 def readme_status(text, entries):
     """Keep the public verification labels synchronized with their scoped records."""
     if text.count(LEAN_BEGIN) != 1 or text.count(LEAN_END) != 1:
@@ -297,6 +353,8 @@ def readme_status(text, entries):
     order = {status: i for i, status in enumerate(labels)}
     rows = [
         LEAN_BEGIN,
+        "",
+        catalogue_summary(entries),
         "",
         "✅ Complete formalization of the entry's stated main claim · 🟡 Checked supporting lemmas · ⬜ No Lean formalization.",
         "",

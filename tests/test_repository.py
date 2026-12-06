@@ -1,6 +1,7 @@
 import ast
 import copy
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,7 +10,7 @@ from scripts.catalogue_io import dump_catalogue
 from scripts.check_catalogue import ROOT, check_links, contents, mentioned, unique_object, validate
 from scripts.check_formalization import parse_axioms
 from scripts.lean_decls import declarations, forbidden_constructs, strip_comments
-from scripts.lean_registry import cited_theorems
+from scripts.lean_registry import cited_theorems, unreachable_modules
 
 
 class RepositoryTests(unittest.TestCase):
@@ -42,6 +43,8 @@ class RepositoryTests(unittest.TestCase):
             lambda d: d["entries"][0].update(source_digest="not-a-digest"),
             lambda d: d["entries"][0].update(source_digest="A" * 64),
             lambda d: d["entries"][0].update(novelty="groundbreaking"),
+            lambda d: d["entries"][0].pop("novelty"),
+            lambda d: d["entries"][0]["sources"][0].pop("title"),
             lambda d: d["entries"][0]["formalization"].update(extra=True),
             lambda d: d["entries"][0]["sources"][0].update(title=" "),
             lambda d: d["entries"][0]["sources"][0].update(recorded="26 Nov 2026"),
@@ -270,6 +273,122 @@ class SourceTitleTests(unittest.TestCase):
         self.assertEqual(ARXIV.match("https://arxiv.org/pdf/2407.14503.pdf").group(1), "2407.14503")
         self.assertIsNone(DOI.match("https://example.org/10.1214/x"))
 
+    def resolver(self, responses):
+        """A Resolver over canned responses: url substring -> bytes, NotFound or Unreachable."""
+        from scripts.check_sources import Resolver
+
+        calls = []
+
+        def fetch(url, accept):
+            calls.append(url)
+            for key, value in responses.items():
+                if key in url:
+                    if isinstance(value, Exception):
+                        raise value
+                    return value
+            raise AssertionError(f"unexpected request {url}")
+
+        return Resolver(fetch=fetch, sleep=lambda s: None), calls
+
+    def test_doi_falls_back_from_crossref_to_datacite(self):
+        from scripts.check_sources import NotFound, check
+
+        datacite = {"data": {"attributes": {"titles": [{"title": "Solving the MCM problem"}]}}}
+        resolver, calls = self.resolver(
+            {"api.crossref.org": NotFound("x"), "api.datacite.org": json.dumps(datacite).encode()}
+        )
+        entries = [
+            {
+                "id": "e",
+                "sources": [
+                    {
+                        "url": "https://doi.org/10.4230/LIPIcs.CP.2026.11",
+                        "title": "Solving the MCM problem",
+                    }
+                ],
+            }
+        ]
+        results = check(entries, resolver, 0)
+        self.assertEqual(len(results["MATCH"]), 1)
+        self.assertTrue(any("api.datacite.org" in c for c in calls))
+
+    def test_missing_doi_and_doi_without_metadata_are_distinguished(self):
+        from scripts.check_sources import NotFound, check
+
+        entries = [{"id": "e", "sources": [{"url": "https://doi.org/10.1000/x", "title": "T"}]}]
+        missing, _ = self.resolver(
+            {
+                "api.crossref.org": NotFound("x"),
+                "api.datacite.org": NotFound("x"),
+                "doi.org/api/handles": NotFound("x"),
+            }
+        )
+        self.assertEqual(len(check(entries, missing, 0)["MISSING"]), 1)
+        exists, _ = self.resolver(
+            {
+                "api.crossref.org": NotFound("x"),
+                "api.datacite.org": NotFound("x"),
+                "doi.org/api/handles": b'{"responseCode": 1}',
+            }
+        )
+        self.assertEqual(len(check(entries, exists, 0)["UNCHECKED"]), 1)
+
+    def test_network_failure_is_unresolved_not_a_mismatch(self):
+        from scripts.check_sources import Unreachable, check
+
+        resolver, _ = self.resolver({"api.crossref.org": Unreachable("HTTP 429")})
+        entries = [{"id": "e", "sources": [{"url": "https://doi.org/10.1000/x", "title": "T"}]}]
+        results = check(entries, resolver, 0)
+        self.assertEqual((len(results["UNRESOLVED"]), len(results["MISMATCH"])), (1, 0))
+
+    def test_arxiv_ids_are_batched_and_versions_ignored(self):
+        from scripts.check_sources import check
+
+        feed = (
+            '<feed xmlns="http://www.w3.org/2005/Atom">'
+            "<entry><id>http://arxiv.org/abs/2407.14503v2</id><title>Right   title</title></entry>"
+            "<entry><id>http://arxiv.org/abs/1212.2549v1</id><title>Other</title></entry></feed>"
+        ).encode()
+        resolver, calls = self.resolver({"export.arxiv.org": feed})
+        entries = [
+            {
+                "id": "a",
+                "sources": [{"url": "https://arxiv.org/abs/2407.14503v1", "title": "Right title"}],
+            },
+            {"id": "b", "sources": [{"url": "https://arxiv.org/abs/1212.2549", "title": "Wrong"}]},
+            {"id": "c", "sources": [{"url": "https://arxiv.org/abs/9999.99999", "title": "Gone"}]},
+        ]
+        results = check(entries, resolver, 0)
+        self.assertEqual(len(calls), 1)  # one batched request for three ids
+        self.assertEqual([len(results[k]) for k in ("MATCH", "MISMATCH", "MISSING")], [1, 1, 1])
+
+    def test_http_fetch_retries_rate_limits_with_retry_after(self):
+        import email.message
+        import urllib.error
+        from unittest import mock
+
+        from scripts import check_sources
+
+        headers = email.message.Message()
+        headers["Retry-After"] = "7"
+        limited = urllib.error.HTTPError("u", 429, "Too Many Requests", headers, None)
+        ok = mock.MagicMock()
+        ok.__enter__.return_value.read.return_value = b"body"
+        sleeps = []
+        with mock.patch.object(check_sources.urllib.request, "urlopen", side_effect=[limited, ok]):
+            self.assertEqual(
+                check_sources.http_fetch("https://example.org/r", "*/*", sleep=sleeps.append),
+                b"body",
+            )
+        self.assertEqual(sleeps, [7.0])
+        missing = urllib.error.HTTPError("u", 404, "Not Found", headers, None)
+        with mock.patch.object(check_sources.urllib.request, "urlopen", side_effect=[missing]):
+            with self.assertRaises(check_sources.NotFound):
+                check_sources.http_fetch("https://example.org/r", "*/*", sleep=sleeps.append)
+        with mock.patch.object(check_sources.urllib.request, "urlopen", side_effect=[limited] * 5):
+            with self.assertRaises(check_sources.Unreachable):
+                check_sources.http_fetch("https://example.org/r", "*/*", sleep=lambda s: None)
+
 
 # Files exempt from the guard below.  Intentionally empty: no file may assign mpmath precision.
 PRECISION_GUARD_SKIPPED_FILES: tuple[str, ...] = ()
@@ -352,3 +471,29 @@ class PrecisionIsolationTests(unittest.TestCase):
             [],
             "assign no mpmath precision globally; use workdps/workprec/iv_workdps scopes",
         )
+
+
+class ImportClosureTests(unittest.TestCase):
+    def tree(self, files):
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, root)
+        for name, text in files.items():
+            path = root / "formal" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text)
+        return root
+
+    def test_reports_modules_outside_the_import_closure(self):
+        root = self.tree(
+            {
+                "Formal.lean": "import Formal.A\n-- import Formal.C\n/- import Formal.D -/\n",
+                "Formal/A.lean": "import Mathlib\nimport Formal.Sub.B\n",
+                "Formal/Sub/B.lean": "theorem t : True := trivial\n",
+                "Formal/C.lean": "",
+                "Formal/D.lean": "",
+            }
+        )
+        self.assertEqual(unreachable_modules(root), ["Formal.C", "Formal.D"])
+
+    def test_repository_root_imports_every_module(self):
+        self.assertEqual(unreachable_modules(ROOT), [])

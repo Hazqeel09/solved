@@ -321,7 +321,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | proof-draft | supporting-lemmas |
-| [The proposed sharp type of each bounded AM-defect slice](results/am-defect-slices/PROOF.md) | proof-draft | supporting-lemmas |
+| [The order type ω^k of each bounded AM-defect slice](results/am-defect-slices/PROOF.md) | proof-draft | supporting-lemmas |
 
 ## Probability theory
 
