@@ -75,6 +75,8 @@
       "file": "formal/Formal/Biophysics/EnzymeBioavail.lean",
       "theorems": [
         "Formal.Biophysics.EnzymeBioavail.cheng_prusoff_comp",
+        "Formal.Biophysics.EnzymeBioavail.comp_ic50_strict_mono",
+        "Formal.Biophysics.EnzymeBioavail.uncomp_ic50_derive",
         "Formal.Biophysics.EnzymeBioavail.uncomp_ic50_shift",
         "Formal.Biophysics.EnzymeBioavail.comp_uncomp_cross",
         "Formal.Biophysics.EnzymeBioavail.oral_bioavail_cap",
@@ -165,10 +167,15 @@
       "file": "formal/Formal/Biophysics/LoopEntropy.lean",
       "theorems": [
         "Formal.Biophysics.LoopEntropy.jacobson_loop_mono",
-        "Formal.Biophysics.LoopEntropy.cyclize_ddg_gain",
+        "Formal.Biophysics.LoopEntropy.cyclize_ddg_cost",
         "Formal.Biophysics.LoopEntropy.gibbs_helm_max_temp",
-        "Formal.Biophysics.LoopEntropy.cold_denat_concavity",
-        "Formal.Biophysics.LoopEntropy.tm_linear_shift"
+        "Formal.Biophysics.LoopEntropy.gibbs_helm_hasDerivAt",
+        "Formal.Biophysics.LoopEntropy.gibbs_helm_second_deriv",
+        "Formal.Biophysics.LoopEntropy.gibbs_helm_at_Tm",
+        "Formal.Biophysics.LoopEntropy.gibbs_helm_monotone_pieces",
+        "Formal.Biophysics.LoopEntropy.cold_denaturation",
+        "Formal.Biophysics.LoopEntropy.tm_linear_shift",
+        "Formal.Biophysics.LoopEntropy.tm_entropic_shift"
       ]
     },
     {
@@ -699,11 +706,17 @@
     {
       "file": "formal/Formal/Physics/DebyeHuckel.lean",
       "theorems": [
+        "Formal.Physics.DebyeHuckel.screened_radial_solution",
+        "Formal.Physics.DebyeHuckel.radial_general_solution",
+        "Formal.Physics.DebyeHuckel.bounded_forces_decay",
+        "Formal.Physics.DebyeHuckel.radial_pb_solution",
+        "Formal.Physics.DebyeHuckel.dh_constant",
         "Formal.Physics.DebyeHuckel.yukawa_screen_strict",
         "Formal.Physics.DebyeHuckel.debye_len_inv_sqrt",
         "Formal.Physics.DebyeHuckel.cutoff_trunc_bound",
         "Formal.Physics.DebyeHuckel.salt_binding_atten",
-        "Formal.Physics.DebyeHuckel.manning_condens_wall"
+        "Formal.Physics.DebyeHuckel.manning_threshold_arith",
+        "Formal.Physics.DebyeHuckel.debye_length_from_kappa"
       ]
     },
     {
@@ -1389,10 +1402,14 @@
     {
       "file": "formal/Formal/Stats/MSACovariation.lean",
       "theorems": [
-        "Formal.Stats.MSACovariation.neff_cluster_bounds",
+        "Formal.Stats.MSACovariation.partialCov_formula",
+        "Formal.Stats.MSACovariation.partialCov_chain",
         "Formal.Stats.MSACovariation.markov_partial_zero",
+        "Formal.Stats.MSACovariation.markov_corr_factor",
+        "Formal.Stats.MSACovariation.chain_cov12",
+        "Formal.Stats.MSACovariation.neff_cluster_bounds",
         "Formal.Stats.MSACovariation.schur_precision_id",
-        "Formal.Stats.MSACovariation.corr_variance_floor",
+        "Formal.Stats.MSACovariation.asym_corr_variance_props",
         "Formal.Stats.MSACovariation.transitive_ppv_drop"
       ]
     },

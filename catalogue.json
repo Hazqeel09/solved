@@ -6571,11 +6571,11 @@
     },
     {
       "id": "enzyme-inhibition-bioavail",
-      "title": "Enzyme inhibition Cheng-Prusoff crossover and oral bioavailability bottleneck barriers",
+      "title": "Cheng-Prusoff IC50 relations derived from Michaelis-Menten kinetics, and ADME factor arithmetic",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact enzymology and ADME theorems: (1) competitive inhibition obeys Cheng-Prusoff shift IC50 = K_i(1 + [S]/K_m) > K_i, strictly increasing in [S]; (2) uncompetitive inhibition obeys IC50 = K_i'(1 + K_m/[S]) > K_i', strictly decreasing in [S]; (3) at K_i = K_i', competitive beats uncompetitive iff [S] < K_m with exact 2 K parity at [S] = K_m; (4) multiplicative oral bioavailability F = F_a F_g (1 - E_H) obeys F <= min(F_a, F_g, 1 - E_H); and (5) well-stirred hepatic extraction E_H = f_u CL_int / (Q_H + f_u CL_int) lies in (0, 1), bounded above by f_u CL_int / Q_H, with 1 - E_H = Q_H / (Q_H + f_u CL_int).",
+      "statement": "Under the standard competitive and uncompetitive Michaelis-Menten rate laws (modelling assumptions), the inhibitor concentration giving half the uninhibited rate is Ki(1+[S]/Km) (competitive) and Ki'(1+Km/[S]) (uncompetitive), derived as the unique solution of the half-rate equation (Cheng and Prusoff 1973); with monotonicity in [S] and the [S]=Km comparison of the two formulas. Also: a product of three numbers in [0,1] is at most each factor (the usual oral-bioavailability decomposition, arithmetic only), and the well-stirred hepatic extraction ratio fu*CLint/(Q+fu*CLint) derived from a liver mass balance (Wilkinson and Shand 1975). No pharmacological claim.",
       "proof": "results/enzyme-inhibition-bioavail/PROOF.md",
       "tests": [
         "test_enzyme_bioavail.py"
@@ -6588,31 +6588,45 @@
         "files": [
           "formal/Formal/Biophysics/EnzymeBioavail.lean"
         ],
-        "statement_correspondence": "results/enzyme-inhibition-bioavail/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib. The Michaelis-Menten rate laws and the well-stirred elimination law are modelling assumptions (definitions or hypotheses); the Cheng-Prusoff relations and the hepatic extraction ratio are derived from them. The bioavailability bound is arithmetic on a product of numbers in [0,1].",
         "theorems": [
           "Formal.Biophysics.EnzymeBioavail.cheng_prusoff_comp",
+          "Formal.Biophysics.EnzymeBioavail.comp_ic50_strict_mono",
+          "Formal.Biophysics.EnzymeBioavail.uncomp_ic50_derive",
           "Formal.Biophysics.EnzymeBioavail.uncomp_ic50_shift",
           "Formal.Biophysics.EnzymeBioavail.comp_uncomp_cross",
           "Formal.Biophysics.EnzymeBioavail.oral_bioavail_cap",
           "Formal.Biophysics.EnzymeBioavail.hepatic_extract"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of competitive Cheng-Prusoff shifts, uncompetitive inverse substrate shifts, exact [S] = K_m crossover, oral bioavailability bottleneck ceilings, and well-stirred hepatic extraction bounds."
+        "statement_correspondence": "results/enzyme-inhibition-bioavail/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1016/0006-2952(73)90196-2",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Relationship between the inhibition constant (KI) and the concentration of inhibitor which causes 50 per cent inhibition (I50) of an enzymatic reaction"
+        },
+        {
+          "url": "https://doi.org/10.1002/cpt1975184377",
+          "recorded": "2026-12-06",
+          "title": "A physiological approach to hepatic drug clearance"
+        },
+        {
+          "url": "https://doi.org/10.1021/bi201284u",
+          "recorded": "2026-12-06",
+          "title": "The Original Michaelis Constant: Translation of the 1913 Michaelis–Menten Paper"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "msa-covariation-precision-barriers",
-      "title": "MSA covariation effective depth, partial correlation, and Schur precision barriers",
+      "title": "Zero partial correlation along a linear (wide-sense Markov) chain, 2x2 precision inverse, and MSA reweighting arithmetic",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact covariation and graphical-model theorems: (1) cluster-reweighted effective depth N_eff = sum(1/m_i) satisfies |I|/M <= N_eff <= |I| for 1 <= m_i <= M; (2) in a 3-node Markov chain r_13 = r_12 r_23, partial correlation r_{13|2} = 0 identically while |r_13| > 0; (3) exact 2x2 Schur-complement precision inverse of [[1, r], [r, 1]] recovers -r and satisfies theta_11 >= 1; (4) correlation sampling variance (1 - r^2)^2 / N strictly decreases in N with sample wall N >= (1 - r^2)^2 / eps; and (5) transitive false positives strictly attenuate PPV by factor 1 + F_tr / (T + F_0).",
+      "statement": "In a real inner product space of centered variables, if x3 = b x2 + e3 (a linear chain) with e3 uncorrelated with x2, the partial covariance of x1, x3 given x2 equals cov(x1,e3) exactly; so with e3 also uncorrelated with x1 it vanishes (the hypothesis is equivalent to the conclusion: the theorem restates the linear-innovation assumption, and not every Markov chain has zero partial covariance), the correlation factorizes as corr(x1,x3)=corr(x1,x2)corr(x2,x3) and is nonzero when b and cov(x1,x2) are; the 2x2 correlation matrix has the stated inverse and Schur-complement form; plus arithmetic on the reweighted effective depth sum 1/m_i, on the given large-sample variance formula (1-r^2)^2/N, and on an ad hoc counting model of PPV with transitive false positives. Equivalence of zero partial correlation with conditional independence (Gaussian case) is cited, not formalized.",
       "proof": "results/msa-covariation-precision-barriers/PROOF.md",
       "tests": [
         "test_msa_covariation.py"
@@ -6625,31 +6639,62 @@
         "files": [
           "formal/Formal/Stats/MSACovariation.lean"
         ],
-        "statement_correspondence": "results/msa-covariation-precision-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib. Second-moment statements in a real inner product space; no Gaussianity. The variance formula is given and the PPV model is ad hoc (arithmetic only).",
         "theorems": [
           "Formal.Stats.MSACovariation.neff_cluster_bounds",
+          "Formal.Stats.MSACovariation.partialCov_formula",
+          "Formal.Stats.MSACovariation.partialCov_chain",
           "Formal.Stats.MSACovariation.markov_partial_zero",
+          "Formal.Stats.MSACovariation.markov_corr_factor",
+          "Formal.Stats.MSACovariation.chain_cov12",
           "Formal.Stats.MSACovariation.schur_precision_id",
-          "Formal.Stats.MSACovariation.corr_variance_floor",
+          "Formal.Stats.MSACovariation.asym_corr_variance_props",
           "Formal.Stats.MSACovariation.transitive_ppv_drop"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of cluster-reweighted effective depth bounds, 3-node Markov partial correlation vanishing, 2x2 Schur precision inversion, correlation variance floors, and transitive PPV attenuation."
+        "statement_correspondence": "results/msa-covariation-precision-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1073/pnas.1111471108",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Direct-coupling analysis of residue coevolution captures native contacts across many protein families"
+        },
+        {
+          "url": "https://doi.org/10.1073/pnas.0805923106",
+          "recorded": "2026-12-06",
+          "title": "Identification of direct residue contacts in protein–protein interaction by message passing"
+        },
+        {
+          "url": "https://doi.org/10.1103/physreve.87.012707",
+          "recorded": "2026-12-06",
+          "title": "Improved contact prediction in proteins: Using pseudolikelihoods to infer Potts models"
+        },
+        {
+          "url": "https://doi.org/10.1371/journal.pone.0092721",
+          "recorded": "2026-12-06",
+          "title": "Fast and Accurate Multivariate Gaussian Modeling of Protein Families: Predicting Residue Contacts and Protein-Interaction Partners"
+        },
+        {
+          "url": "https://doi.org/10.2307/2331838",
+          "recorded": "2026-12-06",
+          "title": "Frequency Distribution of the Values of the Correlation Coefficient in Samples from an Indefinitely Large Population"
+        },
+        {
+          "url": "https://doi.org/10.1098/rsta.1898.0007",
+          "recorded": "2026-12-06",
+          "title": "VII. Mathematical contributions to the theory of evolution.— IV. On the probable errors of frequency constants and on the influence of random selection on variation and correlation"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "loop-closure-thermostability",
-      "title": "Jacobson-Stockmayer loop entropy, Gibbs-Helmholtz maximum stability, and cold denaturation",
+      "title": "Gaussian-chain loop entropy term and the constant-DeltaCp Gibbs-Helmholtz stability curve",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact polymer thermodynamics theorems: (1) Jacobson-Stockmayer loop entropy -(3/2) R ln n strictly decreases with loop length n >= 1; (2) cyclization contributes stabilizing DeltaDeltaG = T (3/2) R ln n > 0 increasing in T and n; (3) Gibbs-Helmholtz stability DeltaG(T) attains its unique global maximum over T > 0 at Ts = Tm exp(-DeltaHm / (Tm DeltaCp)) with DeltaG'(Ts) = 0; (4) DeltaG'(T) has exact derivative -DeltaCp / T < 0 causing both cold and thermal destabilization; and (5) linear melting-point shift DeltaTm = DeltaDeltaG / DeltaSm > 0.",
+      "statement": "Taking the Jacobson-Stockmayer loop entropy -(3/2)R ln n and the constant-DeltaCp stability curve as given: the loop term is monotone in n and T; DeltaG' is the derivative of DeltaG, DeltaG has a unique global maximum at Ts=Tm exp(-DeltaHm/(Tm DeltaCp)), DeltaG is strictly increasing on (0,Ts] and decreasing on [Ts,inf), DeltaG(Tm)=0, and if DeltaG dips below zero at some T0<Ts (hypothesis) there is a cold-denaturation zero Tc in (T0,Ts) with the full sign pattern (intermediate value theorem); melting-temperature shifts are obtained by solving the linearised equation (DeltaCp neglected; constant or entropic stabilisation). Stabilisation of a folded state by a cross-link is a modelling assumption.",
       "proof": "results/loop-closure-thermostability/PROOF.md",
       "tests": [
         "test_loop_entropy.py"
@@ -6662,31 +6707,53 @@
         "files": [
           "formal/Formal/Biophysics/LoopEntropy.lean"
         ],
-        "statement_correspondence": "results/loop-closure-thermostability/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib. The loop-entropy form and the stability curve are definitions (modelling assumptions); the calculus consequences are proved. Existence of T0 with DeltaG(T0)<0 is a hypothesis (it holds iff DeltaHm<DeltaCp*Tm; that criterion is argued in PROOF.md, not formalized) of the cold-denaturation theorem.",
         "theorems": [
           "Formal.Biophysics.LoopEntropy.jacobson_loop_mono",
-          "Formal.Biophysics.LoopEntropy.cyclize_ddg_gain",
+          "Formal.Biophysics.LoopEntropy.cyclize_ddg_cost",
           "Formal.Biophysics.LoopEntropy.gibbs_helm_max_temp",
-          "Formal.Biophysics.LoopEntropy.cold_denat_concavity",
-          "Formal.Biophysics.LoopEntropy.tm_linear_shift"
+          "Formal.Biophysics.LoopEntropy.gibbs_helm_hasDerivAt",
+          "Formal.Biophysics.LoopEntropy.gibbs_helm_second_deriv",
+          "Formal.Biophysics.LoopEntropy.gibbs_helm_at_Tm",
+          "Formal.Biophysics.LoopEntropy.gibbs_helm_monotone_pieces",
+          "Formal.Biophysics.LoopEntropy.cold_denaturation",
+          "Formal.Biophysics.LoopEntropy.tm_linear_shift",
+          "Formal.Biophysics.LoopEntropy.tm_entropic_shift"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Jacobson-Stockmayer loop entropy, cyclization stabilization, exact Gibbs-Helmholtz global maximum-stability temperature, cold-denaturation strict concavity, and linear Tm shift."
+        "statement_correspondence": "results/loop-closure-thermostability/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1063/1.1747547",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Intramolecular Reaction in Polycondensations. I. The Theory of Linear Systems"
+        },
+        {
+          "url": "https://doi.org/10.1002/bip.360261104",
+          "recorded": "2026-12-06",
+          "title": "Protein stability curves"
+        },
+        {
+          "url": "https://doi.org/10.3109/10409239009090612",
+          "recorded": "2026-12-06",
+          "title": "Cold Denaturation of Protein"
+        },
+        {
+          "url": "https://doi.org/10.1063/1.1727786",
+          "recorded": "2026-12-06",
+          "title": "Occurrence of a Phase Transition in Nucleic Acid Models"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "debye-huckel-electrostatics",
-      "title": "Debye-Huckel Yukawa screening, cutoff truncation tails, and Manning condensation walls",
+      "title": "Debye-Huckel screened potential from the radial linearised Poisson-Boltzmann equation",
       "subject": "Statistical physics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact continuum electrostatics theorems: (1) Yukawa factor exp(-kappa r) in (0, 1) strictly attenuates Coulomb interactions and decreases strictly in kappa and r; (2) Debye length lambda_D = C / sqrt(I) halves when I quadruples and satisfies lambda_D^2 I = C^2; (3) radial cutoff r >= r_c obeys exact truncation ceiling |q| exp(-kappa r_c) / r_c; (4) increasing ionic screening kappa_1 < kappa_2 strictly weakens electrostatic attraction; and (5) Manning counterion condensation occurs iff xi = l_B / b > 1, reducing effective charge fraction to 1 / xi < 1.",
+      "statement": "For the radial linearised Poisson-Boltzmann equation (1/r^2)(r^2 phi')' = kappa^2 phi (assumed, with kappa^2 given): C exp(-kappa r)/r is a solution; every radial solution has r*phi = c1 exp(kappa r)+c2 exp(-kappa r), and boundedness of r*phi leaves the decaying Yukawa form; Gauss's law at an ion surface fixes C = q exp(kappa a)/(4 pi eps (1+kappa a)) uniquely. Also elementary monotonicity of the Yukawa factor and of a screened attractive energy, a Debye length formula from kappa, a pointwise cutoff bound, and arithmetic on the Manning parameter (Manning condensation itself is cited, not derived).",
       "proof": "results/debye-huckel-electrostatics/PROOF.md",
       "tests": [
         "test_debye_huckel.py"
@@ -6699,23 +6766,41 @@
         "files": [
           "formal/Formal/Physics/DebyeHuckel.lean"
         ],
-        "statement_correspondence": "results/debye-huckel-electrostatics/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib. The radial linearised Poisson-Boltzmann equation, the formula for kappa^2 and Manning's limiting law are cited, not formalized; Manning content in Lean is arithmetic on xi=l_B/b only.",
         "theorems": [
+          "Formal.Physics.DebyeHuckel.screened_radial_solution",
+          "Formal.Physics.DebyeHuckel.radial_general_solution",
+          "Formal.Physics.DebyeHuckel.bounded_forces_decay",
+          "Formal.Physics.DebyeHuckel.radial_pb_solution",
+          "Formal.Physics.DebyeHuckel.dh_constant",
           "Formal.Physics.DebyeHuckel.yukawa_screen_strict",
+          "Formal.Physics.DebyeHuckel.debye_length_from_kappa",
           "Formal.Physics.DebyeHuckel.debye_len_inv_sqrt",
           "Formal.Physics.DebyeHuckel.cutoff_trunc_bound",
           "Formal.Physics.DebyeHuckel.salt_binding_atten",
-          "Formal.Physics.DebyeHuckel.manning_condens_wall"
+          "Formal.Physics.DebyeHuckel.manning_threshold_arith"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Yukawa electrostatic screening, inverse-square-root Debye length scaling, cutoff truncation ceilings, salt binding attenuation, and Manning counterion condensation walls."
+        "statement_correspondence": "results/debye-huckel-electrostatics/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1126/science.7761829",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Classical Electrostatics in Biology and Chemistry"
+        },
+        {
+          "url": "https://doi.org/10.1063/1.1672157",
+          "recorded": "2026-12-06",
+          "title": "Limiting Laws and Counterion Condensation in Polyelectrolyte Solutions I. Colligative Properties"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.fluid.2018.01.004",
+          "recorded": "2026-12-06",
+          "title": "The Debye-Hückel theory and its importance in modeling electrolyte solutions"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "turing-fisher-reaction-diffusion",

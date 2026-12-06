@@ -230,8 +230,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Minnaert bubble resonance and stage-structured Leslie R0: textbook computations](results/bubble-resonance-stage-leverage/PROOF.md) | proof-draft | complete |
 | [One-compartment IV-bolus repeated dosing: accumulation, loading dose, concentration-window interval, and steady-state AUC](results/pk-compartment-dosing-barriers/PROOF.md) | proof-draft | complete |
 | [Hard-sphere probe accessibility: probe-center locus, cap solid angle, cap union bound and cleft clearance](results/glycan-shield-accessibility/PROOF.md) | proof-draft | complete |
-| [Enzyme inhibition Cheng-Prusoff crossover and oral bioavailability bottleneck barriers](results/enzyme-inhibition-bioavail/PROOF.md) | proof-draft | complete |
-| [Jacobson-Stockmayer loop entropy, Gibbs-Helmholtz maximum stability, and cold denaturation](results/loop-closure-thermostability/PROOF.md) | proof-draft | complete |
+| [Cheng-Prusoff IC50 relations derived from Michaelis-Menten kinetics, and ADME factor arithmetic](results/enzyme-inhibition-bioavail/PROOF.md) | proof-draft | complete |
+| [Gaussian-chain loop entropy term and the constant-DeltaCp Gibbs-Helmholtz stability curve](results/loop-closure-thermostability/PROOF.md) | proof-draft | complete |
 | [Turing diffusion-driven instability thresholds and Fisher-KPP minimum wave speeds](results/turing-fisher-reaction-diffusion/PROOF.md) | proof-draft | complete |
 
 ## Mathematical economics
@@ -267,7 +267,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Mixture-of-Experts routing: auxiliary-loss range, capacity token drop, collision floor, and top-k renormalization](results/moe-routing-capacity-barriers/PROOF.md) | proof-draft | complete |
 | [Speculative sampling over a finite vocabulary: losslessness, acceptance rate, tokens per round, and a speedup cost model](results/speculative-decoding-barriers/PROOF.md) | proof-draft | complete |
 | [UCB1 pull counts on the good event, alpha-beta correctness on finite game trees, and elementary rollout and verifier bounds](results/mcts-uct-search-barriers/PROOF.md) | proof-draft | complete |
-| [MSA covariation effective depth, partial correlation, and Schur precision barriers](results/msa-covariation-precision-barriers/PROOF.md) | proof-draft | complete |
+| [Zero partial correlation along a linear (wide-sense Markov) chain, 2x2 precision inverse, and MSA reweighting arithmetic](results/msa-covariation-precision-barriers/PROOF.md) | proof-draft | complete |
 | [Three-axis data-parameter-noise risk floors, ridge DoF, and Mallows Cp identities](results/three-axis-noise-scaling-barriers/PROOF.md) | proof-draft | complete |
 | [Noisy binary search, Fan-Grama-Liu e-process log-wealth floors, and exposure-ledger barriers](results/noisy-bisect-eprocess-power/PROOF.md) | proof-draft | complete |
 | [Common random numbers variance reduction, antithetic coupling, seat swapping, and stratification](results/crn-paired-seed-variance-barriers/PROOF.md) | proof-draft | complete |
@@ -406,7 +406,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Discrete transition path theory: committor existence and uniqueness, Thomson duality, cut-set bound, and a replica-exchange inequality](results/transition-path-barriers/PROOF.md) | proof-draft | complete |
 | [Finite discrete optimal transport: Kantorovich duality, entropic regularisation and Sinkhorn scaling, Wasserstein–TV sandwich, and a score-matching blindness envelope](results/optimal-transport-barriers/PROOF.md) | proof-draft | complete |
 | [Diffusion log-SNR schedules, finite-mixture Tweedie identity, additive-noise-channel Wiener risk, and uniform log-SNR discretization](results/diffusion-snr-schedule-barriers/PROOF.md) | proof-draft | supporting-lemmas |
-| [Debye-Huckel Yukawa screening, cutoff truncation tails, and Manning condensation walls](results/debye-huckel-electrostatics/PROOF.md) | proof-draft | complete |
+| [Debye-Huckel screened potential from the radial linearised Poisson-Boltzmann equation](results/debye-huckel-electrostatics/PROOF.md) | proof-draft | complete |
 
 ## Stochastic tracking and combinatorial assignment
 
