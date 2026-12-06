@@ -1,21 +1,23 @@
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.LinearMap
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic
 
 /-!
-# Principal Angles Between Subspaces, Two-Donor Edit Collision, and Orthogonalization
+# Principal angles of subspaces, two-constraint minimum-norm edits, Mahalanobis invariance
 
-Kernel-checked Lean 4.34.1 / Mathlib theorems for the Bjorck-Golub rank-1
-projector Frobenius identity, exact two-donor minimum-norm simultaneous edit
-optimality, whitened cosine scale invariance, Gram-Schmidt orthogonalized
-residual Pythagoras, and collinear opposing-edit norm blow-up.
+Lean 4 / Mathlib statements for: the Frobenius distance between orthogonal projectors onto
+`k`-frames (and its rank-1 case `2 sin^2 theta`), the minimum-norm solution of two linear
+constraints, positive-scale and affine/whitening invariance of the Mahalanobis cosine and
+distance, Gram-Schmidt Pythagoras, and the collinear blow-up of opposing constraints.
+All statements are elementary inner-product-space facts.
 -/
 
 namespace Formal.Geometry.SubspaceAngle
 
 open scoped BigOperators
 
-/-- Theorem 1 (Bjorck-Golub Rank-1 Projector Principal-Angle Identity):
+/-- Rank-1 projector identity (the `k = 1` case of the principal-angle formula):
 For unit vectors `u, v : ι → ℝ`, the squared Frobenius distance between rank-1
 projectors `u uᵀ` and `v vᵀ` equals `2 (1 - ⟨u, v⟩^2)`. -/
 theorem proj_frob_principal {ι : Type*} [Fintype ι] (u v : ι → ℝ)
@@ -31,7 +33,57 @@ theorem proj_frob_principal {ι : Type*} [Fintype ι] (u v : ι → ℝ)
   rw [hu, hv]
   ring
 
-/-- Theorem 2 (Two-Donor Minimum-Norm Simultaneous Edit Theorem):
+/-- Bilinear exchange identity: sum over the index pair `(i, j)` of a product of two
+rank-`κ` sums equals the sum over `(a, b)` of products of two inner products. -/
+theorem sum_sum_exchange {ι κ : Type*} [Fintype ι] [Fintype κ] (x y z w : κ → ι → ℝ) :
+    ∑ i, ∑ j, (∑ a, x a i * y a j) * (∑ b, z b i * w b j) =
+      ∑ a, ∑ b, (∑ i, x a i * z b i) * (∑ j, y a j * w b j) := by
+  simp only [Finset.sum_mul_sum]
+  have key : ∀ f : ι → ι → κ → κ → ℝ,
+      ∑ i, ∑ j, ∑ a, ∑ b, f i j a b = ∑ a, ∑ b, ∑ i, ∑ j, f i j a b := by
+    intro f
+    calc ∑ i, ∑ j, ∑ a, ∑ b, f i j a b = ∑ i, ∑ a, ∑ j, ∑ b, f i j a b :=
+          Finset.sum_congr rfl fun i _ => Finset.sum_comm
+      _ = ∑ i, ∑ a, ∑ b, ∑ j, f i j a b :=
+          Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun a _ => Finset.sum_comm
+      _ = ∑ a, ∑ i, ∑ b, ∑ j, f i j a b := Finset.sum_comm
+      _ = ∑ a, ∑ b, ∑ i, ∑ j, f i j a b :=
+          Finset.sum_congr rfl fun a _ => Finset.sum_comm
+  rw [key]
+  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  ring
+
+/-- Principal-angle Frobenius identity for `k`-frames. If `u, v : κ → ι → ℝ` are orthonormal
+families (`⟪u a, u b⟫ = δ_ab`, `⟪v a, v b⟫ = δ_ab`), with orthogonal projectors
+`P = ∑_a u a (u a)ᵀ`, `Q = ∑_b v b (v b)ᵀ`, then
+`‖P - Q‖_F² = 2 k - 2 ∑_{a,b} ⟪u a, v b⟫²`. The right side is `2 ∑_i sin² θ_i`,
+where `cos θ_i` are the singular values of the matrix `(⟪u a, v b⟫)` (principal angles,
+Bjorck-Golub 1973); the SVD is not used here. -/
+theorem proj_frob_frames {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
+    (u v : κ → ι → ℝ)
+    (hu : ∀ a b, ∑ i, u a i * u b i = if a = b then 1 else 0)
+    (hv : ∀ a b, ∑ i, v a i * v b i = if a = b then 1 else 0) :
+    ∑ i, ∑ j, ((∑ a, u a i * u a j) - (∑ b, v b i * v b j)) ^ 2 =
+      2 * (Fintype.card κ : ℝ) - 2 * ∑ a, ∑ b, (∑ i, u a i * v b i) ^ 2 := by
+  have hexp : ∀ i j : ι, ((∑ a, u a i * u a j) - (∑ b, v b i * v b j)) ^ 2 =
+      (∑ a, u a i * u a j) * (∑ b, u b i * u b j)
+        - 2 * ((∑ a, u a i * u a j) * (∑ b, v b i * v b j))
+        + (∑ a, v a i * v a j) * (∑ b, v b i * v b j) := by
+    intro i j; ring
+  simp_rw [hexp, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+  rw [sum_sum_exchange u u u u, sum_sum_exchange u u v v, sum_sum_exchange v v v v]
+  have h1 : ∀ x : κ → ι → ℝ, (∀ a b, ∑ i, x a i * x b i = if a = b then 1 else 0) →
+      ∑ a, ∑ b, (∑ i, x a i * x b i) * (∑ j, x a j * x b j) = (Fintype.card κ : ℝ) := by
+    intro x hx
+    simp [hx, Finset.sum_ite_eq]
+  rw [h1 u hu, h1 v hv]
+  have h2 : ∀ a b, (∑ i, u a i * v b i) * (∑ j, u a j * v b j) = (∑ i, u a i * v b i) ^ 2 := by
+    intro a b; ring
+  simp_rw [h2]
+  ring
+
+/-- Two-constraint minimum-norm edit:
 In any real inner product space, for unit vectors `u, v` with inner product
 `c = inner ℝ u v` satisfying `c^2 < 1`, the explicit vector
 `w* = ((a - b c)/(1 - c^2)) • u + ((b - a c)/(1 - c^2)) • v` satisfies
@@ -95,11 +147,10 @@ theorem two_donor_min_norm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
     ring
   exact ⟨hwuStar, hwvStar, hnormStar, hpyth, by nlinarith [sq_nonneg ‖w - wStar‖]⟩
 
-/-- Theorem 3 (Whitened Cosine Positive-Scale Invariance):
-For vectors `x, z` in a real inner product space and any positive scale `s > 0`,
-the cosine similarity `inner ℝ (s • x) (s • z) / (‖s • x‖ * ‖s • z‖)` is
-identically invariant under scaling. -/
-theorem mahalanobis_invar {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+/-- Positive-scale invariance of the cosine similarity: for `s > 0`,
+`⟪s x, s z⟫ / (‖s x‖ ‖s z‖) = ⟪x, z⟫ / (‖x‖ ‖z‖)`. This is only invariance under a positive
+scalar; it is not Mahalanobis invariance (see `whitenedCos_affine_invariant`). -/
+theorem cos_pos_scale_invariant {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (x z : E) (s : ℝ) (hs : 0 < s) :
     inner ℝ (s • x) (s • z) / (‖s • x‖ * ‖s • z‖) = inner ℝ x z / (‖x‖ * ‖z‖) := by
   rw [inner_smul_left, inner_smul_right, RCLike.conj_to_real,
@@ -109,7 +160,40 @@ theorem mahalanobis_invar {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 
   have h2 : s * ‖x‖ * (s * ‖z‖) = (s * s) * (‖x‖ * ‖z‖) := by ring
   rw [h1, h2, mul_div_mul_left _ _ (mul_ne_zero hs_ne hs_ne)]
 
-/-- Theorem 4 (Gram-Schmidt Orthogonalized Donor-2 Residual):
+/-- Whitened cosine: cosine similarity after applying a whitening map `W`
+(for a covariance `Σ` with `Σ⁻¹ = Wᵀ W`, `‖W (x - z)‖²` is the squared Mahalanobis distance
+and `⟪W x, W z⟫` the Mahalanobis inner product). -/
+noncomputable def whitenedCos {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (W : E →ₗ[ℝ] E) (x z : E) : ℝ :=
+  inner ℝ (W x) (W z) / (‖W x‖ * ‖W z‖)
+
+/-- Squared Mahalanobis distance for the whitening map `W` (`Σ⁻¹ = Wᵀ W`). -/
+def mahalSq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (W : E →ₗ[ℝ] E) (x z : E) : ℝ :=
+  ‖W (x - z)‖ ^ 2
+
+/-- Affine equivariance of Mahalanobis geometry. If the data are transformed by the invertible
+affine map `x ↦ A x + t`, the covariance becomes `A Σ Aᵀ`, whose whitening maps are exactly
+`Q ∘ W ∘ A⁻¹` with `Q` a linear isometry (whitening is determined up to an orthogonal map).
+For every such whitening map, the Mahalanobis squared distance and the whitened cosine between
+transformed points equal those of the original points. -/
+theorem whitenedCos_affine_invariant {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (W : E →ₗ[ℝ] E) (A : E ≃ₗ[ℝ] E) (Q : E →ₗᵢ[ℝ] E) (t x z : E) :
+    mahalSq (Q.toLinearMap ∘ₗ W ∘ₗ A.symm.toLinearMap) (A x + t) (A z + t) = mahalSq W x z ∧
+    whitenedCos (Q.toLinearMap ∘ₗ W ∘ₗ A.symm.toLinearMap) (A x) (A z) = whitenedCos W x z := by
+  constructor
+  · unfold mahalSq
+    have : A x + t - (A z + t) = A (x - z) := by rw [map_sub]; abel
+    rw [this]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+      LinearIsometry.coe_toLinearMap]
+    rw [LinearIsometry.norm_map]
+  · unfold whitenedCos
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+      LinearIsometry.coe_toLinearMap]
+    rw [LinearIsometry.inner_map_map, LinearIsometry.norm_map, LinearIsometry.norm_map]
+
+/-- Gram-Schmidt residual Pythagoras:
 For unit vector `u` (`‖u‖ = 1`) and any `v`, the orthogonalized component
 `vPerp = v - (inner ℝ v u) • u` is orthogonal to `u` and obeys exact Pythagoras
 `‖v‖^2 = (inner ℝ v u)^2 + ‖vPerp‖^2`. -/
@@ -131,7 +215,7 @@ theorem ortho_donor_resid {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 
     ring
   exact ⟨hortho, hpyth⟩
 
-/-- Theorem 5 (Collinear Opposing-Edit Norm Blow-Up):
+/-- Collinear opposing-constraint blow-up:
 For opposing unit constraints `(a, b) = (1, -1)` and alignment `c ∈ (0, 1)`,
 the minimum squared edit norm `(1^2 + (-1)^2 - 2(1)(-1)c) / (1 - c^2)` equals
 `2 / (1 - c)`, strictly exceeds `2`, and exceeds `2 / ε` whenever `1 - c ≤ ε`. -/

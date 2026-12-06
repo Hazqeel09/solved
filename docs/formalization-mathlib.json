@@ -320,9 +320,19 @@
       "file": "formal/Formal/Geometry/LLLLattice.lean",
       "theorems": [
         "Formal.Geometry.LLLLattice.lovasz_2d_bound",
-        "Formal.Geometry.LLLLattice.lll_approx_factor",
-        "Formal.Geometry.LLLLattice.hadamard_gs_vol",
+        "Formal.Geometry.LLLLattice.gs_chain",
+        "Formal.Geometry.LLLLattice.inner_b_bs_lt",
+        "Formal.Geometry.LLLLattice.inner_b_bs_self",
+        "Formal.Geometry.LLLLattice.gs_norm_le_norm",
+        "Formal.Geometry.LLLLattice.prod_gs_norm_le",
+        "Formal.Geometry.LLLLattice.inner_lattice_vec",
+        "Formal.Geometry.LLLLattice.lll_first_vector_bound_abstract",
+        "Formal.Geometry.LLLLattice.lll_first_vector_bound",
+        "Formal.Geometry.LLLLattice.lll_first_vector_bound_norm",
+        "Formal.Geometry.LLLLattice.hadamard_det_le",
+        "Formal.Geometry.LLLLattice.hadamard_matrix_det_le",
         "Formal.Geometry.LLLLattice.gauss_2d_minkowski",
+        "Formal.Geometry.LLLLattice.hexagonal_attains_gauss_bound",
         "Formal.Geometry.LLLLattice.lovasz_swap_drop"
       ]
     },
@@ -459,8 +469,11 @@
       "file": "formal/Formal/Geometry/SubspaceAngle.lean",
       "theorems": [
         "Formal.Geometry.SubspaceAngle.proj_frob_principal",
+        "Formal.Geometry.SubspaceAngle.sum_sum_exchange",
+        "Formal.Geometry.SubspaceAngle.proj_frob_frames",
         "Formal.Geometry.SubspaceAngle.two_donor_min_norm",
-        "Formal.Geometry.SubspaceAngle.mahalanobis_invar",
+        "Formal.Geometry.SubspaceAngle.cos_pos_scale_invariant",
+        "Formal.Geometry.SubspaceAngle.whitenedCos_affine_invariant",
         "Formal.Geometry.SubspaceAngle.ortho_donor_resid",
         "Formal.Geometry.SubspaceAngle.collinear_blowup"
       ]
@@ -996,8 +1009,9 @@
       "theorems": [
         "Formal.Stats.AdditionChain.chain_doubling_cap",
         "Formal.Stats.AdditionChain.chain_log2_floor",
-        "Formal.Stats.AdditionChain.binary_method_ceil",
         "Formal.Stats.AdditionChain.non_pow2_extra_step",
+        "Formal.Stats.AdditionChain.chain_append",
+        "Formal.Stats.AdditionChain.binary_method_chain_length",
         "Formal.Stats.AdditionChain.slp_degree_doubling"
       ]
     },
@@ -1356,11 +1370,13 @@
     {
       "file": "formal/Formal/Stats/LagrangeDual.lean",
       "theorems": [
-        "Formal.Stats.LagrangeDual.weak_duality_exact",
+        "Formal.Stats.LagrangeDual.lagrangian_le_primal",
+        "Formal.Stats.LagrangeDual.weak_duality",
         "Formal.Stats.LagrangeDual.comp_slack_cert",
         "Formal.Stats.LagrangeDual.bnb_prune_sound",
+        "Formal.Stats.LagrangeDual.prune_by_dual_bound",
         "Formal.Stats.LagrangeDual.polyak_step_contract",
-        "Formal.Stats.LagrangeDual.dual_concavity_bound"
+        "Formal.Stats.LagrangeDual.dualFn_concave"
       ]
     },
     {

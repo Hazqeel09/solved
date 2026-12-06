@@ -71,7 +71,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Register need of binary expression trees (Ershov/Sethi-Ullman/Strahler number) with elementary memory-accounting lemmas](results/tape-dag-pebble-memory-barriers/PROOF.md) | proof-draft | complete |
-| [Addition-chain doubling ceilings, log2 length floors, and straight-line program degree walls](results/addition-chain-slp-barriers/PROOF.md) | proof-draft | complete |
+| [Addition chains: doubling cap, length floor, binary-method upper bound, and SLP degree cap](results/addition-chain-slp-barriers/PROOF.md) | proof-draft | complete |
 
 ## Combinatorics and information theory
 
@@ -116,7 +116,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Lagrangian weak duality, complementary slackness, branch-and-bound pruning, and Polyak steps](results/lagrangian-duality-branch-bound/PROOF.md) | proof-draft | complete |
+| [Lagrangian weak duality, complementary slackness, pruning, Polyak steps, and dual concavity](results/lagrangian-duality-branch-bound/PROOF.md) | proof-draft | complete |
 | [L-smooth gradient descent, Polyak-Lojasiewicz convergence, and Nesterov acceleration barriers](results/smooth-pl-nesterov-barriers/PROOF.md) | proof-draft | complete |
 | [Online gradient descent telescoping regret, AdaGrad bounds, and strongly-convex schedules](results/online-convex-regret-barriers/PROOF.md) | proof-draft | complete |
 | [Federated client drift, Top-k compression contraction, and error-feedback barriers](results/federated-drift-compression-barriers/PROOF.md) | proof-draft | complete |
@@ -190,7 +190,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [LLL lattice reduction Lovasz bounds, 2^(n-1) SVP factors, and 2D Hermite-Minkowski barriers](results/lll-lattice-reduction-barriers/PROOF.md) | proof-draft | complete |
+| [LLL-reduced bases: first-vector bound, Hadamard's inequality, and the 2D Hermite equality case](results/lll-lattice-reduction-barriers/PROOF.md) | proof-draft | complete |
 
 ## Graph algorithms
 
@@ -202,7 +202,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Subspace principal angles, two-donor minimum-norm edits, and collinear blow-up barriers](results/subspace-principal-angle-imprint/PROOF.md) | proof-draft | complete |
+| [Principal-angle projector distance, two-constraint minimum-norm edits, and Mahalanobis invariance](results/subspace-principal-angle-imprint/PROOF.md) | proof-draft | complete |
 
 ## Linear algebra and optimization
 
