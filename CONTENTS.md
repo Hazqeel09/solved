@@ -145,7 +145,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Structured state-space recurrence stability, BIBO gain, memory horizon, and rank bottlenecks](results/ssm-recurrence-stability-barriers/PROOF.md) | proof-draft | complete |
+| [Structured state-space recurrences: discretization stability, BIBO envelope, memory horizon, and state-dimension bounds](results/ssm-recurrence-stability-barriers/PROOF.md) | proof-draft | complete |
 
 ## Euclidean geometry
 
@@ -263,9 +263,9 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Bradley-Terry and Elo: transitivity, cycle impossibility, NLL curvature, Hoeffding sample size, and Elo update moments](results/bradley-terry-elo-barriers/PROOF.md) | proof-draft | complete |
 | [Holdout statistics: inverse-variance blending, public/private split variance, sub-Gaussian selection bias, leakage, and update counts](results/leaderboard-overfit-barriers/PROOF.md) | proof-draft | complete |
 | [Proper scoring rules, Brier calibration decomposition, log-loss clipping, ECE sandwich, and temperature scaling](results/proper-scoring-calibration/PROOF.md) | proof-draft | complete |
-| [Ensemble blending diversity, Krogh-Vedelsby ambiguity, equicorrelated floors, and extrapolation](results/ensemble-blending-diversity/PROOF.md) | proof-draft | complete |
-| [Mixture-of-Experts load-balancing floors, capacity token-drop bounds, and routing collapse](results/moe-routing-capacity-barriers/PROOF.md) | proof-draft | complete |
-| [Lossless speculative decoding preservation, acceptance-TV duality, and speedup ceilings](results/speculative-decoding-barriers/PROOF.md) | proof-draft | complete |
+| [Ensemble blending: Krogh-Vedelsby ambiguity identity, equicorrelated variance, and two-predictor blends](results/ensemble-blending-diversity/PROOF.md) | proof-draft | complete |
+| [Mixture-of-Experts routing: auxiliary-loss range, capacity token drop, collision floor, and top-k renormalization](results/moe-routing-capacity-barriers/PROOF.md) | proof-draft | complete |
+| [Speculative sampling over a finite vocabulary: losslessness, acceptance rate, tokens per round, and a speedup cost model](results/speculative-decoding-barriers/PROOF.md) | proof-draft | complete |
 | [UCB1 and UCT pull ceilings, regret decomposition, alpha-beta soundness, and verifier Bayes lift](results/mcts-uct-search-barriers/PROOF.md) | proof-draft | complete |
 | [MSA covariation effective depth, partial correlation, and Schur precision barriers](results/msa-covariation-precision-barriers/PROOF.md) | proof-draft | complete |
 | [Three-axis data-parameter-noise risk floors, ridge DoF, and Mallows Cp identities](results/three-axis-noise-scaling-barriers/PROOF.md) | proof-draft | complete |

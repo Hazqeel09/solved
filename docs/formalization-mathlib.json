@@ -881,7 +881,14 @@
         "Formal.Physics.SSMStability.bilinear_tustin_stab",
         "Formal.Physics.SSMStability.ssm_bibo_l1_gain",
         "Formal.Physics.SSMStability.ssm_memory_horizon",
-        "Formal.Physics.SSMStability.ssm_state_rank_floor"
+        "Formal.Physics.SSMStability.euler_stable_iff",
+        "Formal.Physics.SSMStability.zoh_complex_stab",
+        "Formal.Physics.SSMStability.tustin_complex_stab",
+        "Formal.Physics.SSMStability.ssm_bibo_attained",
+        "Formal.Physics.SSMStability.hankel_eq_obs_mul_ctrl",
+        "Formal.Physics.SSMStability.ssm_hankel_rank_le_state_dim",
+        "Formal.Physics.SSMStability.ssm_delay_kernel_state_dim",
+        "Formal.Physics.SSMStability.ssm_recall_not_injective"
       ]
     },
     {
@@ -1151,10 +1158,12 @@
       "file": "formal/Formal/Stats/EnsembleBlend.lean",
       "theorems": [
         "Formal.Stats.EnsembleBlend.krogh_vedelsby_id",
+        "Formal.Stats.EnsembleBlend.krogh_vedelsby_le",
         "Formal.Stats.EnsembleBlend.equicorr_var_floor",
         "Formal.Stats.EnsembleBlend.weak_uncorr_improves",
         "Formal.Stats.EnsembleBlend.prob_blend_beats_avg",
-        "Formal.Stats.EnsembleBlend.neg_weight_var_blowup"
+        "Formal.Stats.EnsembleBlend.neg_weight_var_blowup",
+        "Formal.Stats.EnsembleBlend.equicorr_var_from_cov"
       ]
     },
     {
@@ -1396,7 +1405,12 @@
         "Formal.Stats.MoERouting.moe_capacity_drop_lb",
         "Formal.Stats.MoERouting.moe_sparse_flops_ratio",
         "Formal.Stats.MoERouting.moe_collapse_renyi_lb",
-        "Formal.Stats.MoERouting.topk_renorm_tv_exact"
+        "Formal.Stats.MoERouting.topk_renorm_tv_exact",
+        "Formal.Stats.MoERouting.moe_aux_eq_one_iff_uniform",
+        "Formal.Stats.MoERouting.moe_aux_max_attained",
+        "Formal.Stats.MoERouting.moe_capacity_drop_min",
+        "Formal.Stats.MoERouting.moe_capacity_drop_uniform",
+        "Formal.Stats.MoERouting.moe_collapse_renyi_attained"
       ]
     },
     {
@@ -1621,7 +1635,13 @@
     {
       "file": "formal/Formal/Stats/SpecDecode.lean",
       "theorems": [
+        "Formal.Stats.SpecDecode.spec_accept_residual_pointwise",
         "Formal.Stats.SpecDecode.spec_rejection_lossless",
+        "Formal.Stats.SpecDecode.spec_accept_rate",
+        "Formal.Stats.SpecDecode.spec_tokens_first_step",
+        "Formal.Stats.SpecDecode.sum_acceptWeight",
+        "Formal.Stats.SpecDecode.spec_tokens_pattern_expectation",
+        "Formal.Stats.SpecDecode.spec_speedup_eq_closed_form",
         "Formal.Stats.SpecDecode.spec_accept_tv_identity",
         "Formal.Stats.SpecDecode.spec_expected_tokens",
         "Formal.Stats.SpecDecode.spec_speedup_crossover",

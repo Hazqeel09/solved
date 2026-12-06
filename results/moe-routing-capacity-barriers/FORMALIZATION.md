@@ -1,11 +1,28 @@
-# Statement Correspondence — `moe-routing-capacity-barriers`
+# Formalization: `moe-routing-capacity-barriers`
 
-Formalized in [MoERouting.lean](../../formal/Formal/Stats/MoERouting.lean) under namespace `Formal.Stats.MoERouting`, audited in [Axioms.lean](../../formal/FormalTests/Axioms.lean) on `[propext, Classical.choice, Quot.sound]`.
+Module `formal/Formal/Stats/MoERouting.lean`, namespace `Formal.Stats.MoERouting`, Lean 4.34.1 / Mathlib.
 
-| Manuscript Result | Lean Theorem | Exact Statement Scope |
+| PROOF.md result | Lean theorem | Exact content |
 |---|---|---|
-| Theorem 1 (Auxiliary load balance) | `Formal.Stats.MoERouting.moe_aux_load_balance` | Exact variance identity $E \sum f_i^2 = 1 + E \sum(f_i - 1/E)^2 \in [1, E]$. |
-| Theorem 2 (Capacity token drops) | `Formal.Stats.MoERouting.moe_capacity_drop_lb` | Per-expert overflow floor and global $1 - C$ under-capacity drop floor. |
-| Theorem 3 (Sparse FLOPs speedup) | `Formal.Stats.MoERouting.moe_sparse_flops_ratio` | Speedup $E/k \ge 1$ and strict equivalence $E/k > 1 \iff k < E$. |
-| Theorem 4 (Rényi-2 collapse floor) | `Formal.Stats.MoERouting.moe_collapse_renyi_lb` | Sharp collision-sum lower bound $p_j^2 + (1 - p_j)^2/(E - 1) \le \sum p_i^2$. |
-| Theorem 5 (Top-$k$ renorm $L^1$) | `Formal.Stats.MoERouting.topk_renorm_tv_exact` | Exact $L^1$ shift $\sum |\tilde p_i - p_i| = 2\tau$. |
+| 1a | `Formal.Stats.MoERouting.moe_aux_load_balance` | `0 < E`, `f i >= 0`, `sum f = 1`: with `Laux = E * sum f_i^2`: `Laux = 1 + E * sum (f_i - 1/E)^2`, `1 <= Laux`, `Laux <= E`. |
+| 1b | `Formal.Stats.MoERouting.moe_aux_eq_one_iff_uniform` | same hypotheses: `E * sum f_i^2 = 1 <-> forall i, f i = 1/E`. |
+| 1c | `Formal.Stats.MoERouting.moe_aux_max_attained` | one-hot `f i = if i = j then 1 else 0`: `E * sum f_i^2 = E`. |
+| 2a | `Formal.Stats.MoERouting.moe_capacity_drop_lb` | `0 < E`, `sum f = 1`, any `C`, any `j`: `max 0 (f j - C/E) <= D` and `1 - C <= D`. |
+| 2b | `Formal.Stats.MoERouting.moe_capacity_drop_min` | `max 0 (1 - C) <= D`. |
+| 2c | `Formal.Stats.MoERouting.moe_capacity_drop_uniform` | `sum_i max 0 (1/E - C/E) = max 0 (1 - C)`. |
+| 3 | `Formal.Stats.MoERouting.moe_sparse_flops_ratio` | `1 <= k <= E`: `1 <= E/k` and `(1 < E/k <-> k < E)` (trivial arithmetic). |
+| 4a | `Formal.Stats.MoERouting.moe_collapse_renyi_lb` | `2 <= E`, `sum p = 1`, any `j`: `p j^2 + (1 - p j)^2/(E-1) <= sum p_i^2`. |
+| 4b | `Formal.Stats.MoERouting.moe_collapse_renyi_attained` | `2 <= E`, any `j`, `s`: for `p i = if i = j then s else (1-s)/(E-1)`: `sum p = 1` and `sum p_i^2 = s^2 + (1-s)^2/(E-1)`. |
+| 5 | `Formal.Stats.MoERouting.topk_renorm_tv_exact` | `p >= 0`, `sum p = 1`, `0 < sum_{S} p`: `sum_i |p~_i - p_i| = 2*(1 - sum_S p)`, `p~ i = if i in S then p i / sum_S p else 0`. |
+
+## Modelling assumptions taken as hypotheses
+
+Routing fractions form a simplex (Results 1, 4, 5) or sum to one (Result 2); capacity `C/E` per expert in fractions of tokens; `L_aux` is `E sum f^2` rather than the Switch loss `E sum f_i P_i`.
+
+## Not formalized
+
+The corollary that the effective expert count `1/sum p_i^2` is bounded above by the reciprocal of the Result 4 floor (stated informally only); Uniqueness of the one-hot maximizer of `L_aux`; integer capacities and token-level drop semantics (checked only by enumeration in Python); any statement about learning dynamics.
+
+## Trust
+
+Checked by the Lean kernel; no `sorry`, no added axioms. The axiom audit is generated into `formal/FormalTests/Axioms.lean` by the integrator.

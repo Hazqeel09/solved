@@ -5924,11 +5924,11 @@
     },
     {
       "id": "ensemble-blending-diversity",
-      "title": "Ensemble blending diversity, Krogh-Vedelsby ambiguity, equicorrelated floors, and extrapolation",
+      "title": "Ensemble blending: Krogh-Vedelsby ambiguity identity, equicorrelated variance, and two-predictor blends",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact ensemble-blending theorems: (1) Krogh-Vedelsby ambiguity identity (f_bar - y)^2 = sum w_i(f_i - y)^2 - sum w_i(f_i - f_bar)^2 <= sum w_i(f_i - y)^2; (2) equicorrelated ensemble variance sigma^2(rho + (1 - rho)/M) obeys irreducible floor rho sigma^2 and decreases monotonically in M; (3) blending any two independent predictors v_1, v_2 > 0 at w* = v_1/(v_1 + v_2) achieves MSE v_1 v_2/(v_1 + v_2) < min(v_1, v_2); (4) arithmetic probability averaging strictly beats average individual log-loss -ln((p_1 + p_2)/2) < -(ln p_1 + ln p_2)/2 for distinct p_1, p_2 > 0; and (5) extrapolative weights (1 + alpha, -alpha) (alpha > 0) inflate independent noise variance by 1 + 2 alpha + 2 alpha^2 > 1.",
+      "statement": "Elementary finite-dimensional results on blends of real predictors, with prior work cited: (1) the Krogh-Vedelsby ambiguity identity (fbar - y)^2 = sum w_i (f_i - y)^2 - sum w_i (f_i - fbar)^2 for any real weights summing to 1 (no sign condition), and the inequality (fbar - y)^2 <= sum w_i (f_i - y)^2 for nonnegative weights; (2) the variance of the equal-weight blend with covariance sigma^2 on the diagonal and rho sigma^2 off it equals sigma^2 (rho + (1 - rho)/M), lies in [rho sigma^2, sigma^2] and decreases in M; (3) for independent predictors with variances v1, v2, the blend variance is a quadratic with unique minimizer v1/(v1+v2) and minimum v1 v2/(v1+v2) < min(v1, v2); (4) strict AM-GM for the log-loss of an arithmetic probability blend; (5) the extrapolating blend (1 + alpha, -alpha) of independent equal-variance predictors has variance factor 1 + 2 alpha + 2 alpha^2. All results are known; the variance of a blend of independent predictors is taken as the model in (3) and (5).",
       "proof": "results/ensemble-blending-diversity/PROOF.md",
       "tests": [
         "test_ensemble_blend.py"
@@ -5941,31 +5941,40 @@
         "files": [
           "formal/Formal/Stats/EnsembleBlend.lean"
         ],
-        "statement_correspondence": "results/ensemble-blending-diversity/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib formalization of the pointwise Krogh-Vedelsby identity, the equicorrelated blend variance derived from the covariance matrix and its bounds, the two-independent-predictor blend quadratic, strict AM-GM for log-loss, and the extrapolating-weights variance factor. Not formalized: the input-averaged generalization-error form, the general Ueda-Nakano decomposition, and probability-space models of the errors.",
         "theorems": [
           "Formal.Stats.EnsembleBlend.krogh_vedelsby_id",
+          "Formal.Stats.EnsembleBlend.krogh_vedelsby_le",
+          "Formal.Stats.EnsembleBlend.equicorr_var_from_cov",
           "Formal.Stats.EnsembleBlend.equicorr_var_floor",
           "Formal.Stats.EnsembleBlend.weak_uncorr_improves",
           "Formal.Stats.EnsembleBlend.prob_blend_beats_avg",
           "Formal.Stats.EnsembleBlend.neg_weight_var_blowup"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Krogh-Vedelsby ambiguity decomposition, equicorrelated ensemble variance floors, uncorrelated weak-predictor improvement, probability blending log-loss dominance, and extrapolative variance amplification."
+        "statement_correspondence": "results/ensemble-blending-diversity/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1023/A:1010933404324",
-          "recorded": "2026-12-02"
+          "url": "https://papers.nips.cc/paper/1994/hash/b8c37e33defde51cf91e1e03e51657da-Abstract.html",
+          "recorded": "2026-12-06",
+          "title": "Neural Network Ensembles, Cross Validation, and Active Learning"
+        },
+        {
+          "url": "https://doi.org/10.1109/ICNN.1996.548872",
+          "recorded": "2026-12-06",
+          "title": "Generalization error of ensemble estimators"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "moe-routing-capacity-barriers",
-      "title": "Mixture-of-Experts load-balancing floors, capacity token-drop bounds, and routing collapse",
+      "title": "Mixture-of-Experts routing: auxiliary-loss range, capacity token drop, collision floor, and top-k renormalization",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact sparse-routing theorems for Mixture-of-Experts architectures: (1) Switch-Transformer auxiliary load-balancing loss E sum f_i^2 = 1 + E sum (f_i - 1/E)^2 in [1, E], uniquely minimized at uniform routing; (2) total token drop sum max(0, f_i - C/E) obeys both single-expert overflow floors and global under-capacity floor 1 - C; (3) top-k sparse activation of E experts yields speedup E/k >= 1 (> 1 iff k < E); (4) dominant expert mass p_j forces Rényi-2 collision sum >= p_j^2 + (1 - p_j)^2/(E - 1); and (5) dropping tail routing mass tau < 1 and renormalizing incurs exact L1 shift 2 tau.",
+      "statement": "Elementary results on an expert-routing distribution f on E experts, with the auxiliary loss taken as E sum f_i^2: (1) E sum f_i^2 = 1 + E sum (f_i - 1/E)^2 lies in [1, E], equals 1 iff f is uniform, and equals E for one-hot routing; (2) the dropped fraction sum max(0, f_i - C/E) is at least each single-expert overflow and at least max(0, 1 - C), with equality at uniform routing; (3) E/k >= 1 for 1 <= k <= E (arithmetic of a FLOP-ratio model, trivial); (4) sum p_i^2 >= p_j^2 + (1 - p_j)^2/(E - 1) with equality when the other experts share 1 - p_j equally; (5) truncating to an active set of kept mass m > 0 and renormalizing moves p by L1 distance 2(1 - m). All results are elementary and known.",
       "proof": "results/moe-routing-capacity-barriers/PROOF.md",
       "tests": [
         "test_moe_routing.py"
@@ -5978,31 +5987,43 @@
         "files": [
           "formal/Formal/Stats/MoERouting.lean"
         ],
-        "statement_correspondence": "results/moe-routing-capacity-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib formalization of elementary routing facts: the variance identity for E sum f^2 with its equality and attainment cases, capacity drop floors with attainment at uniform routing, the E/k ratio, the collision-sum floor with attainment, and the exact L1 shift of top-k renormalization. Real-valued fractions only; the Switch loss with dispatch fraction different from router probability, integer capacities and training dynamics are not covered.",
         "theorems": [
           "Formal.Stats.MoERouting.moe_aux_load_balance",
+          "Formal.Stats.MoERouting.moe_aux_eq_one_iff_uniform",
+          "Formal.Stats.MoERouting.moe_aux_max_attained",
           "Formal.Stats.MoERouting.moe_capacity_drop_lb",
+          "Formal.Stats.MoERouting.moe_capacity_drop_min",
+          "Formal.Stats.MoERouting.moe_capacity_drop_uniform",
           "Formal.Stats.MoERouting.moe_sparse_flops_ratio",
           "Formal.Stats.MoERouting.moe_collapse_renyi_lb",
+          "Formal.Stats.MoERouting.moe_collapse_renyi_attained",
           "Formal.Stats.MoERouting.topk_renorm_tv_exact"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Switch-Transformer auxiliary load balancing, capacity token-drop floors, sparse FLOPs speedup, Rényi-2 routing collapse bounds, and top-k renormalization L1 shifts."
+        "statement_correspondence": "results/moe-routing-capacity-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/2101.03961",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity"
+        },
+        {
+          "url": "https://arxiv.org/abs/1701.06538",
+          "recorded": "2026-12-06",
+          "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "speculative-decoding-barriers",
-      "title": "Lossless speculative decoding preservation, acceptance-TV duality, and speedup ceilings",
+      "title": "Speculative sampling over a finite vocabulary: losslessness, acceptance rate, tokens per round, and a speedup cost model",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact speculative-decoding theorems: (1) Leviathan-Kalman-Matias rejection sampling with acceptance min(1, p(x)/q(x)) and residual resampling reproduces the exact target distribution p(x) identically for all x; (2) expected acceptance probability equals 1 - TV(p, q); (3) expected accepted tokens per round of length gamma equals (1 - alpha^(gamma+1))/(1 - alpha) < 1/(1 - alpha); (4) wall-clock speedup S(gamma) beats autoregressive decoding at gamma = 1 iff draft-to-target cost ratio c < alpha; and (5) increasing draft length from gamma to gamma + 1 strictly improves speedup iff c(1 - alpha^(gamma+1)) < (1 - alpha) alpha^(gamma+1) (gamma c + 1).",
+      "statement": "For distributions p (target) and q (draft) on a finite vocabulary with q allowed to vanish: (1) one speculative-sampling step (draft from q, accept with probability min(1, p/q), otherwise resample from the normalized (p - q)+) outputs token x with probability exactly p(x), computed by total probability; (2) the acceptance probability sum q min(1, p/q) equals sum min(p, q) = 1 - TV(p, q); (3) under i.i.d. acceptance with rate alpha, the expected tokens per round of gamma drafts, computed as an expectation over all 2^gamma accept/reject patterns (and by first-step recursion), equal sum_{k<=gamma} alpha^k, which is (1 - alpha^(gamma+1))/(1 - alpha) for 0 <= alpha < 1; (4)-(5) in the cost model S(gamma) = E[tokens]/(gamma c + 1), S(1) > 1 iff c < alpha, and S(gamma + 1) > S(gamma) iff c(1 - alpha^(gamma+1)) < (1 - alpha) alpha^(gamma+1)(gamma c + 1). The i.i.d. acceptance and cost model are modelling assumptions. Known results (Leviathan et al. 2023; Chen et al. 2023).",
       "proof": "results/speculative-decoding-barriers/PROOF.md",
       "tests": [
         "test_spec_decode.py"
@@ -6015,31 +6036,44 @@
         "files": [
           "formal/Formal/Stats/SpecDecode.lean"
         ],
-        "statement_correspondence": "results/speculative-decoding-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib formalization over a finite vocabulary of one-position speculative sampling losslessness (output law by total probability), acceptance rate equal to 1 - TV, expected tokens per round under i.i.d. acceptance (pattern expectation and first-step recursion), and algebraic properties of the cost-model speedup. Not formalized: multi-position sequences, prefix-dependent acceptance, batching/tree variants, wall-clock behaviour.",
         "theorems": [
           "Formal.Stats.SpecDecode.spec_rejection_lossless",
+          "Formal.Stats.SpecDecode.spec_accept_rate",
           "Formal.Stats.SpecDecode.spec_accept_tv_identity",
+          "Formal.Stats.SpecDecode.sum_acceptWeight",
+          "Formal.Stats.SpecDecode.spec_tokens_pattern_expectation",
+          "Formal.Stats.SpecDecode.spec_tokens_first_step",
           "Formal.Stats.SpecDecode.spec_expected_tokens",
+          "Formal.Stats.SpecDecode.spec_speedup_eq_closed_form",
           "Formal.Stats.SpecDecode.spec_speedup_crossover",
-          "Formal.Stats.SpecDecode.spec_draft_gain_rule"
+          "Formal.Stats.SpecDecode.spec_draft_gain_rule",
+          "Formal.Stats.SpecDecode.spec_accept_residual_pointwise"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of lossless speculative rejection sampling, acceptance-TV duality, geometric accepted-token expectations, exact speedup crossover walls, and marginal-gain draft stopping rules."
+        "statement_correspondence": "results/speculative-decoding-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/2211.17192",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Fast Inference from Transformers via Speculative Decoding"
+        },
+        {
+          "url": "https://arxiv.org/abs/2302.01318",
+          "recorded": "2026-12-06",
+          "title": "Accelerating Large Language Model Decoding with Speculative Sampling"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "ssm-recurrence-stability-barriers",
-      "title": "Structured state-space recurrence stability, BIBO gain, memory horizon, and rank bottlenecks",
+      "title": "Structured state-space recurrences: discretization stability, BIBO envelope, memory horizon, and state-dimension bounds",
       "subject": "Dynamical systems and control theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact discrete-time structured state-space-model (SSM) theorems: (1) Zero-Order Hold exp(-lambda Delta) lies unconditionally in (0, 1), whereas Forward Euler 1 - lambda Delta destabilizes for lambda Delta >= 2; (2) Bilinear (Tustin) discretization (1 - lambda Delta/2)/(1 + lambda Delta/2) obeys |a_bar| < 1 unconditionally; (3) linear recurrence with |a| < 1 and |u_t| <= U obeys finite- and infinite-horizon BIBO L1 gain envelopes |h_T| <= |a|^T |h_0| + |b| U / (1 - |a|); (4) retaining weight a^L >= eps caps memory horizon at L <= ln(1/eps)/ln(1/a) <= ln(1/eps)/(1 - a); and (5) retaining N <= L of L orthonormal unit modes incurs exact squared recall error L - N.",
+      "statement": "Scalar-channel and linear-realization results for discrete-time state-space models: (1) ZOH exp(-lambda Delta) lies in (0,1) and Forward Euler |1 - lambda Delta| < 1 iff lambda Delta < 2; (2) bilinear/Tustin and complex ZOH/Tustin factors have modulus < 1 when Re lambda < 0; (3) for h_{t+1} = a h_t + b u_t with |a| < 1 and |u_t| <= U, |h_T| <= |a|^T|h_0| + |b|U(1 - |a|^T)/(1 - |a|), attained for a, b, h_0 >= 0 and constant input U; (4) a^L >= eps implies L <= ln(1/eps)/ln(1/a) <= ln(1/eps)/(1 - a); (5) for a real SISO linear SSM with N-dimensional state the Hankel matrix of Markov parameters has rank <= N; a pure delay y_t = u_{t-k0} (impulse response h_k = [k = k0], S4 convention x_t = A x_{t-1} + b u_t) needs N >= k0 + 1; and for an input window of length L > N the map from inputs to state has a nonzero kernel vector, so the state cannot determine the inputs. Known results; the earlier counting identity 'squared recall error L - N' was removed.",
       "proof": "results/ssm-recurrence-stability-barriers/PROOF.md",
       "tests": [
         "test_ssm_stability.py"
@@ -6052,23 +6086,42 @@
         "files": [
           "formal/Formal/Physics/SSMStability.lean"
         ],
-        "statement_correspondence": "results/ssm-recurrence-stability-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib formalization of scalar discretization stability (real and complex), the scalar BIBO envelope with an attainment case, the memory-horizon bound, and for real single-input single-output linear SSMs the Hankel factorization, rank <= N, delay-kernel dimension bound and non-injectivity of the input-to-state map for windows longer than N. Not formalized: converse realization theory, general-matrix spectral-radius statements, selective or time-varying SSMs.",
         "theorems": [
           "Formal.Physics.SSMStability.zoh_vs_euler_stab",
+          "Formal.Physics.SSMStability.euler_stable_iff",
           "Formal.Physics.SSMStability.bilinear_tustin_stab",
+          "Formal.Physics.SSMStability.zoh_complex_stab",
+          "Formal.Physics.SSMStability.tustin_complex_stab",
           "Formal.Physics.SSMStability.ssm_bibo_l1_gain",
+          "Formal.Physics.SSMStability.ssm_bibo_attained",
           "Formal.Physics.SSMStability.ssm_memory_horizon",
-          "Formal.Physics.SSMStability.ssm_state_rank_floor"
+          "Formal.Physics.SSMStability.hankel_eq_obs_mul_ctrl",
+          "Formal.Physics.SSMStability.ssm_hankel_rank_le_state_dim",
+          "Formal.Physics.SSMStability.ssm_delay_kernel_state_dim",
+          "Formal.Physics.SSMStability.ssm_recall_not_injective"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of ZOH vs. Forward Euler stability, Bilinear/Tustin A-stability, scalar SSM L1 BIBO gain envelopes, exponential memory-horizon ceilings, and fixed-width recall rank floors."
+        "statement_correspondence": "results/ssm-recurrence-stability-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/2111.00396",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Efficiently Modeling Long Sequences with Structured State Spaces"
+        },
+        {
+          "url": "https://doi.org/10.1524/auto.1966.14.112.545",
+          "recorded": "2026-12-06",
+          "title": "Effective construction of linear state-variable models from input/output functions"
+        },
+        {
+          "url": "https://arxiv.org/abs/2312.00752",
+          "recorded": "2026-12-06",
+          "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "superposition-welch-barriers",

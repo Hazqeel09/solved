@@ -45,3 +45,36 @@ def topk_renormalization_l1_shift(
     if kept <= 0:
         raise ValueError("kept probability mass must be positive")
     return 2 * (1 - kept)
+
+
+def topk_renormalize(probs: Sequence[Fraction], active_indices: Sequence[int]) -> list[Fraction]:
+    """Truncate to active_indices and renormalize: p~_i = p_i / kept on the active set, else 0."""
+    if len(probs) == 0 or any(p < 0 for p in probs) or sum(probs, Fraction(0)) != Fraction(1):
+        raise ValueError("probs must be a non-empty simplex")
+    active = set(active_indices)
+    if any(not (0 <= i < len(probs)) for i in active):
+        raise ValueError("active_indices out of range")
+    kept = sum((probs[i] for i in active), Fraction(0))
+    if kept <= 0:
+        raise ValueError("kept probability mass must be positive")
+    return [p / kept if i in active else Fraction(0) for i, p in enumerate(probs)]
+
+
+def tokens_dropped_by_assignment(
+    assignment: Sequence[int], num_experts: int, capacity_factor: Fraction
+) -> Fraction:
+    """Fraction of tokens dropped when token t goes to expert assignment[t].
+
+    Each expert keeps at most C * T / E tokens (a real-valued capacity, no rounding);
+    the overflow max(0, n_i - C T / E) is dropped. Returns (dropped tokens) / T.
+    """
+    total = len(assignment)
+    if total == 0 or num_experts < 1 or capacity_factor <= 0:
+        raise ValueError("require tokens, experts >= 1 and capacity_factor > 0")
+    if any(not (0 <= e < num_experts) for e in assignment):
+        raise ValueError("assignment out of range")
+    cap = capacity_factor * total / num_experts
+    counts = [0] * num_experts
+    for e in assignment:
+        counts[e] += 1
+    return sum((max(Fraction(0), n - cap) for n in counts), Fraction(0)) / total

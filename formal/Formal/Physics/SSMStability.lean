@@ -5,21 +5,20 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
 
 /-!
-# Structured State-Space Recurrence Stability, BIBO Gain, Memory Horizon, and Rank Bottlenecks
+# Structured State-Space Recurrences: Discretization Stability, BIBO Envelope, State-Dimension Bounds
 
-Five exact discrete-time state-space-model (SSM) stability and capacity theorems:
-1. `zoh_vs_euler_stab`: For continuous decay `λ > 0` and step `Δ > 0`, Zero-Order Hold
-   `ā = exp(-λ Δ)` unconditionally stays in `(0, 1)`, whereas Forward Euler `1 - λ Δ`
-   destabilizes (`|1 - λ Δ| ≥ 1`) whenever `2 ≤ λ Δ`.
-2. `bilinear_tustin_stab`: Bilinear (Tustin) discretization `(1 - λ Δ / 2) / (1 + λ Δ / 2)`
-   strictly satisfies `|ā| < 1` for EVERY `λ > 0, Δ > 0` (unconditional A-stability).
-3. `ssm_bibo_l1_gain`: For linear recurrence `h_{t+1} = a h_t + b u_t` with `|a| < 1` and
-   bounded input `|u_t| ≤ U`, exact impulse-response `L¹` norm `|b| * (1 - |a|^T) / (1 - |a|)`
-   gives universal BIBO envelope `|h_T| ≤ |a|^T |h_0| + |b| U / (1 - |a|)`.
-4. `ssm_memory_horizon`: For decay factor `a ∈ (0, 1)` and retention floor `ε ∈ (0, 1)`,
-   maintaining `ε ≤ a^L` caps horizon at `L ≤ ln(1 / ε) / ln(1 / a) ≤ ln(1 / ε) / (1 - a)`.
-5. `ssm_state_rank_floor`: Compressing `L` unit-energy orthonormal input modes into `N ≤ L`
-   retained modes (zeroing `L - N` modes) incurs exact squared recall error `(L - N : ℝ)`.
+Scalar-channel results (decay `λ > 0`, `A = -λ`) and complex-eigenvalue versions:
+1. `zoh_vs_euler_stab`, `euler_stable_iff`: ZOH `exp(-λΔ) ∈ (0,1)`; Forward Euler `|1 - λΔ| < 1 ↔ λΔ < 2`.
+2. `bilinear_tustin_stab`: `|(1 - λΔ/2)/(1 + λΔ/2)| < 1`.
+   `zoh_complex_stab`, `tustin_complex_stab`: the same for complex `λ` with `Re λ < 0`.
+3. `ssm_bibo_l1_gain`: for `h_{t+1} = a h_t + b u_t`, `|a| < 1`, `|u_t| ≤ U`, the envelope
+   `|h_T| ≤ |a|^T |h_0| + |b| U (1 - |a|^T)/(1 - |a|)`; `ssm_bibo_attained`: equality for `a, b ≥ 0`,
+   `h_0 ≥ 0`, constant input `U`.
+4. `ssm_memory_horizon`: `ε ≤ a^L → L ≤ ln(1/ε)/ln(1/a) ≤ ln(1/ε)/(1 - a)`.
+5. Realization theory over `ℝ`, SISO linear SSM `x_t = A x_{t-1} + b u_t`, `y_t = c·x_t`, `x_0 = 0`:
+   `ssm_hankel_rank_le_state_dim` (Hankel rank `≤ N`), `ssm_delay_kernel_state_dim` (a delay kernel of
+   lag `k0` needs `N ≥ k0 + 1`), `ssm_recall_not_injective` (`L > N` inputs cannot all be recovered
+   from an `N`-dimensional state).
 -/
 
 namespace Formal.Physics.SSMStability
@@ -108,27 +107,143 @@ theorem ssm_memory_horizon {a ε : ℝ} (ha0 : 0 < a) (ha1 : a < 1)
     exact div_le_div_of_nonneg_left (le_of_lt hlog_ε_pos) (sub_pos.mpr ha1) hlb
   exact ⟨h1, h2⟩
 
-/-- **Theorem 5 (Fixed-Width Linear State Recall Bottleneck).**
-Retaining `N ≤ L` out of `L` unit-energy orthonormal input modes (zeroing the remaining `L - N`
-modes) incurs exact squared reconstruction error `∑ i : Fin L, (if i.val < N then 0 else 1) = L - N`. -/
-theorem ssm_state_rank_floor {N L : ℕ} (_hNL : N ≤ L) :
-    (∑ i : Fin L, if i.val < N then (0 : ℝ) else 1) = ((L - N : ℕ) : ℝ) := by
-  have hfilt : (∑ i : Fin L, if i.val < N then (0 : ℝ) else 1) =
-      ∑ _i ∈ Finset.univ.filter (fun i : Fin L => ¬ i.val < N), (1 : ℝ) := by
-    rw [Finset.sum_filter]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    split_ifs <;> rfl
-  rw [hfilt, Finset.sum_const, nsmul_eq_mul, mul_one]
-  congr 1
-  have hbi : (Finset.univ.filter (fun i : Fin L => ¬ i.val < N)).card = (Finset.Ico N L).card := by
-    refine Finset.card_bij (fun i _ => i.val) ?_ ?_ ?_
-    · intro i hi
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hi
-      exact Finset.mem_Ico.mpr ⟨hi, i.isLt⟩
-    · intro i₁ _ i₂ _ h; exact Fin.ext h
-    · intro b hb
-      rcases Finset.mem_Ico.mp hb with ⟨h1, h2⟩
-      exact ⟨⟨b, h2⟩, by simp [h1], rfl⟩
-  rw [hbi, Nat.card_Ico]
+/-- **Forward-Euler stability region (scalar).** For `x = λ Δ > 0`, `|1 - x| < 1 ↔ x < 2`;
+so Forward Euler is stable exactly when `λ Δ < 2` and `|1 - λ Δ| ≥ 1` otherwise
+(`|1 - λΔ| = 1` at `λΔ = 2` is marginal, not asymptotically stable). -/
+theorem euler_stable_iff {lam Δ : ℝ} (hlam : 0 < lam) (hΔ : 0 < Δ) :
+    |1 - lam * Δ| < 1 ↔ lam * Δ < 2 := by
+  have hprod : 0 < lam * Δ := mul_pos hlam hΔ
+  rw [abs_lt]
+  constructor
+  · rintro ⟨_, h⟩; linarith
+  · intro h; constructor <;> linarith
+
+/-- **Complex ZOH stability.** For `Δ > 0` and a continuous-time eigenvalue `λ` with `Re λ < 0`,
+the zero-order-hold factor `exp (Δ λ)` has modulus `exp (Δ Re λ) < 1`. -/
+theorem zoh_complex_stab {lam : ℂ} {Δ : ℝ} (hlam : lam.re < 0) (hΔ : 0 < Δ) :
+    ‖Complex.exp (Δ * lam)‖ < 1 := by
+  rw [Complex.norm_exp]
+  have : ((Δ : ℂ) * lam).re = Δ * lam.re := by simp
+  rw [this]
+  exact Real.exp_lt_one_iff.mpr (mul_neg_of_pos_of_neg hΔ hlam)
+
+/-- **Complex bilinear (Tustin) A-stability, the discretization used by S4.** For `Δ > 0` and
+`Re λ < 0`, `‖(1 + Δ λ / 2) / (1 - Δ λ / 2)‖ < 1`. -/
+theorem tustin_complex_stab {lam : ℂ} {Δ : ℝ} (hlam : lam.re < 0) (hΔ : 0 < Δ) :
+    ‖(1 + (Δ : ℂ) * lam / 2) / (1 - (Δ : ℂ) * lam / 2)‖ < 1 := by
+  set z : ℂ := (Δ : ℂ) * lam / 2 with hz
+  have hre : z.re < 0 := by
+    rw [hz]; simp; nlinarith
+  have hden : 0 < ‖1 - z‖ := by
+    rw [norm_pos_iff]
+    intro h
+    have := congrArg Complex.re h
+    simp at this
+    linarith
+  rw [norm_div, div_lt_one hden]
+  have hsq : ‖1 + z‖ ^ 2 < ‖1 - z‖ ^ 2 := by
+    rw [Complex.sq_norm, Complex.sq_norm, Complex.normSq_apply, Complex.normSq_apply]
+    simp
+    nlinarith [hre]
+  exact lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) hsq
+
+/-- **Attainment in the BIBO envelope.** For `0 ≤ a < 1`, `0 ≤ b`, `0 ≤ U`, `0 ≤ h 0` and the
+constant input `u t = U`, the finite-horizon bound of `ssm_bibo_l1_gain` holds with equality:
+`h T = a^T h 0 + b U (1 - a^T) / (1 - a)`. -/
+theorem ssm_bibo_attained (h u : ℕ → ℝ) {a b U : ℝ}
+    (ha0 : 0 ≤ a) (ha1 : a < 1) (hb : 0 ≤ b) (hU : 0 ≤ U) (h0 : 0 ≤ h 0)
+    (hdyn : ∀ t : ℕ, h (t + 1) = a * h t + b * u t)
+    (hu : ∀ t : ℕ, u t = U) (T : ℕ) :
+    |h T| = |a| ^ T * |h 0| + |b| * U * (1 - |a| ^ T) / (1 - |a|) := by
+  have h1m : (1 : ℝ) - a ≠ 0 := by linarith
+  rw [abs_of_nonneg ha0, abs_of_nonneg hb, abs_of_nonneg h0]
+  have hform : ∀ t : ℕ, h t = a ^ t * h 0 + b * U * (1 - a ^ t) / (1 - a) := by
+    intro t
+    induction t with
+    | zero => simp
+    | succ m ih =>
+      rw [hdyn m, hu m, ih]
+      field_simp
+      ring
+  have hnn : 0 ≤ h T := by
+    rw [hform T]
+    have : 0 ≤ 1 - a ^ T := by
+      have := pow_le_one₀ ha0 ha1.le (n := T); linarith
+    positivity
+  rw [abs_of_nonneg hnn]
+  exact hform T
+
+section Realization
+
+open Matrix
+
+/-- Markov parameter `h_k = c ⬝ᵥ (A^k *ᵥ b)` of the single-input single-output linear SSM
+`x_t = A x_{t-1} + b u_t`, `y_t = c ⬝ᵥ x_t`, `x_0 = 0` (S4 convention): the output `k` steps after a
+unit input impulse, so `y_t = ∑_k h_k u_{t-k}`. A pure delay `y_t = u_{t-k0}` has `h_k = [k = k0]`. -/
+def markov {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (b c : Fin N → ℝ) (k : ℕ) : ℝ :=
+  c ⬝ᵥ ((A ^ k) *ᵥ b)
+
+/-- The `m × n` Hankel matrix `H i j = h_{i+j}` of the Markov parameters. -/
+def hankel {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (b c : Fin N → ℝ) (m n : ℕ) :
+    Matrix (Fin m) (Fin n) ℝ :=
+  Matrix.of fun i j => markov A b c (i.val + j.val)
+
+/-- Observability matrix with rows `c ᵥ* A^i`. -/
+def obsMat {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (c : Fin N → ℝ) (m : ℕ) :
+    Matrix (Fin m) (Fin N) ℝ :=
+  Matrix.of fun i l => (c ᵥ* (A ^ i.val)) l
+
+/-- Controllability matrix with columns `A^j *ᵥ b`. -/
+def ctrlMat {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (b : Fin N → ℝ) (n : ℕ) :
+    Matrix (Fin N) (Fin n) ℝ :=
+  Matrix.of fun l j => ((A ^ j.val) *ᵥ b) l
+
+/-- **Hankel factorization.** `hankel A b c m n = obsMat A c m * ctrlMat A b n`. -/
+theorem hankel_eq_obs_mul_ctrl {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (b c : Fin N → ℝ)
+    (m n : ℕ) : hankel A b c m n = obsMat A c m * ctrlMat A b n := by
+  ext i j
+  simp only [hankel, obsMat, ctrlMat, markov, Matrix.of_apply, Matrix.mul_apply]
+  have : (∑ l : Fin N, (c ᵥ* A ^ i.val) l * (A ^ j.val *ᵥ b) l) =
+      (c ᵥ* A ^ i.val) ⬝ᵥ (A ^ j.val *ᵥ b) := rfl
+  rw [this, ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec, ← pow_add]
+
+/-- **Rank bound (easy direction of Ho–Kalman realization theory).** The Hankel matrix of the impulse response of
+an `N`-dimensional linear SSM has rank at most `N`, for every size `m × n`. -/
+theorem ssm_hankel_rank_le_state_dim {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (b c : Fin N → ℝ)
+    (m n : ℕ) : (hankel A b c m n).rank ≤ N := by
+  rw [hankel_eq_obs_mul_ctrl]
+  exact (Matrix.rank_mul_le_left _ _).trans (Matrix.rank_le_width _)
+
+/-- **Delay-kernel lower bound.** If an `N`-dimensional linear SSM has impulse response
+`h_k = 1` for `k = k0` and `h_k = 0` for the other `k ≤ 2 k0`, then `k0 + 1 ≤ N`.
+(The Hankel block `[h_{i+j}]_{i,j ≤ k0}` is the anti-identity, of rank `k0 + 1`.) -/
+theorem ssm_delay_kernel_state_dim {N : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (b c : Fin N → ℝ)
+    (k0 : ℕ) (hres : ∀ k : ℕ, k ≤ 2 * k0 → markov A b c k = if k = k0 then 1 else 0) :
+    k0 + 1 ≤ N := by
+  have hH : hankel A b c (k0 + 1) (k0 + 1) =
+      (1 : Matrix (Fin (k0 + 1)) (Fin (k0 + 1)) ℝ).submatrix (⇑(Fin.revPerm : Equiv.Perm (Fin (k0 + 1))))
+        (⇑(Equiv.refl (Fin (k0 + 1)))) := by
+    ext i j
+    have hi := i.isLt
+    have hj := j.isLt
+    rw [hankel, Matrix.of_apply, hres _ (by omega), Matrix.submatrix_apply, Matrix.one_apply]
+    simp only [Fin.revPerm_apply, Equiv.refl_apply, Fin.ext_iff, Fin.val_rev]
+    split_ifs <;> first | rfl | omega
+  have := ssm_hankel_rank_le_state_dim A b c (k0 + 1) (k0 + 1)
+  rw [hH, Matrix.rank_submatrix, Matrix.rank_one, Fintype.card_fin] at this
+  exact this
+
+/-- **State recall bottleneck (non-injectivity).** For an `N`-dimensional linear SSM and an input
+window of length `L > N`, the linear map `u ↦ ∑_j u_j A^j b` (the state `x_L` reached from the
+zero state when `u_j` is the input `j` steps before the end) has a nonzero input `u` that it maps to the zero state: the state cannot determine the
+`L` inputs, so no decoder (linear or not) recovers all of them from the state. -/
+theorem ssm_recall_not_injective {N L : ℕ} (A : Matrix (Fin N) (Fin N) ℝ) (b : Fin N → ℝ)
+    (hNL : N < L) : ∃ u : Fin L → ℝ, u ≠ 0 ∧ (ctrlMat A b L) *ᵥ u = 0 := by
+  have hker : LinearMap.ker (Matrix.mulVecLin (ctrlMat A b L)) ≠ ⊥ :=
+    LinearMap.ker_ne_bot_of_finrank_lt (by simpa using hNL)
+  obtain ⟨u, hu, hu0⟩ := (Submodule.ne_bot_iff _).mp hker
+  exact ⟨u, hu0, by simpa using hu⟩
+
+end Realization
 
 end Formal.Physics.SSMStability

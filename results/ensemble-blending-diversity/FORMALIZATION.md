@@ -1,11 +1,26 @@
-# Statement Correspondence — `ensemble-blending-diversity`
+# Formalization: `ensemble-blending-diversity`
 
-Formalized in [EnsembleBlend.lean](../../formal/Formal/Stats/EnsembleBlend.lean) under namespace `Formal.Stats.EnsembleBlend`, audited in [Axioms.lean](../../formal/FormalTests/Axioms.lean) on `[propext, Classical.choice, Quot.sound]`.
+Module `formal/Formal/Stats/EnsembleBlend.lean`, namespace `Formal.Stats.EnsembleBlend`, Lean 4.34.1 / Mathlib.
 
-| Manuscript Result | Lean Theorem | Exact Statement Scope |
+| PROOF.md result | Lean theorem | Exact content |
 |---|---|---|
-| Theorem 1 (Krogh–Vedelsby) | `Formal.Stats.EnsembleBlend.krogh_vedelsby_id` | Exact convex-blend ambiguity identity and error reduction inequality. |
-| Theorem 2 (Equicorrelated floor) | `Formal.Stats.EnsembleBlend.equicorr_var_floor` | Irreducible correlation floor $\rho\sigma^2$ and monotonicity in ensemble size $M$. |
-| Theorem 3 (Weak uncorrelated gain) | `Formal.Stats.EnsembleBlend.weak_uncorr_improves` | Exact optimal blend $v_1 v_2/(v_1 + v_2) < \min(v_1, v_2)$ and quadratic excess. |
-| Theorem 4 (Probability blend gain) | `Formal.Stats.EnsembleBlend.prob_blend_beats_avg` | Strict log-loss improvement of arithmetic probability averaging over individual mean. |
-| Theorem 5 (Extrapolation blow-up) | `Formal.Stats.EnsembleBlend.neg_weight_var_blowup` | Exact $1 + 2\alpha + 2\alpha^2$ variance inflation for negative-weight extrapolation. |
+| 1a | `Formal.Stats.EnsembleBlend.krogh_vedelsby_id` | `w f : Fin M -> R`, `sum w = 1` (no sign condition), `fbar = sum w i * f i`: `(fbar - y)^2 = sum w_i (f_i - y)^2 - sum w_i (f_i - fbar)^2`. |
+| 1b | `Formal.Stats.EnsembleBlend.krogh_vedelsby_le` | additionally `w i >= 0`: `(fbar - y)^2 <= sum w_i (f_i - y)^2`. |
+| 2a | `Formal.Stats.EnsembleBlend.equicorr_var_from_cov` | `1 <= M`: `sum_i sum_j (1/M)(1/M) (if i = j then s else r*s) = s*(r + (1 - r)/M)`. |
+| 2b | `Formal.Stats.EnsembleBlend.equicorr_var_floor` | `1 <= M`, `0 < s`, `0 <= r <= 1`, `V m = s*(r + (1-r)/m)`: `r*s <= V M <= s`, `(r < 1 -> r*s < V M)`, `V (M+1) <= V M`. |
+| 3 | `Formal.Stats.EnsembleBlend.weak_uncorr_improves` | `0 < v1`, `0 < v2`, `V t = (1-t)^2 v1 + t^2 v2`, `w* = v1/(v1+v2)`: `V w* = v1 v2/(v1+v2)`, `V w = V w* + (v1+v2)(w - w*)^2`, `V w* < v1`, `V w* < v2`. |
+| 4 | `Formal.Stats.EnsembleBlend.prob_blend_beats_avg` | `0 < p1`, `0 < p2`, `p1 != p2`: `-log((p1+p2)/2) < -(log p1 + log p2)/2`. |
+| 5 | `Formal.Stats.EnsembleBlend.neg_weight_var_blowup` | `0 < s`, `0 < a`: `((1+a)^2 + (-a)^2) s = (1 + 2a + 2a^2) s` and `s < ((1+a)^2 + (-a)^2) s`. |
+
+## Modelling assumptions taken as hypotheses
+
+- The variance of a blend of independent predictors is `V(t) = (1-t)^2 v1 + t^2 v2` (definition in the Lean statement of Result 3), and `((1+a)^2 + a^2) s` for Result 5.
+- Equicorrelated covariance structure for Result 2 (explicit in `equicorr_var_from_cov`; `equicorr_var_floor` takes the resulting formula as `V`).
+
+## Not formalized
+
+Krogh-Vedelsby's input-averaged generalization-error form; the general bias-variance-covariance decomposition of Ueda and Nakano; the limit `M -> infinity`; probability-space construction of the errors.
+
+## Trust
+
+Checked by the Lean kernel; no `sorry`, no added axioms. The axiom audit is generated into `formal/FormalTests/Axioms.lean` by the integrator.
