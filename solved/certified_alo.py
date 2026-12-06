@@ -22,6 +22,8 @@ import math
 from mpmath import iv, mp, mpf
 from mpmath import matrix as mpmatrix
 
+from solved.mpmath_scope import iv_workdps
+
 K_DEFAULT_DPS = 40
 
 
@@ -341,13 +343,8 @@ def certify(x, y, k, lam, phi_hat, intercept="zero_sum", dps=K_DEFAULT_DPS):
     ``||z*_i - alo_logits||_2 <= logit_bound`` and ``|loss(z*_i) - alo_loss| <= loss_bound`` for
     the exact leave-i-out minimiser, which exists and is unique.
     """
-    saved = iv.dps
-    iv.dps = dps
-    try:
-        with mp.workdps(dps):
-            return _certify(x, y, k, lam, phi_hat, intercept)
-    finally:
-        iv.dps = saved
+    with iv_workdps(dps), mp.workdps(dps):
+        return _certify(x, y, k, lam, phi_hat, intercept)
 
 
 def _uncertified(i, reason, eta=None):

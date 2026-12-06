@@ -16,6 +16,7 @@ from solved.certified_alo import (
     fit_map,
     zero_sum_basis,
 )
+from solved.mpmath_scope import iv_workdps
 
 EXPECTED = Path(__file__).resolve().parent.parent / "checks" / "expected" / "certified-alo.json"
 SMALL = {"name": "t", "n": 7, "p": 2, "k": 3, "lam": "1", "intercept": "zero_sum", "seed": 21}
@@ -102,9 +103,9 @@ class CertifiedAloTests(unittest.TestCase):
         self.assertFalse(any(r["certified"] for r in results))
 
     def test_interval_helpers(self):
-        saved = iv.dps
-        self.addCleanup(setattr, iv, "dps", saved)
-        iv.dps = 30
+        scope = iv_workdps(30)
+        scope.__enter__()
+        self.addCleanup(scope.__exit__, None, None, None)
         a = [[iv.mpf(2), iv.mpf(1)], [iv.mpf(1), iv.mpf(3)]]
         self.assertTrue(_positive_definite(a))
         self.assertFalse(_positive_definite([[iv.mpf(1), iv.mpf(2)], [iv.mpf(2), iv.mpf(1)]]))
