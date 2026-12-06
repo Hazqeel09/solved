@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import random
 import unittest
 from fractions import Fraction
 
@@ -77,8 +78,86 @@ class DiscreteTURTests(unittest.TestCase):
             self.assertEqual(snr_sum, half_tri)
             self.assertLess(half_tri, 1)
             self.assertLess(snr_sq, Fraction(1, k - 1))
-            # Close to the sharp ceiling 1/(k-1) as p -> 1
+            # Close to the ceiling 1/(k-1) as p -> 1
             self.assertGreater(snr_sq, Fraction(1, k - 1) - Fraction(1, 100))
+
+    def test_multi_channel_closed_form_and_limit(self) -> None:
+        # exact closed form SNR^2 = r / (k - r), r = (2p-1)^2 (matches Lean channel family)
+        for k in [2, 3, 4, 7]:
+            prev = Fraction(0)
+            for num, den in [(3, 4), (9, 10), (99, 100), (9999, 10000)]:
+                p = Fraction(num, den)
+                r = (2 * p - 1) ** 2
+                snr_sq, snr_sum, half_tri = multi_channel_orthogonal_cert(k, p)
+                self.assertEqual(snr_sq, r / (k - r))
+                self.assertEqual(snr_sum, k * r / k)  # sum_a mu^2/M2 = k * (r/k) = r
+                self.assertGreater(snr_sq, prev)  # increasing in p
+                self.assertLess(snr_sq, Fraction(1, k - 1))
+                prev = snr_sq
+            # gap to the ceiling is k(1-r)/((k-1)(k-r)) -> 0
+            self.assertLess(Fraction(1, k - 1) - prev, Fraction(1, 1000))
+
+    def test_k_equals_one_has_no_ceiling(self) -> None:
+        # a single channel: SNR^2 = r / (1 - r) is unbounded as p -> 1 (the 1/(k-1) ceiling is k >= 2)
+        snr_sq, _, _ = multi_channel_orthogonal_cert(1, Fraction(9999, 10000))
+        self.assertGreater(snr_sq, 1000)
+
+    def test_random_ensembles_inequalities_bruteforce(self) -> None:
+        """Random finite ensembles with involution: check 17.2-17.5 and the Bessel ceiling."""
+        rng = random.Random(1717)
+        for _ in range(60):
+            pairs = rng.randint(1, 4)
+            n = 2 * pairs
+            raw = [rng.randint(1, 12) for _ in range(n)]
+            probs = [Fraction(v, sum(raw)) for v in raw]
+            inv = []
+            for c in range(pairs):
+                inv.extend([2 * c + 1, 2 * c])
+            # random antisymmetric current
+            vals = [Fraction(rng.randint(-6, 6)) for _ in range(pairs)]
+            j = []
+            for v in vals:
+                j.extend([v, -v])
+            r = eval_discrete_tur_exact(probs, inv, j)
+            self.assertLessEqual(r.mean_j**2, r.half_triangular * r.second_moment)
+            self.assertLessEqual(float(r.half_triangular), r.entropy_prod / 2 + 1e-12)
+            u0 = solve_tight_tur_u0(r.entropy_prod)
+            self.assertLessEqual(float(r.half_triangular), math.tanh(u0) ** 2 + 1e-9)
+            if r.var_j > 0:
+                snr = float(r.snr_sq)
+                self.assertLessEqual(snr, math.sinh(u0) ** 2 + 1e-9)
+                self.assertLessEqual(snr, 0.5 * (math.exp(r.entropy_prod) - 1) + 1e-9)
+            # Bessel: orthogonalize two random currents under mu_sym, check precision sum
+            if pairs >= 2:
+                sym = [(probs[2 * c] + probs[2 * c + 1]) / 2 for c in range(pairs)]
+                a = [Fraction(rng.randint(-5, 5)) for _ in range(pairs)]
+                b = [Fraction(rng.randint(-5, 5)) for _ in range(pairs)]
+                if all(x == 0 for x in a):
+                    continue
+                aa = sum(2 * sym[c] * a[c] * a[c] for c in range(pairs))
+                ab = sum(2 * sym[c] * a[c] * b[c] for c in range(pairs))
+                b = [b[c] - ab / aa * a[c] for c in range(pairs)]
+                if all(x == 0 for x in b):
+                    continue
+                total = Fraction(0)
+                for cur in (a, b):
+                    jj = []
+                    for v in cur:
+                        jj.extend([v, -v])
+                    rr = eval_discrete_tur_exact(probs, inv, jj)
+                    total += rr.mean_j**2 / rr.second_moment
+                self.assertLessEqual(total, r.half_triangular)
+                self.assertLess(r.half_triangular, 1)
+
+    def test_equilibrium_and_boundary(self) -> None:
+        # p = 1/2: equilibrium, mean current 0, entropy production 0
+        r = eval_discrete_tur_exact(
+            [Fraction(1, 2), Fraction(1, 2)], [1, 0], [Fraction(1), Fraction(-1)]
+        )
+        self.assertEqual(r.mean_j, 0)
+        self.assertEqual(r.half_triangular, 0)
+        self.assertAlmostEqual(r.entropy_prod, 0.0, places=15)
+        self.assertEqual(solve_tight_tur_u0(0.0), 0.0)
 
     def test_input_validation(self) -> None:
         with self.assertRaises(ValueError):

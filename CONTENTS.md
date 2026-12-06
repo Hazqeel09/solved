@@ -215,7 +215,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Wyman protonation-linkage thermodynamics and sharp recycling-antibody pH-switch ceilings](results/wyman-ph-switch-barriers/PROOF.md) | proof-draft | complete |
 | [Conformational pre-organization, subspace rigidification laws, and CS/IF kinetic reversal](results/preorganization-binding-barriers/PROOF.md) | proof-draft | complete |
 | [Quantitative barriers in allosteric cooperativity and multi-domain coupling](results/allosteric-coupling-barriers/PROOF.md) | proof-draft | complete |
-| [Walsh-Hadamard epistasis barriers, wild-type extrapolation bias, and spectral ruggedness](results/epistasis-fourier-barriers/PROOF.md) | proof-draft | complete |
+| [Walsh-Hadamard epistasis: additive approximation, wild-type extrapolation error, Dirichlet energy, and peaks versus sign epistasis](results/epistasis-fourier-barriers/PROOF.md) | proof-draft | complete |
 | [Quantitative barriers in multi-drug synergy, resistance escape, and broad-spectrum pharmacology](results/drug-resistance-barriers/PROOF.md) | proof-draft | complete |
 | [Ternary complex hook-effect and multivalent avidity barriers](results/avidity-hook-barriers/PROOF.md) | proof-draft | complete |
 | [Tight-binding Morrison kinetics, residence-time conservation, and dosing-horizon barriers](results/kinetics-residence-barriers/PROOF.md) | proof-draft | complete |
@@ -392,9 +392,9 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Exact non-asymptotic free-energy perturbation, Bennett acceptance ratio, and Jarzynski bias barriers](results/jarzynski-fep-barriers/PROOF.md) | proof-draft | complete |
+| [Free-energy perturbation, Bennett acceptance ratio, estimator bias, alchemical staging, and a finite-state Jarzynski equality](results/jarzynski-fep-barriers/PROOF.md) | proof-draft | complete |
 | [Feynman-Kac normalizer identity and finite-space importance-sampling, effective-sample-size and tempering bounds](results/feynman-kac-smc-barriers/PROOF.md) | proof-draft | complete |
-| [Discrete-time thermodynamic uncertainty relations: counterexamples, sharp hierarchy, and multi-current saturation](results/discrete-tur-barriers/PROOF.md) | proof-draft | complete |
+| [Discrete-time thermodynamic uncertainty relations: violation of the continuous-time form, triangular-discrimination hierarchy, and a multi-current SNR ceiling](results/discrete-tur-barriers/PROOF.md) | proof-draft | complete |
 | [Enthalpy-entropy compensation, heat-capacity stability windows, and Gibbs-Bogoliubov reorganization](results/thermo-compensation-barriers/PROOF.md) | proof-draft | complete |
 | [Potts sequence-model zero-sum gauge optimality, Chow-Liu tree KL, and multi-information barriers](results/potts-gauge-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete Transition Path Theory duality, cut-set bottlenecks, and replica-exchange overlap ceilings](results/transition-path-barriers/PROOF.md) | proof-draft | complete |

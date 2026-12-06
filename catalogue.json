@@ -2182,11 +2182,11 @@
     },
     {
       "id": "jarzynski-fep-barriers",
-      "title": "Exact non-asymptotic free-energy perturbation, Bennett acceptance ratio, and Jarzynski bias barriers",
+      "title": "Free-energy perturbation, Bennett acceptance ratio, estimator bias, alchemical staging, and a finite-state Jarzynski equality",
       "subject": "Statistical physics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For Boltzmann ensembles P_0, P_1 at inverse temperature beta > 0 with Hamiltonians U_0, U_1, work Delta U = U_1 - U_0, and free-energy difference Delta F = F_1 - F_0 on any finite state space: (1) E_{P_0}[e^{-beta Delta U}] = e^{-beta Delta F}, beta(E_{P_0}[Delta U] - Delta F) = KL(P_0 || P_1) >= 0, beta(Delta F - E_{P_1}[Delta U]) = KL(P_1 || P_0) >= 0, and E_{P_1}[Delta U] <= Delta F <= E_{P_0}[Delta U]; (2) P_0(x)/P_1(x) = e^{beta(Delta U(x) - Delta F)} and every positive bridge w satisfies e^{-beta Delta F} = E_{P_0}[w e^{-beta Delta U}] / E_{P_1}[w]; (3) the Bennett Acceptance Ratio Fermi residual R(C) = E_{P_0}[f(beta(Delta U - C))] - E_{P_1}[f(beta(C - Delta U))] is strictly increasing with unique root C = Delta F; (4) Bennett's bridge weight w_BAR = P_0 / (P_0 + P_1) uniquely minimizes the asymptotic bridge variance factor to 2/O_BAR - 2 <= min(chi^2(P_1 || P_0), chi^2(P_0 || P_1)) with 1 - TV <= O_BAR <= B <= 1; (5) the exact N-sample Jarzynski free-energy bias satisfies Bias_N >= 0, Bias_1 = KL(P_0 || P_1), and universal leave-one-out monotone decay Bias_{N+1} <= Bias_N for every N >= 1 and every positive weight distribution; (6) along U_lambda = U_0 + lambda Delta U, F'(lambda) = E_{P_lambda}[Delta U], F''(lambda) = -beta Var_{P_lambda}(Delta U) <= 0, F(1) - F(0) = int_0^1 E_{P_lambda}[Delta U] dlambda, per-window KL <= (1/2) V (Delta lambda)^2, and uniform M-window staging minimizes total KL to <= V/(2M) and per-window KL to <= V/(2M^2).",
+      "statement": "On a finite state space with beta > 0 and Boltzmann ensembles P_0, P_1: (1) Zwanzig's identity E_{P_0}[e^{-beta dU}] = e^{-beta dF}, the KL dissipated-work identities and the bracket E_{P_1}[dU] <= dF <= E_{P_0}[dU]; (2) the equilibrium ratio P_0/P_1 = e^{beta(dU-dF)} and the Bennett bridge identity; (3) strict monotonicity of the BAR residual with unique root dF; (4) the Cauchy-Schwarz lower bound V(p,q;w) >= 2/O_BAR - 2 attained at w = p/(p+q); (5) 1 - TV <= O_BAR <= Bhattacharyya <= 1 and 2/O_BAR - 2 <= min(chi2(q||p), chi2(p||q)), a comparison of BAR with n samples per ensemble against FEP with n samples, not an equal-budget statement; (6) negative result: at equal total budget BAR does not dominate FEP (p=(1/2,1/2), q=(9/10,1/10): 2(2/O_BAR-2) = 16/17 > chi2(q||p) = 16/25); (7) exponential-estimator bias >= 0, Bias_1 = KL, Bias_{N+1} <= Bias_N; (8) thermodynamic integration, F'' = -beta Var <= 0, per-window KL <= V(dl)^2/2, and for the surrogate (V/2) sum delta_k^2 the minimum V/(2M) holds with equality iff delta_k = 1/M; (9) Jarzynski equality for a finite-state discrete-time Markov protocol whose kernels leave the Boltzmann laws invariant (assumed): E[e^{-beta W}] = Z_n/Z_0 = e^{-beta dF}; (10) the second law dF <= E[W]; (11) non-negativity of the exponential-estimator bias on protocol runs.",
       "proof": "results/jarzynski-fep-barriers/PROOF.md",
       "tests": [
         "test_jarzynski_fep.py"
@@ -2199,52 +2199,96 @@
         "files": [
           "formal/Formal/Stats/Divergence.lean",
           "formal/Formal/Stats/GoodhartBounds.lean",
-          "formal/Formal/Physics/JarzynskiBounds.lean"
+          "formal/Formal/Physics/JarzynskiBounds.lean",
+          "formal/Formal/Physics/JarzynskiEquality.lean"
         ],
-        "statement_correspondence": "results/jarzynski-fep-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib formalization on finite state spaces of: Zwanzig FEP and KL work identities, the equilibrium Boltzmann density ratio and Bennett bridge identity, BAR root uniqueness, the Cauchy-Schwarz minimum of the bridge variance factor, the overlap/chi-square sandwich (per-ensemble sample size comparison) with an explicit equal-budget counterexample, finite-sample exponential-estimator bias, thermodynamic integration with staging (uniform spacing optimal and unique for the surrogate bound only), and the Jarzynski equality, second law and estimator bias for a finite-state discrete-time Markov protocol (kernel invariance taken as hypothesis). Not formalized: the nonequilibrium Crooks theorem, continuous-state or continuous-time versions, delta-method variance asymptotics.",
         "theorems": [
           "Solved.Physics.Jarzynski.zwanzig_fep_identity",
-          "Solved.Physics.Jarzynski.crooks_bridge_identity",
+          "Solved.Physics.Jarzynski.boltzmann_ratio_bridge_identity",
           "Solved.Physics.Jarzynski.bar_root_unique",
           "Solved.Physics.Jarzynski.bar_bridge_optimal",
-          "Solved.Physics.Jarzynski.bar_overlap_dominates_fep",
+          "Solved.Physics.Jarzynski.bar_overlap_chi2_sandwich",
+          "Solved.Physics.Jarzynski.bar_equal_budget_counterexample",
           "Solved.Physics.Jarzynski.jarzynski_bias_nonneg",
           "Solved.Physics.Jarzynski.jarzynski_bias_one_sample",
           "Solved.Physics.Jarzynski.jarzynski_bias_monotone",
-          "Solved.Physics.Jarzynski.alchemical_ti_and_staging"
+          "Solved.Physics.Jarzynski.alchemical_ti_and_staging",
+          "Solved.Physics.Jarzynski.pathProb_sum_eq_one",
+          "Solved.Physics.Jarzynski.jarzynski_equality_markov_protocol",
+          "Solved.Physics.Jarzynski.jarzynski_equality_free_energy",
+          "Solved.Physics.Jarzynski.second_law_markov_protocol",
+          "Solved.Physics.Jarzynski.jarzynski_estimator_bias_nonneg"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Zwanzig FEP, forward/reverse KL dissipated work and Jeffreys hysteresis, Crooks fluctuation ratio and general bridge identity, BAR Fermi root uniqueness, Cauchy-Schwarz minimax optimality of Bennett's bridge weight and bidirectional BAR dominance over unidirectional chi^2 FEP, exact N-sample Jarzynski bias non-negativity, 1-sample KL identity, and universal leave-one-out monotone decay Bias(N+1) <= Bias(N), plus exact Thermodynamic Integration and M-window alchemical staging collapse."
+        "statement_correspondence": "results/jarzynski-fep-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1063/1.1740409",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "High-Temperature Equation of State by a Perturbation Method. I. Nonpolar Gases"
         },
         {
           "url": "https://doi.org/10.1016/0021-9991(76)90078-4",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Efficient estimation of free energy differences from Monte Carlo data"
         },
         {
           "url": "https://doi.org/10.1103/PhysRevLett.78.2690",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Nonequilibrium Equality for Free Energy Differences"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevE.56.5018",
+          "recorded": "2026-12-06",
+          "title": "Equilibrium free-energy differences from nonequilibrium measurements: A master-equation approach"
+        },
+        {
+          "url": "https://doi.org/10.1023/A:1023208217925",
+          "recorded": "2026-12-06",
+          "title": "Nonequilibrium Measurements of Free Energy Differences for Microscopically Reversible Markovian Systems"
         },
         {
           "url": "https://doi.org/10.1103/PhysRevE.60.2721",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Entropy production fluctuation theorem and the nonequilibrium work relation for free energy differences"
         },
         {
           "url": "https://doi.org/10.1073/pnas.1635159100",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Bias and error in estimates of equilibrium free-energy differences from nonequilibrium measurements"
         },
         {
           "url": "https://doi.org/10.1063/1.2978177",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Statistically optimal analysis of samples from multiple equilibrium states"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.91.140601",
+          "recorded": "2026-12-06",
+          "title": "Equilibrium Free Energies from Nonequilibrium Measurements Using Maximum-Likelihood Methods"
+        },
+        {
+          "url": "https://doi.org/10.1063/1.1873592",
+          "recorded": "2026-12-06",
+          "title": "Comparison of efficiency and bias of free energies computed by exponential averaging, the Bennett acceptance ratio, and thermodynamic integration"
+        },
+        {
+          "url": "https://doi.org/10.1063/1.1749657",
+          "recorded": "2026-12-06",
+          "title": "Statistical Mechanics of Fluid Mixtures"
+        },
+        {
+          "url": "https://arxiv.org/abs/1509.00519",
+          "recorded": "2026-12-06",
+          "title": "Importance Weighted Autoencoders"
         }
       ],
       "dependencies": [
         "certification-samples",
         "variational-goodhart-bounds"
-      ]
+      ],
+      "novelty": "known"
     },
     {
       "id": "active-design-optimality",
@@ -2637,11 +2681,11 @@
     },
     {
       "id": "discrete-tur-barriers",
-      "title": "Discrete-time thermodynamic uncertainty relations: counterexamples, sharp hierarchy, and multi-current saturation",
+      "title": "Discrete-time thermodynamic uncertainty relations: violation of the continuous-time form, triangular-discrimination hierarchy, and a multi-current SNR ceiling",
       "subject": "Statistical physics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "On a finite trajectory space Omega with time-reversal involution tau, strictly positive path distribution P (sum P = 1), antisymmetric current J (J(tau w) = -J(w)), mean mu_J, variance V_J, entropy production Sigma = KL(P || P_tilde), and Vincze-Le Cam triangular discrimination Delta(P, P_tilde) = sum (P - P_tilde)^2 / (P + P_tilde): (1) every non-equilibrium 2-state discrete jump p in (1/2, 1) violates the continuous-time TUR via (V_J / mu_J^2) Sigma = 4 u / sinh(2 u) < 2 (and < 1 at p = 9/10); (2) mu_J^2 <= (1/2) Delta(P, P_tilde) (V_J + mu_J^2), saturated exactly by J*(w) = (P(w) - P(tau w)) / (P(w) + P(tau w)); (3) (1/2) Delta(P, P_tilde) <= Sigma / 2, giving the unconditional discrete linear second-moment TUR mu_J^2 <= (Sigma / 2)(V_J + mu_J^2); (4) whenever Sigma <= 2 u_0 tanh(u_0) (u_0 >= 0), (1/2) Delta(P, P_tilde) <= tanh^2(u_0) and mu_J^2 <= sinh^2(u_0) V_J, saturated by the 2-state jump p = e^{u_0}/(e^{u_0}+e^{-u_0}); (5) mu_J^2 <= ((exp(Sigma) - 1)/2) V_J and Sigma >= ln(1 + 2 mu_J^2 / V_J) for V_J > 0; and (6) for k pairwise mu_sym-orthogonal antisymmetric currents J_1,...,J_k with positive second moments, sum_{a=1}^k mu_{J_a}^2 / (V_{J_a} + mu_{J_a}^2) <= (1/2) Delta(P, P_tilde) <= tanh^2(u_0) < 1, implying that for k >= 2 no discrete-time process—even at infinite entropy production—can simultaneously achieve SNR_a^2 >= 1 / (k - 1) across all k channels.",
+      "statement": "On a finite trajectory space Omega with time-reversal involution tau, strictly positive path law P (sum 1), antisymmetric current J, mean mu, variance V, Sigma = KL(P||P~) and triangular discrimination Delta: (1) the 2-state discrete jump with p in (1/2,1) has (V/mu^2) Sigma = 4u/sinh(2u) < 2, so the continuous-time form fails in discrete time (known: Proesmans-Van den Broeck 2017; the continuous-time TUR is not refuted); (2) mu^2 <= (Delta/2)(V + mu^2), with equality for J* = (P - P~)/(P + P~); (3) Delta/2 <= Sigma/2 and mu^2 <= (Sigma/2)(V + mu^2); (4) if Sigma <= 2 u0 tanh u0 then Delta/2 <= tanh^2 u0 and mu^2 <= sinh^2(u0) V, attained by the 2-state jump with p = e^{u0}/(e^{u0}+e^{-u0}) (uniqueness not claimed); (5) mu^2 <= ((e^Sigma - 1)/2) V and Sigma >= ln(1 + 2 mu^2/V); (6) for k >= 2 pairwise mu_sym-orthogonal antisymmetric currents, sum_a mu_a^2/(V_a+mu_a^2) <= Delta/2 < 1 and simultaneous SNR^2 >= s forces s <= tanh^2(u0)/(k - tanh^2 u0) < 1/(k-1); (7) k disjoint strongly biased binary channels achieve simultaneous SNR^2 > 1/(k-1) - eps for every eps > 0, so, among ensembles with k pairwise mu_sym-orthogonal antisymmetric currents, 1/(k-1) is the supremum and is not attained.",
       "proof": "results/discrete-tur-barriers/PROOF.md",
       "tests": [
         "test_discrete_tur.py"
@@ -2654,40 +2698,80 @@
         "files": [
           "formal/Formal/Physics/DiscreteTUR.lean"
         ],
-        "statement_correspondence": "results/discrete-tur-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib formalization for finite path ensembles: the 2-state violation of the continuous-time TUR form, the triangular-discrimination TUR with a maximizing current, the linear second-moment bound, the fluctuation-theorem and exponential TURs with 2-state attainment, the Bessel multi-current precision-sum bound with the 1/(k-1) SNR ceiling, and the explicit k-channel family approaching the ceiling. No Markov structure assumed; uniqueness of maximizers/attaining ensembles not claimed. The ceiling concerns mu_sym-orthogonal currents only.",
         "theorems": [
           "Formal.Physics.DiscreteTUR.continuous_tur_counterexample",
           "Formal.Physics.DiscreteTUR.triangular_discrimination_tur",
           "Formal.Physics.DiscreteTUR.linear_second_moment_tur",
           "Formal.Physics.DiscreteTUR.tight_fluctuation_tur",
           "Formal.Physics.DiscreteTUR.discrete_exponential_tur",
-          "Formal.Physics.DiscreteTUR.multi_current_snr_ceiling"
+          "Formal.Physics.DiscreteTUR.multi_current_snr_ceiling",
+          "Formal.Physics.DiscreteTUR.multi_channel_snr_approaches_ceiling"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the universal 2-state discrete-time counterexample to the continuous-time TUR, the Vincze-Le Cam triangular-discrimination TUR with optimal hyperbolic-tangent current, the universal discrete linear second-moment TUR, the supporting-tangent proof of the tightest fluctuation-theorem TUR and Hasegawa-Van Vu exponential TUR, and the multi-current orthogonal precision-sum saturation and dissipation-independent 1/(k-1) SNR impossibility barrier."
+        "statement_correspondence": "results/discrete-tur-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1209/0295-5075/119/20001",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Discrete-time thermodynamic uncertainty relation"
+        },
+        {
+          "url": "https://arxiv.org/abs/1706.00892",
+          "recorded": "2026-12-06",
+          "title": "Finite-time thermodynamic uncertainty relation do not hold for discrete-time Markov process"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.114.158101",
+          "recorded": "2026-12-06",
+          "title": "Thermodynamic Uncertainty Relation for Biomolecular Processes"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.116.120601",
+          "recorded": "2026-12-06",
+          "title": "Dissipation Bounds All Steady-State Current Fluctuations"
         },
         {
           "url": "https://doi.org/10.1103/PhysRevLett.123.110602",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Fluctuation Theorem Uncertainty Relation"
         },
         {
           "url": "https://doi.org/10.1103/PhysRevLett.123.090604",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Thermodynamic Uncertainty Relations from Exchange Fluctuation Theorems"
+        },
+        {
+          "url": "https://arxiv.org/abs/1809.03292",
+          "recorded": "2026-12-06",
+          "title": "Uncertainty relations in stochastic processes: An information inequality approach"
+        },
+        {
+          "url": "https://arxiv.org/abs/1809.10414",
+          "recorded": "2026-12-06",
+          "title": "Multidimensional thermodynamic uncertainty relations"
+        },
+        {
+          "url": "https://arxiv.org/abs/1905.00929",
+          "recorded": "2026-12-06",
+          "title": "Achievability of thermodynamic uncertainty relations"
+        },
+        {
+          "url": "https://doi.org/10.1109/18.850703",
+          "recorded": "2026-12-06",
+          "title": "Some inequalities for information divergence and related measures of discrimination"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "mixed"
     },
     {
       "id": "epistasis-fourier-barriers",
-      "title": "Walsh-Hadamard epistasis barriers, wild-type extrapolation bias, and spectral ruggedness",
+      "title": "Walsh-Hadamard epistasis: additive approximation, wild-type extrapolation error, Dirichlet energy, and peaks versus sign epistasis",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "On the Boolean genotype hypercube Q_L = {0,1}^L with normalized Walsh-Hadamard coefficients f_hat(S), epistatic variance V_epi(f) = sum_{|S|>=2} f_hat(S)^2, additive variance V_add(f) = sum_i f_hat({i})^2, total variance V(f), locus influences I_i(f), and Dirichlet edge energy E(f) = sum_i I_i(f): (1) Parseval ||f||_2^2 = sum_S f_hat(S)^2 and exact additive approximation error ||f - g||_2^2 = V_epi(f) + (f_hat(empty) - c_0)^2 + sum_i (f_hat({i}) - c_i)^2 >= V_epi(f); (2) wild-type single-mutant additive extrapolation g_WT incurs exact L^2 error ||f - g_WT||_2^2 = V_epi(f) + (sum_{|S|>=2} (|S|-1) f_hat(S))^2 + sum_i (sum_{|S|>=2, i in S} f_hat(S))^2, amplifying pure k-way interactions from 1 to k^2 - k + 2; (3) E(f) = sum_S |S| f_hat(S)^2 with sharp sandwich V_epi(f) <= E(f) - V(f) <= (L - 1) V_epi(f); (4) any sign-epistasis-free locus i with max step size M_i obeys I_i(f) <= (M_i / 2)|f_hat({i})|, and any globally sign-epistasis-free landscape with Hamming Lipschitz constant M obeys E(f) <= (M / 2) sum_i |f_hat({i})| <= (M sqrt(L) / 2) sqrt(V_add(f)); and (5) every locus i where two strict local maxima x, y differ must exhibit strict sign epistasis (forcing at least d_H(x, y) sign-epistatic loci), with exact antipodal characterization on Q_2.",
+      "statement": "On the Boolean hypercube Q_L with normalized Walsh-Hadamard coefficients f^(S), V_epi, V_add, V, locus influences I_i and Dirichlet energy E: (1) Parseval and ||f-g||^2 = V_epi + (f^(0)-c_0)^2 + sum_i (f^({i})-c_i)^2 for every additive g; (2) ||f - g_WT||^2 = V_epi + (sum_{|S|>=2}(|S|-1)f^(S))^2 + sum_i (sum_{|S|>=2, i in S} f^(S))^2, equal to k^2-k+2 on a pure k-way interaction; (3) E = sum_S |S| f^(S)^2 and V_epi <= E - V <= (L-1) V_epi, with both sides attained by pure interactions chi_T (|T| = 2, respectively T = [L]); (4) a sign-epistasis-free locus with step bound M_i has I_i <= (M_i/2)|f^({i})|, and a globally sign-epistasis-free landscape with step bound M has E <= (M/2) sum|f^({i})| <= (M sqrt(L)/2) sqrt(V_add); (5) if x, y are strict local maxima then every locus where they differ has (single-locus) strict sign epistasis, and on Q_2 two strict maxima exist iff an antipodal pair exists; (6) (Poelwijk et al. 2011, hypercube version) if no two adjacent genotypes have equal fitness and two distinct strict local maxima exist, some square has reciprocal sign epistasis (the no-neutral-edge hypothesis is necessary, proved by an explicit Lean counterexample).",
       "proof": "results/epistasis-fourier-barriers/PROOF.md",
       "tests": [
         "test_epistasis.py"
@@ -2698,33 +2782,56 @@
       "formalization": {
         "status": "complete",
         "files": [
-          "formal/Formal/Biophysics/Epistasis.lean"
+          "formal/Formal/Biophysics/Epistasis.lean",
+          "formal/Formal/Biophysics/EpistasisPoelwijk.lean"
         ],
-        "statement_correspondence": "results/epistasis-fourier-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib formalization on the Boolean hypercube: Walsh-Hadamard Parseval and additive approximation, the wild-type extrapolation error identity, the Dirichlet energy identity and sandwich with attaining landscapes, sign-epistasis-free energy ceilings, single-locus sign epistasis forced by two peaks with the Q_2 characterization, and the Poelwijk et al. theorem (two peaks force reciprocal sign epistasis, for landscapes without neutral edges). Biallelic loci only.",
         "theorems": [
           "Formal.Biophysics.Epistasis.walsh_parseval_additive_floor",
           "Formal.Biophysics.Epistasis.wt_vs_bg_epistasis_penalty",
           "Formal.Biophysics.Epistasis.spectral_dirichlet_epi_gap",
+          "Formal.Biophysics.Epistasis.sandwich_extremal",
           "Formal.Biophysics.Epistasis.dirichlet_sign_epistasis_cert",
-          "Formal.Biophysics.Epistasis.multipeak_sign_epistasis"
+          "Formal.Biophysics.Epistasis.multipeak_sign_epistasis",
+          "Formal.Biophysics.Epistasis.two_peaks_force_reciprocal_sign_epistasis",
+          "Formal.Biophysics.Epistasis.neutral_edges_counterexample"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Walsh-Hadamard orthonormality, Fourier inversion, Parseval identity, additive-model L^2 approximation floor, exact wild-type extrapolation bias penalty with quadratic k^2 - k + 2 parity blowup, Dirichlet edge energy epistatic sandwich, spectral-Dirichlet sign-epistasis impossibility certificates, and quantitative Hamming multi-peak sign-epistasis rigidity."
+        "statement_correspondence": "results/epistasis-fourier-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1371/journal.pcbi.1004771",
-          "recorded": "2026-11-29"
+          "url": "https://doi.org/10.1016/j.jtbi.2010.12.015",
+          "recorded": "2026-12-06",
+          "title": "Reciprocal sign epistasis is a necessary condition for multi-peaked fitness landscapes"
         },
         {
-          "url": "https://doi.org/10.1016/j.jtbi.2010.12.015",
-          "recorded": "2026-11-29"
+          "url": "https://doi.org/10.1371/journal.pcbi.1004771",
+          "recorded": "2026-12-06",
+          "title": "The Context-Dependence of Mutations: A Linkage of Formalisms"
         },
         {
           "url": "https://doi.org/10.1038/s41467-024-51895-5",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "The simplicity of protein sequence-function relationships"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.0014-3820.2005.tb01768.x",
+          "recorded": "2026-12-06",
+          "title": "PERSPECTIVE: SIGN EPISTASIS AND GENETIC COSTRAINT ON EVOLUTIONARY TRAJECTORIES"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.jtbi.2012.09.028",
+          "recorded": "2026-12-06",
+          "title": "The peaks and geometry of fitness landscapes"
+        },
+        {
+          "url": "https://doi.org/10.1007/s11538-022-01029-z",
+          "recorded": "2026-12-06",
+          "title": "Relation Between the Number of Peaks and the Number of Reciprocal Sign Epistatic Interactions"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "mixed"
     },
     {
       "id": "drug-resistance-barriers",

@@ -1,129 +1,129 @@
-# Exact Non-Asymptotic Free-Energy Perturbation, Bennett Acceptance Ratio, and Jarzynski Bias Barriers
+# Free-Energy Perturbation, Bennett Acceptance Ratio, Estimator Bias, Alchemical Staging, and a Finite-State Jarzynski Equality
 
-**Status:** proof-draft (complete Lean 4 / Mathlib formalization; independent mathematical review pending)
+**Status:** proof-draft (Lean-checked; independent mathematical review pending). Every result below
+is known in the literature except where marked; the entry is a formalization and a set of explicit
+negative results.
 
-## Problem Statement and Context
+## Setting
 
-Computing free-energy differences $\Delta F = F_1 - F_0 = -\beta^{-1}\ln(Z_1 / Z_0)$ between thermodynamic ensembles $P_0(x) \propto e^{-\beta U_0(x)}$ and $P_1(x) \propto e^{-\beta U_1(x)}$ is the mathematical backbone of alchemical free-energy perturbation (Zwanzig 1954), nonequilibrium work relations (Jarzynski 1997; Crooks 1999), bidirectional bridge sampling (Bennett 1976; Shirts–Chodera 2008), thermodynamic integration, and Feynman–Kac / sequential Monte Carlo steering.
+* `X` is a finite non-empty set, `β > 0`, `U_0, U_1 : X → ℝ`, `ΔU = U_1 − U_0`,
+  `P_k(x) = e^{−βU_k(x)}/Z_k`, `F_k = −β⁻¹ ln Z_k`, `ΔF = F_1 − F_0`.
+* `O_BAR(p,q) = Σ_x 2p(x)q(x)/(p(x)+q(x))`. For a positive bridge `w`,
+  `V(p,q;w) = (Σ_x w² q (p+q)/p) / (Σ_x w q)² − 2` (an algebraic definition).
+  *Interpretation, not formalized:* by the delta method, the asymptotic variance of the estimated
+  `ln(Z_1/Z_0)` from `n` samples of each ensemble with bridge `w` is `V(p,q;w)/n`, and of the
+  one-sided FEP estimator with `n` samples from `p` is `χ²(q‖p)/n`.
+* `Bias_N(p,Y) = −Σ_{x∈X^N} p^{⊗N}(x) ln((1/N)Σ_i Y(x_i))`.
+* **Protocol (modelling assumptions).** Hamiltonians `U_t : X → ℝ` (`t = 0..n`), stochastic kernels
+  `K_t` (`t = 1..n`) such that each `K_t` leaves the Boltzmann law `π_t ∝ e^{−βU_t}` invariant. The
+  initial state is `π_0`-distributed; for `t = 0..n−1` the Hamiltonian is switched `U_t → U_{t+1}`
+  with the state frozen (work `U_{t+1}(x_t) − U_t(x_t)`), then `x_{t+1} ~ K_{t+1}(x_t, ·)`. The path
+  law is `π_0(x_0) Π_t K_{t+1}(x_t, x_{t+1})` and `W = Σ_t (U_{t+1}(x_t) − U_t(x_t))`. These are
+  hypotheses of Theorems 8–10; the invariance of `π_t` under `K_t` is assumed, not derived.
 
-In finite samples, the exponential Zwanzig / Jarzynski estimator $\widehat{\Delta F}_N = -\beta^{-1}\ln\bigl(\frac{1}{N}\sum_{i=1}^N e^{-\beta W_i}\bigr)$ exhibits systematic positive bias $\mathrm{Bias}_N = \mathbb{E}[\widehat{\Delta F}_N] - \Delta F \ge 0$ (Gore–Ritort–Bustamante *PNAS* 2003; Rohwer–Angeletti–Touchette *PRE* 2015), while unidirectional importance sampling suffers variance blow-up governed by $\chi^2(P_1 \| P_0)$.
+## Results
 
-Here we formalize and machine-verify in Lean 4 / Mathlib a unified, exact non-asymptotic foundation on finite state spaces covering:
-1. Zwanzig's identity, exact forward/reverse dissipated work as KL divergences, the two-sided free-energy bracket, and Jeffreys hysteresis;
-2. The Crooks fluctuation ratio and general Bennett bridge identity;
-3. Strict monotonicity and uniqueness of the Bennett Acceptance Ratio (BAR) Fermi root $C = \Delta F$;
-4. Exact Cauchy–Schwarz minimax variance optimality of Bennett's bridge weight $w_{\mathrm{BAR}} = P_0 / (P_0 + P_1)$ and universal dominance of bidirectional BAR over both forward and reverse unidirectional FEP;
-5. Exact non-negativity, 1-sample dissipated-work identity, and **non-asymptotic leave-one-out monotone decay** $\mathrm{Bias}_{N+1} \le \mathrm{Bias}_N$ for **all** $N \ge 1$ and **all** positive work distributions;
-6. Exact thermodynamic integration, Helmholtz free-energy concavity $F''(\lambda) = -\beta\mathrm{Var}_{P_\lambda}(\Delta U) \le 0$, per-window KL quadratic scaling, and equal-spacing $1/M^2$ alchemical staging collapse.
+1. **(Zwanzig 1954; Jarzynski 1997 for the sudden switch)** `E_{P_0}[e^{−βΔU}] = e^{−βΔF}`;
+   `β(E_{P_0}ΔU − ΔF) = KL(P_0‖P_1) ≥ 0`, `β(ΔF − E_{P_1}ΔU) = KL(P_1‖P_0) ≥ 0`;
+   `E_{P_1}ΔU ≤ ΔF ≤ E_{P_0}ΔU`. `Solved.Physics.Jarzynski.zwanzig_fep_identity`.
+2. **(Bennett 1976)** `P_0(x)/P_1(x) = e^{β(ΔU(x)−ΔF)}` (the equilibrium identity underlying
+   Crooks' relation, not the nonequilibrium Crooks theorem) and, for every positive `w`,
+   `e^{−βΔF} = E_{P_0}[w e^{−βΔU}] / E_{P_1}[w]`.
+   `Solved.Physics.Jarzynski.boltzmann_ratio_bridge_identity`.
+3. **(Bennett 1976)** `R(C) = E_{P_0}f(β(ΔU−C)) − E_{P_1}f(β(C−ΔU))`, `f(u) = 1/(1+e^u)`, is
+   strictly increasing with unique root `C = ΔF`. `Solved.Physics.Jarzynski.bar_root_unique`.
+4. **(Bennett 1976, Cauchy–Schwarz)** for positive `p,q` and all positive `w`,
+   `V(p,q;w) ≥ 2/O_BAR − 2`, with equality at `w = p/(p+q)`.
+   `Solved.Physics.Jarzynski.bar_bridge_optimal`. (Attainment is proved; uniqueness of the
+   minimizing `w` up to scaling is not claimed.)
+5. **(sandwich; per-ensemble-size comparison)** for positive probability vectors `p,q`:
+   `1 − TV ≤ O_BAR ≤ Bhattacharyya ≤ 1` and `0 ≤ 2/O_BAR − 2 ≤ min(χ²(q‖p), χ²(p‖q))`.
+   `Solved.Physics.Jarzynski.bar_overlap_chi2_sandwich`. In the delta-method reading this compares
+   BAR with `n` samples from each ensemble (`2n` in total) with FEP using `n` samples. **It is not a
+   statement at equal sampling budget.**
+6. **(negative result)** At an equal total budget `N` (BAR with `N/2` per ensemble has factor
+   `2(2/O_BAR−2)/N`; FEP from `p` has `χ²(q‖p)/N`), "BAR dominates FEP" is false:
+   for `p=(1/2,1/2)`, `q=(9/10,1/10)`: `O_BAR = 17/21`, `2/O_BAR−2 = 8/17`, `χ²(q‖p) = 16/25`
+   and `16/25 < 2·(8/17) = 16/17`. `Solved.Physics.Jarzynski.bar_equal_budget_counterexample`.
+   (The Python tests show that equal-budget failures and non-failures both occur among random small examples.)
+7. **(estimator bias; Gore–Ritort–Bustamante 2003, Jensen)** `Y > 0`, `E_p Y = 1`, `N ≥ 1`:
+   `Bias_N(p,Y) ≥ 0`; `Bias_1(p,q/p) = KL(p‖q)`; and for every positive `Y`,
+   `Bias_{N+1}(p,Y) ≤ Bias_N(p,Y)`. `jarzynski_bias_nonneg`, `jarzynski_bias_one_sample`,
+   `jarzynski_bias_monotone`. (The monotone decay is a standard exchangeability/Jensen fact, cf. Burda–Grosse–Salakhutdinov 2016, Theorem 1 (importance-weighted bounds increase with the number of samples); no
+   novelty is claimed.)
+8. **(thermodynamic integration, Kirkwood 1935; alchemical staging)** along `U_λ = U_0 + λΔU`:
+   `F'(λ) = E_{P_λ}ΔU`, `F''(λ) = −β Var_{P_λ}(ΔU) ≤ 0`, `F(1)−F(0) = ∫_0^1 E_{P_λ}ΔU dλ`;
+   if `Var_{P_λ}(βΔU) ≤ V` on `[λ_1,λ_2]` then `KL(P_{λ_2}‖P_{λ_1}) ≤ V(λ_2−λ_1)²/2`; and for step
+   widths real `δ_k` with `Σδ_k = 1`, the **surrogate** `(V/2)Σδ_k² ≥ V/(2M)` with equality
+   iff `δ_k = 1/M` for all `k` (for `V > 0`). `Solved.Physics.Jarzynski.alchemical_ti_and_staging`.
+   This is optimality and uniqueness of uniform spacing **for the surrogate bound only**; it is not
+   shown that uniform spacing minimizes the true total KL.
+9. **(Jarzynski 1997 PRE, Crooks 1998; finite-state discrete-time version)** under the protocol
+   assumptions, `Σ_paths P(path) = 1` and `E[e^{−βW}] = Z_n/Z_0 = e^{−βΔF}` with
+   `ΔF = F(U_n) − F(U_0)`. `pathProb_sum_eq_one`, `jarzynski_equality_markov_protocol`,
+   `jarzynski_equality_free_energy`.
+10. **(second law, Jensen)** same assumptions and `K_t ≥ 0`: `ΔF ≤ E[W]`.
+    `second_law_markov_protocol`.
+11. **(estimator bias on protocol runs)** with `Y = e^{−β(W−ΔF)}` (`E Y = 1` by 9), the
+    dimensionless bias of the exponential estimator from `N ≥ 1` independent runs is `≥ 0`.
+    `jarzynski_estimator_bias_nonneg`.
 
----
+(Full Lean names for 9–11 are in `Solved.Physics.Jarzynski.*`.)
 
-## Main Theorems
+## Proofs
 
-Let $X$ be a finite non-empty state space, $\beta > 0$, $U_0, U_1 : X \to \mathbb{R}$, $\Delta U = U_1 - U_0$, $P_k(x) = e^{-\beta U_k(x)} / Z_k$, $F_k = -\beta^{-1}\ln Z_k$, and $\Delta F = F_1 - F_0$.
+1. Direct computation: `E_{P_0}e^{−βΔU} = Σ e^{−βU_1}/Z_0 = Z_1/Z_0 = e^{−βΔF}`; the KL identities
+   follow from `ln(P_0/P_1) = β(ΔU − ΔF)`; non-negativity is Gibbs' inequality.
+2. `P_0/P_1 = (e^{−βU_0}/Z_0)/(e^{−βU_1}/Z_1) = e^{βΔU}Z_1/Z_0`. The bridge identity is
+   `Σ P_0 w e^{−βΔU} = Σ w e^{−βU_1}/Z_0 = (Z_1/Z_0) Σ P_1 w`.
+3. `f` is strictly decreasing, so `R` is strictly increasing; by 2, `P_0 f(β(ΔU−ΔF)) = P_1
+   f(β(ΔF−ΔU))` termwise, so `R(ΔF) = 0`.
+4. Cauchy–Schwarz with `a = √(pq/(p+q))`, `b = w√(q(p+q)/p)`: `(Σ w q)² ≤ (Σ pq/(p+q))(Σ w² q(p+q)/p)`.
+   Equality at `w = p/(p+q)` by substitution.
+5. `min(p,q) ≤ 2pq/(p+q) ≤ √(pq) ≤ (p+q)/2`; `V(p,q;1) = χ²(q‖p)`; apply 4 with `w ≡ 1`, and
+   symmetry of `O_BAR` for the other direction.
+6. Rational arithmetic: `2·(1/2)(9/10)/(7/5) + 2·(1/2)(1/10)/(3/5) = 9/14 + 1/6 = 17/21`.
+7. `ln u ≤ u − 1` termwise gives non-negativity. Leave-one-out: the `(N+1)`-sample mean is the average
+   of the `N+1` leave-one-out `N`-sample means; the same inequality applied to each, summed, gives
+   `(1/(N+1))Σ_k ln Ȳ^{(−k)} ≤ ln Ȳ_{N+1}`; integrate over `p^{⊗(N+1)}` using exchangeability.
+8. Finite sums; the derivatives come from `gibbs_fluctuation_dissipation` (Goodhart module); the KL
+   bound is the mean value theorem on `s ↦ V s²/2 − KL(P_{λ_1+s}‖P_{λ_1})`. For the surrogate,
+   `Σ(δ_k − 1/M)² = Σδ_k² − 1/M` when `Σδ_k = 1`, so `Σδ_k² ≥ 1/M` with equality iff every
+   `δ_k = 1/M`.
+9. Induction on `n` with an arbitrary test function `g` of the last state:
+   `Σ_x P(x) e^{−βW(x)} g(x_n) = Z_0⁻¹ Σ_a e^{−βU_n(a)} g(a)`. The step uses
+   `e^{−βU_n}·e^{−β(U_{n+1}−U_n)} = e^{−βU_{n+1}}`, and invariance in the
+   form `Σ_c e^{−βU_{n+1}(c)} K_{n+1}(c,a) = e^{−βU_{n+1}(a)}`. Take `g ≡ 1`. (Jarzynski 1997 PRE
+   56, 5018; Crooks 1998.) The equality uses invariance only; row sums equal to 1 (stochasticity) are needed only for the
+   normalization `Σ P = 1` (same induction), which the second law and the bias statement use.
+10. Jensen for `exp` applied to `−βW` under `P`.
+11. Apply 7 on the finite set of paths with law `P` and `Y = e^{−β(W−ΔF)}`; `E Y = 1` by 9.
 
-### Theorem 1 (Zwanzig FEP, Second Law, Two-Sided Bracket, & Jeffreys Hysteresis)
-1. $\mathbb{E}_{P_0}[e^{-\beta\Delta U}] = e^{-\beta\Delta F}$;
-2. $\beta\bigl(\mathbb{E}_{P_0}[\Delta U] - \Delta F\bigr) = D_{\mathrm{KL}}(P_0 \| P_1) \ge 0$ and $\beta\bigl(\Delta F - \mathbb{E}_{P_1}[\Delta U]\bigr) = D_{\mathrm{KL}}(P_1 \| P_0) \ge 0$;
-3. $\mathbb{E}_{P_1}[\Delta U] \le \Delta F \le \mathbb{E}_{P_0}[\Delta U]$ and $\beta\bigl(\mathbb{E}_{P_0}[\Delta U] - \mathbb{E}_{P_1}[\Delta U]\bigr) = D_{\mathrm{KL}}(P_0 \| P_1) + D_{\mathrm{KL}}(P_1 \| P_0)$.
+## Novelty and prior work
 
-### Theorem 2 (Crooks Fluctuation Ratio & General Bennett Bridge Identity)
-For every $x \in X$ and every positive bridge function $w : X \to \mathbb{R}_{>0}$:
-$$
-\frac{P_0(x)}{P_1(x)} = e^{\beta(\Delta U(x) - \Delta F)}, \qquad
-\ln\frac{P_0(x)}{P_1(x)} = \beta(\Delta U(x) - \Delta F), \qquad
-e^{-\beta\Delta F} = \frac{\mathbb{E}_{P_0}[w\,e^{-\beta\Delta U}]}{\mathbb{E}_{P_1}[w]}.
-$$
+All of 1–5, 7–11 are established (Zwanzig 1954; Bennett 1976; Kirkwood 1935; Jarzynski 1997;
+Crooks 1998; Gore et al. 2003; Shirts–Chodera 2008). The entry claims **known** results: it is a
+formalization and a recorded negative result (6). The delta-method variance of BAR versus FEP is
+standard (Bennett 1976; Shirts et al. 2003; Shirts–Pande 2005); a literature search on 2026-12-06
+(web search on BAR versus unidirectional FEP at equal total sample size) found no direct statement
+of the equal-budget comparison, and the search may be incomplete. The counterexample 6 is a
+two-line computation, not a research contribution.
 
-### Theorem 3 (Exact BAR Fermi Equation & Unique Root)
-With $f(u) = (1 + e^u)^{-1}$, the BAR residual
-$$
-R(C) \;=\; \mathbb{E}_{P_0}\bigl[f(\beta(\Delta U - C))\bigr] - \mathbb{E}_{P_1}\bigl[f(\beta(C - \Delta U))\bigr]
-$$
-is strictly increasing on $\mathbb{R}$ and satisfies $R(C) = 0 \iff C = \Delta F$.
+## Verification
 
-### Theorem 4 (Minimax Variance Optimality of Bennett's Bridge Weight)
-Define the Bennett harmonic overlap $O_{\mathrm{BAR}}(p, q) = \sum_x \frac{2 p(x) q(x)}{p(x) + q(x)}$ and bridge variance factor $V(p, q; w) = \frac{\sum_x w(x)^2 q(x)(p(x) + q(x))/p(x)}{(\sum_x w(x) q(x))^2} - 2$. For every positive $w$:
-$$
-V(p, q; w) \;\ge\; \frac{2}{O_{\mathrm{BAR}}(p, q)} - 2 \;=\; V\!\left(p, q; \frac{p}{p + q}\right).
-$$
+* Lean: `formal/Formal/Physics/JarzynskiBounds.lean` (Results 1–8) and
+  `formal/Formal/Physics/JarzynskiEquality.lean` (Results 9–11).
+* Python (`solved/jarzynski_fep.py`, `tests/test_jarzynski_fep.py`): float and exact checks of
+  1–4; exact rational brute-force path enumeration for the Jarzynski equality (Metropolis and
+  heat-bath kernels), a negative control with a non-invariant kernel, exact equal-budget factors,
+  staging-surrogate minimization, and input validation.
 
-### Theorem 5 (Overlap Sandwich & Bidirectional BAR Dominance over Unidirectional FEP)
-With Bhattacharyya affinity $B(p, q) = \sum_x \sqrt{p(x) q(x)}$:
-$$
-1 - \mathrm{TV}(p, q) \;\le\; O_{\mathrm{BAR}}(p, q) \;\le\; B(p, q) \;\le\; 1,
-\qquad
-0 \;\le\; \frac{2}{O_{\mathrm{BAR}}(p, q)} - 2 \;\le\; \min\bigl(\chi^2(q \| p),\; \chi^2(p \| q)\bigr).
-$$
+## Scope and limitations
 
-### Theorem 6 (Finite-Sample Jarzynski Bias: Non-Negativity, 1-Sample KL, & Leave-One-Out Monotonicity)
-For any $N \ge 1$, base distribution $p$, and positive importance weight $Y : X \to \mathbb{R}_{>0}$, define
-$$
-\mathrm{Bias}_N(p, Y) \;=\; -\sum_{\mathbf{x} \in X^N} p^{\otimes N}(\mathbf{x})\,\ln\!\left(\frac{1}{N}\sum_{i=1}^N Y(x_i)\right).
-$$
-1. If $\mathbb{E}_p[Y] = 1$, then $\mathrm{Bias}_N(p, Y) \ge 0$ for every $N \ge 1$;
-2. For $N = 1$ and $Y = q / p$, $\mathrm{Bias}_1(p, q/p) = D_{\mathrm{KL}}(p \| q)$ (exact dissipated work);
-3. **(Exact Leave-One-Out Monotone Decay):** For **every** $N \ge 1$ and **every** positive $Y : X \to \mathbb{R}_{>0}$ (with zero moment or tail restrictions),
-   $$
-   \mathrm{Bias}_{N+1}(p, Y) \;\le\; \mathrm{Bias}_N(p, Y).
-   $$
-
-### Theorem 7 (Thermodynamic Integration, Helmholtz Concavity, & Alchemical Staging Collapse)
-Along the linear alchemical path $U_\lambda(x) = U_0(x) + \lambda\Delta U(x)$ with $P_\lambda = \mathrm{boltzPMF}(\beta, U_\lambda)$ and $F(\lambda) = -\beta^{-1}\ln Z(\lambda)$:
-1. $F'(\lambda) = \mathbb{E}_{P_\lambda}[\Delta U]$ and $\frac{d}{d\lambda}\mathbb{E}_{P_\lambda}[\Delta U] = -\beta\,\mathrm{Var}_{P_\lambda}(\Delta U) \le 0$;
-2. $F(1) - F(0) = \int_0^1 \mathbb{E}_{P_\lambda}[\Delta U]\,d\lambda$;
-3. If $\mathrm{Var}_{P_\lambda}(\beta\Delta U) \le V$ on $[\lambda_1, \lambda_2]$ ($\lambda_1 \le \lambda_2$), then $D_{\mathrm{KL}}(P_{\lambda_2} \| P_{\lambda_1}) \le \frac{1}{2} V(\lambda_2 - \lambda_1)^2$;
-4. Across $M \ge 1$ stages with step widths $\sum_{k=1}^M \delta_k = 1$, the total staging KL bound $\frac{1}{2} V \sum_k \delta_k^2$ is minimized at uniform spacing $\delta_k = 1/M$, collapsing total KL to $\le V/(2M)$ and per-window KL to $\le V/(2M^2)$.
-
----
-
-## Proof Outlines
-
-- **Theorems 1–3:** Direct Boltzmann algebra establishes $\mathbb{E}_{P_0}[e^{-\beta\Delta U}] = Z_1 / Z_0 = e^{-\beta\Delta F}$, $\ln(P_0/P_1) = \beta(\Delta U - \Delta F)$, and the bridge identity. Since $f(u) = (1 + e^u)^{-1}$ is strictly decreasing, $C \mapsto \mathbb{E}_{P_0}[f(\beta(\Delta U - C))] - \mathbb{E}_{P_1}[f(\beta(C - \Delta U))]$ is strictly increasing, and the Crooks ratio implies term-by-term equality $P_0(x)f(\beta(\Delta U(x) - \Delta F)) = P_1(x)f(\beta(\Delta F - \Delta U(x)))$.
-- **Theorems 4–5:** Cauchy–Schwarz on $a(x) = \sqrt{pq/(p+q)}$ and $b(x) = w\sqrt{q(p+q)/p}$ proves $V(p, q; w) \ge (\sum \frac{pq}{p+q})^{-1} - 2 = \frac{2}{O_{\mathrm{BAR}}} - 2$, with equality at $w = p/(p+q)$. Evaluating $V$ at the constant bridge $w \equiv 1$ gives $V(p, q; 1) = \chi^2(q \| p)$, and symmetry of $O_{\mathrm{BAR}}$ yields $\frac{2}{O_{\mathrm{BAR}}} - 2 \le \min(\chi^2(q \| p), \chi^2(p \| q))$.
-- **Theorem 6:** Applying $\ln u \le u - 1$ pointwise and coordinating via `Fin.succAbove` proves $\mathrm{Bias}_N \ge 0$. For Theorem 6(3), each $(N+1)$-sample average equals the uniform average of its $N+1$ leave-one-out $N$-sample averages $\bar{Y}_N^{(-k)}$; applying $\ln(\bar{Y}_N^{(-k)} / \bar{Y}_{N+1}) \le \bar{Y}_N^{(-k)}/\bar{Y}_{N+1} - 1$ and summing over $k$ yields $\frac{1}{N+1}\sum_k \ln \bar{Y}_N^{(-k)} \le \ln \bar{Y}_{N+1}$, and integrating over $p^{\otimes(N+1)}$ via the coordinate-splitting bijection `Fin (N+1) → X ≃ X × (Fin N → X)` proves $\mathrm{Bias}_{N+1} \le \mathrm{Bias}_N$.
-- **Theorem 7:** Identifying $P_\lambda = \mathrm{gibbsTilt}(P_0, -\beta\Delta U, \lambda)$ directly invokes `gibbs_fluctuation_dissipation` from [`Formal/Stats/GoodhartBounds.lean`](../../formal/Formal/Stats/GoodhartBounds.lean), the Fundamental Theorem of Calculus gives Thermodynamic Integration, the Mean Value Theorem on $s \mapsto \frac{1}{2} V s^2 - D_{\mathrm{KL}}(P_{\lambda_1 + s} \| P_{\lambda_1})$ gives the per-window quadratic KL bound, and Cauchy–Schwarz $(\sum \delta_k)^2 \le M \sum \delta_k^2$ gives equal-spacing optimality. $\square$
-
----
-
-## Quantitative Illustrations
-
-Computed via `solved/jarzynski_fep.py`:
-
-### Bidirectional BAR vs. Unidirectional FEP on Asymmetric Shift $P_0 = (1-\epsilon, \epsilon) \to P_1 = (\tfrac{1}{2}, \tfrac{1}{2})$
-
-| $\epsilon$ | Harmonic overlap $O_{\mathrm{BAR}}$ | Optimal BAR variance factor | Forward FEP $\chi^2(P_1 \| P_0)$ | Reverse FEP $\chi^2(P_0 \| P_1)$ |
-|---:|---:|---:|---:|---:|
-| 0.500 | 1.0000 | 0.000 | 0.000 | 0.000 |
-| 0.100 | 0.8095 | 0.471 | 1.778 | 0.640 |
-| 0.010 | 0.6840 | 0.924 | 24.253 | 0.960 |
-| 0.001 | 0.6684 | **0.992** | **249.250** | 0.996 |
-
-### Exact Leave-One-Out Monotone Decay of Jarzynski Bias ($P_0 = (0.8, 0.2)$, $P_1 = (0.2, 0.8)$)
-
-| $N$ | 1 ($= D_{\mathrm{KL}}$) | 2 | 3 | 4 | 5 | 6 | 8 | 10 |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| $\mathrm{Bias}_N$ | 0.831777 | 0.590570 | 0.445880 | 0.350787 | 0.284751 | 0.237024 | 0.174153 | 0.135729 |
-
-### Multi-Window Alchemical Staging KL Collapse ($U_0 = (0, 1, 3)$, $U_1 = (4, 1, 0)$, $\beta = 1$)
-
-| Windows $M$ | Max per-window KL ($\propto M^{-2}$) | Total staged KL ($\propto M^{-1}$) | $M e^{\max \mathrm{KL}}$ |
-|---:|---:|---:|---:|
-| 1 | 2.133796 | 2.133796 | 8.447 |
-| 2 | 0.756889 | 1.166269 | 4.263 |
-| 4 | 0.190828 | 0.593096 | 4.841 |
-| 8 | 0.049627 | 0.299141 | 8.407 |
-| 16 | 0.012399 | 0.150216 | 16.200 |
-
----
-
-## Primary Literature & Novelty Boundary
-
-- R. W. Zwanzig, *High-temperature equation of state by a perturbation method. I. Nonpolar gases*, J. Chem. Phys. **22** (1954), 1420–1426.
-- C. H. Bennett, *Efficient estimation of free energy differences from Monte Carlo data*, J. Comput. Phys. **22** (1976), 245–268.
-- C. Jarzynski, *Nonequilibrium equality for free energy differences*, Phys. Rev. Lett. **78** (1997), 2690–2693.
-- G. E. Crooks, *Entropy production fluctuation theorem and the nonequilibrium work relation for free energy differences*, Phys. Rev. E **60** (1999), 2721–2726.
-- J. Gore, F. Ritort, and C. Bustamante, *Bias and error in estimates of equilibrium free-energy differences from nonequilibrium measurements*, Proc. Natl. Acad. Sci. USA **100** (2003), 12564–12569.
-- M. R. Shirts and J. D. Chodera, *Statistically optimal analysis of samples from multiple equilibrium states*, J. Chem. Phys. **129** (2008), 124105.
-
-**Novelty scope:** Theorems 1–4 and 7 formalize foundational statistical-physics results (Zwanzig FEP, Crooks ratio, Bennett BAR uniqueness and variance optimality, thermodynamic integration, and quadratic staging KL) in Lean 4 / Mathlib. Theorems 5 and 6 provide clean, self-contained, distribution-free finite-sample proofs of the exact bidirectional BAR vs. unidirectional $\chi^2$ dominance inequality and the universal leave-one-out monotone decay $\mathrm{Bias}_{N+1} \le \mathrm{Bias}_N$ for all positive work distributions.
+* Finite state spaces and discrete-time protocols only; no continuous-time or continuous-state
+  Jarzynski equality, and no Crooks fluctuation theorem for the protocol.
+* The invariance of `π_t` under `K_t` is an assumption.
+* The delta-method variance interpretation of Results 4–6 is not formalized.
+* No claim that BAR is or is not better than FEP under any sampling budget beyond the explicit
+  inequalities above; no optimal sample allocation is analysed.
+* Uniform staging is shown optimal only for the surrogate bound.

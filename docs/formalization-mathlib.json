@@ -75,6 +75,14 @@
       ]
     },
     {
+      "file": "formal/Formal/Biophysics/EpistasisPoelwijk.lean",
+      "theorems": [
+        "Formal.Biophysics.Epistasis.two_peaks_force_reciprocal_sign_epistasis",
+        "Formal.Biophysics.Epistasis.neutral_edges_counterexample",
+        "Formal.Biophysics.Epistasis.sandwich_extremal"
+      ]
+    },
+    {
       "file": "formal/Formal/Biophysics/GlycanShield.lean",
       "theorems": [
         "Formal.Biophysics.GlycanShield.probe_radius_area",
@@ -661,7 +669,8 @@
         "Formal.Physics.DiscreteTUR.linear_second_moment_tur",
         "Formal.Physics.DiscreteTUR.tight_fluctuation_tur",
         "Formal.Physics.DiscreteTUR.discrete_exponential_tur",
-        "Formal.Physics.DiscreteTUR.multi_current_snr_ceiling"
+        "Formal.Physics.DiscreteTUR.multi_current_snr_ceiling",
+        "Formal.Physics.DiscreteTUR.multi_channel_snr_approaches_ceiling"
       ]
     },
     {
@@ -702,14 +711,25 @@
       "file": "formal/Formal/Physics/JarzynskiBounds.lean",
       "theorems": [
         "Solved.Physics.Jarzynski.zwanzig_fep_identity",
-        "Solved.Physics.Jarzynski.crooks_bridge_identity",
+        "Solved.Physics.Jarzynski.boltzmann_ratio_bridge_identity",
         "Solved.Physics.Jarzynski.bar_root_unique",
         "Solved.Physics.Jarzynski.bar_bridge_optimal",
-        "Solved.Physics.Jarzynski.bar_overlap_dominates_fep",
+        "Solved.Physics.Jarzynski.bar_overlap_chi2_sandwich",
+        "Solved.Physics.Jarzynski.bar_equal_budget_counterexample",
         "Solved.Physics.Jarzynski.jarzynski_bias_nonneg",
         "Solved.Physics.Jarzynski.jarzynski_bias_one_sample",
         "Solved.Physics.Jarzynski.jarzynski_bias_monotone",
         "Solved.Physics.Jarzynski.alchemical_ti_and_staging"
+      ]
+    },
+    {
+      "file": "formal/Formal/Physics/JarzynskiEquality.lean",
+      "theorems": [
+        "Solved.Physics.Jarzynski.pathProb_sum_eq_one",
+        "Solved.Physics.Jarzynski.jarzynski_equality_markov_protocol",
+        "Solved.Physics.Jarzynski.jarzynski_equality_free_energy",
+        "Solved.Physics.Jarzynski.second_law_markov_protocol",
+        "Solved.Physics.Jarzynski.jarzynski_estimator_bias_nonneg"
       ]
     },
     {

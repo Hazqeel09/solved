@@ -1,11 +1,11 @@
 """Exact certificates and evaluators for discrete-time Thermodynamic Uncertainty Relations.
 
 Matches the Lean 4 formalization in ``Formal.Physics.DiscreteTUR``:
-- Universal discrete-time counterexample to the continuous-time TUR (V_J / mu_J^2) * Sigma >= 2
-- Vincze-Le Cam triangular-discrimination discrete TUR and optimal hyperbolic-tangent current
-- Universal discrete linear second-moment TUR mu_J^2 <= (Sigma / 2) * (V_J + mu_J^2)
-- Tightest fluctuation-theorem TUR (Timpanaro-Guarnieri-Goold-Landi) and Hasegawa-Van Vu bound
-- Multi-current orthogonal precision-sum saturation and dissipation-independent 1/(k-1) ceiling
+- Discrete-time violation of the continuous-time form (V_J / mu_J^2) * Sigma >= 2 (known: Proesmans-Van den Broeck)
+- Vincze-Le Cam triangular-discrimination discrete TUR and a maximizing hyperbolic-tangent current
+- Discrete linear second-moment TUR mu_J^2 <= (Sigma / 2) * (V_J + mu_J^2)
+- Fluctuation-theorem TUR (Timpanaro-Guarnieri-Goold-Landi) and Hasegawa-Van Vu bound
+- Multi-current Bessel precision-sum bound and the 1/(k-1) ceiling for mu_sym-orthogonal currents
 """
 
 from __future__ import annotations

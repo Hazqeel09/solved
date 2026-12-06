@@ -1,29 +1,47 @@
-# Formal statement correspondence
+# Formalization: free-energy perturbation, BAR, estimator bias, staging, finite-state Jarzynski equality
 
-All seven theorems of [PROOF.md](PROOF.md) are formalized in the Lean 4.34.1 / Mathlib project
-`formal/` in
-[`formal/Formal/Physics/JarzynskiBounds.lean`](../../formal/Formal/Physics/JarzynskiBounds.lean),
-reusing `finKL`, `finTV`, `iidLaw`, `finKL_nonneg`, `finTV_eq_one_sub_sum_min` from
-[`formal/Formal/Stats/Divergence.lean`](../../formal/Formal/Stats/Divergence.lean) and
-`finMean`, `finVar`, `finChi2`, `gibbsTilt`, `gibbs_fluctuation_dissipation` from
-[`formal/Formal/Stats/GoodhartBounds.lean`](../../formal/Formal/Stats/GoodhartBounds.lean).
+Modules: `formal/Formal/Physics/JarzynskiBounds.lean` and `formal/Formal/Physics/JarzynskiEquality.lean`
+(the latter imports the former). Namespace `Solved.Physics.Jarzynski`. Lean 4.34.1 / Mathlib.
+Imports `Formal.Stats.Divergence` (`finKL`, `finTV`, `iidLaw`) and `Formal.Stats.GoodhartBounds`
+(`finMean`, `finVar`, `finChi2`, `gibbsTilt`, `gibbs_fluctuation_dissipation`).
 
-| Mathematical object or theorem | Lean definition or theorem |
-|---|---|
-| Partition function, Helmholtz free energy, Boltzmann PMF, Fermi function, BAR overlap, Bhattacharyya affinity, bridge variance factor, finite-`N` Jarzynski bias | `Solved.Physics.Jarzynski.partFn`, `helmholtzF`, `boltzPMF`, `fermiFn`, `barOverlap`, `bhattAffinity`, `bridgeVarFactor`, `jarzBias` |
-| Theorem 1: Zwanzig FEP equality, forward/reverse KL dissipated work, two-sided bracket, & Jeffreys hysteresis | `Solved.Physics.Jarzynski.zwanzig_fep_identity` |
-| Theorem 2: Crooks fluctuation ratio & general Bennett bridge identity | `Solved.Physics.Jarzynski.crooks_bridge_identity` |
-| Theorem 3: strict monotonicity & unique root `C = ΔF` of the BAR Fermi residual | `Solved.Physics.Jarzynski.bar_root_unique` |
-| Theorem 4: minimax variance optimality of Bennett's bridge weight `p / (p + q)` | `Solved.Physics.Jarzynski.bar_bridge_optimal` |
-| Theorem 5: overlap sandwich `1 - TV ≤ O_BAR ≤ B ≤ 1` & bidirectional BAR dominance over `min(χ²(q‖p), χ²(p‖q))` | `Solved.Physics.Jarzynski.bar_overlap_dominates_fep` |
-| Theorem 6(1): exact non-negativity of the `N`-sample Jarzynski free-energy bias | `Solved.Physics.Jarzynski.jarzynski_bias_nonneg` |
-| Theorem 6(2): exact 1-sample Jarzynski bias = dissipated work `KL(p ‖ q)` | `Solved.Physics.Jarzynski.jarzynski_bias_one_sample` |
-| Theorem 6(3): exact non-asymptotic leave-one-out monotone decay `Bias(N + 1) ≤ Bias(N)` | `Solved.Physics.Jarzynski.jarzynski_bias_monotone` |
-| Theorem 7: exact Thermodynamic Integration, Helmholtz concavity, quadratic window KL bound, & equal-spacing `1/M²` staging collapse | `Solved.Physics.Jarzynski.alchemical_ti_and_staging` |
+| PROOF.md result | Lean theorem | Content of the Lean statement |
+|---|---|---|
+| 1 | `Solved.Physics.Jarzynski.zwanzig_fep_identity` | `β>0`, finite non-empty `α`: Zwanzig identity, both KL identities, bracket, Jeffreys identity |
+| 2 | `Solved.Physics.Jarzynski.boltzmann_ratio_bridge_identity` | `P_0/P_1 = exp(β(ΔU−ΔF))`, its log, and the bridge identity for all positive `w` (renamed from `crooks_bridge_identity`) |
+| 3 | `Solved.Physics.Jarzynski.bar_root_unique` | strict monotonicity of the BAR residual and `R(C)=0 ↔ C=ΔF` |
+| 4 | `Solved.Physics.Jarzynski.bar_bridge_optimal` | positive `p,q`: `2/O_BAR−2 ≤ V(p,q;w)` for all positive `w`, equality at `p/(p+q)` |
+| 5 | `Solved.Physics.Jarzynski.bar_overlap_chi2_sandwich` | positive `p,q` with sum 1: overlap sandwich and `2/O_BAR−2 ≤ min(χ²(q‖p),χ²(p‖q))` (renamed from `bar_overlap_dominates_fep`) |
+| 6 | `Solved.Physics.Jarzynski.bar_equal_budget_counterexample` | `p=(1/2,1/2)`, `q=(9/10,1/10)` on `Fin 2`: `O_BAR=17/21`, `2/O_BAR−2=8/17`, `χ²(q‖p)=16/25 < 2(2/O_BAR−2)` |
+| 7 | `jarzynski_bias_nonneg`, `jarzynski_bias_one_sample`, `jarzynski_bias_monotone` | `N ≥ 1`; non-negativity for `E_pY=1`; `Bias_1 = KL`; `Bias_{N+1} ≤ Bias_N` for positive `Y` |
+| 8 | `Solved.Physics.Jarzynski.alchemical_ti_and_staging` | derivatives, TI integral, per-window KL bound, and surrogate staging bound with equality iff uniform (`V>0`) |
+| 9 | `pathProb_sum_eq_one`, `jarzynski_equality_markov_protocol`, `jarzynski_equality_free_energy` | stochastic kernels with Boltzmann invariance (hypothesis `hinv` for the equalities; `hK1` for `pathProb_sum_eq_one`), every `n`: path law sums to 1; `Σ P e^{−βW} = Z_n/Z_0 = exp(−βΔF)` |
+| 10 | `second_law_markov_protocol` | additionally `K ≥ 0`: `ΔF ≤ Σ P W` |
+| 11 | `jarzynski_estimator_bias_nonneg` | `jarzBias N P (exp(−β(W−ΔF))) ≥ 0` for `N ≥ 1` |
 
-Every registered theorem is checked by `#guard_msgs` in
-[`formal/FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean) to depend only on the
-standard Lean axioms `[propext, Classical.choice, Quot.sound]`, with no `sorry`, `admit`, or
-`native_decide`.
+(Results 9–11 theorems are in `Solved.Physics.Jarzynski` in `JarzynskiEquality.lean`.)
 
-**Outside this formalization.** Continuous phase-space integrals beyond finite state spaces and the decimal table entries (verified in Python) sit outside the Lean proof.
+## Modelling assumptions taken as hypotheses
+
+* `hK1 : ∀ t x, Σ_y K t x y = 1` (stochastic kernels; used for normalization, the second law and the bias statement, not for the equality itself) and, for result 10, `hK0 : K ≥ 0`.
+* `hinv : ∀ t a, Σ_c boltzPMF β (U t) c * K t c a = boltzPMF β (U t) a`: each kernel leaves its
+  Boltzmann law invariant. This is the physical assumption (e.g. a thermostat); it is not derived.
+* The path measure `pathProb` and total work `pathWork` are defined by recursion on `n`
+  (the Markov product and the sum of switching works); the Python tests check them against the
+  explicit product by enumeration.
+* The delta-method reading of `bridgeVarFactor` as an asymptotic variance is not part of any Lean
+  statement; Lean proves only the algebraic inequalities.
+
+## Not formalized
+
+* The nonequilibrium Crooks fluctuation theorem and the time-reversed protocol.
+* Continuous-state or continuous-time Jarzynski equality.
+* Delta-method asymptotics of the BAR and FEP estimators; optimal sample allocation.
+* That uniform staging minimizes the true total KL (only the surrogate is treated).
+* Uniqueness of the variance-minimizing bridge weight.
+
+## Trust
+
+Kernel-checked. `formal/FormalTests/Axioms.lean` (generated; to be regenerated by the integrator
+after the renames and new theorems) audits the registered theorems against
+`[propext, Classical.choice, Quot.sound]`.

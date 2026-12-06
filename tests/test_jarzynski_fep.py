@@ -13,9 +13,9 @@ from fractions import Fraction
 from solved import jarzynski_fep as jf
 
 
-class ZwanzigCrooksAndBARTests(unittest.TestCase):
-    def test_zwanzig_crooks_and_bar_root_uniqueness(self):
-        """Theorems 1, 2, 3: Zwanzig identity, two-sided bracket, Crooks, and unique BAR root."""
+class ZwanzigRatioAndBARTests(unittest.TestCase):
+    def test_zwanzig_ratio_and_bar_root_uniqueness(self):
+        """Theorems 1, 2, 3: Zwanzig identity, two-sided bracket, Boltzmann ratio, and unique BAR root."""
         rng = random.Random(801)
         for _ in range(40):
             n = rng.randint(2, 6)
@@ -42,7 +42,7 @@ class ZwanzigCrooksAndBARTests(unittest.TestCase):
             self.assertAlmostEqual(beta * (df - m1), kl10, places=11)
             self.assertAlmostEqual(beta * (m0 - m1), kl01 + kl10, places=11)
 
-            # Theorem 2: Crooks ratio & random positive bridge identity
+            # Theorem 2: equilibrium Boltzmann ratio & random positive bridge identity
             w = [rng.uniform(0.1, 5.0) for _ in range(n)]
             for a, b, d in zip(p0, p1, du):
                 self.assertAlmostEqual(math.log(a / b), beta * (d - df), places=11)
@@ -60,8 +60,8 @@ class ZwanzigCrooksAndBARTests(unittest.TestCase):
             self.assertLess(jf.bar_residual(beta, p0, p1, du, df - 0.5), 0.0)
             self.assertGreater(jf.bar_residual(beta, p0, p1, du, df + 0.5), 0.0)
 
-    def test_exact_bar_bridge_optimality_and_overlap_dominance(self):
-        """Theorems 4 & 5: exact Fraction verification of BAR optimality & FEP dominance."""
+    def test_exact_bar_bridge_optimality_and_overlap_sandwich(self):
+        """Theorems 4 & 5: exact Fraction verification of BAR optimality & the per-ensemble-size chi-square comparison (2n vs n samples)."""
         rng = random.Random(802)
         for _ in range(40):
             n = rng.randint(2, 6)
@@ -165,6 +165,99 @@ class ValidationEdgeCasesTests(unittest.TestCase):
             jf.exact_jarzynski_bias_enumeration(0, [0.5, 0.5], [1.0, 1.0])
         with self.assertRaises(ValueError):
             jf.alchemical_window_kls(1.0, [0.0], [1.0], 0)
+
+
+class EqualBudgetAndProtocolTests(unittest.TestCase):
+    def test_equal_budget_counterexample_exact(self):
+        """BAR does not beat FEP at an equal total budget (exact rational counterexample)."""
+        p = [Fraction(1, 2), Fraction(1, 2)]
+        q = [Fraction(9, 10), Fraction(1, 10)]
+        self.assertEqual(jf.exact_bar_overlap(p, q), Fraction(17, 21))
+        fac = jf.equal_budget_variance_factors(p, q)
+        self.assertEqual(fac["bar"], Fraction(16, 17))
+        self.assertEqual(fac["fep_from_p"], Fraction(16, 25))
+        self.assertGreater(fac["bar"], min(fac["fep_from_p"], fac["fep_from_q"]))
+        # per-ensemble comparison (2n vs n samples) still holds
+        self.assertLessEqual(jf.exact_bar_variance_factor(p, q), fac["fep_from_p"])
+
+    def test_equal_budget_failure_frequency_random(self):
+        rng = random.Random(803)
+        fails = 0
+        trials = 300
+        for _ in range(trials):
+            n = rng.randint(2, 4)
+            pn = [rng.randint(1, 20) for _ in range(n)]
+            qn = [rng.randint(1, 20) for _ in range(n)]
+            p = [Fraction(v, sum(pn)) for v in pn]
+            q = [Fraction(v, sum(qn)) for v in qn]
+            f = jf.equal_budget_variance_factors(p, q)
+            self.assertLessEqual(jf.exact_bar_variance_factor(p, q), f["fep_from_p"])
+            if f["bar"] > min(f["fep_from_p"], f["fep_from_q"]):
+                fails += 1
+        self.assertGreater(fails, 0)  # equal-budget dominance is false in general (BAR vs FEP)
+        self.assertLess(fails, trials)  # and it does hold in some cases
+
+    def test_identical_ensembles_zero_variance(self):
+        p = [Fraction(1, 3)] * 3
+        fac = jf.equal_budget_variance_factors(p, p)
+        self.assertEqual(fac, {"bar": 0, "fep_from_p": 0, "fep_from_q": 0})
+
+    def test_jarzynski_equality_enumeration(self):
+        """Brute-force path enumeration: E[exp(-beta W)] = Z_n / Z_0 with invariant kernels."""
+        rng = random.Random(804)
+        for steps in (1, 2, 3):
+            for _ in range(5):
+                k = rng.randint(1, 3)
+                wts = [
+                    [Fraction(rng.randint(1, 9), rng.randint(1, 5)) for _ in range(k)]
+                    for _ in range(steps + 1)
+                ]
+                for maker in (jf.metropolis_kernel, jf.heat_bath_kernel):
+                    kers = [maker(w) for w in wts[1:]]
+                    st = jf.protocol_path_statistics(wts, kers)
+                    self.assertEqual(st["total_probability"], 1)
+                    self.assertEqual(st["mean_exp_neg_work"], st["z_ratio"])
+
+    def test_noninvariant_kernel_breaks_equality(self):
+        """Negative control: a kernel not leaving pi_1 invariant violates the equality."""
+        wts = [[Fraction(1), Fraction(3)], [Fraction(2), Fraction(1)], [Fraction(1), Fraction(1)]]
+        swap = [[Fraction(0), Fraction(1)], [Fraction(1), Fraction(0)]]
+        ident = [[Fraction(1), Fraction(0)], [Fraction(0), Fraction(1)]]
+        st = jf.protocol_path_statistics(wts, [swap, ident])
+        self.assertEqual(st["total_probability"], 1)
+        self.assertEqual(st["mean_exp_neg_work"], Fraction(5, 8))
+        self.assertEqual(st["z_ratio"], Fraction(1, 2))
+
+    def test_zwanzig_is_one_step_identity_kernel_special_case(self):
+        wts = [[Fraction(1), Fraction(2), Fraction(5)], [Fraction(3), Fraction(1), Fraction(1)]]
+        ident = [[Fraction(int(i == j)) for j in range(3)] for i in range(3)]
+        st = jf.protocol_path_statistics(wts, [ident])
+        self.assertEqual(st["mean_exp_neg_work"], st["z_ratio"])  # identity kernel is invariant
+
+    def test_protocol_validation(self):
+        with self.assertRaises(ValueError):
+            jf.protocol_path_statistics([[1, 1]], [[[1, 0], [0, 1]]])
+        with self.assertRaises(ValueError):
+            jf.protocol_path_statistics([[1, 1], [1, 0]], [[[1, 0], [0, 1]]])
+        with self.assertRaises(ValueError):
+            jf.protocol_path_statistics([[1, 1], [1, 1]], [[[Fraction(1, 2), 0], [0, 1]]])
+
+    def test_staging_surrogate_unique_minimizer(self):
+        for m in (1, 2, 5):
+            uni = jf.staging_surrogate([Fraction(1, m)] * m)
+            self.assertEqual(uni, Fraction(1, m))
+        rng = random.Random(805)
+        for _ in range(100):
+            m = rng.randint(2, 6)
+            raw = [rng.randint(1, 9) for _ in range(m)]
+            d = [Fraction(v, sum(raw)) for v in raw]
+            val = jf.staging_surrogate(d)
+            self.assertGreaterEqual(val, Fraction(1, m))
+            self.assertEqual(val == Fraction(1, m), all(x == Fraction(1, m) for x in d))
+        with self.assertRaises(ValueError):
+            jf.staging_surrogate([Fraction(1, 2)])
+        with self.assertRaises(ValueError):
+            jf.staging_surrogate([])
 
 
 if __name__ == "__main__":

@@ -242,3 +242,111 @@ def alchemical_window_kls(
         kl = sum(q * math.log(q / p) for q, p in zip(p2, p1))
         kls.append(kl)
     return kls, sum(kls)
+
+
+# ---------------------------------------------------------------------------
+# Equal-budget comparison (negative result for "BAR dominates FEP")
+# ---------------------------------------------------------------------------
+
+
+def equal_budget_variance_factors(
+    p: Sequence[Fraction | int | float | str],
+    q: Sequence[Fraction | int | float | str],
+) -> dict[str, Fraction]:
+    """Delta-method variance factors (times total budget ``N``) of ``ln`` partition ratio.
+
+    BAR with ``N/2`` samples from each ensemble: ``2 (2/O_BAR - 2)``.
+    FEP with all ``N`` samples from ``p``: ``chi2(q || p)``; from ``q``: ``chi2(p || q)``.
+    The per-ensemble comparison of ``bar_overlap_chi2_sandwich`` (BAR with ``n`` samples from each
+    of two ensembles vs FEP with ``n``) is ``(2/O_BAR - 2)`` vs ``chi2``, i.e. a ``2n`` vs ``n``
+    comparison; at equal total budget the BAR factor doubles.
+    """
+    return {
+        "bar": 2 * exact_bar_variance_factor(p, q),
+        "fep_from_p": exact_chi2(q, p),
+        "fep_from_q": exact_chi2(p, q),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Finite-state discrete-time Jarzynski equality (brute-force path enumeration, exact rationals)
+# ---------------------------------------------------------------------------
+
+
+def _validate_protocol(
+    weights: Sequence[Sequence[Fraction]], kernels: Sequence[Sequence[Sequence[Fraction]]]
+) -> tuple[int, int]:
+    if len(weights) < 1 or len(kernels) != len(weights) - 1:
+        raise ValueError("need n+1 weight vectors and n kernels")
+    k = len(weights[0])
+    if k < 1 or any(len(w) != k for w in weights):
+        raise ValueError("weight vectors must be non-empty and of equal length")
+    if any(v <= 0 for w in weights for v in w):
+        raise ValueError("Boltzmann weights must be strictly positive")
+    for kern in kernels:
+        if len(kern) != k or any(len(row) != k for row in kern):
+            raise ValueError("kernels must be k x k")
+        for row in kern:
+            if any(v < 0 for v in row) or sum(row, Fraction(0)) != 1:
+                raise ValueError("kernel rows must be probability vectors")
+    return len(kernels), k
+
+
+def metropolis_kernel(weights: Sequence[Fraction]) -> list[list[Fraction]]:
+    """Metropolis kernel with uniform proposals; leaves ``weights / sum(weights)`` invariant."""
+    k = len(weights)
+    kern = [[Fraction(0)] * k for _ in range(k)]
+    for x in range(k):
+        for y in range(k):
+            if x != y:
+                kern[x][y] = min(Fraction(1), weights[y] / weights[x]) / k
+        kern[x][x] = 1 - sum(kern[x], Fraction(0))
+    return kern
+
+
+def heat_bath_kernel(weights: Sequence[Fraction]) -> list[list[Fraction]]:
+    """Heat-bath kernel ``K(x, y) = weights[y] / Z``; leaves the Boltzmann law invariant."""
+    z = sum(weights, Fraction(0))
+    return [[w / z for w in weights] for _ in weights]
+
+
+def protocol_path_statistics(
+    weights: Sequence[Sequence[Fraction | int | str]],
+    kernels: Sequence[Sequence[Sequence[Fraction | int | str]]],
+) -> dict[str, Fraction]:
+    """Enumerate every path ``x_0..x_n`` exactly.
+
+    ``weights[t][x] = exp(-beta U_t(x))`` (positive); initial law ``weights[0] / Z_0``; work factor
+    ``exp(-beta (U_{t+1}(x_t) - U_t(x_t))) = weights[t+1][x_t] / weights[t][x_t]``; transitions
+    ``kernels[t]`` (from step ``t`` to ``t+1``). Returns total probability, ``E[exp(-beta W)]``
+    and ``Z_n / Z_0`` (equal iff the kernels leave the Boltzmann laws invariant).
+    """
+    wts = [[Fraction(v) for v in w] for w in weights]
+    kers = [[[Fraction(v) for v in row] for row in kern] for kern in kernels]
+    n, k = _validate_protocol(wts, kers)
+    z0 = sum(wts[0], Fraction(0))
+    total = Fraction(0)
+    expect = Fraction(0)
+    for path in itertools.product(range(k), repeat=n + 1):
+        prob = wts[0][path[0]] / z0
+        factor = Fraction(1)
+        for t in range(n):
+            prob *= kers[t][path[t]][path[t + 1]]
+            factor *= wts[t + 1][path[t]] / wts[t][path[t]]
+        total += prob
+        expect += prob * factor
+    return {
+        "total_probability": total,
+        "mean_exp_neg_work": expect,
+        "z_ratio": sum(wts[n], Fraction(0)) / z0,
+    }
+
+
+def staging_surrogate(delta: Sequence[Fraction | int | str]) -> Fraction:
+    """Surrogate staging objective ``sum_k delta_k^2`` for step widths summing to 1."""
+    d = [Fraction(v) for v in delta]
+    if not d:
+        raise ValueError("delta must be non-empty")
+    if sum(d, Fraction(0)) != 1:
+        raise ValueError("step widths must sum to 1")
+    return sum((v * v for v in d), Fraction(0))
