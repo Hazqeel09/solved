@@ -6804,11 +6804,11 @@
     },
     {
       "id": "turing-fisher-reaction-diffusion",
-      "title": "Turing diffusion-driven instability thresholds and Fisher-KPP minimum wave speeds",
+      "title": "Turing onset conditions and the linear Fisher-KPP spreading speed",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact reaction-diffusion theorems: (1) homogeneous 2x2 stability (tr < 0, det > 0) excludes all nonnegative real eigenvalues; (2) equal diffusivities Du = Dv >= 0 forbid Turing instability at every wavenumber; (3) differential diffusion induces Turing instability iff Dv a + Du d > 2 sqrt(Du Dv det J); (4) critical squared wavenumber q_c = (Dv a + Du d)/(2 Du Dv) uniquely minimizes the diffused determinant via exact completing the square; and (5) Fisher-KPP non-oscillatory traveling waves obey c >= 2 sqrt(D r) with exact double root lambda* = -sqrt(r/D).",
+      "statement": "Real 2x2 reaction-diffusion algebra and a linear travelling-wave criterion: (1) tr J < 0 and det J > 0 exclude every nonnegative real eigenvalue; (2) equal diffusivities Du = Dv >= 0 keep tr < 0 and det > 0 at every squared wavenumber q >= 0; (3) for Du, Dv > 0 and det J > 0, some q > 0 has diffused determinant < 0 iff Dv a + Du d > 2 sqrt(Du Dv det J); (4) for Dv a + Du d > 0 the critical q_c = (Dv a + Du d)/(2 Du Dv) is the unique minimizer of the diffused determinant; (5) a negative diffused determinant gives a positive real root of the characteristic polynomial; (6) u = exp(-lam (x - c t)) satisfies u_t - D u_xx - r u = (lam c - D lam^2 - r) u; (7) for D, r > 0 and real c, D lam^2 - c lam + r = 0 has a root lam > 0 iff c >= 2 sqrt(D r) (linear spreading-speed criterion, not the existence of nonlinear KPP fronts); (8) the speed (D lam^2 + r)/lam of exponential profiles is >= 2 sqrt(D r), with equality iff lam = sqrt(r/D); (9) discriminant algebra and monotonicity of 2 sqrt(D r) in D and r.",
       "proof": "results/turing-fisher-reaction-diffusion/PROOF.md",
       "tests": [
         "test_turing_fisher.py"
@@ -6821,27 +6821,49 @@
         "files": [
           "formal/Formal/Biophysics/TuringFisher.lean"
         ],
-        "statement_correspondence": "results/turing-fisher-reaction-diffusion/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of the 2x2 stability and Turing-onset algebra (real eigenvalues only) and of the linear Fisher-KPP criterion for positive exponential travelling profiles of u_t = D u_xx + r u. Nonlinear KPP front existence, minimal-speed selection, and complex-eigenvalue stability are not formalized. The theorem formerly named fisher_kpp_min_speed is renamed kpp_discriminant_double_root because it proves only the discriminant algebra.",
         "theorems": [
           "Formal.Biophysics.TuringFisher.homog_stab_trace_det",
           "Formal.Biophysics.TuringFisher.equal_diff_no_turing",
           "Formal.Biophysics.TuringFisher.turing_onset_thresh",
           "Formal.Biophysics.TuringFisher.turing_crit_wavenum",
-          "Formal.Biophysics.TuringFisher.fisher_kpp_min_speed"
+          "Formal.Biophysics.TuringFisher.turing_negative_det_positive_eigenvalue",
+          "Formal.Biophysics.TuringFisher.kpp_exp_profile_residual",
+          "Formal.Biophysics.TuringFisher.kpp_positive_decay_rate_iff",
+          "Formal.Biophysics.TuringFisher.kpp_speed_min_over_decay_rates",
+          "Formal.Biophysics.TuringFisher.kpp_discriminant_double_root"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of 2x2 homogeneous stability, equal-diffusivity Turing impossibility, exact Turing bifurcation onset threshold, critical wavenumber minimizer, and Fisher-KPP minimum traveling wave speed."
+        "statement_correspondence": "results/turing-fisher-reaction-diffusion/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1098/rstb.1952.0012",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "The chemical basis of morphogenesis"
         },
         {
           "url": "https://doi.org/10.1111/j.1469-1809.1937.tb02153.x",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "THE WAVE OF ADVANCE OF ADVANTAGEOUS GENES"
+        },
+        {
+          "url": "https://doi.org/10.1016/0001-8708(78)90130-5",
+          "recorded": "2026-12-06",
+          "title": "Multidimensional nonlinear diffusion arising in population genetics"
+        },
+        {
+          "url": "https://doi.org/10.1007/b98868",
+          "recorded": "2026-12-06",
+          "title": "Mathematical Biology"
+        },
+        {
+          "url": "https://doi.org/10.1007/b98869",
+          "recorded": "2026-12-06",
+          "title": "Mathematical Biology"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "bluff-drag-finite-disk-inflow",
@@ -6993,11 +7015,11 @@
     },
     {
       "id": "tape-dag-pebble-memory-barriers",
-      "title": "Taped DAG Sethi-Ullman pebbling, cut-glue invariance, and Griewank checkpointing barriers",
+      "title": "Register need of binary expression trees (Ershov/Sethi-Ullman/Strahler number) with elementary memory-accounting lemmas",
       "subject": "Combinatorics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact taped-graph space-time theorems: (1) complete binary tree of height h obeys Sethi-Ullman Strahler pebble count h + 1; (2) live buffer cut S with item sizes >= w_min forces peak memory >= |S| w_min; (3) sequential tape cut/glue composition is associative and digest-preserving under splicing; (4) Griewank checkpoint-recomputation sum M + T/M >= 2 sqrt(T) with unique equality at M = sqrt(T); and (5) affine copy-discard live occupancy stays <= L0 iff n_alloc + n_copy <= n_disc.",
+      "statement": "In the black pebble game with sliding on a binary tree (recomputation allowed), the least peak number of pebbles over runs that pebble the root equals the Ershov/Strahler number label(T) (leaf 1; node a+1 if both children have label a, else max): (1) a run exists with at most label(T) pebbles ending with only the root pebbled; (2) every run pebbling the root passes through a configuration with at least label(T) pebbles; (3) hence the complete binary tree of height h needs exactly h+1 and a left comb with at least 2 leaves needs exactly 2. Elementary lemmas: (4) |S| wmin <= Mpeak for live buffers; (5) splicing a cut: composition is associative and equal cut values give equal outputs; (6) 2 sqrt(T) <= M + T/M, equality iff M = sqrt(T) (two-level checkpoint cost, not Griewank's binomial schedule); (7) L0 + nAlloc + nCopy - nDisc <= L0 iff nAlloc + nCopy <= nDisc.",
       "proof": "results/tape-dag-pebble-memory-barriers/PROOF.md",
       "tests": [
         "test_tape_pebble.py"
@@ -7010,27 +7032,57 @@
         "files": [
           "formal/Formal/Geometry/TapePebble.lean"
         ],
-        "statement_correspondence": "results/tape-dag-pebble-memory-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib development of the pebble game with sliding on inductive binary trees: the Ershov/Strahler number is attained by an explicit strategy and is a lower bound for every run, including runs with recomputation; corollaries for complete trees and combs; four elementary accounting lemmas. Griewank's binomial checkpointing, DAG pebbling, models without sliding and the memory-operand variant of Sethi-Ullman are not formalized.",
         "theorems": [
-          "Formal.Geometry.TapePebble.strahler_binary_tree",
+          "Formal.Geometry.TapePebble.BTree.reach_single",
+          "Formal.Geometry.TapePebble.BTree.reachB_run",
+          "Formal.Geometry.TapePebble.BTree.peak_lower",
+          "Formal.Geometry.TapePebble.BTree.pebble_number_eq_label",
+          "Formal.Geometry.TapePebble.BTree.label_complete",
+          "Formal.Geometry.TapePebble.BTree.complete_tree_pebble_number",
+          "Formal.Geometry.TapePebble.BTree.label_comb",
+          "Formal.Geometry.TapePebble.BTree.comb_pebble_number",
           "Formal.Geometry.TapePebble.cut_live_mem_floor",
-          "Formal.Geometry.TapePebble.cut_glue_invariance",
-          "Formal.Geometry.TapePebble.griewank_sqrt_trade",
+          "Formal.Geometry.TapePebble.splice_congruence",
+          "Formal.Geometry.TapePebble.checkpoint_cost_amgm",
           "Formal.Geometry.TapePebble.copy_discard_slots"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Sethi-Ullman Strahler pebble numbers, live-cut memory floors, compositional cut/glue invariance, Griewank sqrt(T) checkpointing optimality, and affine copy-discard slot conservation."
+        "statement_correspondence": "results/tape-dag-pebble-memory-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
+          "url": "https://doi.org/10.1145/368892.368907",
+          "recorded": "2026-12-06",
+          "title": "On programming of arithmetic operations"
+        },
+        {
           "url": "https://doi.org/10.1145/321607.321620",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "The Generation of Optimal Code for Arithmetic Expressions"
+        },
+        {
+          "url": "https://doi.org/10.1016/0304-3975(79)90009-4",
+          "recorded": "2026-12-06",
+          "title": "The number of registers required for evaluating arithmetic expressions"
         },
         {
           "url": "https://doi.org/10.1080/10556789208805505",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Achieving logarithmic growth of temporal and spatial complexity in reverse automatic differentiation"
+        },
+        {
+          "url": "https://doi.org/10.1145/347837.347846",
+          "recorded": "2026-12-06",
+          "title": "Algorithm 799: revolve"
+        },
+        {
+          "url": "https://arxiv.org/abs/1604.06174",
+          "recorded": "2026-12-06",
+          "title": "Training Deep Nets with Sublinear Memory Cost"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "three-axis-noise-scaling-barriers",
@@ -7071,11 +7123,11 @@
     },
     {
       "id": "ieee-round-to-odd-sterbenz",
-      "title": "Sterbenz exact subtraction, Boldo-Melquiond round-to-odd, and quantization margin barriers",
+      "title": "Sterbenz's lemma and round-to-odd double rounding on binary floating-point grids",
       "subject": "Numerical analysis",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact floating-point and quantization theorems: (1) Sterbenz factor-of-two subtraction x - y = (m - n)u is grid-exact with |m - n| <= n; (2) Boldo-Melquiond round-to-odd odd significands 2k + 1 never collide with even midpoints 2m; (3) per-entry quantization error <= delta preserves strict unique top-1 argmax whenever true gap > 2 delta; (4) nearest-grid rounding k = floor(x/u + 1/2) obeys |x - ku| <= u/2; and (5) near-cancellation |x + y| <= eps(|x| + |y|) forces addition condition number >= 1/eps.",
+      "statement": "For the binary format F(p, emin) = {m 2^e : |m| < 2^p, e >= emin}: (1) Sterbenz: x, y in F with y/2 <= x <= 2y imply x - y in F; (2) the factor-two hypothesis cannot be dropped (6 - 1 = 5 is not in F(2, 0)); (3) double rounding through round-to-odd on the integer grid (Boldo-Melquiond): RN(RO(2^(i+2) t)/2^(i+2)) = RN(t) for every real t and natural i (RN nearest, ties to even; RO the odd neighbour of a non-integer), i.e. two extra bits suffice within one binade; (4) the same for real x and spacing u > 0; (5) one extra bit does not suffice (t = 5/8); (6) RO stays inside the binade; (7) RN is a nearest integer with ties to even. Elementary supporting facts: (8) 2-delta argmax margin, (9) half-ulp bound of round-half-up, (10) cancellation condition-number floor.",
       "proof": "results/ieee-round-to-odd-sterbenz/PROOF.md",
       "tests": [
         "test_float_round_odd.py"
@@ -7088,31 +7140,60 @@
         "files": [
           "formal/Formal/Stats/FloatRoundOdd.lean"
         ],
-        "statement_correspondence": "results/ieee-round-to-odd-sterbenz/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of Sterbenz's lemma for the explicit format IsFloat p emin (p-bit significands, exponent >= emin, no overflow bound) and of the round-to-odd double-rounding property on the integer grid (one binade), with a counterexample for one extra bit. The passage from the integer grid to complete floating-point formats across binade boundaries and the subnormal range is not formalized (tested exhaustively on small formats in Python); rounding of arithmetic operations and non-binary radix are not covered.",
         "theorems": [
-          "Formal.Stats.FloatRoundOdd.sterbenz_exact_diff",
-          "Formal.Stats.FloatRoundOdd.round_odd_no_tie",
+          "Formal.Stats.FloatRoundOdd.sterbenz_float",
+          "Formal.Stats.FloatRoundOdd.sterbenz_core",
+          "Formal.Stats.FloatRoundOdd.sterbenz_hypothesis_needed",
+          "Formal.Stats.FloatRoundOdd.double_rounding_scaled",
+          "Formal.Stats.FloatRoundOdd.double_rounding_real",
+          "Formal.Stats.FloatRoundOdd.double_rounding_fails_one_extra_bit",
+          "Formal.Stats.FloatRoundOdd.roundOdd_mem_binade",
+          "Formal.Stats.FloatRoundOdd.roundNE_dist_le",
+          "Formal.Stats.FloatRoundOdd.roundNE_tie_even",
           "Formal.Stats.FloatRoundOdd.quant_argmax_margin",
           "Formal.Stats.FloatRoundOdd.nearest_half_ulp",
           "Formal.Stats.FloatRoundOdd.cancel_cond_blowup"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Sterbenz grid-exact subtraction, Boldo-Melquiond round-to-odd midpoint immunity, 2-delta argmax preservation, half-ULP rounding, and cancellation condition-number blow-up."
+        "statement_correspondence": "results/ieee-round-to-odd-sterbenz/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1109/TC.2007.70819",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Emulation of a FMA and Correctly Rounded Sums: Proved Algorithms Using Rounding to Odd"
+        },
+        {
+          "url": "https://doi.org/10.1145/221332.221334",
+          "recorded": "2026-12-06",
+          "title": "When is double rounding innocuous?"
+        },
+        {
+          "url": "https://doi.org/10.1145/103162.103163",
+          "recorded": "2026-12-06",
+          "title": "What every computer scientist should know about floating-point arithmetic"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-3-319-76526-6",
+          "recorded": "2026-12-06",
+          "title": "Handbook of Floating-Point Arithmetic"
+        },
+        {
+          "url": "https://doi.org/10.1109/ARITH.2011.40",
+          "recorded": "2026-12-06",
+          "title": "Flocq: A Unified Library for Proving Floating-Point Algorithms in Coq"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "noisy-bisect-eprocess-power",
-      "title": "Noisy binary search, Fan-Grama-Liu e-process log-wealth floors, and exposure-ledger barriers",
+      "title": "Noiseless search, betting test martingales on finite spaces, growth-rate sample sizes and e-value peeking costs",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact sequential-testing and search theorems: (1) deterministic bisection halves width per step and cannot resolve N > 2^k items in k queries; (2) per-step error allocation <= delta/k controls k-step noisy-bisect union error <= delta; (3) exact Fan-Grama-Liu betting log-wealth inequality ln(1 + u) >= u - u^2 for all u >= -1/2; (4) e-process sample floor n >= ln(1/alpha)/g for rejection at growth rate g > 0; and (5) M-peek exposure-ledger Bonferroni correction inflates e-value barrier from 1/alpha to M/alpha.",
+      "statement": "On finite spaces: (1) k adaptive noiseless yes/no queries identify every x < N iff N <= 2^k; (2) the union bound P(exists i, A_i) <= sum P(A_i), so per-step errors <= delta/k give total <= delta; (3) u - u^2 <= log(1+u) for u >= -1/2; (4) for the betting wealth K_n = prod (1 + b(past)(Y - mu)) with E Y = mu, E K_n = 1 (a martingale) and, for nonnegative factors, P(K_n >= 1/alpha) <= alpha; (5) under any alternative with a constant stake lam, |lam(Y - mu)| <= 1/2, E log K_n >= n (lam delta - lam^2 V) (delta = E Y - mu, V = E (Y-mu)^2), so n >= log(1/alpha)/g gives E log K_n >= log(1/alpha); (6) a Chebyshev bound P(K_n < 1/alpha) <= n v/(n g - log(1/alpha))^2 for n g > log(1/alpha); (7) M nonnegative e-variables with expectation <= 1, tested at threshold M/alpha, have familywise error <= alpha.",
       "proof": "results/noisy-bisect-eprocess-power/PROOF.md",
       "tests": [
         "test_noisy_bisect.py"
@@ -7125,27 +7206,43 @@
         "files": [
           "formal/Formal/Stats/NoisyBisect.lean"
         ],
-        "statement_correspondence": "results/noisy-bisect-eprocess-power/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib development on finite probability spaces with i.i.d. sampling by histories: decision-tree counting for noiseless search, union bound, the betting wealth as a test martingale (E K_n = 1) with the fixed-time Markov test, expected-log-wealth growth rate and sample size, a Chebyshev lower bound on the rejection probability for a constant stake, and the Bonferroni threshold M/alpha for M e-variables. Noisy search algorithms, Ville's inequality (proved elsewhere in the repository), optimal or adaptive stakes and general measure spaces are not formalized.",
         "theorems": [
-          "Formal.Stats.NoisyBisect.bisect_query_lower",
-          "Formal.Stats.NoisyBisect.noisy_bisect_union",
+          "Formal.Stats.NoisyBisect.bisect_query_tight",
+          "Formal.Stats.NoisyBisect.Strategy.image_card_le",
+          "Formal.Stats.NoisyBisect.exists_bisect_strategy",
+          "Formal.Stats.NoisyBisect.FinProb.union_bound",
+          "Formal.Stats.NoisyBisect.FinProb.noisy_bisect_union",
           "Formal.Stats.NoisyBisect.log_wealth_quad_lb",
-          "Formal.Stats.NoisyBisect.eprocess_sample_lb",
-          "Formal.Stats.NoisyBisect.exposure_bonferroni"
+          "Formal.Stats.NoisyBisect.FinProb.iterE_wealth",
+          "Formal.Stats.NoisyBisect.FinProb.wealth_nonneg",
+          "Formal.Stats.NoisyBisect.FinProb.wealth_markov",
+          "Formal.Stats.NoisyBisect.FinProb.expected_log_wealth_ge",
+          "Formal.Stats.NoisyBisect.FinProb.sample_size_expected_log",
+          "Formal.Stats.NoisyBisect.FinProb.power_chebyshev",
+          "Formal.Stats.NoisyBisect.FinProb.exposure_bonferroni"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of deterministic bisection query walls, noisy-bisect union allocation, Fan-Grama-Liu log-wealth quadratic lower bound, e-process sample floors, and M-peek Bonferroni inflation."
+        "statement_correspondence": "results/noisy-bisect-eprocess-power/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1145/1283383.1283478",
-          "recorded": "2026-12-04"
+          "url": "https://doi.org/10.1093/jrsssb/qkae011",
+          "recorded": "2026-12-06",
+          "title": "Safe testing"
         },
         {
-          "url": "https://doi.org/10.1093/jrsssb/qkae011",
-          "recorded": "2026-12-04"
+          "url": "https://doi.org/10.1093/jrsssb/qkad009",
+          "recorded": "2026-12-06",
+          "title": "Estimating means of bounded random variables by betting"
+        },
+        {
+          "url": "https://doi.org/10.1214/23-STS894",
+          "recorded": "2026-12-06",
+          "title": "Game-Theoretic Statistics and Safe Anytime-Valid Inference"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "subspace-principal-angle-imprint",

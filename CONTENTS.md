@@ -70,7 +70,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Taped DAG Sethi-Ullman pebbling, cut-glue invariance, and Griewank checkpointing barriers](results/tape-dag-pebble-memory-barriers/PROOF.md) | proof-draft | complete |
+| [Register need of binary expression trees (Ershov/Sethi-Ullman/Strahler number) with elementary memory-accounting lemmas](results/tape-dag-pebble-memory-barriers/PROOF.md) | proof-draft | complete |
 | [Addition-chain doubling ceilings, log2 length floors, and straight-line program degree walls](results/addition-chain-slp-barriers/PROOF.md) | proof-draft | complete |
 
 ## Combinatorics and information theory
@@ -232,7 +232,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Hard-sphere probe accessibility: probe-center locus, cap solid angle, cap union bound and cleft clearance](results/glycan-shield-accessibility/PROOF.md) | proof-draft | complete |
 | [Cheng-Prusoff IC50 relations derived from Michaelis-Menten kinetics, and ADME factor arithmetic](results/enzyme-inhibition-bioavail/PROOF.md) | proof-draft | complete |
 | [Gaussian-chain loop entropy term and the constant-DeltaCp Gibbs-Helmholtz stability curve](results/loop-closure-thermostability/PROOF.md) | proof-draft | complete |
-| [Turing diffusion-driven instability thresholds and Fisher-KPP minimum wave speeds](results/turing-fisher-reaction-diffusion/PROOF.md) | proof-draft | complete |
+| [Turing onset conditions and the linear Fisher-KPP spreading speed](results/turing-fisher-reaction-diffusion/PROOF.md) | proof-draft | complete |
 
 ## Mathematical economics
 
@@ -269,7 +269,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [UCB1 pull counts on the good event, alpha-beta correctness on finite game trees, and elementary rollout and verifier bounds](results/mcts-uct-search-barriers/PROOF.md) | proof-draft | complete |
 | [Zero partial correlation along a linear (wide-sense Markov) chain, 2x2 precision inverse, and MSA reweighting arithmetic](results/msa-covariation-precision-barriers/PROOF.md) | proof-draft | complete |
 | [Three-axis data-parameter-noise risk floors, ridge DoF, and Mallows Cp identities](results/three-axis-noise-scaling-barriers/PROOF.md) | proof-draft | complete |
-| [Noisy binary search, Fan-Grama-Liu e-process log-wealth floors, and exposure-ledger barriers](results/noisy-bisect-eprocess-power/PROOF.md) | proof-draft | complete |
+| [Noiseless search, betting test martingales on finite spaces, growth-rate sample sizes and e-value peeking costs](results/noisy-bisect-eprocess-power/PROOF.md) | proof-draft | complete |
 | [Common random numbers variance reduction, antithetic coupling, seat swapping, and stratification](results/crn-paired-seed-variance-barriers/PROOF.md) | proof-draft | complete |
 | [Ledoit-Wolf optimal covariance shrinkage, condition contraction, and Marchenko-Pastur walls](results/ledoit-wolf-shrinkage-barriers/PROOF.md) | proof-draft | complete |
 | [Neyman-Pearson likelihood-ratio optimality, Chernoff exponents, and document-length walls](results/chernoff-stein-attribution-barriers/PROOF.md) | proof-draft | complete |
@@ -306,7 +306,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Weight-perturbation bounds: Schur norm certificate, layer and depth propagation, quantization ceiling, Net2WiderNet widening, and argmax margin stability](results/weight-perturbation-barriers/PROOF.md) | proof-draft | complete |
 | [Rounding-error bounds in a floating-point format model, with abstract-grid and recurrence lemmas](results/precision-diffusion-barriers/PROOF.md) | proof-draft | complete |
-| [Sterbenz exact subtraction, Boldo-Melquiond round-to-odd, and quantization margin barriers](results/ieee-round-to-odd-sterbenz/PROOF.md) | proof-draft | complete |
+| [Sterbenz's lemma and round-to-odd double rounding on binary floating-point grids](results/ieee-round-to-odd-sterbenz/PROOF.md) | proof-draft | complete |
 
 ## Numerical analysis and optimization
 

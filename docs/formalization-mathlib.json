@@ -224,7 +224,11 @@
         "Formal.Biophysics.TuringFisher.equal_diff_no_turing",
         "Formal.Biophysics.TuringFisher.turing_onset_thresh",
         "Formal.Biophysics.TuringFisher.turing_crit_wavenum",
-        "Formal.Biophysics.TuringFisher.fisher_kpp_min_speed"
+        "Formal.Biophysics.TuringFisher.kpp_discriminant_double_root",
+        "Formal.Biophysics.TuringFisher.kpp_exp_profile_residual",
+        "Formal.Biophysics.TuringFisher.kpp_positive_decay_rate_iff",
+        "Formal.Biophysics.TuringFisher.kpp_speed_min_over_decay_rates",
+        "Formal.Biophysics.TuringFisher.turing_negative_det_positive_eigenvalue"
       ]
     },
     {
@@ -464,10 +468,17 @@
     {
       "file": "formal/Formal/Geometry/TapePebble.lean",
       "theorems": [
-        "Formal.Geometry.TapePebble.strahler_binary_tree",
+        "Formal.Geometry.TapePebble.BTree.label_complete",
+        "Formal.Geometry.TapePebble.BTree.label_comb",
+        "Formal.Geometry.TapePebble.BTree.peak_lower",
+        "Formal.Geometry.TapePebble.BTree.reach_single",
+        "Formal.Geometry.TapePebble.BTree.reachB_run",
+        "Formal.Geometry.TapePebble.BTree.pebble_number_eq_label",
+        "Formal.Geometry.TapePebble.BTree.complete_tree_pebble_number",
+        "Formal.Geometry.TapePebble.BTree.comb_pebble_number",
         "Formal.Geometry.TapePebble.cut_live_mem_floor",
-        "Formal.Geometry.TapePebble.cut_glue_invariance",
-        "Formal.Geometry.TapePebble.griewank_sqrt_trade",
+        "Formal.Geometry.TapePebble.splice_congruence",
+        "Formal.Geometry.TapePebble.checkpoint_cost_amgm",
         "Formal.Geometry.TapePebble.copy_discard_slots"
       ]
     },
@@ -1250,8 +1261,15 @@
     {
       "file": "formal/Formal/Stats/FloatRoundOdd.lean",
       "theorems": [
-        "Formal.Stats.FloatRoundOdd.sterbenz_exact_diff",
-        "Formal.Stats.FloatRoundOdd.round_odd_no_tie",
+        "Formal.Stats.FloatRoundOdd.sterbenz_core",
+        "Formal.Stats.FloatRoundOdd.sterbenz_float",
+        "Formal.Stats.FloatRoundOdd.sterbenz_hypothesis_needed",
+        "Formal.Stats.FloatRoundOdd.roundNE_dist_le",
+        "Formal.Stats.FloatRoundOdd.roundNE_tie_even",
+        "Formal.Stats.FloatRoundOdd.double_rounding_scaled",
+        "Formal.Stats.FloatRoundOdd.double_rounding_real",
+        "Formal.Stats.FloatRoundOdd.double_rounding_fails_one_extra_bit",
+        "Formal.Stats.FloatRoundOdd.roundOdd_mem_binade",
         "Formal.Stats.FloatRoundOdd.quant_argmax_margin",
         "Formal.Stats.FloatRoundOdd.nearest_half_ulp",
         "Formal.Stats.FloatRoundOdd.cancel_cond_blowup"
@@ -1495,11 +1513,19 @@
     {
       "file": "formal/Formal/Stats/NoisyBisect.lean",
       "theorems": [
-        "Formal.Stats.NoisyBisect.bisect_query_lower",
-        "Formal.Stats.NoisyBisect.noisy_bisect_union",
+        "Formal.Stats.NoisyBisect.Strategy.image_card_le",
+        "Formal.Stats.NoisyBisect.exists_bisect_strategy",
+        "Formal.Stats.NoisyBisect.bisect_query_tight",
+        "Formal.Stats.NoisyBisect.FinProb.union_bound",
+        "Formal.Stats.NoisyBisect.FinProb.noisy_bisect_union",
+        "Formal.Stats.NoisyBisect.FinProb.exposure_bonferroni",
+        "Formal.Stats.NoisyBisect.FinProb.wealth_nonneg",
+        "Formal.Stats.NoisyBisect.FinProb.iterE_wealth",
+        "Formal.Stats.NoisyBisect.FinProb.wealth_markov",
         "Formal.Stats.NoisyBisect.log_wealth_quad_lb",
-        "Formal.Stats.NoisyBisect.eprocess_sample_lb",
-        "Formal.Stats.NoisyBisect.exposure_bonferroni"
+        "Formal.Stats.NoisyBisect.FinProb.expected_log_wealth_ge",
+        "Formal.Stats.NoisyBisect.FinProb.sample_size_expected_log",
+        "Formal.Stats.NoisyBisect.FinProb.power_chebyshev"
       ]
     },
     {
