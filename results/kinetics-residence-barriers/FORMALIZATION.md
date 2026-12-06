@@ -1,24 +1,31 @@
-# Formalization Notes: `kinetics-residence-barriers`
+# Formalization notes: `kinetics-residence-barriers`
 
-## Lean Module
+- Module: [`formal/Formal/Biophysics/KineticsResidence.lean`](../../formal/Formal/Biophysics/KineticsResidence.lean)
+- Namespace: `Formal.Biophysics.KineticsResidence`. Toolchain: Lean 4 with Mathlib as pinned in `formal/`.
 
-- **Source:** [`formal/Formal/Biophysics/KineticsResidence.lean`](../../formal/Formal/Biophysics/KineticsResidence.lean)
-- **Axiom Audit:** [`formal/FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean) — every exported theorem depends exclusively on `[propext, Classical.choice, Quot.sound]`.
+| PROOF.md result | Lean theorem | Content of the Lean statement |
+| --- | --- | --- |
+| 1 | `Formal.Biophysics.KineticsResidence.morrison_resolution` | `0 < E`, `0 < K₁`: for all `I ≥ 0`, `x = morrisonComplex E I K₁` has `0 ≤ x < E`, `x ≤ I`, `(E−x)(I−x) = K₁ x`; `x = E/2 ↔ I = K₁ + E/2`; relative bias identity; for `K₁ < K₂` both ratio inequalities. (`K₂ > 0` follows.) |
+| 2 | `Formal.Biophysics.KineticsResidence.morrison_root_unique` | `0 < E`, `0 ≤ I`, `0 < K`, `y ≤ I`, `(E−y)(I−y) = K y` implies `y = morrisonComplex E I K`. |
+| 3 | `Formal.Biophysics.KineticsResidence.pulseOcc_ode` | `0 < L`, `0 < Kd`: `pulseOcc L Kd koff 0 = 0` and `HasDerivAt` of `pulseOcc` equals `(koff/Kd) L (1 − θ) − koff θ` at every `t`. |
+| 4 | `Formal.Biophysics.KineticsResidence.totalAUO_eq_integral` | `L, Kd, koff > 0`: `∫₀ᵀ pulseOcc + ∫_{(T,∞)} pulseOcc(T) e^{−koff(t−T)} = totalAUO L Kd koff T`. |
+| 4 | `Formal.Biophysics.KineticsResidence.residence_auo_law` | `L, Kd, T > 0`: closed form for every `koff > 0`; sandwich `θ T < totalAUO < (L/Kd) T`; for `0 < k₁ < k₂`, `pulsePeakOcc k₁ < pulsePeakOcc k₂` and `totalAUO k₂ < totalAUO k₁`. |
+| 5 | `Formal.Biophysics.KineticsResidence.delayed_growth_suppression` | `V₀, r > 0`, `t₀ ≤ Tp`, `0 < ε ≤ 1`: log law, the iff threshold (any real `Δ`), and the wall implication. |
+| 6 | `Formal.Biophysics.KineticsResidence.dosing_window_ceiling` | `C₀, ke, τ, Ceff > 0`, `Ceff < Ctox`: ratio, difference, sandwich, and the iff with `∃ C_dose > 0` (existence only; PROOF.md does not claim a specific dose). |
+| 7 | `Formal.Biophysics.KineticsResidence.infusion_dominance` | finite `s`, weights `≥ 0` summing to `1`, `0 ≤ c i ≤ cmax`, `Kd > 0`: gap identity, non-negativity, variance lower bound, equality iff constant on the support. |
 
-## Exported Theorems
+## Modelling assumptions taken as hypotheses
 
-| Theorem | Summary |
-| --- | --- |
-| `Formal.Biophysics.KineticsResidence.morrison_resolution` | Exact Morrison tight-binding quadratic root in `[0, min(E, I)]`, `IC₅₀ = K_i + E_T/2` iff characterization, relative bias `E_T/(2 K_i)`, and tight-binding resolution collapse wall `< min(K₂/K₁, 1 + 2(K₂-K₁)/E_T)`. |
-| `Formal.Biophysics.KineticsResidence.residence_auo_law` | Exact pulse-plus-washout AUO conservation identity, universal sandwich `θ_eq T < AUO_total < (L/K_d) T`, and opposite strict monotonicity of in-pulse peak occupancy vs. total AUO in `k_off` at fixed `K_d`. |
-| `Formal.Biophysics.KineticsResidence.acute_timing_horizon` | Exact peak-load log-reduction `ε r (T_p - t₀)`, necessary and sufficient delay bound `t₀ ≤ T_p - Δ/(ε r)`, universal `ε ≤ 1` impossibility horizon `t₀ > T_p - Δ/r`, and irreversible sunk-AUC floor. |
-| `Formal.Biophysics.KineticsResidence.dosing_window_ceiling` | Exact steady-state oscillation `C_max/C_min = exp(k_e τ)`, strict logarithmic-mean sandwich `C_min < C_avg < C_max`, and necessary/sufficient therapeutic-window interval ceiling `τ ≤ ln(C_tox/C_eff)/k_e`. |
-| `Formal.Biophysics.KineticsResidence.infusion_dominance` | Exact algebraic Jensen-gap identity for concave Langmuir occupancy proving strict dominance of constant-rate infusion over non-constant pulsatile schedules, exact variance lower bound, and constant-support equality characterization. |
+- `morrisonComplex` is defined by the quadratic formula; its relation to mass action is proved (Results 1–2).
+- `totalAUO`, `pulsePeakOcc`, `pulseOcc` are defined by closed forms; Results 3–4 prove they are the explicit solution of the one-site ODE and its integral (the ODE solution for the washout phase, `pulseOcc(T) e^{−koff(t−T)}`, is used in the integral; that it solves `θ' = −koff θ` is not stated separately).
+- The toy growth model, the periodic dosing steady state (`Cmax = C₀/(1 − e^{−ke τ})` as the defined periodic solution) and the Langmuir isotherm are modelling definitions.
 
-## Reproducibility
+## Not formalized
 
-```sh
-cd formal && lake build Formal.Biophysics.KineticsResidence FormalTests.Axioms
-python3 -m scripts.verify kinetics-residence-barriers
-python3 -m unittest tests/test_kinetics_residence.py -v
-```
+- Uniqueness of the ODE solution (the Lean statements concern the explicit solution).
+- Derivation of the Morrison equation from species balance.
+- Any pharmacological or clinical interpretation.
+
+## Trust
+
+Kernel-checked. The axiom audit lives in `formal/FormalTests/Axioms.lean` (generated by the integrator from the catalogue).

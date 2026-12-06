@@ -1,13 +1,19 @@
 import Mathlib
 
 /-!
-# Discrete Transition Path Theory, Thomson Flux Duality, and Replica-Exchange Barriers
+# Discrete transition path theory on a finite reversible network
 
-Formalizes the discrete Dirichlet variational principle for the forward committor `q*` on
-a reversible Markov network, the Thomson dual variational lower bound on reactive current
-via divergence-free unit flows, the cut-set conductance upper bound, the discrete maximum
-principle, and the exact Bhattacharyya/Gaussian acceptance ceiling for replica-exchange
-(parallel tempering) swaps across temperature gaps.
+Contents (see `results/transition-path-barriers/PROOF.md`):
+1. `committor_dirichlet_min`, `cutset_conductance_upper`, `committor_max_principle`: for a given
+   harmonic function with boundary values `0` on `A` and `1` on `B`: Pythagorean identity,
+   cut-set bound, clamping invariance.
+2. `committor_unique`, `committor_exists`, `committor_bounds`: when every vertex outside
+   `A ∪ B` reaches `A ∪ B` along positive conductances, such a function exists, is unique, and
+   lies in `[0, 1]`.
+3. `thomson_dual_flux_lower`, `thomson_flow_attained`: Thomson bound `1 ≤ E(q) D(f)`, with
+   equality for the flow induced by the committor.
+4. `remd_acceptance_ceiling`: `min 1 (exp x) ≤ exp (x/2)` and a conditional bound that assumes
+   a sub-Gaussian moment generating function bound.
 -/
 
 open scoped BigOperators
@@ -106,13 +112,13 @@ theorem committor_dirichlet_min {V : Type*} [Fintype V]
       Finset.sum_nonneg fun j _ => mul_nonneg (hnn i j) (sq_nonneg _))
   exact ⟨hpyth, by linarith⟩
 
-/-- **Theorem 2 (Thomson Dual Variational Lower Bound on Reactive Flux).**
+/-- **Theorem 2 (Thomson Dual Variational Lower Bound).**
 For any symmetric non-negative conductances `c`, any antisymmetric flow `f i j = -f j i`
 supported on edges with `c i j > 0` that is divergence-free outside `A ∪ B` and delivers
 total inflow `∑_{i ∈ B} ∑_j f j i = 1` into `B`, and any potential `q` with `q|_A = 0` and
 `q|_B = 1`, Cauchy–Schwarz yields
 `1 ≤ dirichletEnergy c q * ((1 / 2) ∑_{i,j} (if c i j > 0 then (f i j)² / c i j else 0))`.
-Thus the inverse flow energy is a universal lower bound on the reactive flux `E(qStar)`. -/
+Thus the inverse flow energy is a lower bound for `E(qStar)`: `1 / D(f) ≤ E(qStar)`. -/
 theorem thomson_dual_flux_lower {V : Type*} [Fintype V]
     (c f : V → V → ℝ) (A B : Finset V)
     (hnn : ∀ i j, 0 ≤ c i j) (_hsym : ∀ i j, c i j = c j i)
@@ -193,7 +199,7 @@ theorem thomson_dual_flux_lower {V : Type*} [Fintype V]
   unfold dirichletEnergy
   linarith
 
-/-- **Theorem 3 (Cut-Set Conductance Upper Bound on Reactive Flux).**
+/-- **Theorem 3 (Cut-Set Conductance Upper Bound).**
 For any cut `S : Finset V` separating `A ⊆ S` from `B` (`Disjoint B S`), the harmonic
 committor Dirichlet energy (reactive folding flux) cannot exceed the boundary conductance
 `∑_{i ∈ S} ∑_{j ∉ S} c i j`. -/
@@ -312,17 +318,14 @@ theorem committor_max_principle {V : Type*} [Fintype V]
   have heq : dirichletEnergy c qClamp = dirichletEnergy c qStar := le_antisymm hle hpyth.2
   exact ⟨heq, by linarith [hpyth.1]⟩
 
-/-- **Theorem 5 (Exact Replica-Exchange / Parallel-Tempering Acceptance Ceiling).**
-For every energy difference `ΔE ∈ ℝ` and inverse-temperature gap `Δβ ≥ 0`, the Metropolis
-replica-exchange acceptance probability satisfies the exact universal Bhattacharyya
-bound `min 1 (exp (Δβ * ΔE)) ≤ exp (Δβ * ΔE / 2)`. Consequently, over any finite
-ensemble of replica pairs with probabilities `p : ι → ℝ` (`p i ≥ 0`, `∑ p i = 1`) and
-sub-Gaussian energy-difference MGF bound `∑ p i * exp (t * (E₂ i - E₁ i)) ≤ exp (-t * Δμ + t² * v / 2)`,
-the expected swap acceptance probability is bounded above by
-`exp (-Δβ * Δμ / 2 + Δβ² * v / 8)`. -/
+/-- **Theorem 5 (Bhattacharyya-type bound for replica-exchange acceptance).**
+For every real `x`, `min 1 (exp x) ≤ exp (x / 2)`. Given weights `p i ≥ 0` on a finite set and the
+*assumed* moment-generating-function bound `hmgf`, the weighted average of
+`min 1 (exp (Δβ * (E₂ i - E₁ i)))` is at most `exp (-Δβ * Δμ / 2 + Δβ² * v / 8)`. (`hmgf` is a
+hypothesis, not derived from a distribution; no normalization `∑ p i = 1` is needed.) -/
 theorem remd_acceptance_ceiling {ι : Type*} (s : Finset ι)
     (p E₁ E₂ : ι → ℝ) (hp : ∀ i ∈ s, 0 ≤ p i)
-    {Δβ Δμ v : ℝ} (_hΔβ : 0 ≤ Δβ)
+    {Δβ Δμ v : ℝ}
     (hmgf : ∑ i ∈ s, p i * Real.exp ((Δβ / 2) * (E₂ i - E₁ i)) ≤
       Real.exp (-(Δβ / 2) * Δμ + (Δβ / 2) ^ 2 * v / 2)) :
     (∀ x : ℝ, min 1 (Real.exp x) ≤ Real.exp (x / 2)) ∧
@@ -350,5 +353,294 @@ theorem remd_acceptance_ceiling {ι : Type*} (s : Finset ι)
     ring
   rw [h2] at hmgf
   exact le_trans h1 hmgf
+
+
+/-! ### Existence, uniqueness and attainment for the discrete committor
+
+Theorems 1 to 4 take the committor as a given harmonic function. The statements below prove
+that, on a finite network in which every vertex outside `A ∪ B` is joined to `A ∪ B` by a path
+of positive-conductance edges, the Dirichlet problem has exactly one solution (the committor),
+that this solution takes values in `[0, 1]`, and that the Thomson bound is attained by the
+flow induced by it. -/
+
+/-- Every vertex outside `A ∪ B` reaches `A ∪ B` along edges of positive conductance. -/
+def ReachesBoundary {V : Type*} (c : V → V → ℝ) (A B : Finset V) : Prop :=
+  ∀ i, i ∉ A → i ∉ B → ∃ j, (j ∈ A ∨ j ∈ B) ∧ Relation.ReflTransGen (fun a b => 0 < c a b) i j
+
+/-- Zero Dirichlet energy forces equal values across every edge of positive conductance. -/
+lemma edges_eq_of_energy_zero {V : Type*} [Fintype V]
+    (c : V → V → ℝ) (hnn : ∀ i j, 0 ≤ c i j) (h : V → ℝ)
+    (hE : dirichletEnergy c h = 0) : ∀ i j, 0 < c i j → h i = h j := by
+  intro i j hij
+  unfold dirichletEnergy at hE
+  have hs : ∑ i : V, ∑ j : V, c i j * (h i - h j) ^ 2 = 0 := by linarith
+  have hrow : ∀ i ∈ (Finset.univ : Finset V), 0 ≤ ∑ j : V, c i j * (h i - h j) ^ 2 :=
+    fun i _ => Finset.sum_nonneg fun j _ => mul_nonneg (hnn i j) (sq_nonneg _)
+  have h1 := (Finset.sum_eq_zero_iff_of_nonneg hrow).1 hs i (Finset.mem_univ _)
+  have h2 := (Finset.sum_eq_zero_iff_of_nonneg
+    (fun j _ => mul_nonneg (hnn i j) (sq_nonneg (h i - h j)))).1 h1 j (Finset.mem_univ _)
+  have h3 : (h i - h j) ^ 2 = 0 := by
+    rcases mul_eq_zero.1 h2 with h | h
+    · exact absurd h (ne_of_gt hij)
+    · exact h
+  have := (pow_eq_zero_iff (two_ne_zero)).1 h3
+  linarith
+
+/-- Values of `h` agree along any path of positive-conductance edges when `E(h) = 0`. -/
+lemma eq_along_path_of_energy_zero {V : Type*} [Fintype V]
+    (c : V → V → ℝ) (hnn : ∀ i j, 0 ≤ c i j) (h : V → ℝ)
+    (hE : dirichletEnergy c h = 0) {i j : V}
+    (hr : Relation.ReflTransGen (fun a b => 0 < c a b) i j) : h i = h j := by
+  induction hr with
+  | refl => rfl
+  | tail _ hbc ih => rw [ih, edges_eq_of_energy_zero c hnn h hE _ _ hbc]
+
+/-- A function vanishing on `A ∪ B` with zero Dirichlet energy vanishes identically, when every
+vertex reaches `A ∪ B`. -/
+lemma eq_zero_of_energy_zero {V : Type*} [Fintype V]
+    (c : V → V → ℝ) (A B : Finset V) (hnn : ∀ i j, 0 ≤ c i j)
+    (hconn : ReachesBoundary c A B) (h : V → ℝ)
+    (hA : ∀ i ∈ A, h i = 0) (hB : ∀ i ∈ B, h i = 0)
+    (hE : dirichletEnergy c h = 0) : h = 0 := by
+  funext i
+  by_cases hiA : i ∈ A
+  · exact hA i hiA
+  by_cases hiB : i ∈ B
+  · exact hB i hiB
+  obtain ⟨j, hj, hr⟩ := hconn i hiA hiB
+  rw [eq_along_path_of_energy_zero c hnn h hE hr]
+  rcases hj with hj | hj
+  · exact hA j hj
+  · exact hB j hj
+
+/-- A function that is harmonic off `A ∪ B` and vanishes on `A ∪ B` is zero. -/
+lemma harmonic_zero_boundary {V : Type*} [Fintype V]
+    (c : V → V → ℝ) (A B : Finset V) (hnn : ∀ i j, 0 ≤ c i j) (hsym : ∀ i j, c i j = c j i)
+    (hconn : ReachesBoundary c A B) (h : V → ℝ)
+    (hA : ∀ i ∈ A, h i = 0) (hB : ∀ i ∈ B, h i = 0)
+    (hharm : ∀ i, i ∉ A → i ∉ B → ∑ j : V, c i j * (h i - h j) = 0) : h = 0 := by
+  refine eq_zero_of_energy_zero c A B hnn hconn h hA hB ?_
+  have hbil : dirichletBilin c h h = 0 := by
+    rw [dirichletBilin_eq_sum_laplacian c hsym h h]
+    refine Finset.sum_eq_zero fun i _ => ?_
+    by_cases hiA : i ∈ A
+    · rw [hA i hiA, zero_mul]
+    by_cases hiB : i ∈ B
+    · rw [hB i hiB, zero_mul]
+    rw [hharm i hiA hiB, mul_zero]
+  have : dirichletEnergy c h = dirichletBilin c h h := by
+    unfold dirichletEnergy dirichletBilin
+    congr 1
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    ring
+  rw [this, hbil]
+
+/-- **Theorem 6a (uniqueness of the discrete committor).**
+If every vertex outside `A ∪ B` reaches `A ∪ B` through positive-conductance edges, two
+functions that are harmonic off `A ∪ B`, `0` on `A` and `1` on `B`, coincide. -/
+theorem committor_unique {V : Type*} [Fintype V]
+    (c : V → V → ℝ) (A B : Finset V)
+    (hnn : ∀ i j, 0 ≤ c i j) (hsym : ∀ i j, c i j = c j i)
+    (hconn : ReachesBoundary c A B) (q₁ q₂ : V → ℝ)
+    (hA₁ : ∀ i ∈ A, q₁ i = 0) (hB₁ : ∀ i ∈ B, q₁ i = 1)
+    (hharm₁ : ∀ i, i ∉ A → i ∉ B → ∑ j : V, c i j * (q₁ i - q₁ j) = 0)
+    (hA₂ : ∀ i ∈ A, q₂ i = 0) (hB₂ : ∀ i ∈ B, q₂ i = 1)
+    (hharm₂ : ∀ i, i ∉ A → i ∉ B → ∑ j : V, c i j * (q₂ i - q₂ j) = 0) :
+    q₁ = q₂ := by
+  have hz := harmonic_zero_boundary c A B hnn hsym hconn (fun i => q₁ i - q₂ i)
+    (fun i hi => by simp [hA₁ i hi, hA₂ i hi]) (fun i hi => by simp [hB₁ i hi, hB₂ i hi])
+    (fun i hiA hiB => by
+      have e : ∑ j : V, c i j * ((q₁ i - q₂ i) - (q₁ j - q₂ j)) =
+          ∑ j : V, c i j * (q₁ i - q₁ j) - ∑ j : V, c i j * (q₂ i - q₂ j) := by
+        rw [← Finset.sum_sub_distrib]
+        exact Finset.sum_congr rfl fun j _ => by ring
+      rw [e, hharm₁ i hiA hiB, hharm₂ i hiA hiB, sub_zero])
+  funext i
+  have h := congrFun hz i
+  simp only [Pi.zero_apply] at h
+  linarith
+
+/-- **Theorem 6b (existence of the discrete committor).**
+For disjoint `A, B` and a network in which every vertex outside `A ∪ B` reaches `A ∪ B`
+through positive-conductance edges, there is a function that is `0` on `A`, `1` on `B` and
+harmonic off `A ∪ B`. Proof: the Laplacian restricted to functions vanishing on `A ∪ B` is an
+injective linear endomorphism of a finite-dimensional space, hence surjective. -/
+theorem committor_exists {V : Type*} [Fintype V]
+    (c : V → V → ℝ) (A B : Finset V)
+    (hnn : ∀ i j, 0 ≤ c i j) (hsym : ∀ i j, c i j = c j i)
+    (hdisj : Disjoint A B) (hconn : ReachesBoundary c A B) :
+    ∃ q : V → ℝ, (∀ i ∈ A, q i = 0) ∧ (∀ i ∈ B, q i = 1) ∧
+      ∀ i, i ∉ A → i ∉ B → ∑ j : V, c i j * (q i - q j) = 0 := by
+  classical
+  let I := {i : V // i ∉ A ∧ i ∉ B}
+  -- extension by zero from interior vertices
+  let ext : (I → ℝ) →ₗ[ℝ] (V → ℝ) :=
+    { toFun := fun g i => if hi : i ∉ A ∧ i ∉ B then g ⟨i, hi⟩ else 0
+      map_add' := fun g g' => by
+        funext i; by_cases hi : i ∉ A ∧ i ∉ B <;> simp [hi]
+      map_smul' := fun a g => by
+        funext i; by_cases hi : i ∉ A ∧ i ∉ B <;> simp [hi] }
+  have ext_int : ∀ g (i : I), ext g i.1 = g i := fun g i => by simp [ext, i.2]
+  have ext_bd : ∀ g i, ¬ (i ∉ A ∧ i ∉ B) → ext g i = 0 := fun g i hi => by simp [ext, hi]
+  -- Laplacian restricted to the interior
+  let T : (I → ℝ) →ₗ[ℝ] (I → ℝ) :=
+    { toFun := fun g i => ∑ j : V, c i.1 j * (ext g i.1 - ext g j)
+      map_add' := fun g g' => by
+        funext i
+        simp only [map_add, Pi.add_apply]
+        rw [← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun j _ => by ring
+      map_smul' := fun a g => by
+        funext i
+        simp only [map_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun j _ => by ring }
+  have hinj : Function.Injective T := by
+    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro g hg
+    have hz := harmonic_zero_boundary c A B hnn hsym hconn (ext g)
+      (fun i hi => ext_bd g i (fun h => h.1 hi)) (fun i hi => ext_bd g i (fun h => h.2 hi))
+      (fun i hiA hiB => by
+        have := congrFun hg ⟨i, hiA, hiB⟩
+        simpa [T] using this)
+    funext i
+    have := congrFun hz i.1
+    rw [ext_int] at this
+    simpa using this
+  have hsurj : Function.Surjective T := LinearMap.injective_iff_surjective.1 hinj
+  let q₀ : V → ℝ := fun i => if i ∈ B then 1 else 0
+  obtain ⟨g, hg⟩ := hsurj (fun i => -∑ j : V, c i.1 j * (q₀ i.1 - q₀ j))
+  refine ⟨fun i => q₀ i + ext g i, ?_, ?_, ?_⟩
+  · intro i hi
+    have hiB : i ∉ B := Finset.disjoint_left.1 hdisj hi
+    simp [q₀, hiB, ext_bd g i (fun h => h.1 hi)]
+  · intro i hi
+    simp [q₀, hi, ext_bd g i (fun h => h.2 hi)]
+  · intro i hiA hiB
+    have h1 := congrFun hg ⟨i, hiA, hiB⟩
+    have h2 : ∑ j : V, c i j * (ext g i - ext g j) = -∑ j : V, c i j * (q₀ i - q₀ j) := h1
+    have e : ∑ j : V, c i j * ((q₀ i + ext g i) - (q₀ j + ext g j)) =
+        ∑ j : V, c i j * (q₀ i - q₀ j) + ∑ j : V, c i j * (ext g i - ext g j) := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun j _ => by ring
+    rw [e, h2]
+    ring
+
+/-- **Theorem 6c (committor takes values in `[0, 1]`).**
+Under the reachability hypothesis, any harmonic function with boundary values `0` on `A` and
+`1` on `B` satisfies `0 ≤ q i ≤ 1` at every vertex (discrete maximum principle). -/
+theorem committor_bounds {V : Type*} [Fintype V]
+    (c : V → V → ℝ) (A B : Finset V)
+    (hnn : ∀ i j, 0 ≤ c i j) (hsym : ∀ i j, c i j = c j i)
+    (hconn : ReachesBoundary c A B) (qStar : V → ℝ)
+    (hA_s : ∀ i ∈ A, qStar i = 0) (hB_s : ∀ i ∈ B, qStar i = 1)
+    (hharm : ∀ i, i ∉ A → i ∉ B → ∑ j : V, c i j * (qStar i - qStar j) = 0) :
+    ∀ i, 0 ≤ qStar i ∧ qStar i ≤ 1 := by
+  have hmp := committor_max_principle c A B hnn hsym qStar hA_s hB_s hharm
+  have hz := eq_zero_of_energy_zero c A B hnn hconn (fun i => max 0 (min 1 (qStar i)) - qStar i)
+    (fun i hi => by simp [hA_s i hi]) (fun i hi => by simp [hB_s i hi]) hmp.2
+  intro i
+  have h := congrFun hz i
+  simp only [Pi.zero_apply] at h
+  have h' : qStar i = max 0 (min 1 (qStar i)) := by linarith
+  exact ⟨by rw [h']; exact le_max_left _ _,
+    by rw [h']; exact max_le (by norm_num) (min_le_left _ _)⟩
+
+/-- The flow induced by a potential `q`: `f i j = c i j * (q j - q i) / E(q)`. -/
+noncomputable def committorFlow {V : Type*} [Fintype V] (c : V → V → ℝ) (q : V → ℝ) (i j : V) : ℝ :=
+  c i j * (q j - q i) / dirichletEnergy c q
+
+/-- **Theorem 7 (the Thomson bound is attained by the committor flow).**
+Let `qStar` be harmonic off `A ∪ B`, `0` on `A`, `1` on `B`, and suppose some `a ∈ A` and
+`b ∈ B` are joined by positive-conductance edges. Then `E(qStar) > 0` and the flow
+`f i j = c i j * (qStar j - qStar i) / E(qStar)` is antisymmetric, supported on edges with
+`c > 0`, divergence-free off `A ∪ B`, has unit inflow into `B`, and has
+`E(qStar) * D(f) = 1`, where `D(f) = (1/2) ∑ f²/c`. Combined with `thomson_dual_flux_lower`
+this makes `1 / E(qStar)` the minimum of `D` over such unit flows. -/
+theorem thomson_flow_attained {V : Type*} [Fintype V]
+    (c : V → V → ℝ) (A B : Finset V)
+    (hnn : ∀ i j, 0 ≤ c i j) (hsym : ∀ i j, c i j = c j i)
+    (qStar : V → ℝ)
+    (hA_s : ∀ i ∈ A, qStar i = 0) (hB_s : ∀ i ∈ B, qStar i = 1)
+    (hharm : ∀ i, i ∉ A → i ∉ B → ∑ j : V, c i j * (qStar i - qStar j) = 0)
+    (hab : ∃ a ∈ A, ∃ b ∈ B, Relation.ReflTransGen (fun x y => 0 < c x y) a b) :
+    0 < dirichletEnergy c qStar ∧
+    (∀ i j, committorFlow c qStar i j = -committorFlow c qStar j i) ∧
+      (∀ i j, c i j = 0 → committorFlow c qStar i j = 0) ∧
+      (∀ i, i ∉ A → i ∉ B → ∑ j : V, committorFlow c qStar j i = 0) ∧
+      (∑ i ∈ B, ∑ j : V, committorFlow c qStar j i = 1) ∧
+      dirichletEnergy c qStar *
+        ((1 / 2 : ℝ) * ∑ i : V, ∑ j : V,
+          (if 0 < c i j then (committorFlow c qStar i j) ^ 2 / c i j else 0)) = 1 := by
+  classical
+  obtain ⟨E, hEdef⟩ : ∃ E, E = dirichletEnergy c qStar := ⟨_, rfl⟩
+  have hf : ∀ i j, committorFlow c qStar i j = c i j * (qStar j - qStar i) / E := fun i j => by
+    rw [committorFlow, ← hEdef]
+  simp only [hf]
+  rw [← hEdef]
+  have hE0 : 0 ≤ E := by
+    rw [hEdef]; unfold dirichletEnergy
+    exact mul_nonneg (by norm_num) (Finset.sum_nonneg fun i _ =>
+      Finset.sum_nonneg fun j _ => mul_nonneg (hnn i j) (sq_nonneg _))
+  have hEpos : 0 < E := by
+    rcases hE0.lt_or_eq with h | h
+    · exact h
+    · exfalso
+      obtain ⟨a, ha, b, hb, hr⟩ := hab
+      have := eq_along_path_of_energy_zero c hnn qStar (by rw [← hEdef]; exact h.symm) hr
+      rw [hA_s a ha, hB_s b hb] at this
+      norm_num at this
+  have hEne : E ≠ 0 := ne_of_gt hEpos
+  have hS : ∑ i : V, ∑ j : V, c i j * (qStar i - qStar j) ^ 2 = 2 * E := by
+    rw [hEdef]; unfold dirichletEnergy; ring
+  -- Green: E = ∑_{i ∈ B} (L q)_i
+  have hgreen : E = ∑ i ∈ B, ∑ j : V, c i j * (qStar i - qStar j) := by
+    have h1 : E = dirichletBilin c qStar qStar := by
+      rw [hEdef]; unfold dirichletEnergy dirichletBilin
+      congr 1
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+    rw [h1, dirichletBilin_eq_sum_laplacian c hsym qStar qStar]
+    have h2 : ∀ i : V, qStar i * ∑ j : V, c i j * (qStar i - qStar j) =
+        if i ∈ B then ∑ j : V, c i j * (qStar i - qStar j) else 0 := by
+      intro i
+      by_cases hiA : i ∈ A
+      · have hiB : i ∉ B := fun hb => by
+          have h3 := hA_s i hiA
+          have h4 := hB_s i hb
+          linarith
+        simp [hiB, hA_s i hiA]
+      by_cases hiB : i ∈ B
+      · simp [hiB, hB_s i hiB]
+      · simp [hiB, hharm i hiA hiB]
+    rw [Finset.sum_congr rfl fun i _ => h2 i, Finset.sum_ite_mem]
+    simp
+  have hcol : ∀ i : V, ∑ j : V, c j i * (qStar i - qStar j) / E =
+      (∑ j : V, c i j * (qStar i - qStar j)) / E := fun i => by
+    rw [Finset.sum_div]
+    exact Finset.sum_congr rfl fun j _ => by rw [hsym j i]
+  refine ⟨hEpos, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i j
+    show c i j * (qStar j - qStar i) / E = -(c j i * (qStar i - qStar j) / E)
+    rw [hsym j i]; ring
+  · intro i j hc; simp [hc]
+  · intro i hiA hiB
+    show ∑ j : V, c j i * (qStar i - qStar j) / E = 0
+    rw [hcol i, hharm i hiA hiB, zero_div]
+  · show ∑ i ∈ B, ∑ j : V, c j i * (qStar i - qStar j) / E = 1
+    simp only [hcol]
+    rw [← Finset.sum_div, ← hgreen, div_self hEne]
+  · have ht : ∀ i j : V, (if 0 < c i j then (c i j * (qStar j - qStar i) / E) ^ 2 / c i j else 0) =
+        c i j * (qStar i - qStar j) ^ 2 / E ^ 2 := by
+      intro i j
+      by_cases h : 0 < c i j
+      · simp only [h, ite_true]
+        have : c i j ≠ 0 := ne_of_gt h
+        field_simp
+        ring
+      · have hz : c i j = 0 := le_antisymm (not_lt.1 h) (hnn i j)
+        simp [hz]
+    simp only [ht]
+    simp_rw [← Finset.sum_div]
+    rw [hS]
+    field_simp
 
 end Formal.Physics.TransitionPath

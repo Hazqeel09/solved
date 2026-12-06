@@ -24,7 +24,10 @@
         "Formal.Biophysics.AvidityHook.hook_window_cooperativity",
         "Formal.Biophysics.AvidityHook.bivalent_chelate_avidity_law",
         "Formal.Biophysics.AvidityHook.avidity_selectivity_ceiling",
-        "Formal.Biophysics.AvidityHook.multivalent_chelate_threshold"
+        "Formal.Biophysics.AvidityHook.multivalent_chelate_threshold",
+        "Formal.Biophysics.AvidityHook.ternary_mass_balance",
+        "Formal.Biophysics.AvidityHook.bivalent_partition_low_ligand",
+        "Formal.Biophysics.AvidityHook.multivalentKd_chain"
       ]
     },
     {
@@ -136,9 +139,12 @@
       "theorems": [
         "Formal.Biophysics.KineticsResidence.morrison_resolution",
         "Formal.Biophysics.KineticsResidence.residence_auo_law",
-        "Formal.Biophysics.KineticsResidence.acute_timing_horizon",
+        "Formal.Biophysics.KineticsResidence.delayed_growth_suppression",
         "Formal.Biophysics.KineticsResidence.dosing_window_ceiling",
-        "Formal.Biophysics.KineticsResidence.infusion_dominance"
+        "Formal.Biophysics.KineticsResidence.infusion_dominance",
+        "Formal.Biophysics.KineticsResidence.morrison_root_unique",
+        "Formal.Biophysics.KineticsResidence.pulseOcc_ode",
+        "Formal.Biophysics.KineticsResidence.totalAUO_eq_integral"
       ]
     },
     {
@@ -835,6 +841,7 @@
     {
       "file": "formal/Formal/Physics/ThermoComp.lean",
       "theorems": [
+        "Formal.Physics.ThermoComp.ols_unique_minimizer",
         "Formal.Physics.ThermoComp.vant_hoff_statistical_eec",
         "Formal.Physics.ThermoComp.heat_capacity_window",
         "Formal.Physics.ThermoComp.gibbs_bogoliubov_reorg",
@@ -859,7 +866,11 @@
         "Formal.Physics.TransitionPath.thomson_dual_flux_lower",
         "Formal.Physics.TransitionPath.cutset_conductance_upper",
         "Formal.Physics.TransitionPath.committor_max_principle",
-        "Formal.Physics.TransitionPath.remd_acceptance_ceiling"
+        "Formal.Physics.TransitionPath.remd_acceptance_ceiling",
+        "Formal.Physics.TransitionPath.committor_unique",
+        "Formal.Physics.TransitionPath.committor_exists",
+        "Formal.Physics.TransitionPath.committor_bounds",
+        "Formal.Physics.TransitionPath.thomson_flow_attained"
       ]
     },
     {

@@ -1,6 +1,6 @@
 """Exact rational and numerical certificates for Transition Path Theory & REMD barriers.
 
-Covers discrete Dirichlet energy, harmonic committor verification, Thomson dual
+Covers discrete Dirichlet energy, exact committor solve and verification, Thomson dual
 variational flux lower bounds, cut-set conductance upper bounds, clamping
 contraction, and replica-exchange Bhattacharyya/Gaussian acceptance ceilings.
 """
@@ -159,10 +159,106 @@ def verify_harmonic_committor_exact(
 def remd_gaussian_acceptance_ceiling(
     delta_beta: float, delta_mu: float, variance_sum: float
 ) -> float:
-    """Return exact Bhattacharyya/Gaussian REMD acceptance ceiling
+    """Return (floating point, not a certificate) the REMD acceptance ceiling
     `exp(-delta_beta * delta_mu / 2 + delta_beta^2 * variance_sum / 8)`."""
     if delta_beta < 0.0:
         raise ValueError("delta_beta must be non-negative")
     if variance_sum < 0.0:
         raise ValueError("variance_sum must be non-negative")
     return math.exp(-delta_beta * delta_mu / 2.0 + (delta_beta * delta_beta) * variance_sum / 8.0)
+
+
+def reaches_boundary(
+    conductances: Sequence[Sequence[int | Fraction]],
+    set_a: Sequence[int],
+    set_b: Sequence[int],
+) -> bool:
+    """Return True iff every vertex outside A u B reaches A u B through positive-conductance edges.
+
+    This is the hypothesis `ReachesBoundary` of the Lean theorems `committor_unique`,
+    `committor_exists` and `committor_bounds`.
+    """
+    mat = _validate_conductances(conductances)
+    n = len(mat)
+    boundary = set(set_a) | set(set_b)
+    if any(i < 0 or i >= n for i in boundary):
+        raise ValueError("boundary indices out of range")
+    seen = set(boundary)
+    stack = list(boundary)
+    while stack:
+        j = stack.pop()
+        for i in range(n):
+            if i not in seen and mat[i][j] > 0:
+                seen.add(i)
+                stack.append(i)
+    return len(seen) == n
+
+
+def solve_committor_exact(
+    conductances: Sequence[Sequence[int | Fraction]],
+    set_a: Sequence[int],
+    set_b: Sequence[int],
+) -> list[Fraction]:
+    """Solve the discrete Dirichlet problem exactly (Gauss-Jordan over `Fraction`).
+
+    Returns the unique `q` with `q = 0` on A, `q = 1` on B and
+    `sum_j c_ij (q_i - q_j) = 0` at every other vertex.  Requires A, B disjoint and
+    `reaches_boundary` (which makes the interior system non-singular).
+    """
+    mat = _validate_conductances(conductances)
+    n = len(mat)
+    a_set, b_set = set(set_a), set(set_b)
+    if a_set & b_set:
+        raise ValueError("sets A and B must be disjoint")
+    if any(i < 0 or i >= n for i in a_set | b_set):
+        raise ValueError("boundary indices out of range")
+    if not reaches_boundary(mat, a_set, b_set):
+        raise ValueError("some vertex does not reach A u B through positive conductances")
+    interior = [i for i in range(n) if i not in a_set and i not in b_set]
+    q = [Fraction(0)] * n
+    for i in b_set:
+        q[i] = Fraction(1)
+    idx = {v: k for k, v in enumerate(interior)}
+    m = len(interior)
+    # (sum_j c_ij) q_i - sum_{j interior} c_ij q_j = sum_{j in B} c_ij
+    aug = [[Fraction(0)] * (m + 1) for _ in range(m)]
+    for v in interior:
+        r = idx[v]
+        aug[r][r] += sum(mat[v], Fraction(0))
+        for j in range(n):
+            if j in idx:
+                aug[r][idx[j]] -= mat[v][j]
+            elif j in b_set:
+                aug[r][m] += mat[v][j]
+    for col in range(m):
+        piv = next(r for r in range(col, m) if aug[r][col] != 0)
+        aug[col], aug[piv] = aug[piv], aug[col]
+        pv = aug[col][col]
+        aug[col] = [x / pv for x in aug[col]]
+        for r in range(m):
+            if r != col and aug[r][col] != 0:
+                f = aug[r][col]
+                aug[r] = [x - f * y for x, y in zip(aug[r], aug[col])]
+    for v in interior:
+        q[v] = aug[idx[v]][m]
+    return q
+
+
+def committor_flow_exact(
+    conductances: Sequence[Sequence[int | Fraction]],
+    committor: Sequence[int | Fraction],
+    set_a: Sequence[int],
+    set_b: Sequence[int],
+) -> list[list[Fraction]]:
+    """Return the unit flow `f_ij = c_ij (q_j - q_i) / E(q)` induced by a committor.
+
+    Raises ValueError when `E(q) = 0` (no positive-conductance path from A to B).
+    """
+    mat = _validate_conductances(conductances)
+    verify_harmonic_committor_exact(mat, committor, set_a, set_b)
+    q = [_as_fraction(x) for x in committor]
+    energy = dirichlet_energy_exact(mat, q)
+    if energy == 0:
+        raise ValueError("committor energy is zero: A and B are not connected")
+    n = len(mat)
+    return [[mat[i][j] * (q[j] - q[i]) / energy for j in range(n)] for i in range(n)]

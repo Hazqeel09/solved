@@ -2,10 +2,10 @@
 
 Matches the Lean 4 formalization in ``Formal.Biophysics.KineticsResidence``:
 - Exact Morrison tight-binding root, IC50 = K_i + E_T / 2, relative bias, and resolution wall
-- Exact pulse-plus-washout Area-Under-Occupancy (AUO) conservation law and onset-vs-AUO trade-off
-- Exact acute pathogen treatment timing impossibility horizon and sunk-AUC floor
+- Pulse-plus-washout Area-Under-Occupancy (AUO) closed form (integral of the one-site ODE solution)
+- Delayed growth suppression in a toy exponential model (critical start time)
 - Exact periodic-dosing oscillation C_max / C_min = exp(k_e tau) and therapeutic-window ceiling
-- Exact concave Langmuir occupancy Jensen-gap identity proving infusion dominance over bolus dosing
+- Exact concave Langmuir occupancy Jensen-gap identity (Jensen gap of constant vs. pulsed schedules)
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ def morrison_wall_exact(e_tot: Fraction, k1: Fraction, k2: Fraction) -> Morrison
 
 @dataclass(frozen=True)
 class PulseWashoutReport:
-    """Exact floating-point evaluation of reversible pulse-plus-washout occupancy."""
+    """Floating-point evaluation of reversible pulse-plus-washout occupancy."""
 
     theta_eq: float
     k_obs: float
@@ -69,7 +69,7 @@ class PulseWashoutReport:
 
 
 def pulse_washout_auo(ligand: float, kd: float, koff: float, duration: float) -> PulseWashoutReport:
-    """Evaluate exact reversible binding onset and total pulse+washout AUO at fixed K_d."""
+    """Evaluate the closed-form onset and total pulse+washout AUO at fixed K_d (floats)."""
     if ligand <= 0 or kd <= 0 or koff <= 0 or duration <= 0:
         raise ValueError("ligand, kd, koff, and duration must be strictly positive")
     theta = ligand / (ligand + kd)
@@ -90,10 +90,10 @@ def pulse_washout_auo(ligand: float, kd: float, koff: float, duration: float) ->
     )
 
 
-def acute_timing_critical_delay_exact(
+def delayed_suppression_critical_delay_exact(
     t_peak: Fraction, growth_rate: Fraction, efficacy: Fraction, target_log_reduction: Fraction
 ) -> Fraction:
-    """Exact critical treatment start delay t0* = T_p - Delta / (epsilon * r)."""
+    """Critical start time t0* = T_p - Delta / (epsilon * r) in the toy exponential-suppression model."""
     if (
         t_peak <= 0
         or growth_rate <= 0
@@ -154,3 +154,28 @@ def infusion_dominance_exact(
         exact_gap=exact_gap,
         variance_lower_bound=var_lb,
     )
+
+
+def morrison_root_bracket(
+    e_tot: Fraction, i_tot: Fraction, ki: Fraction, iterations: int = 60
+) -> tuple[Fraction, Fraction]:
+    """Exact rational bracket of the physical Morrison root by bisection on the mass-action equation.
+
+    Uses only `f(x) = (E - x)(I - x) - K x` on `[0, min(E, I)]`, where `f(0) = E I >= 0` and
+    `f(min(E, I)) = -K min(E, I) <= 0`, so the bracket contains the unique physical root
+    (Lean: `morrison_root_unique`).  It does not use the quadratic-formula expression.
+    """
+    if e_tot <= 0 or i_tot < 0 or ki <= 0:
+        raise ValueError("e_tot > 0, i_tot >= 0, and ki > 0 required")
+    lo, hi = Fraction(0), min(e_tot, i_tot)
+
+    def f(x: Fraction) -> Fraction:
+        return (e_tot - x) * (i_tot - x) - ki * x
+
+    for _ in range(iterations):
+        mid = (lo + hi) / 2
+        if f(mid) > 0:
+            lo = mid
+        else:
+            hi = mid
+    return lo, hi

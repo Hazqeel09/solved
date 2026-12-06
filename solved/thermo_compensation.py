@@ -1,9 +1,9 @@
 """Exact certificates and evaluators for enthalpy-entropy compensation and thermodynamic windows.
 
 Matches the Lean 4 formalization in ``Formal.Physics.ThermoComp``:
-- Exact finite-sample Krug-Hunter-Grieger van 't Hoff OLS covariance, harmonic-mean slope,
-  exact squared correlation, and Popoviciu narrow-window spurious-EEC floor
-- Exact constant-DeltaCp Gibbs-Helmholtz stability window and sharp two-sided quadratic envelopes
+- Finite-sample van 't Hoff least squares (Krug-Hunter-Grieger): estimator covariances, harmonic-mean slope,
+  squared correlation, and Popoviciu narrow-window floor
+- Exact constant-DeltaCp Gibbs-Helmholtz stability window and two-sided quadratic envelopes
 - Exact Gibbs-Bogoliubov-Peierls free-energy identities and KL reorganization penalty
 - Exact symmetrized Jeffreys work-dissipation identity
 - Exact isoequilibrium compensation detuning law
@@ -57,7 +57,7 @@ def vant_hoff_eec_exact(temperatures: list[Fraction]) -> VantHoffEECExact:
 
 @dataclass(frozen=True)
 class HeatCapacityEnvelope:
-    """Constant-DeltaCp Gibbs-Helmholtz stability and sharp two-sided quadratic envelopes."""
+    """Constant-DeltaCp Gibbs-Helmholtz stability and two-sided quadratic envelopes."""
 
     dg_peak: float
     dg_t: float
@@ -143,3 +143,56 @@ def isoequilibrium_detuning_exact(
     dh = dg0 + t_c * ds
     dg = dh - temp * ds
     return dg, abs(dg - dg0)
+
+
+def ols_fit_exact(xs: list[Fraction], ys: list[Fraction]) -> tuple[Fraction, Fraction]:
+    """Exact least-squares intercept and slope from the 2x2 normal equations (Cramer's rule).
+
+    Minimizes `sum (y_i - a - b x_i)^2` (Lean: `ols_unique_minimizer`); requires at least two
+    distinct x values.
+    """
+    if len(xs) != len(ys) or len(xs) < 2:
+        raise ValueError("need equal-length data with at least 2 points")
+    n = Fraction(len(xs))
+    sx, sy = sum(xs), sum(ys)
+    sxx = sum(x * x for x in xs)
+    sxy = sum(x * y for x, y in zip(xs, ys, strict=True))
+    det = n * sxx - sx * sx
+    if det == 0:
+        raise ValueError("regressors must not all be equal")
+    return (sy * sxx - sx * sxy) / det, (n * sxy - sx * sy) / det
+
+
+def estimator_covariances_enumerated(
+    temperatures: list[Fraction], gas_constant: Fraction, sigma: Fraction
+) -> tuple[Fraction, Fraction, Fraction]:
+    """Exact `(Var dH, Cov(dH, dS), Var dS)` of the van 't Hoff estimators under +-sigma noise.
+
+    The noise is the uniform distribution on all `2^n` sign patterns `(+-sigma)^n`, so the
+    observations are exactly uncorrelated with common variance `sigma^2`.  The estimators are
+    `dH = -R * slope` and `dS = R * intercept` of the least-squares fit of `y` on `1/T`, and
+    the covariances are computed by enumerating all outcomes (no closed form is used).
+    """
+    n = len(temperatures)
+    if n < 2 or n > 14:
+        raise ValueError("between 2 and 14 temperatures required for enumeration")
+    if gas_constant <= 0 or sigma <= 0 or any(t <= 0 for t in temperatures):
+        raise ValueError("positive gas constant, sigma and temperatures required")
+    xs = [Fraction(1) / t for t in temperatures]
+    total = 1 << n
+    sh = ss = shh = sss = shs = Fraction(0)
+    for mask in range(total):
+        ys = [sigma if (mask >> i) & 1 else -sigma for i in range(n)]
+        a, b = ols_fit_exact(xs, ys)
+        dh, ds = -gas_constant * b, gas_constant * a
+        sh += dh
+        ss += ds
+        shh += dh * dh
+        sss += ds * ds
+        shs += dh * ds
+    tot = Fraction(total)
+    return (
+        shh / tot - (sh / tot) ** 2,
+        shs / tot - (sh / tot) * (ss / tot),
+        sss / tot - (ss / tot) ** 2,
+    )

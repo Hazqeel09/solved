@@ -1,12 +1,12 @@
 """Exact certificates and evaluators for ternary Hook-effect and multivalent avidity barriers.
 
 Matches the Lean 4 formalization in ``Formal.Biophysics.AvidityHook``:
-- Exact three-body ternary effective affinity K_eff(L), peak at sqrt(K1 K2), log-symmetry,
-  exact Douglass quadratic root, universal ternary ceiling, and symmetric (A = B) closed form
+- Ternary effective affinity K_eff(L) in FREE ligand, peak at sqrt(K1 K2), log-symmetry,
+  Douglass quadratic root, ternary ceiling, species mass balance, symmetric (A = B) closed form
 - Exact relative prozone/hook-effect cosh profile, FWHM window, and cooperativity rescue threshold
-- Exact 4-state bivalent chelate avidity law, C_eff = 2 K_d phase transition, and chelate hook ceiling
+- Exact 4-state bivalent chelate avidity law, bounds around C_eff = 2 K_d, and chelate hook ceiling
 - Exact bivalent selectivity amplification ceiling, off-target linear gain, and log-midpoint
-- Exact m-valent chelate recruitment phase transition at C_eff = K_d and S_mono^m scaling
+- m-valent chelate recruitment threshold at C_eff = K_d (stepwise-closing model) and S_mono^m scaling
 """
 
 from __future__ import annotations
@@ -148,3 +148,73 @@ def multivalent_kd_exact(kd: Fraction, ceff: Fraction, m: int) -> Fraction:
     if kd <= 0 or ceff <= 0:
         raise ValueError("kd and ceff must be strictly positive")
     return kd * ((kd / ceff) ** (m - 1))
+
+
+def ternary_complex_bracket(
+    alpha: Fraction,
+    k1: Fraction,
+    k2: Fraction,
+    a_tot: Fraction,
+    b_tot: Fraction,
+    free_ligand: Fraction,
+    iterations: int = 80,
+) -> tuple[Fraction, Fraction]:
+    """Exact rational bracket of the ternary complex x at FREE ligand concentration `L`.
+
+    Bisection on `f(x) = x - K_eff(L) (A - x)(B - x)` over `[0, min(A, B)]`, where `f` is
+    strictly increasing with `f(0) < 0 < f(min(A, B))`; independent of the quadratic formula.
+    """
+    kappa = keff_exact(alpha, k1, k2, free_ligand)
+    if a_tot <= 0 or b_tot <= 0:
+        raise ValueError("a_tot and b_tot must be strictly positive")
+    lo, hi = Fraction(0), min(a_tot, b_tot)
+    for _ in range(iterations):
+        mid = (lo + hi) / 2
+        if mid - kappa * (a_tot - mid) * (b_tot - mid) < 0:
+            lo = mid
+        else:
+            hi = mid
+    return lo, hi
+
+
+def total_ligand_from_free(
+    alpha: Fraction,
+    k1: Fraction,
+    k2: Fraction,
+    a_tot: Fraction,
+    b_tot: Fraction,
+    free_ligand: Fraction,
+    iterations: int = 80,
+) -> Fraction:
+    """Total ligand `L + aL/K1 + bL/K2 + x` needed to hold free ligand `L` (mass balance).
+
+    `a = (A - x) K1 / (K1 + L)` and `b = (B - x) K2 / (K2 + L)` are the free partner
+    concentrations; `x` is taken as the midpoint of `ternary_complex_bracket` (error below
+    `min(A, B) / 2^iterations` in `x`).
+    """
+    lo, hi = ternary_complex_bracket(alpha, k1, k2, a_tot, b_tot, free_ligand, iterations)
+    x = (lo + hi) / 2
+    a_free = (a_tot - x) * k1 / (k1 + free_ligand)
+    b_free = (b_tot - x) * k2 / (k2 + free_ligand)
+    return free_ligand + a_free * free_ligand / k1 + b_free * free_ligand / k2 + x
+
+
+def bivalent_partition_exact(kd: Fraction, ceff: Fraction, ligand: Fraction) -> Fraction:
+    """Partition function `1 + (2 + C_eff/K_d)(L/K_d) + (L/K_d)^2` of the 4-state bivalent box."""
+    if kd <= 0 or ceff <= 0 or ligand < 0:
+        raise ValueError("kd, ceff must be positive and ligand non-negative")
+    u = ligand / kd
+    return 1 + (2 + ceff / kd) * u + u**2
+
+
+def multivalent_kd_stepwise(kd: Fraction, ceff: Fraction, m: int) -> Fraction:
+    """`K_m` of the stepwise-closing model: one `K_d` binding, then `m - 1` closing steps each
+    with association constant `C_eff / K_d` (modelling assumption, no statistical factors)."""
+    if m < 1:
+        raise ValueError("m must be >= 1")
+    if kd <= 0 or ceff <= 0:
+        raise ValueError("kd and ceff must be strictly positive")
+    assoc = Fraction(1) / kd
+    for _ in range(m - 1):
+        assoc *= ceff / kd
+    return 1 / assoc

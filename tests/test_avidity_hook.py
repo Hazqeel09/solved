@@ -1,13 +1,15 @@
-"""Exact unit tests for ternary Hook-effect and multivalent avidity barriers (Entry 24)."""
+"""Exact unit tests for ternary Hook-effect and multivalent avidity barriers."""
 
 from __future__ import annotations
 
 import math
+import random
 import unittest
 from fractions import Fraction
 
 from solved.avidity_hook import (
     bivalent_avidity_exact,
+    bivalent_partition_exact,
     bivalent_selectivity_exact,
     chelate_fraction_exact,
     cooperativity_threshold_exact,
@@ -16,8 +18,11 @@ from solved.avidity_hook import (
     keff_exact,
     keff_peak_rational,
     multivalent_kd_exact,
+    multivalent_kd_stepwise,
+    ternary_complex_bracket,
     ternary_conc_float,
     ternary_universal_ceiling_exact,
+    total_ligand_from_free,
 )
 
 
@@ -167,6 +172,84 @@ class AvidityHookTests(unittest.TestCase):
             bivalent_selectivity_exact(Fraction(5), Fraction(5), Fraction(10))
         with self.assertRaises(ValueError):
             multivalent_kd_exact(Fraction(1), Fraction(2), 0)
+
+
+class SpeciesModelTests(unittest.TestCase):
+    def test_bisection_matches_quadratic_root(self) -> None:
+        rng = random.Random(4)
+        for _ in range(40):
+            alpha = Fraction(rng.randint(1, 40), rng.randint(1, 5))
+            k1, k2 = Fraction(rng.randint(1, 20), 3), Fraction(rng.randint(1, 20), 3)
+            a, b = Fraction(rng.randint(1, 30), 4), Fraction(rng.randint(1, 30), 4)
+            ligand = Fraction(rng.randint(1, 60), 5)
+            lo, hi = ternary_complex_bracket(alpha, k1, k2, a, b, ligand)
+            kappa = float(keff_exact(alpha, k1, k2, ligand))
+            self.assertLess(abs(ternary_conc_float(kappa, float(a), float(b)) - float(lo)), 1e-9)
+            self.assertLess(hi - lo, Fraction(1, 10**15) * max(a, b))
+
+    def test_species_mass_balance_identities(self) -> None:
+        alpha, k1, k2 = Fraction(7), Fraction(2), Fraction(5)
+        a_tot, b_tot, ligand = Fraction(3), Fraction(4), Fraction(3)
+        lo, hi = ternary_complex_bracket(alpha, k1, k2, a_tot, b_tot, ligand, 200)
+        x = (lo + hi) / 2
+        a_free = (a_tot - x) * k1 / (k1 + ligand)
+        b_free = (b_tot - x) * k2 / (k2 + ligand)
+        tol = Fraction(1, 10**30)
+        self.assertLess(abs(x - alpha * ligand * a_free * b_free / (k1 * k2)), tol)
+        # the next two checks hold for any x (a, b are defined from x); only the first checks equilibrium
+        self.assertLess(abs(a_tot - (a_free + a_free * ligand / k1 + x)), tol)
+        self.assertLess(abs(b_tot - (b_free + b_free * ligand / k2 + x)), tol)
+        total = total_ligand_from_free(alpha, k1, k2, a_tot, b_tot, ligand, 200)
+        self.assertGreater(total, ligand + x)
+
+    def test_total_ligand_scan_shows_hook_and_monotone_balance(self) -> None:
+        # Empirical check (finite grid, not a proof): total ligand increases with free ligand and
+        # the maximum of x over the grid sits at the total ligand of the free-ligand optimum.
+        alpha, k1, k2 = Fraction(40), Fraction(4), Fraction(9)
+        a_tot, b_tot = Fraction(1), Fraction(1)
+        l_star = Fraction(6)
+        grid = [l_star * Fraction(2) ** Fraction(j, 4) for j in range(-24, 25)]
+        totals = [total_ligand_from_free(alpha, k1, k2, a_tot, b_tot, g, 60) for g in grid]
+        self.assertEqual(totals, sorted(totals))
+        xs = []
+        for g in grid:
+            lo, hi = ternary_complex_bracket(alpha, k1, k2, a_tot, b_tot, g, 60)
+            xs.append((lo + hi) / 2)
+        self.assertEqual(grid[xs.index(max(xs))], l_star)
+        # free ligand is strictly below total ligand (depletion)
+        self.assertTrue(all(t > g for t, g in zip(totals, grid, strict=True)))
+
+    def test_bivalent_partition_low_ligand_limit(self) -> None:
+        kd, ceff = Fraction(3), Fraction(11)
+        k_app = bivalent_avidity_exact(kd, ceff).kd_app
+        for ligand in (Fraction(1, 10), Fraction(1, 1000), Fraction(1, 10**6)):
+            z = bivalent_partition_exact(kd, ceff, ligand)
+            self.assertEqual((z - 1) / ligand, 1 / k_app + ligand / kd**2)
+            self.assertEqual(
+                chelate_fraction_exact(kd, ceff, ligand), (ligand / kd) * (ceff / kd) / z
+            )
+
+    def test_multivalent_stepwise_equals_closed_form(self) -> None:
+        for m in range(1, 7):
+            self.assertEqual(
+                multivalent_kd_stepwise(Fraction(2), Fraction(10), m),
+                multivalent_kd_exact(Fraction(2), Fraction(10), m),
+            )
+        # m = 2 stepwise value K_d^2 / C_eff exceeds the 4-state K_app
+        self.assertGreater(
+            multivalent_kd_stepwise(Fraction(3), Fraction(11), 2),
+            bivalent_avidity_exact(Fraction(3), Fraction(11)).kd_app,
+        )
+
+    def test_validation(self) -> None:
+        with self.assertRaises(ValueError):
+            ternary_complex_bracket(
+                Fraction(1), Fraction(1), Fraction(1), Fraction(0), Fraction(1), Fraction(1)
+            )
+        with self.assertRaises(ValueError):
+            bivalent_partition_exact(Fraction(0), Fraction(1), Fraction(1))
+        with self.assertRaises(ValueError):
+            multivalent_kd_stepwise(Fraction(1), Fraction(1), 0)
 
 
 if __name__ == "__main__":

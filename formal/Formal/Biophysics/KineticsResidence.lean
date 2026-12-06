@@ -1,3 +1,6 @@
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -5,27 +8,20 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic
 
 /-!
-# Tight-Binding Morrison Kinetics, Residence-Time Conservation, and Dosing-Horizon Barriers
+# Morrison tight-binding kinetics, pulse-plus-washout occupancy, toy delayed suppression, dosing
 
-Complete Lean 4 / Mathlib formalization of:
-1. `morrison_tight_binding_wall`: Exact Morrison (1969) tight-binding quadratic root uniqueness,
-   exact 50%-inhibition identity `IC₅₀ = K_i + E_T / 2`, relative bias `E_T / (2 K_i)`, and
-   the sharp tight-binding resolution wall `(K₂ + E_T/2) / (K₁ + E_T/2) < min(K₂/K₁, 1 + 2(K₂-K₁)/E_T)`.
-2. `residence_time_onset_washout_tradeoff`: Exact pulse-plus-washout reversible binding kinetics
-   at fixed dissociation constant `K_d = k_off / k_on`, proving the exact Area-Under-Occupancy
-   conservation law `AUO_total = θ_eq T + θ_eq² (1 - exp(-k_obs T)) / k_off`, strict opposite
-   monotonicity of in-pulse peak occupancy vs. total AUO in residence time `τ = 1/k_off`, and
-   the universal sharp two-sided sandwich `θ_eq T < AUO_total < (L / K_d) T`.
-3. `acute_pathogen_timing_horizon`: Exact exponential-growth delayed-treatment peak-load law
-   `ln(V_untreat / V_treat) = ε r (T_p - t₀)`, sharp critical delay wall `t₀ ≤ T_p - Δ / (ε r)`,
-   universal `ε ≤ 1` impossibility horizon `t₀ > T_p - Δ / r`, and irreversible sunk-AUC floor.
-4. `periodic_dosing_oscillation_ceiling`: Exact steady-state first-order periodic dosing
-   oscillation `C_max / C_min = exp(k_e τ)`, necessary and sufficient therapeutic-window dosing
-   interval ceiling `τ ≤ ln(TI) / k_e`, and strict logarithmic-mean sandwich `C_min < C_avg < C_max`.
-5. `bolus_vs_infusion_occupancy_dominance`: Exact algebraic Jensen-gap identity for concave
-   Langmuir/Hill (`h = 1`) occupancy `θ(c̄) - ∑ w_i θ(c_i) = (K_d / (c̄ + K_d)²) ∑ w_i (c_i - c̄)² / (c_i + K_d)`,
-   proving strict dominance of constant-rate infusion over any non-constant pulsatile schedule at
-   equal mean concentration, with exact variance lower bound.
+Contents (see `results/kinetics-residence-barriers/PROOF.md`):
+1. `morrison_resolution`, `morrison_root_unique`: the quadratic-formula root solves
+   `(E - x)(I - x) = K x` in `[0, min(E, I)]`, is the only solution with `x ≤ I`, `x = E/2` iff
+   `I = K + E/2`, and the `IC₅₀` ratio is compressed.
+2. `residence_auo_law`, `totalAUO_eq_integral`, `pulseOcc_ode`: closed form of the area under
+   occupancy for a pulse plus washout, shown to be the integral of the explicit solution of the
+   one-site ODE; sandwich bounds; opposite monotonicity of peak and total area in `k_off`.
+3. `delayed_growth_suppression`: toy exponential model with a reduced growth rate from time `t₀`.
+   No claim about any real system.
+4. `dosing_window_ceiling`: steady-state peak/trough for repeated first-order decay and the
+   interval ceiling for a concentration window.
+5. `infusion_dominance`: Jensen gap of the Langmuir isotherm.
 -/
 
 namespace Formal.Biophysics.KineticsResidence
@@ -46,7 +42,7 @@ lemma morrison_disc_pos (E I K : ℝ) (hE : 0 < E) (hI : 0 ≤ I) (hK : 0 < K) :
   nlinarith [sq_nonneg (E - I), mul_pos hK hE, mul_nonneg (le_of_lt hK) hI, sq_pos_of_pos hK]
 
 /-- Exact Morrison tight-binding root, `IC₅₀ = K_i + E_T / 2`, and resolution-collapse wall. -/
-theorem morrison_resolution (E K₁ K₂ : ℝ) (hE : 0 < E) (hK₁ : 0 < K₁) (_hK₂ : 0 < K₂) :
+theorem morrison_resolution (E K₁ K₂ : ℝ) (hE : 0 < E) (hK₁ : 0 < K₁) :
     -- (1) For any I ≥ 0, morrisonComplex solves mass action in [0, min(E, I)]
     (∀ I ≥ 0, let x := morrisonComplex E I K₁
       0 ≤ x ∧ x < E ∧ x ≤ I ∧ (E - x) * (I - x) = K₁ * x) ∧
@@ -129,7 +125,7 @@ theorem morrison_resolution (E K₁ K₂ : ℝ) (hE : 0 < E) (hK₁ : 0 < K₁) 
       rw [hrew, div_lt_div_iff₀ hden1 (by positivity)]
       nlinarith
 
-/-! ## Section 2: Residence-Time Onset-vs-Washout Conservation Law -/
+/-! ## Section 2: Area under occupancy for a pulse plus washout -/
 
 /-- End-of-pulse fractional occupancy under square pulse `[0, T]` at fixed `K_d` and off-rate `k_off`. -/
 noncomputable def pulsePeakOcc (L Kd koff T : ℝ) : ℝ :=
@@ -187,15 +183,15 @@ lemma one_sub_exp_div_strict_anti (u₁ u₂ : ℝ) (hu₁ : 0 < u₁) (hu₂ : 
     field_simp [ne_of_gt hu₂]
   linarith [hmul2, hrew]
 
-/-- Exact pulse-plus-washout Area-Under-Occupancy conservation law, opposite onset-vs-AUO
-monotonicity in off-rate `k_off`, and universal two-sided ceiling `θ_eq T < AUO < (L / K_d) T`. -/
+/-- Closed form of the area under occupancy for a pulse of length `T > 0` plus washout, the
+strict bounds `θ_eq T < AUO < (L / K_d) T`, and opposite monotonicity in `k_off` at fixed `K_d`. -/
 theorem residence_auo_law (L Kd T : ℝ)
     (hL : 0 < L) (hKd : 0 < Kd) (hT : 0 < T) :
     let θ := L / (L + Kd)
-    -- (1) Exact total AUO conservation identity for every k_off > 0
+    -- (1) Closed form of the total AUO for every k_off > 0
     (∀ koff > 0, totalAUO L Kd koff T =
       θ * T + θ ^ 2 * (1 - exp (-koff * (1 + L / Kd) * T)) / koff) ∧
-    -- (2) Universal sharp two-sided AUO sandwich: θ_eq T < AUO_total < (L / K_d) T
+    -- (2) Two-sided bounds: θ_eq T < AUO_total < (L / K_d) T (needs T > 0)
     (∀ koff > 0, θ * T < totalAUO L Kd koff T ∧ totalAUO L Kd koff T < (L / Kd) * T) ∧
     -- (3) Exact onset-vs-persistence trade-off at fixed K_d:
     --     slower k_off (k₁ < k₂) STRICTLY lowers peak occupancy during pulse [0, T],
@@ -290,25 +286,24 @@ theorem residence_auo_law (L Kd T : ℝ)
       have hmul := mul_lt_mul_of_pos_left hdiv_lt (sq_pos_of_pos hθ_pos)
       linarith [mul_div_assoc (θ ^ 2) (1 - exp (-u₁)) k₁, mul_div_assoc (θ ^ 2) (1 - exp (-u₂)) k₂]
 
-/-! ## Section 3: Acute Pathogen Treatment Timing Impossibility Horizon -/
+/-! ## Section 3: Delayed growth suppression in a toy exponential model -/
 
-/-- Exact peak-load reduction, critical delay wall, and irreversible sunk-AUC floor under
-delayed antiviral / anti-proliferative intervention at time `t₀ ∈ [0, T_p]`. -/
-theorem acute_timing_horizon (V₀ r Tp t₀ ε Δ : ℝ)
-    (hV₀ : 0 < V₀) (hr : 0 < r) (_hTp : 0 < Tp)
-    (_ht₀_nn : 0 ≤ t₀) (ht₀_le : t₀ ≤ Tp) (hε_pos : 0 < ε) (hε_le : ε ≤ 1) (_hΔ : 0 < Δ) :
+/-- Toy model: exponential growth `V₀ e^{r t}` on `[0, Tp]`, growth rate reduced to `r (1 - ε)` from
+time `t₀ ≤ Tp`. The log peak-load ratio is `ε r (Tp - t₀)`, a log-reduction `Δ` is reached iff
+`t₀ ≤ Tp - Δ/(ε r)`, and no `ε ≤ 1` reaches `Δ` when `t₀ > Tp - Δ/r`. No claim about any
+real system is made. -/
+theorem delayed_growth_suppression (V₀ r Tp t₀ ε Δ : ℝ)
+    (hV₀ : 0 < V₀) (hr : 0 < r)
+    (ht₀_le : t₀ ≤ Tp) (hε_pos : 0 < ε) (hε_le : ε ≤ 1) :
     let Vuntreat := V₀ * exp (r * Tp)
     let Vtreat := V₀ * exp (r * t₀ + r * (1 - ε) * (Tp - t₀))
     -- (1) Exact log peak-load reduction law
     (Real.log (Vuntreat / Vtreat) = ε * r * (Tp - t₀)) ∧
-    -- (2) Necessary and sufficient timing threshold for achieving clinical log-reduction Δ
+    -- (2) Necessary and sufficient timing threshold for reaching log-reduction Δ
     (Real.log (Vuntreat / Vtreat) ≥ Δ ↔ t₀ ≤ Tp - Δ / (ε * r)) ∧
     -- (3) Universal impossibility horizon (independent of potency, for all ε ≤ 1):
-    --     if t₀ > Tp - Δ / r, NO static growth inhibitor (ε ≤ 1) can achieve log-reduction Δ
-    (t₀ > Tp - Δ / r → Real.log (Vuntreat / Vtreat) < Δ) ∧
-    -- (4) Exact irreversible sunk-AUC identity for complete growth arrest (ε = 1) at t₀
-    (V₀ / r * (exp (r * t₀) - 1) ≤
-      V₀ / r * (exp (r * t₀) - 1) + V₀ * exp (r * t₀) * (Tp - t₀)) := by
+    --     if t₀ > Tp - Δ / r, no ε ≤ 1 reaches log-reduction Δ
+    (t₀ > Tp - Δ / r → Real.log (Vuntreat / Vtreat) < Δ) := by
   intro Vuntreat Vtreat
   have hlog : Real.log (Vuntreat / Vtreat) = ε * r * (Tp - t₀) := by
     unfold Vuntreat Vtreat
@@ -321,7 +316,7 @@ theorem acute_timing_horizon (V₀ r Tp t₀ ε Δ : ℝ)
       congr 1
       ring
     rw [hdiv, Real.log_exp]
-  refine ⟨hlog, ?_, ?_, ?_⟩
+  refine ⟨hlog, ?_, ?_⟩
   · rw [hlog]
     have hεr : 0 < ε * r := mul_pos hε_pos hr
     constructor
@@ -337,9 +332,6 @@ theorem acute_timing_horizon (V₀ r Tp t₀ ε Δ : ℝ)
     have h2 : r * (Tp - t₀) < Δ := (lt_div_iff₀' hr).mp h1
     have h3 : ε * (r * (Tp - t₀)) ≤ 1 * (r * (Tp - t₀)) :=
       mul_le_mul_of_nonneg_right hε_le (mul_nonneg (le_of_lt hr) (by linarith))
-    linarith
-  · have hterm : 0 ≤ V₀ * exp (r * t₀) * (Tp - t₀) :=
-      mul_nonneg (mul_nonneg (le_of_lt hV₀) (le_of_lt (exp_pos _))) (by linarith)
     linarith
 
 /-! ## Section 4: Periodic-Dosing Oscillation & Therapeutic Window Ceiling -/
@@ -442,9 +434,9 @@ theorem dosing_window_ceiling (C₀ ke τ Ceff Ctox : ℝ)
 noncomputable def langmuirOcc (Kd c : ℝ) : ℝ :=
   c / (c + Kd)
 
-/-- Exact algebraic Jensen-gap identity for concave receptor occupancy: constant-rate infusion
-strictly dominates every non-constant pulsatile exposure schedule at equal mean concentration,
-with exact variance lower bound. -/
+/-- Jensen-gap identity for the concave Langmuir isotherm: the gap between the occupancy at the
+mean concentration and the mean occupancy is a weighted sum of squares, with a variance lower
+bound; it vanishes iff the concentration is constant on the support. -/
 theorem infusion_dominance {ι : Type*} (s : Finset ι)
     (w c : ι → ℝ) (Kd cmax : ℝ) (hKd : 0 < Kd)
     (hw_nn : ∀ i ∈ s, 0 ≤ w i) (hw_sum : ∑ i ∈ s, w i = 1)
@@ -558,5 +550,113 @@ theorem infusion_dominance {ι : Type*} (s : Finset ι)
           rw [hconst i hi hpos, sub_self, zero_pow two_ne_zero, zero_div, mul_zero]
       rw [hsum0, mul_zero] at hgap_id
       linarith
+
+open MeasureTheory intervalIntegral
+
+/-! ## Section 6: Uniqueness of the Morrison root and derivation of the AUO closed form
+
+`morrison_resolution` shows that `morrisonComplex` solves the mass-action equation. The next
+theorem shows it is the only solution in the physical range. The last two theorems show that
+`totalAUO` is the integral of the explicit solution of the one-site kinetics
+`θ' = k_on L (1 - θ) - k_off θ` (`k_on = k_off / K_d`) during the pulse, followed by
+`θ' = -k_off θ` after washout. -/
+
+/-- **Uniqueness of the physical Morrison root.** If `y ≤ I` and
+`(E - y)(I - y) = K y`, then `y = morrisonComplex E I K`. -/
+theorem morrison_root_unique (E I K y : ℝ) (hE : 0 < E) (hI : 0 ≤ I) (hK : 0 < K)
+    (hyI : y ≤ I) (hmass : (E - y) * (I - y) = K * y) :
+    y = morrisonComplex E I K := by
+  have hx := (morrison_resolution E K K hE hK).1 I hI
+  simp only at hx
+  obtain ⟨hx0, hxE, hxI, hxm⟩ := hx
+  set x := morrisonComplex E I K with hxdef
+  by_contra hne
+  have hfac : (y - x) * (y + x - (E + I + K)) = 0 := by
+    linear_combination hmass - hxm
+  have hne' : y - x ≠ 0 := sub_ne_zero.mpr hne
+  have hz : y + x - (E + I + K) = 0 := by
+    rcases mul_eq_zero.1 hfac with h | h
+    · exact absurd h hne'
+    · exact h
+  linarith
+
+/-- Pulse-phase occupancy: solution of `θ' = (k_off/K_d) L (1 - θ) - k_off θ`, `θ(0) = 0`. -/
+noncomputable def pulseOcc (L Kd koff t : ℝ) : ℝ :=
+  (L / (L + Kd)) * (1 - exp (-(koff * (1 + L / Kd)) * t))
+
+/-- `pulseOcc` starts at `0` and satisfies the one-site binding ODE with `k_on = k_off / K_d`. -/
+theorem pulseOcc_ode (L Kd koff : ℝ) (hL : 0 < L) (hKd : 0 < Kd) (t : ℝ) :
+    pulseOcc L Kd koff 0 = 0 ∧
+      HasDerivAt (pulseOcc L Kd koff)
+        ((koff / Kd) * L * (1 - pulseOcc L Kd koff t) - koff * pulseOcc L Kd koff t) t := by
+  refine ⟨by simp [pulseOcc], ?_⟩
+  have h1 : HasDerivAt (fun t : ℝ => -(koff * (1 + L / Kd)) * t) (-(koff * (1 + L / Kd))) t := by
+    exact hasDerivAt_const_mul _
+  have h2 := ((h1.exp).const_sub 1).const_mul (L / (L + Kd))
+  refine h2.congr_deriv ?_
+  simp only [pulseOcc]
+  have : L + Kd ≠ 0 := by positivity
+  field_simp
+  ring
+
+/-- Washout-phase occupancy `θ(T) e^{-k_off (t - T)}`, written as `c e^{-k_off t}`. -/
+noncomputable def washOcc (L Kd koff T t : ℝ) : ℝ :=
+  pulseOcc L Kd koff T * exp (koff * T) * exp ((-koff) * t)
+
+lemma washOcc_eq (L Kd koff T t : ℝ) :
+    washOcc L Kd koff T t = pulseOcc L Kd koff T * exp (-koff * (t - T)) := by
+  unfold washOcc
+  rw [mul_assoc, ← exp_add]
+  congr 2
+  ring
+
+/-- **The closed form `totalAUO` is the integral of the explicit solution.**
+For `L, K_d, k_off, T > 0`,
+`∫_0^T θ_pulse(t) dt + ∫_T^∞ θ(T) e^{-k_off (t - T)} dt = totalAUO L K_d k_off T`. -/
+theorem totalAUO_eq_integral (L Kd koff T : ℝ) (hL : 0 < L) (hKd : 0 < Kd) (hk : 0 < koff) :
+    (∫ t in (0 : ℝ)..T, pulseOcc L Kd koff t) +
+      (∫ t in Set.Ioi T, pulseOcc L Kd koff T * exp (-koff * (t - T))) =
+        totalAUO L Kd koff T := by
+  have hkobs : 0 < koff * (1 + L / Kd) := by positivity
+  have hLK : L + Kd ≠ 0 := by positivity
+  -- pulse part by the fundamental theorem of calculus
+  have hF : ∀ t : ℝ, HasDerivAt
+      (fun t => (L / (L + Kd)) * (t + exp (-(koff * (1 + L / Kd)) * t) / (koff * (1 + L / Kd))))
+      (pulseOcc L Kd koff t) t := by
+    intro t
+    have h1 : HasDerivAt (fun t : ℝ => -(koff * (1 + L / Kd)) * t) (-(koff * (1 + L / Kd))) t := by
+      exact hasDerivAt_const_mul _
+    have h3 := ((hasDerivAt_id' t).add (h1.exp.div_const (koff * (1 + L / Kd)))).const_mul
+      (L / (L + Kd))
+    convert h3 using 1
+    unfold pulseOcc
+    field_simp
+    ring
+  have hcont : Continuous (pulseOcc L Kd koff) := by
+    unfold pulseOcc; fun_prop
+  have hpulse := intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hF t)
+    (hcont.intervalIntegrable 0 T)
+  -- washout part
+  have hwash : ∫ t in Set.Ioi T, pulseOcc L Kd koff T * exp (-koff * (t - T)) =
+      pulseOcc L Kd koff T / koff := by
+    have e : ∀ t : ℝ, pulseOcc L Kd koff T * exp (-koff * (t - T)) =
+        (pulseOcc L Kd koff T * exp (koff * T)) * exp (-koff * t) := by
+      intro t
+      rw [mul_assoc, ← exp_add]
+      congr 2
+      ring
+    rw [show (fun t : ℝ => pulseOcc L Kd koff T * exp (-koff * (t - T))) =
+      fun t => (pulseOcc L Kd koff T * exp (koff * T)) * exp (-koff * t) from funext e]
+    rw [MeasureTheory.integral_const_mul, integral_exp_mul_Ioi (neg_neg_of_pos hk), neg_div_neg_eq]
+    have h1 : exp (koff * T) * exp (-koff * T) = 1 := by rw [← exp_add]; simp
+    calc pulseOcc L Kd koff T * exp (koff * T) * (exp (-koff * T) / koff)
+        = pulseOcc L Kd koff T * (exp (koff * T) * exp (-koff * T)) / koff := by ring
+      _ = pulseOcc L Kd koff T / koff := by rw [h1, mul_one]
+  rw [hpulse, hwash]
+  simp only [mul_zero, Real.exp_zero]
+  unfold totalAUO pulseOcc
+  simp only
+  field_simp
+  ring
 
 end Formal.Biophysics.KineticsResidence

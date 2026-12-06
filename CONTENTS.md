@@ -217,8 +217,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Allosteric cooperativity and coupling bounds: MWC Hill-slope ceiling, KNF separation, EAM link shift, serial chains](results/allosteric-coupling-barriers/PROOF.md) | proof-draft | complete |
 | [Walsh-Hadamard epistasis: additive approximation, wild-type extrapolation error, Dirichlet energy, and peaks versus sign epistasis](results/epistasis-fourier-barriers/PROOF.md) | proof-draft | complete |
 | [Combination pharmacology and resistance bounds: Bliss versus Loewe, escape probabilities, sharp-peak quasispecies, log-sum-exp potency, Hill windows](results/drug-resistance-barriers/PROOF.md) | proof-draft | complete |
-| [Ternary complex hook-effect and multivalent avidity barriers](results/avidity-hook-barriers/PROOF.md) | proof-draft | complete |
-| [Tight-binding Morrison kinetics, residence-time conservation, and dosing-horizon barriers](results/kinetics-residence-barriers/PROOF.md) | proof-draft | complete |
+| [Ternary-complex hook effect (free-ligand parametrization) and multivalent avidity](results/avidity-hook-barriers/PROOF.md) | proof-draft | complete |
+| [Morrison tight-binding kinetics, pulse-plus-washout occupancy, a toy delayed-suppression model, and periodic dosing](results/kinetics-residence-barriers/PROOF.md) | proof-draft | complete |
 | [Chemical reaction network Horn-Jackson Lyapunov dissipation and Birch equilibrium uniqueness](results/crn-lyapunov-barriers/PROOF.md) | proof-draft | complete |
 | [Within-host antiviral R0 clearance, SIR peak invariant, Michaelis-Menten AUC, and Moran fixation](results/viral-moran-barriers/PROOF.md) | proof-draft | complete |
 | [Acoustic bubble Minnaert resonance, off-resonance safety, and stage-structured Leslie leverage](results/bubble-resonance-stage-leverage/PROOF.md) | proof-draft | complete |
@@ -395,9 +395,9 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Free-energy perturbation, Bennett acceptance ratio, estimator bias, alchemical staging, and a finite-state Jarzynski equality](results/jarzynski-fep-barriers/PROOF.md) | proof-draft | complete |
 | [Feynman-Kac normalizer identity and finite-space importance-sampling, effective-sample-size and tempering bounds](results/feynman-kac-smc-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete-time thermodynamic uncertainty relations: violation of the continuous-time form, triangular-discrimination hierarchy, and a multi-current SNR ceiling](results/discrete-tur-barriers/PROOF.md) | proof-draft | complete |
-| [Enthalpy-entropy compensation, heat-capacity stability windows, and Gibbs-Bogoliubov reorganization](results/thermo-compensation-barriers/PROOF.md) | proof-draft | complete |
+| [Van 't Hoff least squares and statistical compensation, heat-capacity stability window, and Gibbs-Bogoliubov identities](results/thermo-compensation-barriers/PROOF.md) | proof-draft | complete |
 | [Potts sequence-model zero-sum gauge optimality, Chow-Liu tree KL, and multi-information barriers](results/potts-gauge-barriers/PROOF.md) | proof-draft | complete |
-| [Discrete Transition Path Theory duality, cut-set bottlenecks, and replica-exchange overlap ceilings](results/transition-path-barriers/PROOF.md) | proof-draft | complete |
+| [Discrete transition path theory: committor existence and uniqueness, Thomson duality, cut-set bound, and a replica-exchange inequality](results/transition-path-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete optimal transport duality, Sinkhorn entropic sandwiches, and score-matching blindness](results/optimal-transport-barriers/PROOF.md) | proof-draft | complete |
 | [Diffusion log-SNR schedules, Tweedie score identity, Gaussian I-MMSE, and discretization optimality](results/diffusion-snr-schedule-barriers/PROOF.md) | proof-draft | complete |
 | [Debye-Huckel Yukawa screening, cutoff truncation tails, and Manning condensation walls](results/debye-huckel-electrostatics/PROOF.md) | proof-draft | complete |
