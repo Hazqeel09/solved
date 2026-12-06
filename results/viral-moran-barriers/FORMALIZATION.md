@@ -1,24 +1,37 @@
-# Formalization Notes: `viral-moran-barriers`
+# Formalization: `viral-moran-barriers`
 
-## Lean Module
+- Module: [`formal/Formal/Biophysics/ViralMoran.lean`](../../formal/Formal/Biophysics/ViralMoran.lean), namespace `Formal.Biophysics.ViralMoran`.
+- Toolchain: Lean 4 with Mathlib as pinned in `formal/lean-toolchain`.
 
-- **Source:** [`formal/Formal/Biophysics/ViralMoran.lean`](../../formal/Formal/Biophysics/ViralMoran.lean)
-- **Axiom Audit:** [`formal/FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean) — every exported theorem depends exclusively on `[propext, Classical.choice, Quot.sound]`.
+| PROOF.md result | Lean theorem | Exact content of the Lean statement |
+| --- | --- | --- |
+| 1 | `Formal.Biophysics.ViralMoran.antiviral_r0_clearance` | `0 < R₀`, `ε₁ ε₂ ∈ (0,1)`: `(1−ε)R₀ < 1 ↔ 1 − 1/R₀ < ε`; `max ε₁ ε₂ < 1−(1−ε₁)(1−ε₂) < 1`; `(1−ε_comb)R₀ = (1−ε₁)(1−ε₂)R₀`. |
+| 2 | `Formal.Biophysics.ViralMoran.sir_first_integral` | `0 < β`; `S I : ℝ → ℝ` with `HasDerivAt S (−β S t I t) t`, `HasDerivAt I (β S t I t − γ I t) t`, `0 < S t` for `t ≥ 0`: `S T + I T − (γ/β) log S T = S 0 + I 0 − (γ/β) log S 0` for `T ≥ 0`. |
+| 2 | `Formal.Biophysics.ViralMoran.sir_peak_infected_ode` | same hypotheses plus `0 < γ`: for `t ≥ 0`, `I t ≤ S 0 + I 0 − (γ/β)(1 + log(β S 0/γ))` and equality `↔ S t = γ/β`. |
+| 2 | `Formal.Biophysics.ViralMoran.sir_ceiling_at_zero_iff` | hypotheses of `sir_peak_infected_ode`: `I 0 = S 0 + I 0 − (γ/β)(1 + log(β S 0/γ)) ↔ β S 0 = γ`. |
+| 2 | `Formal.Biophysics.ViralMoran.sir_peak_from_invariant` | positive `T₀ R₀ T` and the invariant as a **hypothesis** `hinv`: the same ceiling and equality iff `T = T₀/R₀`. (Renamed from `sir_peak_infected_exact`.) |
+| 3 | `Formal.Biophysics.ViralMoran.mm_auc_finite_time` | `V K > 0`, `HasDerivAt C (−V C t/(K + C t)) t` and `0 ≤ C t` for `t ≥ 0`, `T ≥ 0`: `∫ t in 0..T, C t = (K(C 0 − C T) + (C 0² − C T²)/2)/V`. |
+| 3 | `Formal.Biophysics.ViralMoran.mm_auc_total` | same plus `Tendsto C atTop (nhds 0)`: `Tendsto (T ↦ ∫ t in 0..T, C t) atTop (nhds ((C 0/V)(K + C 0/2)))`. |
+| 3 | `Formal.Biophysics.ViralMoran.mm_auc_superproportional` | `V, C₀ > 0`, `α > 1`, `AUC C = (C/V)(K + C/2)`: `AUC(αC₀) − α AUC(C₀) = α(α−1)C₀²/(2V)` and it is `> 0`. |
+| 4 | `Formal.Biophysics.ViralMoran.moranFix_harmonic` | `0 < N`, `0 < r`: `moranFix r N 0 = 0`, `moranFix r N N = 1`, interior jump-chain recurrence with `(r/(r+1))`, `(1/(r+1))` (renamed from `moran_fixation_exact`). |
+| 4 | `Formal.Biophysics.ViralMoran.moran_fixation_unique` | `0 < N`, `0 < r`: `moranFix` has boundary values `0, 1` and satisfies `MoranFirstStep r N`; every `x : ℕ → ℝ` with `x 0 = 0`, `x N = 1`, `MoranFirstStep r N x` has `x i = moranFix r N i` for `i ≤ N`. |
+| 5 | `Formal.Biophysics.ViralMoran.moran_beneficial_limit` | `1 < r`, `0 < N`: `1 − 1/r < moranFix r N 1` and `moranFix r (N+1) 1 < moranFix r N 1`. |
 
-## Exported Theorems
+Definitions: `moranFix` (closed form), `moranUp`, `moranDown`, `MoranFirstStep`, `moranS`. Helper lemmas: `moranUp_eq`, `moranDown_pos`, `firstStep_iff`, `moran_solution_form`, `moranS_pos`, `moranFix_firstStep`.
 
-| Theorem | Summary |
-| --- | --- |
-| `Formal.Biophysics.ViralMoran.antiviral_r0_clearance` | Exact antiviral clearance threshold $\varepsilon > 1 - 1/R_0$ and dual-inhibitor strict efficacy dominance. |
-| `Formal.Biophysics.ViralMoran.sir_peak_infected_exact` | Exact Kermack–McKendrick SIR peak-infected ceiling $T_0 + I_0 - (T_0/R_0)(1 + \ln R_0)$ with unique attainment at $T = T_0/R_0$. |
-| `Formal.Biophysics.ViralMoran.mm_auc_superproportional` | Exact super-proportional exposure excess $\alpha(\alpha - 1) C_0^2 / (2 V_{\max}) > 0$ under Michaelis–Menten clearance. |
-| `Formal.Biophysics.ViralMoran.moran_fixation_exact` | Exact Moran (1958) absorbing boundaries and interior birth-death harmonic recurrence for all $r > 0$. |
-| `Formal.Biophysics.ViralMoran.moran_beneficial_limit` | Strict finite-size advantage $\rho_1(r, N) > 1 - 1/r$ and strict monotonicity in $N$ for beneficial mutants ($r > 1$). |
+## Modelling assumptions taken as hypotheses
 
-## Reproducibility
+- Solutions of the SIR and Michaelis–Menten ODEs are hypotheses (`HasDerivAt` at every `t ≥ 0`, positivity of `S`, nonnegativity of `C`). `HasDerivAt` is two-sided, so at `t = 0` the solution must be differentiable on a neighbourhood of `0` (e.g. extended to slightly negative times); this applies to `sir_first_integral`, `sir_peak_infected_ode` and `mm_auc_*`.
+- `C → 0` in `mm_auc_total`.
+- In `sir_peak_from_invariant` the invariant is a hypothesis; `sir_peak_infected_ode` derives it.
+- The Bliss combination `1 − (1−ε₁)(1−ε₂)` is a definition inside `antiviral_r0_clearance`.
 
-```sh
-cd formal && lake build Formal.Biophysics.ViralMoran FormalTests.Axioms
-python3 -m scripts.verify viral-moran-barriers
-python3 -m unittest tests/test_viral_moran.py -v
-```
+## Not formalized
+
+- That the fixation probability of the Moran stochastic process equals the unique solution of the first-step equations (no probability space or martingale argument).
+- Attainment of the SIR ceiling at a time `t > 0` (existence of a time with `S(t) = γ/β`); only the `t = 0` case is proved.
+- Existence of ODE solutions; `C(t) → 0` from the ODE.
+
+## Trust
+
+Kernel-checked. Axiom audit in `formal/FormalTests/Axioms.lean`, generated by the integrator.

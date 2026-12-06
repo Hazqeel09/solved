@@ -45,9 +45,14 @@
       "theorems": [
         "Formal.Biophysics.CRNLyapunov.pseudo_helmholtz_nonneg",
         "Formal.Biophysics.CRNLyapunov.detailed_balance_dissip",
-        "Formal.Biophysics.CRNLyapunov.complex_balanced_lyap",
+        "Formal.Biophysics.CRNLyapunov.complex_balanced_flux_inequality",
         "Formal.Biophysics.CRNLyapunov.stoichiometric_invar",
-        "Formal.Biophysics.CRNLyapunov.birch_equilib_unique"
+        "Formal.Biophysics.CRNLyapunov.log_pairing_nonneg_eq_zero_iff",
+        "Formal.Biophysics.CRNLyapunov.mass_action_lyapunov_rate_nonpos",
+        "Formal.Biophysics.CRNLyapunov.pseudo_helmholtz_hasDerivAt",
+        "Formal.Biophysics.CRNLyapunov.horn_jackson_lyapunov",
+        "Formal.Biophysics.CRNLyapunov.mass_action_conserved",
+        "Formal.Biophysics.CRNLyapunov.complex_balanced_equilibrium_unique"
       ]
     },
     {
@@ -209,10 +214,16 @@
       "file": "formal/Formal/Biophysics/ViralMoran.lean",
       "theorems": [
         "Formal.Biophysics.ViralMoran.antiviral_r0_clearance",
-        "Formal.Biophysics.ViralMoran.sir_peak_infected_exact",
+        "Formal.Biophysics.ViralMoran.sir_peak_from_invariant",
         "Formal.Biophysics.ViralMoran.mm_auc_superproportional",
-        "Formal.Biophysics.ViralMoran.moran_fixation_exact",
-        "Formal.Biophysics.ViralMoran.moran_beneficial_limit"
+        "Formal.Biophysics.ViralMoran.moranFix_harmonic",
+        "Formal.Biophysics.ViralMoran.moran_beneficial_limit",
+        "Formal.Biophysics.ViralMoran.sir_first_integral",
+        "Formal.Biophysics.ViralMoran.sir_peak_infected_ode",
+        "Formal.Biophysics.ViralMoran.sir_ceiling_at_zero_iff",
+        "Formal.Biophysics.ViralMoran.mm_auc_finite_time",
+        "Formal.Biophysics.ViralMoran.mm_auc_total",
+        "Formal.Biophysics.ViralMoran.moran_fixation_unique"
       ]
     },
     {
@@ -385,7 +396,11 @@
         "Formal.Geometry.StericPack.excluded_volume_radius_wall",
         "Formal.Geometry.StericPack.lennard_jones_global_min",
         "Formal.Geometry.StericPack.clash_repair_displacement",
-        "Formal.Geometry.StericPack.coordination_angle_ceiling"
+        "Formal.Geometry.StericPack.coordination_angle_ceiling",
+        "Formal.Geometry.StericPack.clash_free_rg_floor_attained",
+        "Formal.Geometry.StericPack.excluded_volume_packing",
+        "Formal.Geometry.StericPack.excluded_volume_radius_wall_geom",
+        "Formal.Geometry.StericPack.clash_repair_attained"
       ]
     },
     {
@@ -795,7 +810,11 @@
         "Formal.Physics.PottsGauge.gauge_invariant_boltzmann",
         "Formal.Physics.PottsGauge.multi_info_indep_floor",
         "Formal.Physics.PottsGauge.chow_liu_tree_optimality",
-        "Formal.Physics.PottsGauge.potts_logz_convexity"
+        "Formal.Physics.PottsGauge.potts_logz_convexity",
+        "Formal.Physics.PottsGauge.gauge_invariant_energy_L",
+        "Formal.Physics.PottsGauge.gauge_invariant_boltzmann_L",
+        "Formal.Physics.PottsGauge.zero_sum_gauge_optimality_L",
+        "Formal.Physics.PottsGauge.chow_liu_max_weight_tree"
       ]
     },
     {

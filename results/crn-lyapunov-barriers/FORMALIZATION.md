@@ -1,24 +1,36 @@
-# Formalization Notes: `crn-lyapunov-barriers`
+# Formalization: `crn-lyapunov-barriers`
 
-## Lean Module
+- Module: [`formal/Formal/Biophysics/CRNLyapunov.lean`](../../formal/Formal/Biophysics/CRNLyapunov.lean), namespace `Formal.Biophysics.CRNLyapunov`.
+- Toolchain: Lean 4 with Mathlib as pinned in `formal/lean-toolchain`.
 
-- **Source:** [`formal/Formal/Biophysics/CRNLyapunov.lean`](../../formal/Formal/Biophysics/CRNLyapunov.lean)
-- **Axiom Audit:** [`formal/FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean) — every exported theorem depends exclusively on `[propext, Classical.choice, Quot.sound]`.
+Definitions: `monomial`, `massActionField`, `IsComplexBalanced`, `logPotential`.
 
-## Exported Theorems
+| PROOF.md result | Lean theorem | Exact content of the Lean statement |
+| --- | --- | --- |
+| 1 | `Formal.Biophysics.CRNLyapunov.pseudo_helmholtz_nonneg` | `c, cStar : Fin n → ℝ` positive: `0 ≤ G` and `G = 0 ↔ c = cStar`. |
+| 2 | `Formal.Biophysics.CRNLyapunov.detailed_balance_dissip` | `0 < Jp, Jm`: `0 ≤ (Jp − Jm) log(Jp/Jm)` and it is `0` iff `Jp = Jm`. |
+| 3 | `Formal.Biophysics.CRNLyapunov.complex_balanced_flux_inequality` | `J ≥ 0`, `∀ a, Σ_b J a b = Σ_b J b a`, any `ψ`: `Σ_a Σ_b J a b · exp(ψ a) · (ψ b − ψ a) ≤ 0`. |
+| 4 | `Formal.Biophysics.CRNLyapunov.mass_action_lyapunov_rate_nonpos` | `k ≥ 0`, `cs, c` positive, `IsComplexBalanced Y k cs`: `Σ_i (log c i − log cs i) · massActionField Y k c i ≤ 0`. |
+| 4 | `Formal.Biophysics.CRNLyapunov.pseudo_helmholtz_hasDerivAt` | positive `c i t`, `HasDerivAt (c i) (massActionField … i) t`: `HasDerivAt (s ↦ Σ_i (c i s · log(c i s/cs i) − c i s + cs i)) (Σ_i log(c i t/cs i) · field i) t`. |
+| 4 | `Formal.Biophysics.CRNLyapunov.horn_jackson_lyapunov` | `k ≥ 0`, `cs > 0` complex-balanced, `c` positive with `HasDerivAt` of the mass-action field for all `t ≥ 0`: the derivative of `G` is `Σ_i log(c i t/cs i) · field i ≤ 0` for `t ≥ 0`, and `G` is `AntitoneOn (Set.Ici 0)`. |
+| 5 | `Formal.Biophysics.CRNLyapunov.stoichiometric_invar` | `ℓ` with `∀ j, Σ_i ℓ i S i j = 0`: `Σ_i ℓ i (Σ_j S i j v j) = 0`. |
+| 5 | `Formal.Biophysics.CRNLyapunov.mass_action_conserved` | `ℓ` with `k a b ≠ 0 → Σ_i ℓ i (Y b i − Y a i) = 0`; trajectory with `HasDerivAt` for `t ≥ 0`: `Σ_i ℓ i c i T = Σ_i ℓ i c i 0` for `T ≥ 0`. |
+| 6 | `Formal.Biophysics.CRNLyapunov.complex_balanced_equilibrium_unique` | `k ≥ 0`, `cs, c2` positive, `IsComplexBalanced Y k cs`, `∀ i, massActionField Y k c2 i = 0`, `z` with `k a b = 0 → z a b = 0` and `c2 i − cs i = Σ_{a,b} z a b (Y b i − Y a i)`: `c2 = cs`. |
+| 6 (lemma) | `Formal.Biophysics.CRNLyapunov.log_pairing_nonneg_eq_zero_iff` | `c₁, c₂` positive: `0 ≤ Σ (log c₁ − log c₂)(c₁ − c₂)` and `= 0 ↔ c₁ = c₂`. |
 
-| Theorem | Summary |
-| --- | --- |
-| `Formal.Biophysics.CRNLyapunov.pseudo_helmholtz_nonneg` | Global nonnegativity and strict rigidity $G(c, c^*) = 0 \iff c = c^*$ of the pseudo-Helmholtz free energy. |
-| `Formal.Biophysics.CRNLyapunov.detailed_balance_dissip` | Nonnegativity and equilibrium characterization $(J^+ - J^-)\ln(J^+ / J^-) = 0 \iff J^+ = J^-$. |
-| `Formal.Biophysics.CRNLyapunov.complex_balanced_lyap` | Horn–Jackson (1972) global Lyapunov dissipation $\sum_{a,b} J_{ab} e^{\psi_a}(\psi_b - \psi_a) \le 0$ for any complex-balanced network. |
-| `Formal.Biophysics.CRNLyapunov.stoichiometric_invar` | Exact conservation $\sum_i \ell_i (\sum_j S_{ij} v_j) = 0$ for every $\ell \in \ker(S^\top)$. |
-| `Formal.Biophysics.CRNLyapunov.birch_equilib_unique` | Birch's theorem: $\langle \ln c_1 - \ln c_2, c_1 - c_2\rangle \ge 0$ with equality iff $c_1 = c_2$. |
+Renamed from the previous version: `complex_balanced_lyap` → `complex_balanced_flux_inequality`; `birch_equilib_unique` → `log_pairing_nonneg_eq_zero_iff`.
 
-## Reproducibility
+## Modelling assumptions taken as hypotheses
 
-```sh
-cd formal && lake build Formal.Biophysics.CRNLyapunov FormalTests.Axioms
-python3 -m scripts.verify crn-lyapunov-barriers
-python3 -m unittest tests/test_crn_lyapunov.py -v
-```
+- Mass-action kinetics with natural-number complex compositions and `k ≥ 0` (definition of `massActionField`).
+- A trajectory is a positive function with `HasDerivAt` equal to the vector field at every `t ≥ 0`; its existence is not proved. `HasDerivAt` is two-sided, so at `t = 0` the solution must be differentiable on a neighbourhood of `0` (this affects `horn_jackson_lyapunov` and `mass_action_conserved`).
+- The complexes `Y a` are pairwise distinct (complex balance is imposed per index `a`; duplicate complexes would be merged first).
+- Complex balance of `cs` is a hypothesis; its existence is not claimed.
+
+## Not formalized
+
+Existence of complex-balanced steady states, global stability / LaSalle, deficiency theorems, Birch's theorem proper (existence and uniqueness in each class for toric systems), strict decrease of `G`.
+
+## Trust
+
+Kernel-checked; axioms of `complex_balanced_equilibrium_unique` and `horn_jackson_lyapunov` checked with `#print axioms`: `propext`, `Classical.choice`, `Quot.sound`. Registry/audit in `formal/FormalTests/Axioms.lean` regenerated by the integrator.

@@ -1,38 +1,44 @@
-# Potts Sequence-Model Zero-Sum Gauge Optimality, Chow–Liu Tree KL, and Multi-Information Barriers
+# Zero-sum gauge optimality, multi-information floor and Chow–Liu optimisation over spanning trees (Potts models)
 
-## Problem Statement and Prior Literature
+## Setting
 
-Pairwise Potts graphical models (Direct Coupling Analysis) and tree-structured dependence approximations underpin coevolutionary sequence modeling and protein contact inference. Three fundamental mathematical invariants govern them: gauge freedom in coupling norms, irreducible independent-site approximation error, and exact tree-structure KL optimality.
+- Alphabet `Fin q` (`q ≥ 1`), `L ≥ 1` sites. All distributions are finite and, where logarithms occur, strictly positive.
+- **Two-site block.** `J : [q₁] × [q₂] → ℝ`. Zero-sum projection `J̃(a,b) = J(a,b) − mean_b J(a,·) − mean_a J(·,b) + mean J`. A gauge shift is `J'(a,b) = J(a,b) + f(a) + g(b)`.
+- **L-site model.** Fields `h i`, couplings `J i j` for `i < j`, energy `E(x) = Σ_i h_i(x_i) + Σ_{i<j} J_ij(x_i, x_j)`. A gauge shift adds `f_ij(a) + g_ij(b)` to `J_ij` and subtracts the induced site field `u_i(a) = Σ_{j>i} f_ij(a) + Σ_{j<i} g_ji(a)` from `h_i`. The Boltzmann law is `exp(−E)/Z`.
+- **Rooted spanning trees.** A tree rooted at `r` is a parent function `par` with `par r = r` and every node reaching `r` by iterating `par` (`IsRootedTree`). Edges are `{i, par i}`, `i ≠ r`. There are `L^(L−2)` of them (Cayley), in bijection with undirected spanning trees. This bijection and the symmetry `I(X_i;X_j) = I(X_j;X_i)` (which makes the weight independent of the root) are used only informally.
+- `p` strictly positive on `(Fin q)^L`, sum 1. `p_i`, `p_ij` marginals. `I(X_i;X_j)` mutual information, `TC(p) = KL(p ‖ ⊗p_i)`, `W(T) = Σ_{i≠r} I(X_i; X_{par i})`. A tree model is `q_T(x) = q_r(x_r) Π_{i≠r} q_i(x_i | x_{par i})` with positive normalised conditionals; `p_T` uses the marginals/conditionals of `p`.
 
-Primary foundations in the literature include:
-- **Zero-sum (Ising) gauge for Potts contact inference:** Ekeberg, Lövkvist, Lan, Weigt, and Aurell (2013), *Improved contact prediction in proteins: Using pseudolikelihoods to infer Potts models*, Phys. Rev. E 87(1):012707 ([DOI:10.1103/PhysRevE.87.012707](https://doi.org/10.1103/PhysRevE.87.012707)).
-- **Optimal tree approximation by maximum-mutual-information spanning trees:** Chow and Liu (1968), *Approximating discrete probability distributions with dependence trees*, IEEE Trans. Inf. Theory 14(3):462–467 ([DOI:10.1109/TIT.1968.1054142](https://doi.org/10.1109/TIT.1968.1054142)).
+## Results
 
-### What Is Proved Here (Exact Algebraic Orthogonality and Information-Theoretic Laws)
+1. (Ekeberg et al. 2013 set the gauge; the Pythagorean identity is elementary.) `zero_sum_gauge_optimality`: `J̃` has zero row and column sums; for every `f, g`, `‖J'‖² = ‖J̃‖² + ‖J' − J̃‖²`, so `‖J̃‖² ≤ ‖J'‖²` with equality iff `J' = J̃`.
+2. `zero_sum_gauge_optimality_L`: the same block-wise for `J i j` over all pairs `(i,j)`, with the summed Frobenius norm.
+3. `gauge_invariant_boltzmann` (two sites, `exp(h₁+h₂+J)/Z`, with zero-sum fields) and `gauge_invariant_energy_L`, `gauge_invariant_boltzmann_L` (L sites): the gauge shift with compensating fields leaves every energy and the Boltzmann law unchanged.
+4. (Standard.) `multi_info_indep_floor`: `KL(p ‖ r₁⊗r₂) = I(X₁;X₂) + KL(p₁‖r₁) + KL(p₂‖r₂)`, hence `≥ I ≥ 0`.
+5. (Chow–Liu 1968.) `chow_liu_tree_optimality`: for any parent function with `par i ≠ i` for `i ≠ r`: `KL(p ‖ p_T) = TC(p) − W(T)` and `KL(p ‖ p_T) ≤ KL(p ‖ q_T)` for every tree model on `T`.
+6. (Chow–Liu 1968, finite alphabet.) `chow_liu_max_weight_tree`, for a fixed root `r`: (a) `KL(p‖p_T) = TC(p) − W(T)` for every rooted tree; (b) `KL(p‖p_T) ≤ KL(p‖q_T)` on each rooted tree; (c) a maximum-`W` rooted tree exists; (d) a maximum-`W` rooted tree `T*` satisfies `KL(p‖p_{T*}) ≤ KL(p‖q_T)` for every rooted tree `T` and every tree model `q_T`; (e) `W(T') < W(T) ⇒ KL(p‖p_T) < KL(p‖p_{T'})`.
+7. (Standard Bregman identity of exponential families.) `potts_logz_convexity`: for `Z(θ) = Σ_x e^{θφ(x)}`, `ln Z(θ₂) − ln Z(θ₁) − (θ₂−θ₁)E_{θ₁}φ = KL(p_{θ₁}‖p_{θ₂}) ≥ 0`, and the Jensen gap `λ ln Z(θ₁) + (1−λ) ln Z(θ₂) − ln Z(θ_λ) = λ KL(p_{θ_λ}‖p_{θ₁}) + (1−λ) KL(p_{θ_λ}‖p_{θ₂}) ≥ 0`.
 
-Every claim below is machine-checked from first principles in Lean 4.34.1 / Mathlib with zero `sorry`s and standard axioms only (`[propext, Classical.choice, Quot.sound]`):
+## Proofs
 
-1. **Exact Zero-Sum Gauge Pythagorean Frobenius Optimality (`zero_sum_gauge_optimality`):**
-   Projecting any pairwise coupling matrix $J \in \mathbb{R}^{q_1 \times q_2}$ to $\tilde{J}(a, b) = J(a, b) - \bar{J}(a, \cdot) - \bar{J}(\cdot, b) + \bar{J}(\cdot, \cdot)$ enforces $\sum_b \tilde{J}(a, b) = 0$ and $\sum_a \tilde{J}(a, b) = 0$. Across **every** gauge-equivalent coupling $J'(a, b) = J(a, b) + f(a) + g(b)$,
-   $$\|J'\|_F^2 = \|\tilde{J}\|_F^2 + \|J' - \tilde{J}\|_F^2 \ge \|\tilde{J}\|_F^2,$$
-   with equality **if and only if** $J' = \tilde{J}$.
+1. Row and column sums vanish by direct summation. With `J' − J̃ = f' + g'` (`f' = f − mean f + …` an additive separable function) and `J̃` zero-sum, the cross term `Σ J̃ (f'+g')` vanishes because every row and column of `J̃` sums to zero; this gives the Pythagorean split, hence the inequality and the equality case (the residual sum of squares is zero iff `J' = J̃`).
+2. Apply 1 to each block and add.
+3. `Σ_{i<j}(f_ij(x_i) + g_ij(x_j)) = Σ_i u_i(x_i)` by exchanging the order of summation, so `E` is unchanged; the Boltzmann law is a function of `E`. The two-site statement shifts `h, J` by a constant `c` and the ratio `e^{…}/Z` is invariant.
+4. `log(p/(r₁r₂)) = log(p/(p₁p₂)) + log(p₁/r₁) + log(p₂/r₂)`; sum against `p`; `KL ≥ 0` by `log t ≤ t − 1` (Gibbs).
+5. `p_T/Π p_i = Π_{i≠r} p_{i,par i}/(p_i p_{par i})`; taking `p`-expectations of the logarithm gives `TC − W`. For `q_T`: `KL(p‖q_T) − KL(p‖p_T) = KL(p_r‖q_r) + Σ_i E_{p_{par i}} KL(p_{i|par i} ‖ q_{i|par i}) ≥ 0`.
+6. (a),(b) are 5 (acyclicity gives `par i ≠ i`; the uniform model supplies a normalised `q_T` for (a)). (c) The set of rooted trees is a finite nonempty subset of `Fin L → Fin L` (it contains the constant map `r`). (d) `KL(p‖p_{T*}) = TC − W(T*) ≤ TC − W(T) = KL(p‖p_T) ≤ KL(p‖q_T)`. (e) from (a).
+7. `log(p_a/p_b)` is affine in `φ`, so `E_{θ₁}` of it is `(θ₁−θ₂)E φ + ln Z(θ₂) − ln Z(θ₁)`. The Jensen gap follows by applying this at `θ_λ` to both endpoints and using `λ(θ₁−θ_λ) + (1−λ)(θ₂−θ_λ) = 0`.
 
-2. **Exact Boltzmann Gauge Invariance (`gauge_invariant_boltzmann`):**
-   Absorbing row/column shifts into zero-sum single-site fields $(\tilde{h}_1, \tilde{h}_2)$ preserves the exact Boltzmann probability $p(a, b)$ identically across all $(a, b)$.
+## Novelty and prior work
 
-3. **Exact Multi-Information Independent-Site Floor (`multi_info_indep_floor`):**
-   For any positive joint distribution $p(a, b)$ and product model $r_1 \otimes r_2$,
-   $$D_{\mathrm{KL}}(p \| r_1 \otimes r_2) = I(X_1; X_2) + D_{\mathrm{KL}}(p_1 \| r_1) + D_{\mathrm{KL}}(p_2 \| r_2) \ge I(X_1; X_2) \ge 0.$$
-
-4. **Exact Chow–Liu Rooted-Tree KL Decomposition (`chow_liu_tree_optimality`):**
-   For any loop-free rooted dependence graph $(r, \mathrm{par})$ on $L$ sites over alphabet `Fin q`, the empirical conditional tree distribution $p_T$ satisfies
-   $$D_{\mathrm{KL}}(p \| p_T) = \underbrace{D_{\mathrm{KL}}\!\left(p \,\Big\|\, \prod_i p_i\right)}_{\text{Total Correlation}} - \sum_{i \neq r} I\bigl(X_i; X_{\mathrm{par}(i)}\bigr) \;\le\; D_{\mathrm{KL}}(p \| q_T)$$
-   for every alternative conditional parameterization $q_T$ on the same tree—proving simultaneously that empirical conditionals are KL-optimal on a fixed tree and that maximum-weight mutual-information spanning trees globally minimize $D_{\mathrm{KL}}(p \| q_T)$.
-
-5. **Exact Exponential-Family Log-Partition Bregman–KL Convexity (`potts_logz_convexity`):**
-   For $Z(\theta) = \sum_{x \in s} \exp(\theta \phi(x))$, $\ln Z(\theta_2) - \ln Z(\theta_1) - (\theta_2 - \theta_1)\mathbb{E}_{\theta_1}[\phi] = D_{\mathrm{KL}}(p_{\theta_1} \| p_{\theta_2}) \ge 0$, yielding the exact Jensen–Bregman convexity gap $\lambda \ln Z(\theta_1) + (1 - \lambda)\ln Z(\theta_2) - \ln Z(\theta_\lambda) = \lambda D_{\mathrm{KL}}(p_{\theta_\lambda} \| p_{\theta_1}) + (1 - \lambda) D_{\mathrm{KL}}(p_{\theta_\lambda} \| p_{\theta_2}) \ge 0$.
+All results are known: Chow and Liu (1968, *IEEE Trans. Inf. Theory* 14(3):462–467; the maximum-weight mutual-information tree theorem is their main result, theorem number not verified here), the Potts gauge (Ekeberg et al. 2013, where the zero-sum "Ising" gauge is used), and the exponential-family Bregman identity (Wainwright and Jordan 2008, *Foundations and Trends in Machine Learning* 1(1–2), doi:10.1561/2200000001, the chapters on exponential families and conjugate duality; proposition number not verified). The Lean statements are a formalization; novelty is `known`. Search record (2026-12-06): web search for Lean/Mathlib formalizations of Chow–Liu trees returned none; the search may be incomplete. The earlier version of this entry claimed an optimality over trees and uniqueness that Lean did not state; Results 2 and 6 replace those claims.
 
 ## Verification
 
-- **Lean 4.34.1 / Mathlib:** All five theorems are formally verified in [`Formal/Physics/PottsGauge.lean`](../../formal/Formal/Physics/PottsGauge.lean) and audited in [`FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean).
-- **Exact rational & floating-point certificates:** Implemented in [`solved/potts_gauge.py`](../../solved/potts_gauge.py) and tested in [`tests/test_potts_gauge.py`](../../tests/test_potts_gauge.py).
+Lean module `formal/Formal/Physics/PottsGauge.lean`. `tests/test_potts_gauge.py` checks: brute-force enumeration of all parent functions equals `L^(L−2)` and the Prüfer enumeration of labelled trees; for every rooted tree the directly computed `KL(p‖p_T)` equals `TC − W` and the Prim/Chow–Liu tree attains the minimum over all trees (random positive `p` with fixed seeds, floats, non-certificate); a Markov chain is recovered with `KL = 0` and all other trees have positive KL; independent sites give ties; exact `Fraction` checks of L-site energy invariance and that no random gauge shift beats the zero-sum projection.
+
+## Scope and limitations
+
+- Normalisation of tree models `q_T` (they are probability distributions on rooted trees) is not formalized and not used; the inequalities are stated for positive normalised conditionals.
+- Uniqueness of the maximum-weight tree is not claimed (ties occur, e.g. independent sites); only (e) strict improvement is proved.
+- The bijection rooted parent functions ↔ undirected spanning trees and invariance of `W` under re-rooting are informal.
+- Positivity of `p` is assumed throughout.

@@ -219,8 +219,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Combination pharmacology and resistance bounds: Bliss versus Loewe, escape probabilities, sharp-peak quasispecies, log-sum-exp potency, Hill windows](results/drug-resistance-barriers/PROOF.md) | proof-draft | complete |
 | [Ternary-complex hook effect (free-ligand parametrization) and multivalent avidity](results/avidity-hook-barriers/PROOF.md) | proof-draft | complete |
 | [Morrison tight-binding kinetics, pulse-plus-washout occupancy, a toy delayed-suppression model, and periodic dosing](results/kinetics-residence-barriers/PROOF.md) | proof-draft | complete |
-| [Chemical reaction network Horn-Jackson Lyapunov dissipation and Birch equilibrium uniqueness](results/crn-lyapunov-barriers/PROOF.md) | proof-draft | complete |
-| [Within-host antiviral R0 clearance, SIR peak invariant, Michaelis-Menten AUC, and Moran fixation](results/viral-moran-barriers/PROOF.md) | proof-draft | complete |
+| [Mass-action reaction networks: Horn-Jackson Lyapunov function and uniqueness of the complex-balanced steady state per compatibility class](results/crn-lyapunov-barriers/PROOF.md) | proof-draft | complete |
+| [SIR peak from the ODE, Michaelis-Menten exposure, antiviral threshold algebra, and the Moran fixation probability as the unique solution of the first-step equations](results/viral-moran-barriers/PROOF.md) | proof-draft | complete |
 | [Acoustic bubble Minnaert resonance, off-resonance safety, and stage-structured Leslie leverage](results/bubble-resonance-stage-leverage/PROOF.md) | proof-draft | complete |
 | [Multi-dose pharmacokinetic steady-state accumulation, loading doses, and therapeutic windows](results/pk-compartment-dosing-barriers/PROOF.md) | proof-draft | complete |
 | [Solvent-accessible surface inflation, glycan-shield solid angles, and steric probe exclusion](results/glycan-shield-accessibility/PROOF.md) | proof-draft | complete |
@@ -292,7 +292,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Elementary bounds relating TM-score, GDT-TS and mean-square deviation of a fixed deviation profile](results/structural-metric-barriers/PROOF.md) | proof-draft | complete |
 | [Fixed-bond-length chains: reachability bounds, two-link closure, three-bond span, and the discrete Fenchel theorem](results/backbone-kinematics-barriers/PROOF.md) | proof-draft | complete |
 | [SE(3) local-frame equivariance, FAPE invariance, chiral reflection sign flip, and 1D pair obstructions](results/se3-frame-equivariance/PROOF.md) | proof-draft | complete |
-| [Steric packing radius floors, Lennard-Jones global minimum, clash repair, and Rankin ceilings](results/steric-packing-barriers/PROOF.md) | proof-draft | complete |
+| [Steric packing: radius-of-gyration floor and its attainment, excluded-volume wall from disjoint balls, Lennard-Jones minimum, clash repair with attainment, and cosine/simplex ceilings](results/steric-packing-barriers/PROOF.md) | proof-draft | complete |
 | [Spectral graph Laplacian, Easy and Hard Cheeger bounds, and edge-weight monotonicity](results/spectral-graph-barriers/PROOF.md) | proof-draft | complete |
 
 ## Numerical analysis
@@ -396,7 +396,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Feynman-Kac normalizer identity and finite-space importance-sampling, effective-sample-size and tempering bounds](results/feynman-kac-smc-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete-time thermodynamic uncertainty relations: violation of the continuous-time form, triangular-discrimination hierarchy, and a multi-current SNR ceiling](results/discrete-tur-barriers/PROOF.md) | proof-draft | complete |
 | [Van 't Hoff least squares and statistical compensation, heat-capacity stability window, and Gibbs-Bogoliubov identities](results/thermo-compensation-barriers/PROOF.md) | proof-draft | complete |
-| [Potts sequence-model zero-sum gauge optimality, Chow-Liu tree KL, and multi-information barriers](results/potts-gauge-barriers/PROOF.md) | proof-draft | complete |
+| [Potts zero-sum gauge optimality, multi-information floor, and Chow-Liu optimisation over rooted spanning trees](results/potts-gauge-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete transition path theory: committor existence and uniqueness, Thomson duality, cut-set bound, and a replica-exchange inequality](results/transition-path-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete optimal transport duality, Sinkhorn entropic sandwiches, and score-matching blindness](results/optimal-transport-barriers/PROOF.md) | proof-draft | complete |
 | [Diffusion log-SNR schedules, Tweedie score identity, Gaussian I-MMSE, and discretization optimality](results/diffusion-snr-schedule-barriers/PROOF.md) | proof-draft | complete |

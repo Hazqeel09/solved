@@ -3640,11 +3640,11 @@
     },
     {
       "id": "potts-gauge-barriers",
-      "title": "Potts sequence-model zero-sum gauge optimality, Chow-Liu tree KL, and multi-information barriers",
+      "title": "Potts zero-sum gauge optimality, multi-information floor, and Chow-Liu optimisation over rooted spanning trees",
       "subject": "Statistical physics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five quantitative theorems governing pairwise Potts graphical models and tree approximations: (1) the zero-sum gauge projection J_tilde(a, b) = J(a, b) - J_bar(a, .) - J_bar(., b) + J_bar(., .) has zero row and column sums and uniquely minimizes Frobenius norm across every gauge-equivalent coupling J' = J + f + g via the exact Pythagorean identity ||J'||_F^2 = ||J_tilde||_F^2 + ||J' - J_tilde||_F^2; (2) absorbing gauge shifts into zero-sum single-site fields leaves the pairwise Boltzmann distribution identically invariant; (3) independent-site product approximations obey KL(p || r_1 x r_2) = I(X_1; X_2) + KL(p_1 || r_1) + KL(p_2 || r_2) >= I(X_1; X_2) >= 0; (4) on any loop-free rooted dependence graph (r, par), empirical conditional marginals achieve KL(p || p_T) = TotalCorrelation(p) - sum_{i != r} I(X_i; X_{par(i)}) <= KL(p || q_T) for all alternative conditional models q_T; and (5) exponential-family log-partition functions satisfy the exact Bregman-KL identity ln Z(theta_2) - ln Z(theta_1) - (theta_2 - theta_1) E_{theta_1}[phi] = KL(p_{theta_1} || p_{theta_2}) >= 0 and exact Jensen-Bregman convexity.",
+      "statement": "Finite-alphabet results for pairwise Potts models: (1) the zero-sum projection of a two-site coupling block has zero row and column sums and, for every gauge shift J+f+g, ||J'||_F^2 = ||J~||_F^2 + ||J'-J~||_F^2 (equality with J~ iff J'=J~), also blockwise for L sites; (2) gauge shifts with compensating site fields leave the L-site energy and Boltzmann law unchanged (two-site version with zero-sum fields); (3) KL(p||r1 x r2) = I(X1;X2) + KL(p1||r1) + KL(p2||r2); (4) Chow-Liu over rooted spanning trees for strictly positive p on (Fin q)^L: KL(p||p_T) = TC(p) - W(T), p_T beats every tree model on the same tree, a maximum-weight rooted tree exists and its KL is at most that of every tree model on every rooted tree, with strict improvement for strictly smaller weight; (5) the exponential-family Bregman-KL identity and Jensen gap for ln Z. Normalisation of tree models and uniqueness of the optimal tree are not claimed.",
       "proof": "results/potts-gauge-barriers/PROOF.md",
       "tests": [
         "test_potts_gauge.py"
@@ -3657,27 +3657,39 @@
         "files": [
           "formal/Formal/Physics/PottsGauge.lean"
         ],
-        "statement_correspondence": "results/potts-gauge-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib: two-site and L-site zero-sum gauge Pythagorean optimality, Boltzmann/energy gauge invariance, the two-site multi-information KL split, Chow-Liu tree KL identity and optimality over all rooted spanning trees (parent functions with IsRootedTree) against all tree models, and the exponential-family Bregman-KL identity. Not formalized: normalisation of tree models, bijection with undirected trees, uniqueness of the optimal tree.",
         "theorems": [
           "Formal.Physics.PottsGauge.zero_sum_gauge_optimality",
+          "Formal.Physics.PottsGauge.zero_sum_gauge_optimality_L",
           "Formal.Physics.PottsGauge.gauge_invariant_boltzmann",
+          "Formal.Physics.PottsGauge.gauge_invariant_energy_L",
+          "Formal.Physics.PottsGauge.gauge_invariant_boltzmann_L",
           "Formal.Physics.PottsGauge.multi_info_indep_floor",
           "Formal.Physics.PottsGauge.chow_liu_tree_optimality",
+          "Formal.Physics.PottsGauge.chow_liu_max_weight_tree",
           "Formal.Physics.PottsGauge.potts_logz_convexity"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Potts zero-sum gauge Pythagorean Frobenius optimality, Boltzmann gauge invariance, Pythagorean multi-information KL projection floor, Chow-Liu rooted-tree KL decomposition and empirical-conditional optimality, and exponential-family log-partition Bregman-KL convexity."
+        "statement_correspondence": "results/potts-gauge-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1103/PhysRevE.87.012707",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Improved contact prediction in proteins: Using pseudolikelihoods to infer Potts models"
         },
         {
           "url": "https://doi.org/10.1109/TIT.1968.1054142",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Approximating discrete probability distributions with dependence trees"
+        },
+        {
+          "url": "https://doi.org/10.1561/2200000001",
+          "recorded": "2026-12-06",
+          "title": "Graphical Models, Exponential Families, and Variational Inference"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "split-leakage-barriers",
@@ -4313,11 +4325,11 @@
     },
     {
       "id": "steric-packing-barriers",
-      "title": "Steric packing radius floors, Lennard-Jones global minimum, clash repair, and Rankin ceilings",
+      "title": "Steric packing: radius-of-gyration floor and its attainment, excluded-volume wall from disjoint balls, Lennard-Jones minimum, clash repair with attainment, and cosine/simplex ceilings",
       "subject": "Metric geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact geometric and physical-validity barriers for hard-sphere and soft-core point clouds: (1) exact centroid-vs-pairwise radius-of-gyration identity and clash-free lower floor R_g^2 >= ((N - 1)/(2 N)) d_min^2; (2) excluded-volume packing wall N r^d <= (R + r)^d implies r (N^(1/d) - 1) <= R; (3) exact Lennard-Jones 12-6 global minimum -eps uniquely at r^6 = 2 sigma^6, root at r = sigma, and strict repulsion for r < sigma; (4) minimal squared displacement delta^2 / 2 to repair a steric overlap of depth delta > 0; and (5) spherical neighbor cosine ceiling 1 - d_min^2/(2 R^2) together with Rankin's packing ceiling M <= 1 + 1/alpha for unit vectors with pairwise inner products <= -alpha < 0.",
+      "statement": "(1) Clash-free points satisfy R_g^2 >= ((N-1)/(2N)) d_min^2 (with the pairwise identity), attained in R^N by the explicit regular simplex (not attained by it when N exceeds dim+1); (2) N centres within R with pairwise distance >= 2r satisfy N r^d <= (R+r)^d (Haar measure) hence r(N^(1/d)-1) <= R; (3) the Lennard-Jones 12-6 potential is >= -eps with equality iff r^6 = 2 sigma^6, vanishes at sigma and is positive below sigma; (4) repairing an overlap of depth delta costs squared displacement >= delta^2/2, attained by the explicit symmetric axial repair when ||x1-x2|| = d_min-delta > 0; (5) on a sphere of radius R neighbours at distance >= d_min have <u1,u2>/R^2 <= 1-d_min^2/(2R^2), and M unit vectors with pairwise inner products <= -alpha < 0 satisfy M <= 1+1/alpha (attainment by the simplex not formalized).",
       "proof": "results/steric-packing-barriers/PROOF.md",
       "tests": [
         "test_steric_packing.py"
@@ -4330,27 +4342,34 @@
         "files": [
           "formal/Formal/Geometry/StericPack.lean"
         ],
-        "statement_correspondence": "results/steric-packing-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib: pairwise radius-of-gyration identity, floor and simplex attainment, derivation of the excluded-volume inequality from disjoint balls under Haar measure, Lennard-Jones minimum with iff, clash-repair bound with explicit attaining repair, cosine ceiling and Rankin-type simplex upper bound. Not formalized: attainment of the simplex bound M = 1+1/alpha, sharpness of the radius wall.",
         "theorems": [
           "Formal.Geometry.StericPack.clash_free_rg_lower_floor",
+          "Formal.Geometry.StericPack.clash_free_rg_floor_attained",
+          "Formal.Geometry.StericPack.excluded_volume_packing",
           "Formal.Geometry.StericPack.excluded_volume_radius_wall",
+          "Formal.Geometry.StericPack.excluded_volume_radius_wall_geom",
           "Formal.Geometry.StericPack.lennard_jones_global_min",
           "Formal.Geometry.StericPack.clash_repair_displacement",
+          "Formal.Geometry.StericPack.clash_repair_attained",
           "Formal.Geometry.StericPack.coordination_angle_ceiling"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the clash-free radius-of-gyration centroid identity and floor, excluded-volume enclosing-radius wall, Lennard-Jones 12-6 global minimum and steric repulsion, sharp steric clash repair displacement, and spherical coordination / Rankin packing ceilings."
+        "statement_correspondence": "results/steric-packing-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1098/rspa.1924.0082",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "On the determination of molecular fields. —II. From the equation of state of a gas"
         },
         {
           "url": "https://doi.org/10.1017/S2040618500033219",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "The Closest Packing of Spherical Caps in n Dimensions"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "generator-selector-barriers",
@@ -4391,11 +4410,11 @@
     },
     {
       "id": "crn-lyapunov-barriers",
-      "title": "Chemical reaction network Horn-Jackson Lyapunov dissipation and Birch equilibrium uniqueness",
+      "title": "Mass-action reaction networks: Horn-Jackson Lyapunov function and uniqueness of the complex-balanced steady state per compatibility class",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact algebraic and variational theorems governing mass-action chemical reaction networks: (1) global nonnegativity and strict rigidity G(c, c*) = 0 iff c = c* for the pseudo-Helmholtz free energy sum_i (c_i ln(c_i/c*_i) - c_i + c*_i); (2) nonnegativity and equilibrium rigidity of elementary entropy production (J+ - J-) ln(J+/J-); (3) Horn-Jackson (1972) global Lyapunov dissipation sum_{a,b} J_{ab} exp(psi_a)(psi_b - psi_a) <= 0 for every complex-balanced network; (4) exact stoichiometric conservation sum_i ell_i (sum_j S_{ij} v_j) = 0 for every ell in ker(S^T); and (5) Birch's uniqueness theorem sum_i (ln c_{1,i} - ln c_{2,i})(c_{1,i} - c_{2,i}) >= 0 with equality iff c_1 = c_2.",
+      "statement": "For a mass-action network (integer complexes Y, rate constants k >= 0, field c'_i = sum_ab k_ab c^{Y_a}(Y_b,i - Y_a,i)) with a positive complex-balanced steady state c*: (1) G(c;c*) = sum(c ln(c/c*) - c + c*) >= 0 with equality iff c = c*; (2) along every positive solution on [0,inf), dG/dt = sum ln(c_i/c*_i) c'_i <= 0 and G is non-increasing (Horn-Jackson 1972, Feinberg 1972); (3) linear conservation laws are constant along trajectories; (4) any positive steady state c2 with c2 - c* in the stoichiometric subspace (coefficients supported on reactions with k > 0) equals c*. Existence of steady states and global convergence are not claimed.",
       "proof": "results/crn-lyapunov-barriers/PROOF.md",
       "tests": [
         "test_crn_lyapunov.py"
@@ -4408,27 +4427,50 @@
         "files": [
           "formal/Formal/Biophysics/CRNLyapunov.lean"
         ],
-        "statement_correspondence": "results/crn-lyapunov-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib: mass-action vector field, complex balance, the pseudo-Helmholtz function with its time derivative along HasDerivAt trajectories and monotonicity, conservation laws, and uniqueness of the positive complex-balanced steady state in a stoichiometric coset. Not formalized: existence, LaSalle/global stability, deficiency theorems, Birch theorem proper.",
         "theorems": [
           "Formal.Biophysics.CRNLyapunov.pseudo_helmholtz_nonneg",
           "Formal.Biophysics.CRNLyapunov.detailed_balance_dissip",
-          "Formal.Biophysics.CRNLyapunov.complex_balanced_lyap",
+          "Formal.Biophysics.CRNLyapunov.complex_balanced_flux_inequality",
+          "Formal.Biophysics.CRNLyapunov.mass_action_lyapunov_rate_nonpos",
+          "Formal.Biophysics.CRNLyapunov.pseudo_helmholtz_hasDerivAt",
+          "Formal.Biophysics.CRNLyapunov.horn_jackson_lyapunov",
           "Formal.Biophysics.CRNLyapunov.stoichiometric_invar",
-          "Formal.Biophysics.CRNLyapunov.birch_equilib_unique"
+          "Formal.Biophysics.CRNLyapunov.mass_action_conserved",
+          "Formal.Biophysics.CRNLyapunov.complex_balanced_equilibrium_unique",
+          "Formal.Biophysics.CRNLyapunov.log_pairing_nonneg_eq_zero_iff"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of pseudo-Helmholtz free-energy nonnegativity and rigidity, detailed-balance entropy production, Horn-Jackson global complex-balanced Lyapunov dissipation, stoichiometric conservation laws, and Birch equilibrium uniqueness."
+        "statement_correspondence": "results/crn-lyapunov-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1007/BF00251225",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "General mass action kinetics"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF00255665",
+          "recorded": "2026-12-06",
+          "title": "Complex balancing in general kinetic systems"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF00255664",
+          "recorded": "2026-12-06",
+          "title": "Necessary and sufficient conditions for complex balancing in chemical kinetics"
         },
         {
           "url": "https://doi.org/10.1007/978-3-030-03858-8",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "Foundations of Chemical Reaction Network Theory"
+        },
+        {
+          "url": "https://arxiv.org/abs/1312.3043",
+          "recorded": "2026-12-06",
+          "title": "On the Lyapunov function for complex-balanced mass-action systems"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "spectral-graph-barriers",
@@ -4514,11 +4556,11 @@
     },
     {
       "id": "viral-moran-barriers",
-      "title": "Within-host antiviral R0 clearance, SIR peak invariant, Michaelis-Menten AUC, and Moran fixation",
+      "title": "SIR peak from the ODE, Michaelis-Menten exposure, antiviral threshold algebra, and the Moran fixation probability as the unique solution of the first-step equations",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact closed-form laws in mathematical biophysics and population dynamics: (1) within-host antiviral clearance (1 - eps) R_0 < 1 iff eps > 1 - 1/R_0 and strict dual-inhibitor dominance 1 - (1 - eps_1)(1 - eps_2) > max(eps_1, eps_2); (2) exact Kermack-McKendrick SIR peak-infected ceiling I <= T_0 + I_0 - (T_0 / R_0)(1 + ln R_0) with unique attainment at T = T_0 / R_0; (3) exact Michaelis-Menten super-proportional exposure excess AUC(alpha C_0) - alpha AUC(C_0) = alpha (alpha - 1) C_0^2 / (2 V_max) > 0 for alpha > 1; (4) exact Moran (1958) birth-death fixation probability rho_i(r, N) satisfying absorbing boundaries and interior harmonic recurrence; and (5) strict beneficial-mutant finite-size advantage rho_1(r, N) > 1 - 1/r and strict monotonicity in N for r > 1.",
+      "statement": "(1) (1-eps)R0 < 1 iff eps > 1-1/R0 and the Bliss combination of two efficacies in (0,1) exceeds both; (2) for beta,gamma>0 and solutions of S'=-beta S I, I'=beta S I - gamma I with S>0 for t>=0 (HasDerivAt, i.e. differentiable near 0), S+I-(gamma/beta)ln S is conserved and I(t) <= S(0)+I(0)-(gamma/beta)(1+ln R0), R0=beta S(0)/gamma, with equality iff S(t)=gamma/beta (at t=0 this means R0=1; attainment at later times not proved); (3) for V,K>0 and C>=0 with C'=-V C/(K+C) the exposure integral equals (K(C0-C(T))+(C0^2-C(T)^2)/2)/V and tends to (C0/V)(K+C0/2) when C->0, whose super-proportionality excess is alpha(alpha-1)C0^2/(2V); (4) for r>0, N>=1 the closed form moranFix is the unique solution with boundary values 0,1 of the first-step equations of the Moran birth-death chain; (5) for r>1, moranFix r N 1 > 1-1/r and is strictly decreasing in N.",
       "proof": "results/viral-moran-barriers/PROOF.md",
       "tests": [
         "test_viral_moran.py"
@@ -4531,27 +4573,46 @@
         "files": [
           "formal/Formal/Biophysics/ViralMoran.lean"
         ],
-        "statement_correspondence": "results/viral-moran-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib: SIR first integral and peak ceiling derived from HasDerivAt, Michaelis-Menten exposure via the fundamental theorem of calculus, Moran first-step equations with uniqueness of the boundary-value solution, and the beneficial-mutant comparison. Not formalized: identification with a stochastic absorption probability, attainment of the SIR ceiling, ODE existence.",
         "theorems": [
           "Formal.Biophysics.ViralMoran.antiviral_r0_clearance",
-          "Formal.Biophysics.ViralMoran.sir_peak_infected_exact",
+          "Formal.Biophysics.ViralMoran.sir_first_integral",
+          "Formal.Biophysics.ViralMoran.sir_peak_infected_ode",
+          "Formal.Biophysics.ViralMoran.sir_ceiling_at_zero_iff",
+          "Formal.Biophysics.ViralMoran.sir_peak_from_invariant",
+          "Formal.Biophysics.ViralMoran.mm_auc_finite_time",
+          "Formal.Biophysics.ViralMoran.mm_auc_total",
           "Formal.Biophysics.ViralMoran.mm_auc_superproportional",
-          "Formal.Biophysics.ViralMoran.moran_fixation_exact",
+          "Formal.Biophysics.ViralMoran.moranFix_harmonic",
+          "Formal.Biophysics.ViralMoran.moran_fixation_unique",
           "Formal.Biophysics.ViralMoran.moran_beneficial_limit"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of within-host antiviral R0 clearance and dual-inhibitor synergy, Kermack-McKendrick SIR peak-infected ceiling, Michaelis-Menten super-proportional AUC excess, Moran (1958) exact birth-death fixation probability, and beneficial-mutant finite-size monotonicity."
+        "statement_correspondence": "results/viral-moran-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1038/nri700",
-          "recorded": "2026-12-01"
+          "url": "https://doi.org/10.1098/rspa.1927.0118",
+          "recorded": "2026-12-06",
+          "title": "A contribution to the mathematical theory of epidemics"
         },
         {
           "url": "https://doi.org/10.1017/S0305004100033193",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "Random processes in genetics"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.1744-7348.1939.tb06990.x",
+          "recorded": "2026-12-06",
+          "title": "THE TOXICITY OF POISONS APPLIED JOINTLY1"
+        },
+        {
+          "url": "https://doi.org/10.1038/nri700",
+          "recorded": "2026-12-06",
+          "title": "Modelling viral and immune system dynamics"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "rotor-inflow-capture-barriers",

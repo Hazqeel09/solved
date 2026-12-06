@@ -1,4 +1,4 @@
-"""Exact antiviral R0 clearance, SIR peak invariant, Michaelis-Menten AUC, and Moran fixation."""
+"""Antiviral R0 clearance, SIR peak, Michaelis-Menten exposure and the Moran chain."""
 
 from __future__ import annotations
 
@@ -51,3 +51,110 @@ def moran_fixation_probability(r: Fraction, pop_size: int, initial_mutants: int)
         return Fraction(initial_mutants, pop_size)
     inv_r = Fraction(1, 1) / r
     return (1 - inv_r**initial_mutants) / (1 - inv_r**pop_size)
+
+
+# ---------------------------------------------------------------------------
+# Moran chain (Lean: moranUp, moranDown, MoranFirstStep, moran_fixation_unique)
+# ---------------------------------------------------------------------------
+
+
+def moran_up(r: Fraction, pop_size: int, i: int) -> Fraction:
+    """P(i -> i + 1) in one Moran step: r i (N - i) / ((r i + N - i) N)."""
+    _check_moran_state(r, pop_size, i)
+    if i in (0, pop_size):
+        return Fraction(0)
+    return r * i * (pop_size - i) / ((r * i + pop_size - i) * pop_size)
+
+
+def moran_down(r: Fraction, pop_size: int, i: int) -> Fraction:
+    """P(i -> i - 1) in one Moran step: (N - i) i / ((r i + N - i) N)."""
+    _check_moran_state(r, pop_size, i)
+    if i in (0, pop_size):
+        return Fraction(0)
+    return Fraction(pop_size - i) * i / ((r * i + pop_size - i) * pop_size)
+
+
+def _check_moran_state(r: Fraction, pop_size: int, i: int) -> None:
+    if pop_size <= 0 or not 0 <= i <= pop_size:
+        raise ValueError("must satisfy pop_size > 0 and 0 <= i <= pop_size")
+    if r <= 0:
+        raise ValueError("relative fitness r must be strictly positive")
+
+
+def moran_fixation_by_linear_solve(r: Fraction, pop_size: int) -> list[Fraction]:
+    """Fixation probabilities obtained by exactly solving the chain's first-step equations.
+
+    Unknowns x_1..x_{N-1} solve ``x_i = up x_{i+1} + down x_{i-1} + (1 - up - down) x_i`` with
+    ``x_0 = 0`` and ``x_N = 1``; Gauss-Jordan elimination over ``Fraction``. This does not use
+    the closed form in ``moran_fixation_probability``.
+    """
+    _check_moran_state(r, pop_size, 0)
+    n_int = pop_size - 1
+    if n_int == 0:
+        return [Fraction(0), Fraction(1)]
+    # (up + down) x_i - up x_{i+1} - down x_{i-1} = 0
+    mat = [[Fraction(0)] * (n_int + 1) for _ in range(n_int)]
+    for row, i in enumerate(range(1, pop_size)):
+        up, down = moran_up(r, pop_size, i), moran_down(r, pop_size, i)
+        mat[row][row] = up + down
+        if i + 1 < pop_size:
+            mat[row][row + 1] -= up
+        else:
+            mat[row][n_int] += up  # x_N = 1 moves to the right-hand side
+        if i - 1 >= 1:
+            mat[row][row - 1] -= down
+    for col in range(n_int):
+        pivot = next(k for k in range(col, n_int) if mat[k][col] != 0)
+        mat[col], mat[pivot] = mat[pivot], mat[col]
+        scale = mat[col][col]
+        mat[col] = [v / scale for v in mat[col]]
+        for k in range(n_int):
+            if k != col and mat[k][col] != 0:
+                factor = mat[k][col]
+                mat[k] = [a - factor * b for a, b in zip(mat[k], mat[col], strict=True)]
+    return [Fraction(0), *[mat[k][n_int] for k in range(n_int)], Fraction(1)]
+
+
+def sir_rk4(
+    beta: float, gamma: float, s0: float, i0: float, dt: float, steps: int
+) -> list[tuple[float, float]]:
+    """RK4 integration of S' = -beta S I, I' = beta S I - gamma I (floating point sanity oracle)."""
+    if beta <= 0.0 or gamma <= 0.0 or s0 <= 0.0 or i0 < 0.0 or dt <= 0.0 or steps < 0:
+        raise ValueError("beta, gamma, s0, dt must be positive; i0 and steps non-negative")
+
+    def f(s: float, i: float) -> tuple[float, float]:
+        return -beta * s * i, beta * s * i - gamma * i
+
+    out = [(s0, i0)]
+    for _ in range(steps):
+        s, i = out[-1]
+        k1 = f(s, i)
+        k2 = f(s + 0.5 * dt * k1[0], i + 0.5 * dt * k1[1])
+        k3 = f(s + 0.5 * dt * k2[0], i + 0.5 * dt * k2[1])
+        k4 = f(s + dt * k3[0], i + dt * k3[1])
+        out.append(
+            (
+                s + dt / 6.0 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),
+                i + dt / 6.0 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]),
+            )
+        )
+    return out
+
+
+def michaelis_menten_rk4(vmax: float, km: float, c0: float, dt: float, steps: int) -> list[float]:
+    """RK4 integration of C' = -Vmax C / (Km + C) (floating point sanity oracle)."""
+    if vmax <= 0.0 or km <= 0.0 or c0 <= 0.0 or dt <= 0.0 or steps < 0:
+        raise ValueError("vmax, km, c0, dt must be positive and steps non-negative")
+
+    def f(c: float) -> float:
+        return -vmax * c / (km + c)
+
+    out = [c0]
+    for _ in range(steps):
+        c = out[-1]
+        k1 = f(c)
+        k2 = f(c + 0.5 * dt * k1)
+        k3 = f(c + 0.5 * dt * k2)
+        k4 = f(c + dt * k3)
+        out.append(max(c + dt / 6.0 * (k1 + 2 * k2 + 2 * k3 + k4), 0.0))
+    return out

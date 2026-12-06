@@ -75,3 +75,39 @@ def lennard_jones_r_min(sigma: float) -> float:
     if sigma <= 0.0:
         raise ValueError("sigma must be positive")
     return math.pow(2.0, 1.0 / 6.0) * sigma
+
+
+def clash_free_rg_floor_from_sq(n: int, d_min_sq: Fraction) -> Fraction:
+    """Floor ((n - 1) / (2 n)) * d_min^2 written in terms of d_min^2 (so d_min may be irrational)."""
+    if n <= 0:
+        raise ValueError("n must be positive")
+    if d_min_sq < 0:
+        raise ValueError("d_min_sq must be non-negative")
+    return Fraction(n - 1, 2 * n) * d_min_sq
+
+
+def min_pairwise_dist_sq(points: Sequence[Sequence[Fraction]]) -> Fraction:
+    """Smallest squared distance over distinct index pairs (needs at least two points)."""
+    if len(points) < 2:
+        raise ValueError("need at least two points")
+    if len({len(p) for p in points}) != 1:
+        raise ValueError("all points must have equal dimension")
+    return min(
+        sum((a - b) ** 2 for a, b in zip(points[i], points[j], strict=True))
+        for i in range(len(points))
+        for j in range(i + 1, len(points))
+    )
+
+
+def lennard_jones_from_u(eps: Fraction, u: Fraction) -> Fraction:
+    """V = 4 eps (u^2 - u) as a function of u = (sigma / r)^6 > 0."""
+    if eps <= 0 or u <= 0:
+        raise ValueError("eps and u must be positive")
+    return 4 * eps * (u * u - u)
+
+
+def simplex_gram(m: int) -> list[list[Fraction]]:
+    """Gram matrix of m unit vectors with all pairwise inner products -1/(m - 1) (m >= 2)."""
+    if m < 2:
+        raise ValueError("need at least two vectors")
+    return [[Fraction(1) if i == j else Fraction(-1, m - 1) for j in range(m)] for i in range(m)]
