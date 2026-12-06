@@ -268,6 +268,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Le Cam, Pinsker, Fano and Assouad minimax lower bounds on finite spaces](results/fano-lecam-minimax-barriers/PROOF.md) | proof-draft | complete |
 | [Renyi divergence on finite spaces: composition, post-processing, order monotonicity, and the Gaussian mechanism](results/renyi-dp-composition-barriers/PROOF.md) | proof-draft | complete |
 | [InfoNCE lower bound on mutual information (finite), with elementary alignment-uniformity, EWC-quadratic, KV-cache and attention-sink identities](results/contrastive-ewc-kv-barriers/PROOF.md) | proof-draft | complete |
+| [e-LOND on a reused panel: validity under adaptive queries with one-bit feedback](results/elond-adaptive-reuse/PROOF.md) | proof-draft | none |
 
 ## Matroid theory
 

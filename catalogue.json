@@ -9769,6 +9769,64 @@
         "split-leakage-barriers"
       ],
       "novelty": "mixed"
+    },
+    {
+      "id": "elond-adaptive-reuse",
+      "title": "e-LOND on a reused panel: validity under adaptive queries with one-bit feedback",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "A panel is queried by an analyst whose candidates depend on the earlier commit bits, with e-LOND levels alpha (R+1) gamma_t. Theorem 1: with weights g on the transcript tree, sum_u g(u) <= 1, and level min(1, alpha (r(u)+1) g(u)) at node u, FDR <= alpha for every analyst and every family of e-variables with E[e_u] <= 1 at each fixed null node (only unconditional validity per node is used). Theorem 2: for independent panels used in sequence, per-panel budgets G_j with sum_j G_j <= 1 and within-panel weights h with sum_u h(u) <= 1 give FDR <= alpha; Theorem D (the instance for use): G_j = 1/(j(j+1)) and h(u) = gamma_(|u|+1) w(r)/C(|u|,r), w(r) = 1/((r+1)(r+2)), for any number of queries and refreshes; the FDR is over online rejections. The count-code weights are known for FWER (REUSE, arXiv 2609.33180); the e-LOND/FDR version with epoch budgets is the claimed new part, subject to an incomplete search. Corollary 1: one panel abandoned at its first commit keeps plain e-LOND valid for any number of queries. Finite verification (exact rational arithmetic, panels of 2^n equally likely outcomes, alpha = 1/10, gamma_t = 1/(t(t+1))): plain e-LOND on one reused panel has exact worst-case FDR 3313/26880 > 1/10 at n = 8, K = 7 (below alpha for K <= 6), with an explicit 115-node analyst replayed on all 256 outcomes; and retiring each panel at its first commit while continuing with fresh panels does not restore validity: an explicit analyst reaches 1.04 alpha at n = 10, K = 12 and 1.51 alpha at n = 14, K = 24, while the per-panel budget keeps the same analyst below alpha. Nothing is claimed about the continuum limit, about betting e-values, or about any real analyst.",
+      "proof": "results/elond-adaptive-reuse/PROOF.md",
+      "tests": [
+        "test_elond_reuse.py"
+      ],
+      "implementation": [
+        "solved/elond_reuse.py",
+        "checks/elond_reuse.py",
+        "checks/expected/elond-reuse.json"
+      ],
+      "formalization": {
+        "status": "none",
+        "files": [],
+        "scope": "No proof-assistant formalization is claimed. The theorems are written proofs; the negative results are finite exact computations."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2311.06412",
+          "recorded": "2026-12-06",
+          "title": "Online multiple testing with e-values"
+        },
+        {
+          "url": "https://arxiv.org/abs/1506.02629",
+          "recorded": "2026-12-06",
+          "title": "Generalization in Adaptive Data Analysis and Holdout Reuse"
+        },
+        {
+          "url": "https://arxiv.org/abs/1411.2664",
+          "recorded": "2026-12-06",
+          "title": "Preserving Statistical Validity in Adaptive Data Analysis"
+        },
+        {
+          "url": "https://arxiv.org/abs/1604.03924",
+          "recorded": "2026-12-06",
+          "title": "Max-Information, Differential Privacy, and Post-Selection Hypothesis Testing"
+        },
+        {
+          "url": "https://arxiv.org/abs/1502.04585",
+          "recorded": "2026-12-06",
+          "title": "The Ladder: A Reliable Leaderboard for Machine Learning Competitions"
+        },
+        {
+          "url": "https://arxiv.org/abs/2609.33180",
+          "recorded": "2026-12-06",
+          "title": "Which Self-Improvements Should We Trust? Reliable Self-Improvement When Agents Reuse Their Benchmarks"
+        }
+      ],
+      "dependencies": [
+        "online-elond-barriers"
+      ],
+      "novelty": "mixed"
     }
   ]
 }

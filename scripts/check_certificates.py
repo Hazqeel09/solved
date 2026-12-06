@@ -27,6 +27,7 @@ def main():
         ("verify_icg_families", "icg-families.json", []),
         ("dag_visit_gap", "dag-visit-gap.json", []),
         ("transformer_dag_pebbling", "transformer-dag-pebbling.json", []),
+        ("elond_reuse", "elond-reuse.json", []),
         ("counting_check", "counting-level10.json", ["--level", "10"]),
         ("counting_check", "counting-level12.json", ["--level", "12"]),
     ]

@@ -1,0 +1,85 @@
+{
+  "alpha": "1/10",
+  "discount_alpha1/2_n6_K6": {
+    "alpha_times_sum_gamma": "3/7",
+    "plain": {
+      "bound_alpha_times_tree_weight": "601/420",
+      "worst_case_fdr": "671/1280"
+    },
+    "uniform_2^-(t-1)": {
+      "bound_alpha_times_tree_weight": "3/7",
+      "worst_case_fdr": "9/32"
+    },
+    "universal_code": {
+      "bound_alpha_times_tree_weight": "90281/352800",
+      "worst_case_fdr": "11/64"
+    }
+  },
+  "fresh_panels": {
+    "bruteforce_agreement_n3_K4_alpha3/4": {
+      "closed_form": "23/128",
+      "enumeration_over_all_outcomes": "23/128"
+    },
+    "n10_K12": {
+      "panel_budget_exceeds_alpha": false,
+      "panel_budget_over_alpha": 0.2519094440361931,
+      "plain_exceeds_alpha": true,
+      "plain_over_alpha": 1.040486975258415,
+      "plain_retire_on_commit_fdr": "1949971070997711777751543211440073/18740946473774143471727260188278784"
+    },
+    "n10_K24": {
+      "panel_budget_exceeds_alpha": false,
+      "panel_budget_over_alpha": 0.2552586627531781,
+      "plain_exceeds_alpha": true,
+      "plain_over_alpha": 1.3003346683959056
+    },
+    "n14_K24": {
+      "panel_budget_exceeds_alpha": false,
+      "panel_budget_over_alpha": 0.40710141543063755,
+      "plain_exceeds_alpha": true,
+      "plain_over_alpha": 1.5107225721604334
+    }
+  },
+  "gamma": "1/(t(t+1))",
+  "one_panel_n8_K9": {
+    "alpha_times_sum_gamma": "9/100",
+    "one_panel_commit_cap_1": "19/256",
+    "one_panel_commit_cap_2": "39/512",
+    "one_panel_no_cap": "881/3072"
+  },
+  "single_panel_attack_n8_K7": {
+    "dp_worst_case_fdr": "3313/26880",
+    "exceeds_alpha": true,
+    "nodes": 115,
+    "null_nodes": 95,
+    "null_nodes_valid": true,
+    "replayed_fdr": "3313/26880"
+  },
+  "single_panel_worst_case_n8_by_K": {
+    "1": "3/64",
+    "2": "1/16",
+    "3": "9/128",
+    "4": "19/256",
+    "5": "79/1024",
+    "6": "231/2560",
+    "7": "3313/26880",
+    "8": "4177/21504"
+  },
+  "tree_weight_sums": {
+    "12": {
+      "cap_2": "12/13",
+      "sum_gamma": "12/13",
+      "universal": "14827177181/25971865920"
+    },
+    "24": {
+      "cap_2": "24/25",
+      "sum_gamma": "24/25",
+      "universal": "8859559867180501649/14626411683380640000"
+    },
+    "6": {
+      "cap_2": "6/7",
+      "sum_gamma": "6/7",
+      "universal": "90281/176400"
+    }
+  }
+}
