@@ -152,7 +152,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Kabsch–Umeyama alignment: trace form, O(3) versus SO(3) optima with a 2σ₃ trace gap, and centroid decoupling](results/kabsch-procrustes-rigidity/PROOF.md) | proof-draft | complete |
-| [Triangle-inequality pair closure, Cayley-Menger realizability, and multiplicative separation](results/triangle-pair-closure-barriers/PROOF.md) | proof-draft | complete |
+| [Triangle-inequality closure, Heron and Cayley-Menger identities, and elementary pair facts](results/triangle-pair-closure-barriers/PROOF.md) | proof-draft | complete |
 | [Welch coherence lower bound, sparse recovery spark, and overcomplete superposition capacity](results/superposition-welch-barriers/PROOF.md) | proof-draft | complete |
 
 ## Flight mechanics and control theory
@@ -209,7 +209,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Null-space constrained linear edits: least-norm solutions of linear constraints](results/nullspace-edit-barriers/PROOF.md) | proof-draft | complete |
-| [Low-rank adapter subspace merging, task-vector orthogonality, and sign-conflict loss](results/lora-subspace-merge-barriers/PROOF.md) | proof-draft | complete |
+| [Low-rank adapter parameter count, Eckart-Young floor for LoRA products, and task-vector merging algebra](results/lora-subspace-merge-barriers/PROOF.md) | proof-draft | complete |
 
 ## Mathematical biophysics
 
@@ -369,7 +369,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Coherent phasor array gain, Dirichlet beampatterns, spatial Nyquist, and matched-filter optimality](results/phasor-beamforming-barriers/PROOF.md) | proof-draft | complete |
+| [Coherent combining SNR gain, ULA Dirichlet beampattern, spatial Nyquist, phase-error floor and matched filter](results/phasor-beamforming-barriers/PROOF.md) | proof-draft | complete |
 
 ## Spectral graph theory
 
@@ -405,7 +405,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Potts zero-sum gauge optimality, multi-information floor, and Chow-Liu optimisation over rooted spanning trees](results/potts-gauge-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete transition path theory: committor existence and uniqueness, Thomson duality, cut-set bound, and a replica-exchange inequality](results/transition-path-barriers/PROOF.md) | proof-draft | complete |
 | [Finite discrete optimal transport: Kantorovich duality, entropic regularisation and Sinkhorn scaling, Wasserstein–TV sandwich, and a score-matching blindness envelope](results/optimal-transport-barriers/PROOF.md) | proof-draft | complete |
-| [Diffusion log-SNR schedules, Tweedie score identity, Gaussian I-MMSE, and discretization optimality](results/diffusion-snr-schedule-barriers/PROOF.md) | proof-draft | complete |
+| [Diffusion log-SNR schedules, finite-mixture Tweedie identity, additive-noise-channel Wiener risk, and uniform log-SNR discretization](results/diffusion-snr-schedule-barriers/PROOF.md) | proof-draft | supporting-lemmas |
 | [Debye-Huckel Yukawa screening, cutoff truncation tails, and Manning condensation walls](results/debye-huckel-electrostatics/PROOF.md) | proof-draft | complete |
 
 ## Stochastic tracking and combinatorial assignment

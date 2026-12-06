@@ -1,36 +1,33 @@
-# Triangle-Inequality Pair Closure, Cayley–Menger Realizability, and Multiplicative Separation
+# Triangle Inequality Closure, Heron / Cayley-Menger Identities, and Elementary Pair Facts
 
-## Problem Statement
+## Setting
 
-Establish five exact distance-geometry and pairwise-representation theorems governing Euclidean realizability, triangle-bound tightening, and pairwise expressivity:
+Real numbers; edge lengths `a, b, c >= 0`; points of `R^2`; `3 x 3` real matrices. Result 5 carries a modelling assumption (parallel independent harmonic contacts, each of energy `(1/2) k |Delta|^2` by definition).
 
-1. **3-Point Cayley–Menger / Heron Realizability Factorization.** For nonnegative edge lengths $a, b, c \ge 0$,
-   $$2(a^2 b^2 + a^2 c^2 + b^2 c^2) - (a^4 + b^4 + c^4) = (a + b + c)(a + b - c)(a - b + c)(-a + b + c),$$
-   which is nonnegative whenever $a \le b + c$, $b \le a + c$, and $c \le a + b$.
-2. **4-Point Gram Tetrahedron Volume-Squared Realizability.** For any $3 \times 3$ matrix $M \in \mathbb{R}^{3 \times 3}$ whose columns are three edge vectors from a common vertex, the Gram matrix $G = M^\top M$ satisfies $\det(G) = (\det M)^2 \ge 0$, with $\det(G) = 0 \iff \det(M) = 0$ (exact coplanarity criterion).
-3. **Triangle-Inequality Interval Tightening Soundness.** Given true metric distances $d_{12}, d_{13}, d_{23}$ inside box bounds $[l_{ij}, u_{ij}]$, the one-step triangle closure
-   $$u'_{12} = \min(u_{12}, u_{13} + u_{23}), \qquad l'_{12} = \max\bigl(l_{12}, l_{13} - u_{23}, l_{23} - u_{13}\bigr)$$
-   preserves $l'_{12} \le d_{12} \le u'_{12}$ while monotonically tightening $u'_{12} - l'_{12} \le u_{12} - l_{12}$.
-4. **Rank-1 Outer Product vs. Multiplicative Expressivity Separation.** Every $2 \times 2$ rank-1 outer product $M_{ij} = a_i b_j$ is singular ($M_{00} M_{11} - M_{01} M_{10} = 0$) and obeys the exact Frobenius distance identity from $I_2$,
-   $$\|I_2 - a b^\top\|_F^2 = 1 + (1 - a_0 b_0 - a_1 b_1)^2 + (a_0 b_1 - a_1 b_0)^2 \ge 1,$$
-   strictly separating rank-1 pairwise representations from full-rank multiplicative compositions $A B$.
-5. **Cross-Interface Contact Rigidity Stiffness Floor.** Connecting two rigid domains by $e \in \mathbb{N}$ harmonic contacts of stiffness $k > 0$ gives exact relative-shift energy $\sum_{i=1}^e \frac{1}{2} k \|\Delta\|^2 = e \cdot \frac{1}{2} k \|\Delta\|^2$, so achieving required interface stiffness $K_{\mathrm{req}} \le e k$ holds if and only if $e \ge K_{\mathrm{req}} / k$.
+## Results
 
-## Proof Summary
+1. **Heron factorization** (Heron; Blumenthal 1953, Ch. IV). `2(a^2b^2 + a^2c^2 + b^2c^2) - (a^4 + b^4 + c^4) = (a+b+c)(a+b-c)(a-b+c)(-a+b+c)`, and it is `>= 0` when `a <= b + c`, `b <= a + c`, `c <= a + b`. `Formal.Geometry.TriangleClosure.cayley_menger_3pt_heron`.
+2. **Cayley-Menger determinant, three points** (Blumenthal 1953). For `x = a^2, y = b^2, z = c^2`: `det [[0,1,1,1],[1,0,z,y],[1,z,0,x],[1,y,x,0]] = -(2(xy+xz+yz) - (x^2+y^2+z^2))` (i.e. `-16 Area^2`). `Formal.Geometry.TriangleClosure.cayley_menger_det_three_points`.
+3. **Planar points satisfy the nonnegativity (necessary direction of realizability).** For `p, q, r` in `R^2` with squared sides `A, B, C`: `2(AB + AC + BC) - (A^2+B^2+C^2) = 4 cross^2 >= 0`, `cross = (q1-p1)(r2-p2) - (q2-p2)(r1-p1)`. `Formal.Geometry.TriangleClosure.planar_points_heron`. The converse (nonnegativity plus triangle inequalities implies a planar realization) is classical (Blumenthal 1953; Dokmanic et al. 2015) and is not formalized.
+4. **Gram determinant is a squared volume factor** (elementary). For `M` a `3 x 3` real matrix: `det(M^T M) = (det M)^2 >= 0`, and `det(M^T M) = 0 <-> det M = 0`. `Formal.Geometry.TriangleClosure.gram_tetrahedron_vol_sq`.
+5. **One-step triangle interval tightening is sound and does not widen** (standard bound smoothing, cf. Dokmanic et al. 2015). If `d12, d13, d23` satisfy the triangle inequalities and lie in their boxes, then with `u' = min(u12, u13 + u23)`, `l' = max(l12, l13 - u23, l23 - u13)`: `l' <= d12 <= u'` and `u' - l' <= u12 - l12`. `Formal.Geometry.TriangleClosure.triangle_slack_closure`.
+6. **Frobenius distance from `I_2` to rank-one `a b^T`** (the `2 x 2` case of Eckart-Young-Mirsky for `I_2`; Eckart-Young 1936). `det(a b^T) = 0`; `||I_2 - a b^T||_F^2 = 1 + (1 - a.b)^2 + (a0 b1 - a1 b0)^2 >= 1`; equality iff `a.b = 1` and `a0 b1 = a1 b0`; attained at `a = b = (1, 0)`. `Formal.Geometry.TriangleClosure.rank_one_frobenius_from_identity`. (Earlier name `pair_mult_expressivity` and the "expressivity separation from multiplicative composition" claim are withdrawn: nothing about composition `AB` was proved.)
+7. **Parallel contacts** (elementary, modelling assumption above). `sum_{i<e} (1/2) k |Delta|^2 = e ((1/2) k |Delta|^2)`, and for `k > 0`, `K_req <= e k <-> K_req/k <= e`. `Formal.Geometry.TriangleClosure.interface_rigidity_edge`.
 
-- **Theorem 1.** Polynomial expansion gives the exact four-factor Heron identity; each factor is nonnegative under the triangle inequalities.
-- **Theorem 2.** Multiplicativity and transpose invariance of the determinant give $\det(M^\top M) = \det(M^\top)\det(M) = (\det M)^2 \ge 0$.
-- **Theorem 3.** Combining $d_{12} \le d_{13} + d_{23} \le u_{13} + u_{23}$ with $d_{12} \ge d_{13} - d_{23} \ge l_{13} - u_{23}$ and its symmetric counterpart proves containment; monotonicity of $\min$ and $\max$ proves width contraction.
-- **Theorem 4.** Expanding $(1 - a_0 b_0)^2 + (a_0 b_1)^2 + (a_1 b_0)^2 + (1 - a_1 b_1)^2$ matches $1 + (1 - a_0 b_0 - a_1 b_1)^2 + (a_0 b_1 - a_1 b_0)^2$ identically, proving the sharp universal floor $1$ attained at $a = b = e_1$.
-- **Theorem 5.** Summing the constant contact energy over $e$ contacts and dividing by $k > 0$.
+## Proofs
 
-## Literature Context
+1, 2, 3: polynomial identities (`ring`/determinant expansion); the sign follows from four nonnegative factors (1) or a square (3). 4: `det` is multiplicative and `det M^T = det M`. 5: each bound is a sum of the stated inequalities; width: `u' <= u12`, `l' >= l12`. 6: expand, then the sum of the two squares vanishes iff both do; for `a=b=e1` the matrix `a b^T = diag(1, 0)` so the distance is `1`. 7: `Finset.sum_const`; `div_le_iff`.
 
-- L. Liberti, C. Lavor, N. Maculan, and A. Mucherino (2014), *Euclidean Distance Geometry and Applications*, SIAM Review 56(1):3–69, <https://doi.org/10.1137/120875909>.
-- L. M. Blumenthal (1953), *Theory and Applications of Distance Geometry*, Oxford University Press.
-- G. M. Crippen and T. F. Havel (1988), *Distance Geometry and Molecular Conformation*, Research Studies Press / Wiley.
+## Novelty and prior work
+
+Known. Heron, Cayley-Menger, Gram determinants, bound smoothing in distance geometry (Blumenthal 1953; Dokmanic et al. 2015; Liberti et al. 2014 *Euclidean Distance Geometry and Applications*) and Eckart-Young are classical. The entry is a formalization; no novelty is claimed. Several results are elementary algebra (4, 7).
 
 ## Verification
 
-- Lean 4.34.1 / Mathlib formalization: [TriangleClosure.lean](../../formal/Formal/Geometry/TriangleClosure.lean) (see [FORMALIZATION.md](FORMALIZATION.md)).
-- Exact rational oracle: [triangle_closure.py](../../solved/triangle_closure.py); tests: [test_triangle_closure.py](../../tests/test_triangle_closure.py).
+Lean: `formal/Formal/Geometry/TriangleClosure.lean`. Python `tests/test_triangle_closure.py`: random integer planar points: squared distances computed from coordinates, then `4 cross^2` and an exact Gaussian-elimination 4x4 Cayley-Menger determinant (independent of the closed form); random `L1`-metric triples with random boxes for tightening soundness; exhaustive rational-grid check that the rank-one minimum is 1 and equality holds exactly under the stated condition; degenerate (collinear, 3-4-5) and invalid-input cases.
+
+## Scope and limitations
+
+No claim of sufficiency of the 3-point conditions in higher dimensions, no `n`-point Cayley-Menger realizability theorem, no statement about rank-one versus multiplicative representations in general.
+
+Sources: Blumenthal, *Theory and Applications of Distance Geometry* (Oxford, 1953), is catalogued via Open Library.

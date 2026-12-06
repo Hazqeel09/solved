@@ -1,4 +1,4 @@
-"""Exact arithmetic and floating-point oracles for diffusion log-SNR schedules and I-MMSE."""
+"""Exact arithmetic and floating-point oracles for diffusion log-SNR schedules and the Gaussian rate derivative."""
 
 from __future__ import annotations
 
@@ -71,3 +71,24 @@ def schedule_quadratic_error(deltas: Sequence[Fraction]) -> tuple[Fraction, Frac
     floor = total * total / k
     excess = sum(((d - mean) ** 2 for d in deltas), Fraction(0))
     return sq_sum, floor, excess
+
+
+def linear_risk_by_enumeration(x0: Fraction, gain: Fraction, c: Fraction) -> Fraction:
+    """Exact E (X - c Y)^2 for Y = gain*X + N, X = +-x0 and N = +-1 independent and equiprobable.
+
+    Enumerates the four equiprobable outcomes: an independent oracle for the channel risk
+    (1 - c*gain)^2 * v + c^2 with v = x0^2 (mean-zero noise of variance 1, E X^2 = v).
+    """
+    total = Fraction(0)
+    for x in (x0, -x0):
+        for n in (Fraction(1), Fraction(-1)):
+            y = gain * x + n
+            total += (x - c * y) ** 2
+    return total / 4
+
+
+def wiener_gain(v: Fraction, gain: Fraction) -> Fraction:
+    """Optimal linear coefficient c* = g v / (1 + g^2 v) for Y = g X + N, Var N = 1."""
+    if v <= 0:
+        raise ValueError("v must be positive")
+    return gain * v / (1 + gain * gain * v)

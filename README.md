@@ -88,11 +88,10 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Null-space constrained linear edits: least-norm solutions of linear constraints](results/nullspace-edit-barriers/PROOF.md) | [✅ Complete](results/nullspace-edit-barriers/FORMALIZATION.md) |
 | [Distillation cross-entropy identity, corpus-coverage arithmetic, optimal blending, softmax temperature, pigeonhole quantisation floor](results/distillation-corpus-barriers/PROOF.md) | [✅ Complete](results/distillation-corpus-barriers/FORMALIZATION.md) |
 | [Scalar Kalman filter: Joseph-form gain, Riccati fixed point and information-form fusion](results/kalman-fusion-barriers/PROOF.md) | [✅ Complete](results/kalman-fusion-barriers/FORMALIZATION.md) |
-| [Coherent phasor array gain, Dirichlet beampatterns, spatial Nyquist, and matched-filter optimality](results/phasor-beamforming-barriers/PROOF.md) | [✅ Complete](results/phasor-beamforming-barriers/FORMALIZATION.md) |
+| [Coherent combining SNR gain, ULA Dirichlet beampattern, spatial Nyquist, phase-error floor and matched filter](results/phasor-beamforming-barriers/PROOF.md) | [✅ Complete](results/phasor-beamforming-barriers/FORMALIZATION.md) |
 | [Kabsch–Umeyama alignment: trace form, O(3) versus SO(3) optima with a 2σ₃ trace gap, and centroid decoupling](results/kabsch-procrustes-rigidity/PROOF.md) | [✅ Complete](results/kabsch-procrustes-rigidity/FORMALIZATION.md) |
-| [Diffusion log-SNR schedules, Tweedie score identity, Gaussian I-MMSE, and discretization optimality](results/diffusion-snr-schedule-barriers/PROOF.md) | [✅ Complete](results/diffusion-snr-schedule-barriers/FORMALIZATION.md) |
-| [Triangle-inequality pair closure, Cayley-Menger realizability, and multiplicative separation](results/triangle-pair-closure-barriers/PROOF.md) | [✅ Complete](results/triangle-pair-closure-barriers/FORMALIZATION.md) |
-| [Low-rank adapter subspace merging, task-vector orthogonality, and sign-conflict loss](results/lora-subspace-merge-barriers/PROOF.md) | [✅ Complete](results/lora-subspace-merge-barriers/FORMALIZATION.md) |
+| [Triangle-inequality closure, Heron and Cayley-Menger identities, and elementary pair facts](results/triangle-pair-closure-barriers/PROOF.md) | [✅ Complete](results/triangle-pair-closure-barriers/FORMALIZATION.md) |
+| [Low-rank adapter parameter count, Eckart-Young floor for LoRA products, and task-vector merging algebra](results/lora-subspace-merge-barriers/PROOF.md) | [✅ Complete](results/lora-subspace-merge-barriers/FORMALIZATION.md) |
 | [Discrete-time Lyapunov contraction, ISS disturbance tubes, LQR Riccati, and saturation walls](results/lyapunov-stability-control/PROOF.md) | [✅ Complete](results/lyapunov-stability-control/FORMALIZATION.md) |
 | [Rigid marker-constellation identifiability, altitude orientation walls, and epipolar ghost bounds](results/marker-constellation-epipolar-barriers/PROOF.md) | [✅ Complete](results/marker-constellation-epipolar-barriers/FORMALIZATION.md) |
 | [Underactuated thrust-vectoring Pareto envelopes, attitude slew lag, and ceiling-suction walls](results/underactuated-thrust-intercept-barriers/PROOF.md) | [✅ Complete](results/underactuated-thrust-intercept-barriers/FORMALIZATION.md) |
@@ -160,6 +159,7 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Square-root reconstruction in low-defect sectors](results/root-closure-sectors/PROOF.md) | 🟡 Supporting lemmas |
 | [Ranking-metric ceilings under total variation overlap](results/separability-ceiling/PROOF.md) | 🟡 Supporting lemmas |
 | [Bregman identity, Hoeffding's lemma, Hedge, Gibbs mirror step, and greedy submodular maximization with curvature](results/mirror-descent-barriers/PROOF.md) | 🟡 Supporting lemmas |
+| [Diffusion log-SNR schedules, finite-mixture Tweedie identity, additive-noise-channel Wiener risk, and uniform log-SNR discretization](results/diffusion-snr-schedule-barriers/PROOF.md) | 🟡 Supporting lemmas |
 | [At most two assignments from an informative arithmetic cycle](results/informative-cycles/PROOF.md) | ⬜ Not formalized |
 | [Complete bounded enumeration of two-small-step AM chains](results/bounded-am-chains/PROOF.md) | ⬜ Not formalized |
 | [Exact affine root domains in balanced components](results/affine-domains/PROOF.md) | ⬜ Not formalized |

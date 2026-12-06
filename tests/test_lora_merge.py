@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import random
 import unittest
 from fractions import Fraction
 
 from solved.lora_merge import (
+    diagonal_tail_floor,
+    frobenius_sq_error,
     lora_compression_ratio,
+    matmul,
     sign_conflict_energy_loss,
     svd_tail_envelope,
     task_vector_sum_decomp,
@@ -66,6 +70,65 @@ class LoRAMergeTests(unittest.TestCase):
             svd_tail_envelope([Fraction(2), Fraction(1)], rank=2)
         with self.assertRaises(ValueError):
             sign_conflict_energy_loss(Fraction(2), Fraction(1))
+
+    def test_compression_threshold_brute_force(self) -> None:
+        # r(m+n) < mn  <=>  r < mn/(m+n), checked exactly over a grid including equality cases.
+        for m in range(1, 9):
+            for n in range(1, 9):
+                for r in range(1, 10):
+                    ratio, strict = lora_compression_ratio(m, n, r)
+                    self.assertEqual(strict, Fraction(r) < Fraction(m * n, m + n))
+                    self.assertEqual(ratio, r * (Fraction(1, m) + Fraction(1, n)))
+        # equality boundary (4,4,2): r(m+n) = mn, not strictly compressed
+        self.assertFalse(lora_compression_ratio(4, 4, 2)[1])
+
+    def test_eckart_young_floor_for_lora_products(self) -> None:
+        # A = diag(5, 3, 2): sigma = (5, 3, 2). Any B'A' with inner dimension r has error >= tail_r.
+        a = [
+            [Fraction(5), Fraction(0), Fraction(0)],
+            [Fraction(0), Fraction(3), Fraction(0)],
+            [Fraction(0), Fraction(0), Fraction(2)],
+        ]
+        diag = [Fraction(5), Fraction(3), Fraction(2)]
+        rng = random.Random(13)
+        for r in (0, 1, 2, 3):
+            floor = diagonal_tail_floor(diag, r)
+            for _ in range(300):
+                bp = [[Fraction(rng.randint(-6, 6), 2) for _ in range(r)] for _ in range(3)]
+                ap = [[Fraction(rng.randint(-6, 6), 2) for _ in range(3)] for _ in range(r)]
+                prod = matmul(bp, ap) if r else [[Fraction(0)] * 3 for _ in range(3)]
+                self.assertGreaterEqual(frobenius_sq_error(a, prod), floor)
+        # attainment by the truncated SVD (keep the top-r diagonal entries)
+        trunc = [
+            [a[i][j] if (i == j and i < 2) else Fraction(0) for j in range(3)] for i in range(3)
+        ]
+        self.assertEqual(frobenius_sq_error(a, trunc), diagonal_tail_floor(diag, 2))
+        self.assertEqual(diagonal_tail_floor(diag, 2), Fraction(4))
+
+    def test_tail_envelope_attainment_and_edges(self) -> None:
+        d, r = 6, 2
+        ones = [Fraction(1)] * d
+        lo, tail, hi = svd_tail_envelope(ones, r)
+        self.assertEqual(tail, hi)  # upper end attained by constant sequence
+        step = [Fraction(1) if i <= r else Fraction(0) for i in range(d)]
+        lo, tail, hi = svd_tail_envelope(step, r)
+        self.assertEqual(tail, lo)  # lower end attained
+        lo, tail, hi = svd_tail_envelope([Fraction(0)] * 3, 1)
+        self.assertEqual((lo, tail, hi), (0, 0, 0))
+        lo, tail, hi = svd_tail_envelope([Fraction(2), Fraction(1)], 1)  # r = d - 1
+        self.assertEqual((lo, tail, hi), (1, 1, 1))
+        with self.assertRaises(ValueError):
+            diagonal_tail_floor([Fraction(1), Fraction(2)], 0)
+        with self.assertRaises(ValueError):
+            matmul([[Fraction(1), Fraction(2)]], [[Fraction(1)]])
+
+    def test_task_vector_random_identity(self) -> None:
+        rng = random.Random(21)
+        for _ in range(100):
+            k, dim = rng.randint(1, 5), rng.randint(1, 4)
+            vecs = [[Fraction(rng.randint(-4, 4)) for _ in range(dim)] for _ in range(k)]
+            tot, diag, cross = task_vector_sum_decomp(vecs)
+            self.assertEqual(tot, diag + cross)
 
 
 if __name__ == "__main__":

@@ -5256,11 +5256,11 @@
     },
     {
       "id": "phasor-beamforming-barriers",
-      "title": "Coherent phasor array gain, Dirichlet beampatterns, spatial Nyquist, and matched-filter optimality",
+      "title": "Coherent combining SNR gain, ULA Dirichlet beampattern, spatial Nyquist, phase-error floor and matched filter",
       "subject": "Signal processing and wave physics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact array-signal-processing theorems: (1) coherent summation of M signals against uncorrelated noise yields exact M-fold SNR gain (M A)^2 / (M sigma^2) = M (A^2 / sigma^2); (2) uniform linear array sums satisfy the exact Dirichlet identity sin(psi/2)^2 (C(psi)^2 + S(psi)^2) = sin(M psi / 2)^2 with peak M^2 at psi = 0 and exact first null at psi = 2 pi / M for M >= 2; (3) spatial Nyquist wall d <= lambda / 2 precludes all grating lobes on sin(theta) in (-1, 1), whereas d > lambda / 2 admits exact alias pairs; (4) bounded phase errors |phi_m| <= Delta <= pi / 2 retain coherent amplitude sum cos(phi_m) >= M cos(Delta) >= M(1 - Delta^2 / 2); and (5) matched-filter weights w = a globally maximize array SNR (sum w_m a_m)^2 / (sum w_m^2) <= sum a_m^2.",
+      "statement": "Five textbook array-processing results, stated precisely: (1) for M channels A + n_m with zero-mean, pairwise independent, equal-variance (sigma^2) square-integrable noises, the summed output has mean M A and variance M sigma^2, so SNR (E Y)^2/Var Y = M A^2/sigma^2; (2) ULA Dirichlet identity sin(psi/2)^2 (C^2 + S^2) = sin(M psi/2)^2, value M^2 at psi = 0, zero at 2 pi/M and strictly positive on (0, 2 pi/M) for M >= 2; (3) d <= lambda/2 gives |psi(s1) - psi(s2)| < 2 pi on (-1,1), while d > lambda/2 gives the explicit alias pair s = +-lambda/(2d); (4) |phi_m| <= Delta <= pi/2 gives sum cos(phi_m) >= M cos(Delta) >= M(1 - Delta^2/2); (5) Cauchy-Schwarz: (sum w a)^2/sum w^2 <= sum a^2 with equality at w = a.",
       "proof": "results/phasor-beamforming-barriers/PROOF.md",
       "tests": [
         "test_phasor_array.py"
@@ -5273,23 +5273,25 @@
         "files": [
           "formal/Formal/Physics/PhasorArray.lean"
         ],
-        "statement_correspondence": "results/phasor-beamforming-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib: M-fold SNR gain derived from independence via Mathlib's IndepFun.variance_sum (modelling assumption: independent equal-variance zero-mean noise), Dirichlet identity with value at 0, null and first-null positivity, spatial Nyquist with explicit alias pair, phase-error floor, and Cauchy-Schwarz matched-filter bound. The earlier arithmetic-cancellation theorem coherent_m2_snr_gain was removed.",
         "theorems": [
-          "Formal.Physics.PhasorArray.coherent_m2_snr_gain",
+          "Formal.Physics.PhasorArray.coherent_combining_snr_gain",
           "Formal.Physics.PhasorArray.ula_dirichlet_pattern",
           "Formal.Physics.PhasorArray.grating_lobe_nyquist",
           "Formal.Physics.PhasorArray.phase_error_gain_loss",
           "Formal.Physics.PhasorArray.cauchy_schwarz_beam_opt"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of coherent M^2 vs. M array SNR gain, ULA Dirichlet telescoping beampattern and first null, spatial Nyquist grating-lobe wall, bounded phase-error amplitude floor, and matched-filter Cauchy-Schwarz optimality."
+        "statement_correspondence": "results/phasor-beamforming-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1002/0471221104",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Optimum Array Processing"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "kabsch-procrustes-rigidity",
@@ -5346,11 +5348,11 @@
     },
     {
       "id": "diffusion-snr-schedule-barriers",
-      "title": "Diffusion log-SNR schedules, Tweedie score identity, Gaussian I-MMSE, and discretization optimality",
+      "title": "Diffusion log-SNR schedules, finite-mixture Tweedie identity, additive-noise-channel Wiener risk, and uniform log-SNR discretization",
       "subject": "Statistical physics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact theorems for Gaussian diffusion channels and noise schedules: (1) variance-preserving SNR(alpha) = alpha/(1 - alpha) and log-SNR ln(alpha/(1 - alpha)) are strictly increasing on (0, 1) with exact logistic inverse sigma(lambda) = 1/(1 + exp(-lambda)); (2) any K >= 1 finite Gaussian mixture p_sigma(x) satisfies exact Tweedie score-to-posterior-mean identity p'_sigma(x)/p_sigma(x) = (E[mu | x] - x)/sigma^2; (3) Gaussian Wiener MMSE v/(1 + v s) lies strictly in (0, min(v, 1/s)) and is strictly decreasing in s; (4) Gaussian mutual information (1/2) ln(1 + v s) satisfies the exact I-MMSE derivative (1/2) v/(1 + v s); and (5) quadratic log-SNR discretization error obeys sum Delta_k^2 = Lambda^2/K + sum (Delta_k - Lambda/K)^2 >= Lambda^2/K, uniquely minimized by uniform log-SNR spacing.",
+      "statement": "Six results: (1) VP SNR(alpha) = alpha/(1-alpha) and log-SNR are strictly increasing on (0,1) with exact logistic inverse; (2) Tweedie identity p'(x)/p(x) = (E[mu|x] - x)/sigma^2 for any finite Gaussian mixture with positive weights; (3) Wiener MMSE v/(1+vs) lies in (0, min(v, 1/s)) and decreases in s; (4) for the additive-noise channel Y = gX + N (Gaussianity not needed; independent L2 X, N, E N = 0, E X^2 = v, E N^2 = 1) the risk of the linear estimator cY is (1 - cg)^2 v + c^2, minimised at c* = gv/(1+g^2 v) with value v/(1+g^2 v); (5) d/dt (1/2) ln(1+vt) = (1/2) v/(1+vs), the derivative of the Gaussian-input rate formula (the I-MMSE theorem itself is not formalized); (6) sum Delta_k^2 = Lambda^2/K + sum (Delta_k - Lambda/K)^2, with the minimum Lambda^2/K attained iff all Delta_k equal Lambda/K.",
       "proof": "results/diffusion-snr-schedule-barriers/PROOF.md",
       "tests": [
         "test_diffusion_snr.py"
@@ -5359,35 +5361,58 @@
         "solved/diffusion_snr.py"
       ],
       "formalization": {
-        "status": "complete",
+        "status": "supporting-lemmas",
         "files": [
           "formal/Formal/Physics/DiffusionSNR.lean"
         ],
-        "statement_correspondence": "results/diffusion-snr-schedule-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib: log-SNR monotonicity and logistic inverse, finite-mixture Tweedie identity, Wiener MMSE envelope, risk of linear estimators in the scalar additive-noise channel computed from the channel, derivative of the Gaussian rate formula (not the I-MMSE theorem), and the uniform discretization minimum with its equality case. The I-MMSE theorem (Guo-Shamai-Verdu 2005) is not formalized.",
         "theorems": [
           "Formal.Physics.DiffusionSNR.vp_ve_log_snr_monotone",
           "Formal.Physics.DiffusionSNR.tweedie_gaussian_score",
           "Formal.Physics.DiffusionSNR.gaussian_mmse_snr_bound",
-          "Formal.Physics.DiffusionSNR.immse_gaussian_capacity",
+          "Formal.Physics.DiffusionSNR.gaussian_channel_linear_mmse",
+          "Formal.Physics.DiffusionSNR.gaussian_rate_deriv_half_wiener",
           "Formal.Physics.DiffusionSNR.schedule_discretize_err"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of VP log-SNR monotonicity and logistic bijection, finite-mixture Tweedie score identity, Gaussian Wiener MMSE envelope, Guo-Shamai-Verdu Gaussian I-MMSE derivative, and uniform log-SNR discretization optimality."
+        "statement_correspondence": "results/diffusion-snr-schedule-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1109/TIT.2005.844072",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Mutual Information and Minimum Mean-Square Error in Gaussian Channels"
+        },
+        {
+          "url": "https://doi.org/10.1198/jasa.2011.tm11181",
+          "recorded": "2026-12-06",
+          "title": "Tweedie’s Formula and Selection Bias"
+        },
+        {
+          "url": "https://arxiv.org/abs/2107.00630",
+          "recorded": "2026-12-06",
+          "title": "Variational Diffusion Models"
+        },
+        {
+          "url": "https://doi.org/10.1002/047174882X",
+          "recorded": "2026-12-06",
+          "title": "Elements of Information Theory"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-1-4612-0919-5_26",
+          "recorded": "2026-12-06",
+          "title": "An Empirical Bayes Approach to Statistics"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "triangle-pair-closure-barriers",
-      "title": "Triangle-inequality pair closure, Cayley-Menger realizability, and multiplicative separation",
+      "title": "Triangle-inequality closure, Heron and Cayley-Menger identities, and elementary pair facts",
       "subject": "Euclidean geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact distance-geometry and pairwise-representation theorems: (1) 3-point Heron / Cayley-Menger identity 2(a^2 b^2 + a^2 c^2 + b^2 c^2) - (a^4 + b^4 + c^4) = (a+b+c)(a+b-c)(a-b+c)(-a+b+c) >= 0 under triangle inequalities; (2) 3D vertex edge matrix M satisfies det(M^T M) = (det M)^2 >= 0 with coplanarity iff det M = 0; (3) one-step triangle-inequality interval tightening preserves true metric distances while monotonically shrinking interval width; (4) every 2x2 rank-1 outer product a b^T is singular and obeys exact Frobenius distance identity ||I_2 - a b^T||_F^2 = 1 + (1 - a_0 b_0 - a_1 b_1)^2 + (a_0 b_1 - a_1 b_0)^2 >= 1; and (5) e cross-interface harmonic contacts of stiffness k > 0 give exact shift energy e (k/2) ||Delta||^2 and minimum count floor e >= K_req / k.",
+      "statement": "Seven results: (1) Heron factorization 2(a^2b^2+a^2c^2+b^2c^2) - (a^4+b^4+c^4) = (a+b+c)(a+b-c)(a-b+c)(-a+b+c), nonnegative under the triangle inequalities; (2) the 3-point Cayley-Menger determinant equals minus that expression in the squared edges; (3) for any three points of R^2 the expression equals 4 cross^2 >= 0 (necessary direction of realizability; the converse is not formalized); (4) det(M^T M) = (det M)^2 for 3x3 M, zero iff det M = 0; (5) one-step triangle-inequality interval tightening is sound and does not widen the interval; (6) for 2x2 rank-one a b^T, ||I_2 - a b^T||_F^2 = 1 + (1 - a.b)^2 + (a0 b1 - a1 b0)^2 >= 1, with equality iff a.b = 1 and a0 b1 = a1 b0, attained at a = b = e_1; (7) e parallel harmonic contacts of stiffness k > 0 have total energy e (k/2)|Delta|^2 (definition of the model) and K_req <= e k iff K_req/k <= e.",
       "proof": "results/triangle-pair-closure-barriers/PROOF.md",
       "tests": [
         "test_triangle_closure.py"
@@ -5400,31 +5425,50 @@
         "files": [
           "formal/Formal/Geometry/TriangleClosure.lean"
         ],
-        "statement_correspondence": "results/triangle-pair-closure-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib: Heron factorization, three-point Cayley-Menger determinant, planar-points Heron identity, 3x3 Gram determinant, one-step interval tightening, 2x2 rank-one Frobenius distance to the identity with equality case and witness, and an elementary parallel-contact count (modelling assumption). Several results are elementary algebra.",
         "theorems": [
           "Formal.Geometry.TriangleClosure.cayley_menger_3pt_heron",
+          "Formal.Geometry.TriangleClosure.cayley_menger_det_three_points",
+          "Formal.Geometry.TriangleClosure.planar_points_heron",
           "Formal.Geometry.TriangleClosure.gram_tetrahedron_vol_sq",
           "Formal.Geometry.TriangleClosure.triangle_slack_closure",
-          "Formal.Geometry.TriangleClosure.pair_mult_expressivity",
+          "Formal.Geometry.TriangleClosure.rank_one_frobenius_from_identity",
           "Formal.Geometry.TriangleClosure.interface_rigidity_edge"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of 3-point Heron / Cayley-Menger realizability, 4-point Gram tetrahedron volume nonnegativity and coplanarity, triangle-inequality interval tightening, rank-1 vs. multiplicative Frobenius separation, and cross-interface stiffness floors."
+        "statement_correspondence": "results/triangle-pair-closure-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1137/120875909",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Euclidean Distance Geometry and Applications"
+        },
+        {
+          "url": "https://doi.org/10.1109/MSP.2015.2398954",
+          "recorded": "2026-12-06",
+          "title": "Euclidean Distance Matrices: Essential theory, algorithms, and applications"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF02288367",
+          "recorded": "2026-12-06",
+          "title": "The Approximation of One Matrix by Another of Lower Rank"
+        },
+        {
+          "url": "https://openlibrary.org/works/OL7477668W",
+          "recorded": "2026-12-06",
+          "title": "Theory and applications of distance geometry"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "lora-subspace-merge-barriers",
-      "title": "Low-rank adapter subspace merging, task-vector orthogonality, and sign-conflict loss",
+      "title": "Low-rank adapter parameter count, Eckart-Young floor for LoRA products, and task-vector merging algebra",
       "subject": "Linear algebra and optimization",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact linear-algebraic theorems for low-rank parameter adaptation and multi-task merging: (1) rank-r factorization B A compresses an m x n matrix strictly iff r < m n / (m + n) with ratio r(1/m + 1/n); (2) multi-task vector sum obeys ||sum Delta_i||^2 = sum ||Delta_i||^2 + sum_{i != j} <Delta_i, Delta_j>, decoupling additively under pairwise orthogonality; (3) disjoint-subspace linear adapters merge additively into W + Delta_1 + Delta_2 with exact simultaneous zero interference; (4) sorted nonnegative singular values satisfy sharp rank-r Frobenius tail envelope sigma_r^2 <= sum_{i >= r} sigma_i^2 <= (d - r) sigma_r^2; and (5) averaging opposing-sign scalar updates d_1 > 0 > d_2 incurs exact cancellation energy loss (d_1 - d_2)^2 / 4 > 0 and strict magnitude shrinkage.",
+      "statement": "Seven results: (1) r(m+n) < mn iff r < mn/(m+n), with ratio r(1/m + 1/n) (parameter counts); (2) rank(BA) <= r for B: m x r, A: r x n; (3) for every real m x n matrix A and all B': m x r, A': r x n, the squared singular-value tail sum_{j>=r} sigma_j(A)^2 is at most ||A - B'A'||_F^2 (consequence of Eckart-Young-Mirsky, Formal.Stats.EckartYoung); (4) for sorted nonnegative sigma and r < d, sigma_r^2 <= sum_{i>=r} sigma_i^2 <= (d-r) sigma_r^2, both ends attained by explicit sequences; for real matrices only the two bounds on the singular values are proved (no attainment); (5) ||sum Delta_i||^2 = sum ||Delta_i||^2 + sum_{i != j} <Delta_i, Delta_j>; (6) Delta_2 x = 0 and Delta_1 y = 0 give (W + Delta_1 + Delta_2) x = (W + Delta_1) x and similarly for y; (7) averaging d1 > 0 > d2 loses (d1 - d2)^2/4 > 0 of energy and shrinks the magnitude.",
       "proof": "results/lora-subspace-merge-barriers/PROOF.md",
       "tests": [
         "test_lora_merge.py"
@@ -5437,23 +5481,51 @@
         "files": [
           "formal/Formal/Stats/LoRAMerge.lean"
         ],
-        "statement_correspondence": "results/lora-subspace-merge-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib: parameter-count threshold, rank bound for LoRA products, Eckart-Young floor for rank-r products (reusing Formal.Stats.EckartYoung), tail envelope with attainment witnesses and matrix-singular-value instance, task-vector interference decomposition, annihilated-input merging, and sign-conflict averaging. The earlier name svd_trunc_frob_spectral was replaced by sorted_tail_sq_envelope.",
         "theorems": [
           "Formal.Stats.LoRAMerge.lora_rank_param_budget",
+          "Formal.Stats.LoRAMerge.lora_product_rank_le",
+          "Formal.Stats.LoRAMerge.lora_frobenius_floor",
+          "Formal.Stats.LoRAMerge.sorted_tail_sq_envelope",
+          "Formal.Stats.LoRAMerge.sorted_tail_sq_envelope_attained",
+          "Formal.Stats.LoRAMerge.matrix_tail_envelope",
           "Formal.Stats.LoRAMerge.task_arith_interference",
           "Formal.Stats.LoRAMerge.ortho_task_zero_interf",
-          "Formal.Stats.LoRAMerge.svd_trunc_frob_spectral",
           "Formal.Stats.LoRAMerge.sign_conflict_ties_loss"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of low-rank parameter compression thresholds, multi-task interference decomposition, disjoint-subspace zero-interference merging, sharp SVD truncation spectral-vs-Frobenius envelopes, and sign-conflict cancellation loss."
+        "statement_correspondence": "results/lora-subspace-merge-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/2106.09685",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "LoRA: Low-Rank Adaptation of Large Language Models"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF02288367",
+          "recorded": "2026-12-06",
+          "title": "The Approximation of One Matrix by Another of Lower Rank"
+        },
+        {
+          "url": "https://doi.org/10.1093/qmath/11.1.50",
+          "recorded": "2026-12-06",
+          "title": "SYMMETRIC GAUGE FUNCTIONS AND UNITARILY INVARIANT NORMS"
+        },
+        {
+          "url": "https://arxiv.org/abs/2212.04089",
+          "recorded": "2026-12-06",
+          "title": "Editing Models with Task Arithmetic"
+        },
+        {
+          "url": "https://arxiv.org/abs/2306.01708",
+          "recorded": "2026-12-06",
+          "title": "TIES-Merging: Resolving Interference When Merging Models"
         }
       ],
-      "dependencies": []
+      "dependencies": [
+        "ridge-loo-capacity-barriers"
+      ],
+      "novelty": "known"
     },
     {
       "id": "lyapunov-stability-control",

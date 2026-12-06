@@ -4,20 +4,23 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic
+import Formal.Stats.EckartYoung
 
 /-!
 # Low-Rank Adapter Subspace Merging, Task-Vector Orthogonality, and Sign-Conflict Loss
 
-Five exact linear-algebraic and inner-product-space theorems for low-rank parameter adaptation
+Nine linear-algebraic and inner-product-space theorems (five groups) for low-rank parameter adaptation
 and multi-task model merging:
 1. `lora_rank_param_budget`: Exact low-rank parameter compression threshold
    `r (m + n) < m n ↔ r < m n / (m + n)` and exact compression ratio `r (1/m + 1/n)`.
 2. `task_arith_interference`: Exact multi-task vector sum squared-norm decomposition
    `‖∑_k Δ_k‖^2 = ∑_k ‖Δ_k‖^2 + ∑_{i ≠ j} ⟨Δ_i, Δ_j⟩`, decoupling additively under orthogonality.
-3. `ortho_task_zero_interf`: Disjoint-subspace task adapters `Δ₁, Δ₂` merge additively into
+3. `ortho_task_zero_interf`: Task adapters annihilating each other's chosen inputs `Δ₁, Δ₂` merge additively into
    `W + Δ₁ + Δ₂` with exact simultaneous zero interference on both task domains.
-4. `svd_trunc_frob_spectral`: Sharp spectral-vs-Frobenius truncation envelope
-   `σ_r^2 ≤ ∑_{i ≥ r} σ_i^2 ≤ (d - r) σ_r^2` for sorted nonnegative singular values.
+4. `sorted_tail_sq_envelope` (+ `_attained`, `matrix_tail_envelope`, `lora_frobenius_floor`):
+   tail envelope `σ_r^2 ≤ ∑_{i ≥ r} σ_i^2 ≤ (d - r) σ_r^2`, its attainment, its instance for real
+   matrix singular values, and the Eckart–Young–Mirsky floor for LoRA products (reusing
+   `Formal.Stats.EckartYoung`).
 5. `sign_conflict_ties_loss`: Averaging two opposite-sign scalar updates (`δ₁ > 0, δ₂ < 0`)
    incurs exact cancellation energy loss `(δ₁ - δ₂)^2 / 4 > 0` and strict magnitude shrinkage.
 -/
@@ -83,7 +86,7 @@ theorem task_arith_interference {E : Type*} [NormedAddCommGroup E] [InnerProduct
     · simp [h, hortho i j h]
   rw [hzero, add_zero]
 
-/-- **Theorem 3 (Disjoint-Subspace Zero-Interference Additive Adapter Merging).**
+/-- **Theorem 3 (Additive merging on inputs annihilated by the other adapter; pointwise hypotheses).**
 If linear adapters `Δ₁, Δ₂ : E →ₗ[ℝ] F` annihilate each other's inputs (`Δ₂ x = 0` and `Δ₁ y = 0`),
 then the merged operator `W + Δ₁ + Δ₂` simultaneously matches `W + Δ₁` on `x` and `W + Δ₂` on `y`. -/
 theorem ortho_task_zero_interf {E F : Type*} [AddCommGroup E] [Module ℝ E]
@@ -94,11 +97,12 @@ theorem ortho_task_zero_interf {E F : Type*} [AddCommGroup E] [Module ℝ E]
   · simp [hx]
   · simp [hy]
 
-/-- **Theorem 4 (SVD Rank-`r` Truncation Sharp Spectral-vs-Frobenius Envelope).**
+/-- **Theorem 4 (Tail-sum envelope for a sorted nonnegative sequence; elementary).**
 For sorted nonnegative singular values `σ : Fin d → ℝ` (`0 ≤ σ i`, `i ≤ j → σ j ≤ σ i`) and
 rank cutoff `r < d`, the squared Frobenius tail `T = ∑ i : Fin d, if r ≤ i.val then (σ i)^2 else 0`
-satisfies `(σ ⟨r, hr⟩)^2 ≤ T ≤ (d - r) * (σ ⟨r, hr⟩)^2`. -/
-theorem svd_trunc_frob_spectral {d r : ℕ} (hr : r < d) (σ : Fin d → ℝ)
+satisfies `(σ ⟨r, hr⟩)^2 ≤ T ≤ (d - r) * (σ ⟨r, hr⟩)^2`. Attainment of both ends is
+Theorem 4b; the link to matrix singular values is Theorem 4c. -/
+theorem sorted_tail_sq_envelope {d r : ℕ} (hr : r < d) (σ : Fin d → ℝ)
     (hnn : ∀ i : Fin d, 0 ≤ σ i) (hanti : ∀ i j : Fin d, i ≤ j → σ j ≤ σ i) :
     let T : ℝ := ∑ i : Fin d, if r ≤ i.val then (σ i) ^ 2 else 0
     let sr : ℝ := σ ⟨r, hr⟩
@@ -142,6 +146,91 @@ theorem svd_trunc_frob_spectral {d r : ℕ} (hr : r < d) (σ : Fin d → ℝ)
             rw [hbi, Nat.card_Ico]
           exact hcard
   exact ⟨hsingle, hupper⟩
+
+/-- **Theorem 4b (Both ends of Theorem 4 are attained, explicit witnesses).**
+For `r < d`: the constant sequence `σ ≡ 1` has `T = d - r = (d - r) * σ_r^2` (upper end), and the
+sequence `σ i = if i ≤ r then 1 else 0` has `T = 1 = σ_r^2` (lower end). -/
+theorem sorted_tail_sq_envelope_attained {d r : ℕ} (hr : r < d) :
+    (∑ i : Fin d, if r ≤ i.val then ((fun _ : Fin d => (1 : ℝ)) i) ^ 2 else 0) =
+        ((d - r : ℕ) : ℝ) * ((fun _ : Fin d => (1 : ℝ)) ⟨r, hr⟩) ^ 2 ∧
+      (∑ i : Fin d, if r ≤ i.val then
+          ((fun i : Fin d => if i.val ≤ r then (1 : ℝ) else 0) i) ^ 2 else 0) =
+        ((fun i : Fin d => if i.val ≤ r then (1 : ℝ) else 0) ⟨r, hr⟩) ^ 2 := by
+  constructor
+  · simp only [one_pow, mul_one]
+    rw [← Finset.sum_filter]
+    simp only [Finset.sum_const, nsmul_eq_mul, mul_one]
+    congr 1
+    have hbi : (Finset.univ.filter (fun i : Fin d => r ≤ i.val)).card = (Finset.Ico r d).card := by
+      refine Finset.card_bij (fun i _ => i.val) ?_ ?_ ?_
+      · intro i hi
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
+        exact Finset.mem_Ico.mpr ⟨hi, i.isLt⟩
+      · intro i₁ _ i₂ _ h; exact Fin.ext h
+      · intro b hb
+        rcases Finset.mem_Ico.mp hb with ⟨h1, h2⟩
+        exact ⟨⟨b, h2⟩, by simp [h1], rfl⟩
+    rw [hbi, Nat.card_Ico]
+  · have : ∀ i : Fin d, (if r ≤ i.val then
+        ((fun i : Fin d => if i.val ≤ r then (1 : ℝ) else 0) i) ^ 2 else 0) =
+        if i = ⟨r, hr⟩ then 1 else 0 := by
+      intro i
+      by_cases h1 : r ≤ i.val
+      · by_cases h2 : i.val ≤ r
+        · have : i = ⟨r, hr⟩ := Fin.ext (le_antisymm h2 h1)
+          simp [this]
+        · have : i ≠ ⟨r, hr⟩ := fun h => h2 (by simp [h])
+          simp [h1, h2, this]
+      · have : i ≠ ⟨r, hr⟩ := fun h => h1 (by simp [h])
+        simp [h1, this]
+    rw [Finset.sum_congr rfl fun i _ => this i]
+    simp
+
+/-- **Theorem 4c (Singular-value tail envelope for a real matrix, via Mathlib's
+`LinearMap.singularValues`).** For `A : Matrix (Fin m) (Fin n) ℝ` and `r < n`, with
+`σ_j = singularValues (toEuclideanLin A) j` and
+`tail = Formal.Stats.EckartYoung.tailSq (toEuclideanLin A) r = ∑_{j = r}^{n-1} σ_j^2`:
+`σ_r^2 ≤ tail ≤ (n - r) σ_r^2`. -/
+theorem matrix_tail_envelope {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) {r : ℕ} (hr : r < n) :
+    (Matrix.toEuclideanLin A).singularValues r ^ 2 ≤
+        Formal.Stats.EckartYoung.tailSq (Matrix.toEuclideanLin A) r ∧
+      Formal.Stats.EckartYoung.tailSq (Matrix.toEuclideanLin A) r ≤
+        ((n - r : ℕ) : ℝ) * (Matrix.toEuclideanLin A).singularValues r ^ 2 := by
+  have hfr : Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) = n := by simp
+  unfold Formal.Stats.EckartYoung.tailSq
+  rw [hfr]
+  set T := Matrix.toEuclideanLin A
+  constructor
+  · have hmem : r ∈ Finset.Ico r n := Finset.mem_Ico.mpr ⟨le_refl r, hr⟩
+    exact Finset.single_le_sum (f := fun j => T.singularValues j ^ 2)
+      (fun j _ => sq_nonneg _) hmem
+  · calc ∑ j ∈ Finset.Ico r n, T.singularValues j ^ 2
+        ≤ ∑ _j ∈ Finset.Ico r n, T.singularValues r ^ 2 := by
+          refine Finset.sum_le_sum fun j hj => ?_
+          have hj' := (Finset.mem_Ico.mp hj).1
+          exact pow_le_pow_left₀ (T.singularValues_nonneg j) (T.singularValues_antitone hj') 2
+      _ = ((n - r : ℕ) : ℝ) * T.singularValues r ^ 2 := by
+          simp [Finset.sum_const, nsmul_eq_mul, Nat.card_Ico]
+
+/-- **Theorem 4d (LoRA-form Frobenius floor; consequence of Eckart–Young–Mirsky).**
+For every `A : Matrix (Fin m) (Fin n) ℝ`, `r : ℕ` and every adapter factorization
+`B' : m × r`, `A' : r × n`:
+`tailSq (toEuclideanLin A) r ≤ ∑ i j, (A i j - (B' * A') i j)^2`,
+i.e. no rank-`r` LoRA product approximates `A` better than the singular-value tail
+(Eckart–Young 1936; Mirsky 1960; Mathlib-based proof `Formal.Stats.EckartYoung.eym_matrix`).
+Attainment by some rank-`≤ r` matrix is `Formal.Stats.EckartYoung.eym_matrix`. -/
+theorem lora_frobenius_floor {m n r : ℕ} (A : Matrix (Fin m) (Fin n) ℝ)
+    (B' : Matrix (Fin m) (Fin r) ℝ) (A' : Matrix (Fin r) (Fin n) ℝ) :
+    Formal.Stats.EckartYoung.tailSq (Matrix.toEuclideanLin A) r ≤
+      ∑ i : Fin m, ∑ j : Fin n, (A i j - (B' * A') i j) ^ 2 :=
+  (Formal.Stats.EckartYoung.eym_matrix A r).1 (B' * A')
+    ((Matrix.rank_mul_le_left B' A').trans (Matrix.rank_le_width B'))
+
+/-- **Theorem 1b (A LoRA product has rank at most `r`).** For `B : m × r`, `A : r × n`,
+`(B * A).rank ≤ r`. -/
+theorem lora_product_rank_le {m n r : ℕ} (B : Matrix (Fin m) (Fin r) ℝ)
+    (A : Matrix (Fin r) (Fin n) ℝ) : (B * A).rank ≤ r :=
+  (Matrix.rank_mul_le_left B A).trans (Matrix.rank_le_width B)
 
 /-- **Theorem 5 (Sign-Conflict Averaging Cancellation Energy Loss and Magnitude Shrinkage).**
 For two opposing-sign scalar updates `δ₁ > 0` and `δ₂ < 0`:

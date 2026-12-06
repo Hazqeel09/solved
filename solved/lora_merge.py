@@ -58,3 +58,41 @@ def sign_conflict_energy_loss(d1: Fraction, d2: Fraction) -> tuple[Fraction, Fra
     avg_mag = abs((d1 + d2) / 2)
     loss = (d1 - d2) ** 2 / 4
     return avg_mag, loss
+
+
+def matmul(
+    a: Sequence[Sequence[Fraction]], b: Sequence[Sequence[Fraction]]
+) -> list[list[Fraction]]:
+    """Exact product of rational matrices (rows x inner) @ (inner x cols)."""
+    if not a or not b or len(a[0]) != len(b):
+        raise ValueError("incompatible shapes")
+    return [
+        [sum((a[i][k] * b[k][j] for k in range(len(b))), Fraction(0)) for j in range(len(b[0]))]
+        for i in range(len(a))
+    ]
+
+
+def frobenius_sq_error(
+    a: Sequence[Sequence[Fraction]], b: Sequence[Sequence[Fraction]]
+) -> Fraction:
+    """Exact squared Frobenius distance sum (a_ij - b_ij)^2."""
+    if len(a) != len(b) or any(len(x) != len(y) for x, y in zip(a, b, strict=True)):
+        raise ValueError("shape mismatch")
+    return sum(
+        ((x - y) ** 2 for ra, rb in zip(a, b, strict=True) for x, y in zip(ra, rb, strict=True)),
+        Fraction(0),
+    )
+
+
+def diagonal_tail_floor(diag: Sequence[Fraction], rank: int) -> Fraction:
+    """sum_{j >= rank} sigma_j^2 for A = diag(diag) with |diag| sorted nonincreasing.
+
+    For a diagonal matrix the singular values are |diag_i|; this is the Eckart-Young floor for
+    rank-`rank` approximations (valid only when the entries are sorted by absolute value).
+    """
+    mags = [abs(x) for x in diag]
+    if any(mags[i] < mags[i + 1] for i in range(len(mags) - 1)):
+        raise ValueError("diagonal must be sorted by nonincreasing absolute value")
+    if not 0 <= rank <= len(mags):
+        raise ValueError("rank out of range")
+    return sum((x * x for x in mags[rank:]), Fraction(0))

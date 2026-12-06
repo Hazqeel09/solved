@@ -42,3 +42,60 @@ def matched_filter_snr(steering: Sequence[Fraction], weights: Sequence[Fraction]
         raise ValueError("weights must be nonzero")
     inner = sum(w * a for w, a in zip(weights, steering, strict=True))
     return (inner * inner) / w_sq
+
+
+def combiner_moments_by_enumeration(
+    num_elements: int, amp: Fraction, noise_amp: Fraction
+) -> tuple[Fraction, Fraction]:
+    """Exact mean and variance of Y = sum_m (amp + n_m) with independent n_m = +-noise_amp.
+
+    Enumerates all 2^M equiprobable noise sign patterns (independent oracle for the
+    coherent-combining SNR gain: the noise variance of each element is noise_amp^2).
+    """
+    if num_elements <= 0 or num_elements > 16:
+        raise ValueError("num_elements must lie in 1..16 for exact enumeration")
+    total = Fraction(0)
+    total_sq = Fraction(0)
+    count = 1 << num_elements
+    for pattern in range(count):
+        y = Fraction(0)
+        for m in range(num_elements):
+            sign = 1 if (pattern >> m) & 1 else -1
+            y += amp + sign * noise_amp
+        total += y
+        total_sq += y * y
+    mean = total / count
+    return mean, total_sq / count - mean * mean
+
+
+def alias_pairs_on_grid(
+    spacing_d: Fraction, wavelength: Fraction, grid_steps: int
+) -> list[tuple[Fraction, Fraction]]:
+    """Brute-force pairs s1 != s2 on the grid {k/grid_steps} in (-1, 1) with phase gap 2*pi*n, n != 0.
+
+    The phase difference is 2*pi*(d/lambda)*(s1 - s2), so a pair aliases when
+    (d/lambda)*(s1 - s2) is a nonzero integer.
+    """
+    if spacing_d <= 0 or wavelength <= 0 or grid_steps <= 0:
+        raise ValueError("spacing, wavelength and grid_steps must be positive")
+    points = [Fraction(k, grid_steps) for k in range(-grid_steps + 1, grid_steps)]
+    ratio = spacing_d / wavelength
+    pairs = []
+    for s1 in points:
+        for s2 in points:
+            if s1 > s2:
+                turns = ratio * (s1 - s2)
+                if turns.denominator == 1 and turns != 0:
+                    pairs.append((s1, s2))
+    return pairs
+
+
+def first_null_scan(num_elements: int, steps: int = 400) -> float:
+    """Smallest grid psi in (0, pi] where |array factor|^2 < 1e-9 (float sanity scan, not a certificate)."""
+    if num_elements < 2 or steps <= 0:
+        raise ValueError("need num_elements >= 2 and steps > 0")
+    for k in range(1, steps + 1):
+        psi = math.pi * k / steps
+        if ula_array_factor_sq(num_elements, psi) < 1e-9:
+            return psi
+    raise ValueError("no null found on grid")

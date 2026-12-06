@@ -1,4 +1,4 @@
-"""Exact rational oracles for Cayley-Menger realizability, triangle closure, and pair expressivity."""
+"""Exact rational oracles for Heron/Cayley-Menger identities, triangle closure, and rank-one distance to the identity."""
 
 from __future__ import annotations
 
@@ -68,3 +68,53 @@ def min_interface_contacts(k_req: Fraction, k_bond: Fraction) -> Fraction:
     if k_bond <= 0 or k_req < 0:
         raise ValueError("k_bond must be positive and k_req nonnegative")
     return k_req / k_bond
+
+
+def det_gauss(matrix: Sequence[Sequence[Fraction]]) -> Fraction:
+    """Exact determinant of a square rational matrix by fraction-exact Gaussian elimination."""
+    n = len(matrix)
+    if n == 0 or any(len(row) != n for row in matrix):
+        raise ValueError("matrix must be square and non-empty")
+    a = [[Fraction(x) for x in row] for row in matrix]
+    det = Fraction(1)
+    for col in range(n):
+        pivot = next((r for r in range(col, n) if a[r][col] != 0), None)
+        if pivot is None:
+            return Fraction(0)
+        if pivot != col:
+            a[col], a[pivot] = a[pivot], a[col]
+            det = -det
+        det *= a[col][col]
+        for r in range(col + 1, n):
+            factor = a[r][col] / a[col][col]
+            for c in range(col, n):
+                a[r][c] -= factor * a[col][c]
+    return det
+
+
+def cayley_menger_det_three_points(x: Fraction, y: Fraction, z: Fraction) -> Fraction:
+    """Bordered Cayley-Menger determinant for squared edges x = a^2, y = b^2, z = c^2.
+
+    Computed by Gaussian elimination on the 4x4 matrix (not from the closed form).
+    """
+    zero, one = Fraction(0), Fraction(1)
+    return det_gauss(
+        [
+            [zero, one, one, one],
+            [one, zero, z, y],
+            [one, z, zero, x],
+            [one, y, x, zero],
+        ]
+    )
+
+
+def planar_twice_signed_area(
+    p: tuple[Fraction, Fraction], q: tuple[Fraction, Fraction], r: tuple[Fraction, Fraction]
+) -> Fraction:
+    """cross = (q1-p1)(r2-p2) - (q2-p2)(r1-p1), twice the signed area of triangle pqr."""
+    return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+
+
+def squared_dist(p: tuple[Fraction, Fraction], q: tuple[Fraction, Fraction]) -> Fraction:
+    """Squared Euclidean distance in the plane."""
+    return (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2
