@@ -7731,11 +7731,11 @@
     },
     {
       "id": "james-stein-shrinkage-dominance",
-      "title": "Empirical-Bayes shrinkage, Baranchik positive-part James-Stein dominance, and target encoding",
+      "title": "Gaussian shrinkage: Stein lemma, the James-Stein risk identity (conditional) and scalar empirical-Bayes closed forms",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact shrinkage-estimation theorems: (1) optimal empirical-Bayes scalar shrinkage a* = sig2/(sig2 + d^2) strictly dominates MLE; (2) Baranchik positive-part truncation of s < 0 strictly lowers Hilbert-space squared error; (3) Stein's risk d sig2 - (d - 2)^2 sig2^2 c strictly beats MLE iff d >= 3 while vanishing at d = 2; (4) smoothed target-encoding MSE is globally minimized at m* = sig2 / tau2; and (5) hierarchical precision pooling strictly reduces variance below both prior and sample variances.",
+      "statement": "In the Gaussian location model X ~ N(theta, v I_d): (1) the closed-form empirical-Bayes shrinkage risk (1-a)^2 sigma^2 + a^2 delta0^2 (delta0 = theta - mu0) is minimized at the oracle a* = sigma^2/(sigma^2+delta0^2), where it is below sigma^2 and equals the actual Gaussian risk of (1-a)X + a mu0; (2) a pointwise truncation inequality for negative shrinkage factors (not Baranchik risk dominance); (3) Stein lemma (g differentiable everywhere, with integrability of g, g', (x-theta)g against the Gaussian density) E[(X-theta) g(X)] = v E[g'(X)] in one dimension; (4) conditional on the multivariate Stein identity for g_i = x_i/|x|^2 and integrability of 1/|X|^2, the James-Stein risk is d v - (d-2)^2 v^2 E[1/|X|^2], strictly below the MLE risk d v for d >= 3 when E[1/|X|^2] > 0 (the hypotheses are not proved); (5) smoothed target-encoding MSE is minimized at m* = sigma^2/tau^2; (6) precision pooling reduces variance below both prior and sample variances. Unconditional James-Stein dominance and Baranchik theorem are not formalized.",
       "proof": "results/james-stein-shrinkage-dominance/PROOF.md",
       "tests": [
         "test_james_stein.py"
@@ -7744,35 +7744,66 @@
         "solved/james_stein.py"
       ],
       "formalization": {
-        "status": "complete",
+        "status": "supporting-lemmas",
         "files": [
           "formal/Formal/Stats/JamesStein.lean"
         ],
-        "statement_correspondence": "results/james-stein-shrinkage-dominance/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: Stein lemma for the one-dimensional Gaussian, the exact Gaussian risk of linear shrinkage, the James-Stein risk identity and strict dominance for d >= 3 conditional on the multivariate Stein identity and integrability of 1/|X|^2 (hypotheses, not proved), a pointwise truncation inequality, and scalar target-encoding and variance-pooling closed forms. Not formalized: unconditional James-Stein dominance, Baranchik positive-part theorem.",
         "theorems": [
           "Formal.Stats.JamesStein.emp_bayes_opt_shrink",
-          "Formal.Stats.JamesStein.pos_part_dominates",
-          "Formal.Stats.JamesStein.stein_dim3_dominance",
+          "Formal.Stats.JamesStein.eb_shrink_gaussian_risk",
+          "Formal.Stats.JamesStein.truncate_negative_shrinkage_pointwise",
+          "Formal.Stats.JamesStein.stein_lemma",
+          "Formal.Stats.JamesStein.js_pointwise",
+          "Formal.Stats.JamesStein.js_divergence_pointwise",
+          "Formal.Stats.JamesStein.js_risk_identity",
+          "Formal.Stats.JamesStein.js_dominates_mle_of_stein",
+          "Formal.Stats.JamesStein.gaussPi_sq_moment",
+          "Formal.Stats.JamesStein.gaussPi_ne_zero_pos",
+          "Formal.Stats.JamesStein.integral_inv_sqn_pos",
+          "Formal.Stats.JamesStein.js_gaussian_dominates_of_stein",
           "Formal.Stats.JamesStein.target_encode_mse",
           "Formal.Stats.JamesStein.hier_prior_pooling"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of empirical-Bayes optimal shrinkage, Baranchik positive-part dominance, Stein d >= 3 risk reduction, smoothed target-encoding optimality, and hierarchical precision pooling."
+        "statement_correspondence": "results/james-stein-shrinkage-dominance/FORMALIZATION.md"
       },
       "sources": [
         {
+          "url": "https://doi.org/10.1525/9780520313880-018",
+          "recorded": "2026-12-06",
+          "title": "Inadmissibility of the Usual Estimator for the Mean of a Multivariate Normal Distribution"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-1-4612-0919-5_30",
+          "recorded": "2026-12-06",
+          "title": "Estimation with Quadratic Loss"
+        },
+        {
+          "url": "https://doi.org/10.1214/aoms/1177697104",
+          "recorded": "2026-12-06",
+          "title": "A Family of Minimax Estimators of the Mean of a Multivariate Normal Distribution"
+        },
+        {
+          "url": "https://doi.org/10.1214/aos/1176345632",
+          "recorded": "2026-12-06",
+          "title": "Estimation of the Mean of a Multivariate Normal Distribution"
+        },
+        {
           "url": "https://doi.org/10.1080/01621459.1975.10479864",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-04",
+          "title": "Data Analysis Using Stein's Estimator and its Generalizations"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "fano-lecam-minimax-barriers",
-      "title": "Le Cam two-point, Pinsker-KL, Fano, and Assouad minimax lower-bound barriers",
+      "title": "Le Cam, Pinsker, Fano and Assouad minimax lower bounds on finite spaces",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact minimax lower-bound theorems: (1) finite-space Le Cam two-point bound max(E_p, E_q) >= (Delta/2)(1 - TV(p, q)); (2) Le Cam + Pinsker KL floor (Delta/2)(1 - sqrt(KL/2)) > 0 for KL < 2; (3) symmetric Fano error floor Pe >= 1 - (I + ln 2)/ln M for M >= 2; (4) Assouad d-coordinate hypercube additive risk >= d c; and (5) KL tensorization sample wall n >= c0 / (kappa Delta^2).",
+      "statement": "On finite observation spaces: (1) Le Cam two-point bound max(Delta E_p e0, Delta E_q e1) >= (Delta/2)(1 - TV(p,q)); (2) Le Cam with Pinsker, 1 - sqrt(KL(p||q)/2) <= testing error sum (Pinsker proved in Divergence.lean); (3) Fano inequality for M-ary testing under the uniform prior, P_e >= 1 - (I + ln 2)/ln M, proved by data processing; (4) Assouad lemma on the hypercube with Hamming loss, some vertex has risk >= (d/2) delta when delta <= 1 - TV between neighbouring laws; (5) n-sample Le Cam via KL tensorization and the consequence n >= 1/(2 kappa Delta^2) when the SUM of type I and type II errors is at most 1/2 (not each error) when KL <= kappa Delta^2. Deterministic decision rules; no sharpness claimed.",
       "proof": "results/fano-lecam-minimax-barriers/PROOF.md",
       "tests": [
         "test_fano_lecam.py"
@@ -7785,31 +7816,45 @@
         "files": [
           "formal/Formal/Stats/FanoLeCam.lean"
         ],
-        "statement_correspondence": "results/fano-lecam-minimax-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs on finite observation spaces of Le Cam two-point, Le Cam with Pinsker (from Divergence.lean), Fano (uniform prior, data processing route), Assouad (Hamming loss, deterministic estimators) and the n-sample Le Cam bound with the 1/(2 kappa Delta^2) sample wall. Not formalized: infinite spaces, randomized rules, the h(P_e)+P_e ln(M-1) form of Fano.",
         "theorems": [
           "Formal.Stats.FanoLeCam.lecam_two_point_lb",
           "Formal.Stats.FanoLeCam.lecam_pinsker_kl",
-          "Formal.Stats.FanoLeCam.fano_sym_error_lb",
-          "Formal.Stats.FanoLeCam.assouad_hypercube_lb",
-          "Formal.Stats.FanoLeCam.kl_tensor_sample_wall"
+          "Formal.Stats.FanoLeCam.binKL_ge_mul_log_sub_log_two",
+          "Formal.Stats.FanoLeCam.fano_inequality",
+          "Formal.Stats.FanoLeCam.assouad_hypercube",
+          "Formal.Stats.FanoLeCam.lecam_iid_pinsker",
+          "Formal.Stats.FanoLeCam.kl_sample_wall"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the finite-space Le Cam two-point bound, Le Cam + Pinsker KL floor, symmetric Fano inequality, Assouad hypercube separation, and KL-tensorization sample walls."
+        "statement_correspondence": "results/fano-lecam-minimax-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1214/aos/1193342380",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Convergence of Estimates Under Dimensionality Restrictions"
+        },
+        {
+          "url": "https://doi.org/10.1007/b13794",
+          "recorded": "2026-12-06",
+          "title": "Introduction to Nonparametric Estimation"
+        },
+        {
+          "url": "https://doi.org/10.1002/047174882X",
+          "recorded": "2026-12-06",
+          "title": "Elements of Information Theory"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "smooth-pl-nesterov-barriers",
-      "title": "L-smooth gradient descent, Polyak-Lojasiewicz convergence, and Nesterov acceleration barriers",
+      "title": "L-smooth gradient descent, Polyak-Lojasiewicz convergence and Nesterov acceleration for strongly convex functions",
       "subject": "Convex optimization",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact first-order optimization theorems: (1) L-smooth descent factor eta - (L/2) eta^2 is uniquely maximized at eta* = 1/L achieving 1/(2L); (2) Polyak-Lojasiewicz recursion gives e_k <= (1 - mu/L)^k e_0 <= exp(-k mu/L) e_0; (3) quadratic step stability |1 - eta L| < 1 holds iff 0 < eta < 2/L with strict amplification for eta > 2/L; (4) exp(-k/kappa) <= eps iff k >= kappa ln(1/eps); and (5) Nesterov rate (sqrt(kappa) - 1)/(sqrt(kappa) + 1) strictly beats GD rate (kappa - 1)/(kappa + 1) for all kappa > 1.",
+      "statement": "In a real inner product space: (1) descent lemma for L-smooth functions, f(x - g(x)/L) <= f(x) - |g(x)|^2/(2L); (2) the descent factor eta - (L/2) eta^2 is at most 1/(2L), with equality iff eta = 1/L; (3) gradient descent with step 1/L under the Polyak-Lojasiewicz inequality satisfies f(x_k) - f* <= (1 - mu/L)^k (f(x_0) - f*) <= exp(-k mu/L)(f(x_0) - f*); (4) the scalar factor |1 - eta L| is below 1 iff 0 < eta < 2/L; (5) exp(-k/kappa) <= eps iff k >= kappa ln(1/eps); (6) Nesterov constant-momentum scheme on mu-strongly convex L-smooth functions has f(x_k) - f(x*) <= (1 - sqrt(mu/L))^k (f(x_0) - f(x*) + (mu/2)|x_0 - x*|^2) via a Lyapunov function; (7) comparison of the rate formulas (sqrt(kappa)-1)/(sqrt(kappa)+1) < (kappa-1)/(kappa+1) and 1 - 1/sqrt(kappa) < 1 - 1/kappa. Strong convexity is the first-order inequality; no sharpness claimed.",
       "proof": "results/smooth-pl-nesterov-barriers/PROOF.md",
       "tests": [
         "test_smooth_pl_opt.py"
@@ -7822,27 +7867,48 @@
         "files": [
           "formal/Formal/Stats/SmoothPLOpt.lean"
         ],
-        "statement_correspondence": "results/smooth-pl-nesterov-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs in a real inner product space of the L-smooth descent lemma, linear convergence of gradient descent under PL, and the accelerated (1 - sqrt(mu/L))^k rate of Nesterov constant-momentum scheme for strongly convex L-smooth functions via a Lyapunov function, with scalar facts on step size, iteration counts and rate formulas. Not formalized: convex O(1/k^2) rate, lower bounds, equivalence of first-order strong convexity with StrongConvexOn.",
         "theorems": [
-          "Formal.Stats.SmoothPLOpt.smooth_descent_opt",
-          "Formal.Stats.SmoothPLOpt.pl_geom_convergence",
+          "Formal.Stats.SmoothPLOpt.smooth_upper_bound",
+          "Formal.Stats.SmoothPLOpt.smooth_descent_step",
+          "Formal.Stats.SmoothPLOpt.smooth_descent_step_inv",
+          "Formal.Stats.SmoothPLOpt.descent_factor_max",
+          "Formal.Stats.SmoothPLOpt.geom_exp_bound",
+          "Formal.Stats.SmoothPLOpt.gd_pl_step",
+          "Formal.Stats.SmoothPLOpt.gd_pl_linear_convergence",
           "Formal.Stats.SmoothPLOpt.quad_step_instab",
           "Formal.Stats.SmoothPLOpt.cond_iter_floor",
-          "Formal.Stats.SmoothPLOpt.nesterov_accel_rate"
+          "Formal.Stats.SmoothPLOpt.nesterov_core",
+          "Formal.Stats.SmoothPLOpt.nesterov_lyapunov_step",
+          "Formal.Stats.SmoothPLOpt.nesterov_strongly_convex_rate",
+          "Formal.Stats.SmoothPLOpt.sqrt_rate_lt_rate"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of L-smooth optimal step size, Polyak-Lojasiewicz convergence, quadratic 2/L instability, iteration floors, and Nesterov acceleration dominance."
+        "statement_correspondence": "results/smooth-pl-nesterov-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1016/0041-5553(63)90382-3",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-04",
+          "title": "Gradient methods for the minimisation of functionals"
         },
         {
           "url": "https://doi.org/10.1007/978-1-4419-8853-9",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-04",
+          "title": "Introductory Lectures on Convex Optimization"
+        },
+        {
+          "url": "https://arxiv.org/abs/1608.04636",
+          "recorded": "2026-12-06",
+          "title": "Linear Convergence of Gradient and Proximal-Gradient Methods Under the Polyak-Lojasiewicz Condition"
+        },
+        {
+          "url": "https://jmlr.org/papers/v22/20-195.html",
+          "recorded": "2026-12-06",
+          "title": "A Lyapunov Analysis of Accelerated Methods in Optimization"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "online-convex-regret-barriers",

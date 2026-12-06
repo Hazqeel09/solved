@@ -135,9 +135,8 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Real-time lockstep grid lag, Zilberstein anytime stopping, and clamped score sensitivity](results/realtime-anytime-lockstep-barriers/PROOF.md) | [✅ Complete](results/realtime-anytime-lockstep-barriers/FORMALIZATION.md) |
 | [Ledoit-Wolf oracle shrinkage intensity and elementary conditioning facts](results/ledoit-wolf-shrinkage-barriers/PROOF.md) | [✅ Complete](results/ledoit-wolf-shrinkage-barriers/FORMALIZATION.md) |
 | [Neyman-Pearson lemma, Chernoff bound for i.i.d. tests, and a finite-n Stein converse](results/chernoff-stein-attribution-barriers/PROOF.md) | [✅ Complete](results/chernoff-stein-attribution-barriers/FORMALIZATION.md) |
-| [Empirical-Bayes shrinkage, Baranchik positive-part James-Stein dominance, and target encoding](results/james-stein-shrinkage-dominance/PROOF.md) | [✅ Complete](results/james-stein-shrinkage-dominance/FORMALIZATION.md) |
-| [Le Cam two-point, Pinsker-KL, Fano, and Assouad minimax lower-bound barriers](results/fano-lecam-minimax-barriers/PROOF.md) | [✅ Complete](results/fano-lecam-minimax-barriers/FORMALIZATION.md) |
-| [L-smooth gradient descent, Polyak-Lojasiewicz convergence, and Nesterov acceleration barriers](results/smooth-pl-nesterov-barriers/PROOF.md) | [✅ Complete](results/smooth-pl-nesterov-barriers/FORMALIZATION.md) |
+| [Le Cam, Pinsker, Fano and Assouad minimax lower bounds on finite spaces](results/fano-lecam-minimax-barriers/PROOF.md) | [✅ Complete](results/fano-lecam-minimax-barriers/FORMALIZATION.md) |
+| [L-smooth gradient descent, Polyak-Lojasiewicz convergence and Nesterov acceleration for strongly convex functions](results/smooth-pl-nesterov-barriers/PROOF.md) | [✅ Complete](results/smooth-pl-nesterov-barriers/FORMALIZATION.md) |
 | [Online gradient descent telescoping regret, AdaGrad bounds, and strongly-convex schedules](results/online-convex-regret-barriers/PROOF.md) | [✅ Complete](results/online-convex-regret-barriers/FORMALIZATION.md) |
 | [Renyi differential privacy composition, optimal conversion order, and utility variance floors](results/renyi-dp-composition-barriers/PROOF.md) | [✅ Complete](results/renyi-dp-composition-barriers/FORMALIZATION.md) |
 | [Federated client drift, Top-k compression contraction, and error-feedback barriers](results/federated-drift-compression-barriers/PROOF.md) | [✅ Complete](results/federated-drift-compression-barriers/FORMALIZATION.md) |
@@ -160,6 +159,7 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Ranking-metric ceilings under total variation overlap](results/separability-ceiling/PROOF.md) | 🟡 Supporting lemmas |
 | [Bregman identity, Hoeffding's lemma, Hedge, Gibbs mirror step, and greedy submodular maximization with curvature](results/mirror-descent-barriers/PROOF.md) | 🟡 Supporting lemmas |
 | [Diffusion log-SNR schedules, finite-mixture Tweedie identity, additive-noise-channel Wiener risk, and uniform log-SNR discretization](results/diffusion-snr-schedule-barriers/PROOF.md) | 🟡 Supporting lemmas |
+| [Gaussian shrinkage: Stein lemma, the James-Stein risk identity (conditional) and scalar empirical-Bayes closed forms](results/james-stein-shrinkage-dominance/PROOF.md) | 🟡 Supporting lemmas |
 | [At most two assignments from an informative arithmetic cycle](results/informative-cycles/PROOF.md) | ⬜ Not formalized |
 | [Complete bounded enumeration of two-small-step AM chains](results/bounded-am-chains/PROOF.md) | ⬜ Not formalized |
 | [Exact affine root domains in balanced components](results/affine-domains/PROOF.md) | ⬜ Not formalized |

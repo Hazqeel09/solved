@@ -1261,9 +1261,11 @@
       "theorems": [
         "Formal.Stats.FanoLeCam.lecam_two_point_lb",
         "Formal.Stats.FanoLeCam.lecam_pinsker_kl",
-        "Formal.Stats.FanoLeCam.fano_sym_error_lb",
-        "Formal.Stats.FanoLeCam.assouad_hypercube_lb",
-        "Formal.Stats.FanoLeCam.kl_tensor_sample_wall"
+        "Formal.Stats.FanoLeCam.binKL_ge_mul_log_sub_log_two",
+        "Formal.Stats.FanoLeCam.fano_inequality",
+        "Formal.Stats.FanoLeCam.assouad_hypercube",
+        "Formal.Stats.FanoLeCam.lecam_iid_pinsker",
+        "Formal.Stats.FanoLeCam.kl_sample_wall"
       ]
     },
     {
@@ -1351,10 +1353,19 @@
       "file": "formal/Formal/Stats/JamesStein.lean",
       "theorems": [
         "Formal.Stats.JamesStein.emp_bayes_opt_shrink",
-        "Formal.Stats.JamesStein.pos_part_dominates",
-        "Formal.Stats.JamesStein.stein_dim3_dominance",
         "Formal.Stats.JamesStein.target_encode_mse",
-        "Formal.Stats.JamesStein.hier_prior_pooling"
+        "Formal.Stats.JamesStein.hier_prior_pooling",
+        "Formal.Stats.JamesStein.eb_shrink_gaussian_risk",
+        "Formal.Stats.JamesStein.stein_lemma",
+        "Formal.Stats.JamesStein.truncate_negative_shrinkage_pointwise",
+        "Formal.Stats.JamesStein.js_pointwise",
+        "Formal.Stats.JamesStein.js_divergence_pointwise",
+        "Formal.Stats.JamesStein.js_risk_identity",
+        "Formal.Stats.JamesStein.js_dominates_mle_of_stein",
+        "Formal.Stats.JamesStein.integral_inv_sqn_pos",
+        "Formal.Stats.JamesStein.gaussPi_sq_moment",
+        "Formal.Stats.JamesStein.gaussPi_ne_zero_pos",
+        "Formal.Stats.JamesStein.js_gaussian_dominates_of_stein"
       ]
     },
     {
@@ -1722,11 +1733,19 @@
     {
       "file": "formal/Formal/Stats/SmoothPLOpt.lean",
       "theorems": [
-        "Formal.Stats.SmoothPLOpt.smooth_descent_opt",
-        "Formal.Stats.SmoothPLOpt.pl_geom_convergence",
+        "Formal.Stats.SmoothPLOpt.smooth_upper_bound",
+        "Formal.Stats.SmoothPLOpt.smooth_descent_step",
+        "Formal.Stats.SmoothPLOpt.smooth_descent_step_inv",
+        "Formal.Stats.SmoothPLOpt.descent_factor_max",
+        "Formal.Stats.SmoothPLOpt.geom_exp_bound",
         "Formal.Stats.SmoothPLOpt.quad_step_instab",
         "Formal.Stats.SmoothPLOpt.cond_iter_floor",
-        "Formal.Stats.SmoothPLOpt.nesterov_accel_rate"
+        "Formal.Stats.SmoothPLOpt.sqrt_rate_lt_rate",
+        "Formal.Stats.SmoothPLOpt.gd_pl_step",
+        "Formal.Stats.SmoothPLOpt.gd_pl_linear_convergence",
+        "Formal.Stats.SmoothPLOpt.nesterov_core",
+        "Formal.Stats.SmoothPLOpt.nesterov_lyapunov_step",
+        "Formal.Stats.SmoothPLOpt.nesterov_strongly_convex_rate"
       ]
     },
     {
