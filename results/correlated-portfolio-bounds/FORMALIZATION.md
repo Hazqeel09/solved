@@ -1,29 +1,32 @@
-# Formal statement correspondence
+# Formalization: correlated-portfolio-bounds
 
-All three theorems of [PROOF.md](PROOF.md) are formalized in the Lean 4.34.1 / Mathlib project
-`formal/` in
-[`formal/Formal/Stats/PortfolioBounds.lean`](../../formal/Formal/Stats/PortfolioBounds.lean).
+Module: `formal/Formal/Stats/PortfolioBounds.lean`; namespace `Solved.Stats.Portfolio`; Lean 4.34.1 with Mathlib. All statements are over finite types with real weights.
 
-| Mathematical object or theorem | Lean definition or theorem |
-|---|---|
-| Discrete weighted hit-portfolio probability $F(S) = \sum_{\omega \in \bigcup_{i \in S} H_i} \mu(\omega)$ | `Solved.Stats.Portfolio.portfolioHit` |
-| Theorem 1.1: monotonicity and submodularity (diminishing returns) of $F(S)$ | `Solved.Stats.Portfolio.portfolioHit_monotone_and_submodular` |
-| Theorem 1.2: online data-dependent submodular upper certificate $f(S^\ast) \le f(S) + \sum_{e \in S^\ast} \Delta(e \mid S) \le f(S) + k M$ | `Solved.Stats.Portfolio.submodular_online_upper_bound` |
-| Theorem 1.3: Nemhauser–Wolsey–Fisher greedy guarantees $(1 - (1 - 1/k)^k)\,f(S^\ast) \le f(S_k)$ and $(1 - e^{-1})\,f(S^\ast) \le f(S_k)$ | `Solved.Stats.Portfolio.greedy_submodular_guarantee` |
-| Theorem 2.1: sharp Dawson–Sankoff (1967) lower bound $\frac{2}{m+1} S_1 - \frac{1}{m(m+1)}(2 S_2) \le F(S)$ | `Solved.Stats.Portfolio.dawson_sankoff_lower` |
-| Theorem 2.2: Chung–Erdős (1952) second-moment lower bound $S_1^2 \le F(S)(S_1 + 2 S_2)$ | `Solved.Stats.Portfolio.chung_erdos_lower` |
-| Theorem 2.3: Hunter–Worsley chain upper bound $\mu(\bigcup A_r) \le \sum \mu(A_r) - \sum \mu(A_r \cap A_{r+1})$ | `Solved.Stats.Portfolio.hunter_worsley_chain_upper` |
-| Theorem 3a: sharp exchangeable upper envelope $1 - \mathbb{E}[(1-Q)^k] \le 1 - (1-p)(1-p(1-\rho))^{k-1}$ | `Solved.Stats.Portfolio.exchangeable_portfolio_upper` |
-| Theorem 3b: sharp exchangeable lower envelope $\frac{p}{p+\rho(1-p)}(1 - (1-p)^k(1-\rho)^k) \le 1 - \mathbb{E}[(1-Q)^k]$ | `Solved.Stats.Portfolio.exchangeable_portfolio_lower` |
-| Theorem 3c: universal $k$-independent two-point witnesses attaining both envelopes for all $k \ge 1$ | `Solved.Stats.Portfolio.exchangeable_bounds_attained` |
+| PROOF.md result | Lean theorem | Content of the Lean statement |
+|---|---|---|
+| 1 | `Solved.Stats.Portfolio.portfolioHit_monotone_and_submodular` | `μ ≥ 0` pointwise; `portfolioHit` is monotone and has diminishing returns. |
+| 2 | `Solved.Stats.Portfolio.submodular_online_upper_bound` | `hmono`, `hsub` (monotone, submodular `f : Finset ι → ℝ`), any `S T`: `f T ≤ f S + Σ_{x∈T} marginalGain f S x`. No `f ∅` assumption, no `k`, no `M`. |
+| 3 | `Solved.Stats.Portfolio.greedy_submodular_guarantee` | Monotone submodular `f`, `0 ≤ f ∅`, `0 < k`, `Sstar.card ≤ k`, `seq 0 = ∅`, and `∀ t < k, ∀ x ∈ Sstar, marginalGain f (seq t) x ≤ f (seq (t+1)) − f (seq t)` ⇒ both the `(1−(1−1/k)^k)` and `(1−e^{-1})` bounds on `f (seq k)`. |
+| 4 | `Solved.Stats.Portfolio.dawson_sankoff_lower` | `μ ≥ 0` on a `Fintype`, every `m > 0`: `2S₁/(m+1) − 2S₂/(m(m+1)) ≤ portfolioHit`. |
+| 5 | `Solved.Stats.Portfolio.dawson_sankoff_optimal_m` | `S₁ > 0`, `T ≥ 0`, `m > 0`: the bound expression at `m` is `≤` its value at `⌊T/S₁⌋₊+1`. |
+| 6 | `Solved.Stats.Portfolio.chung_erdos_lower` | `S₁² ≤ F (S₁ + 2S₂)`. |
+| 7 | `Solved.Stats.Portfolio.hunter_worsley_tree_upper` | `μ ≥ 0`; events `A : Fin (k+1) → Finset Ω`, `par : Fin k → Fin (k+1)` with `par r ≤ r.castSucc`; union mass `≤ Σ μ(A r) − Σ μ(A (par r) ∩ A r.succ)`. |
+| 8 | `Solved.Stats.Portfolio.chain_union_upper` | The path case `par r = r.castSucc` (derived from 7). |
+| 9 (upper) | `Solved.Stats.Portfolio.exchangeable_portfolio_upper` | Finite `μ`, `Q ≤ 1`, `0<p<1`, `ρ ≥ 0`, mean `p`, variance `ρp(1−p)`, `k ≥ 1`. |
+| 9 (lower) | `Solved.Stats.Portfolio.exchangeable_portfolio_lower` | As above plus `0 ≤ Q`, `ρ ≤ 1`. |
+| 10 | `Solved.Stats.Portfolio.exchangeable_bounds_attained` | For `0<p<1`, `0 ≤ ρ ≤ 1`: there exist `μ,Q : Bool → ℝ` (two separate laws) with the moment constraints, such that `∀ k ≥ 1` equality holds in the upper (resp. lower) envelope. The quantifier on `k` is inside the existential. |
 
-Every registered theorem is checked by `#guard_msgs` in
-[`formal/FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean) to depend only on the
-standard Lean axioms `[propext, Classical.choice, Quot.sound]`, with no `sorry`, `admit`, or
-`native_decide`.
+## Modelling assumptions taken as hypotheses
 
-**Outside this formalization.** Theorem 3 is proved for arbitrary finite-support latent-factor
-distributions $(\Omega, \mu)$ on $[0, 1]$; extension to general Borel probability measures on
-$[0, 1]$ follows immediately by integrating the same two pointwise Hermite quadratic inequalities
-`lower_hermite_poly_nonneg` and `upper_hermite_poly_nonneg`. Decimal table values are verified in
-Python.
+- Results 2 and 3: `f` is assumed monotone submodular (proved for `portfolioHit` in result 1, not assumed for it); in 3 the greedy-step inequality `hgreedy` is a hypothesis.
+- Result 9: the latent law `(μ, Q)` has the stated mean and variance (the definition of `p` and `ρ`).
+
+## Not formalized
+
+- Attainment (best possibility) of the Dawson–Sankoff and Hunter–Worsley bounds; that the maximum-weight spanning tree gives the smallest Hunter bound; that every tree admits a parent labelling (used only to interpret result 7).
+- Extension of 9 to general probability measures on `[0,1]`.
+- The literature statements (Kwerel; Boros–Prékopa) are cited, not proved.
+
+## Trust
+
+Kernel-checked Lean; the axiom audit in `formal/FormalTests/Axioms.lean` is generated from the catalogue by the integrator. The checker rejects `sorry`, `admit`, `native_decide`, `axiom`.

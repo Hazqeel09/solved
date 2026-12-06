@@ -1333,7 +1333,9 @@
         "Solved.Stats.Portfolio.greedy_submodular_guarantee",
         "Solved.Stats.Portfolio.dawson_sankoff_lower",
         "Solved.Stats.Portfolio.chung_erdos_lower",
-        "Solved.Stats.Portfolio.hunter_worsley_chain_upper",
+        "Solved.Stats.Portfolio.hunter_worsley_tree_upper",
+        "Solved.Stats.Portfolio.chain_union_upper",
+        "Solved.Stats.Portfolio.dawson_sankoff_optimal_m",
         "Solved.Stats.Portfolio.exchangeable_portfolio_upper",
         "Solved.Stats.Portfolio.exchangeable_portfolio_lower",
         "Solved.Stats.Portfolio.exchangeable_bounds_attained"
@@ -1388,7 +1390,11 @@
         "Solved.Stats.Ranking.boltzRecall_rMax_eq",
         "Solved.Stats.Ranking.popBEDROC_le_max",
         "Solved.Stats.Ranking.popBEDROC_rMax_eq",
-        "Solved.Stats.Ranking.bedrocMax_tendsto_rocAUC_ceiling"
+        "Solved.Stats.Ranking.bedrocMax_tendsto_rocAUC_ceiling",
+        "Solved.Stats.Ranking.test_operating_point_feasible",
+        "Solved.Stats.Ranking.recall_le_rMax_of_test",
+        "Solved.Stats.Ranking.boltzRecall_rPerf_eq",
+        "Solved.Stats.Ranking.boltzRecall_rWorst_eq"
       ]
     },
     {
@@ -1469,8 +1475,9 @@
         "Solved.Stats.Screening.symKL_le_binKL_of_errors",
         "Solved.Stats.Screening.adaptive_arm_pulls_lower",
         "Solved.Stats.Screening.symKL_antitone_and_convex",
-        "Solved.Stats.Screening.product_separable_fwer_lower",
-        "Solved.Stats.Screening.sufficient_equal_allocation",
+        "Solved.Stats.Screening.symKL_sum_lower_of_prod_error",
+        "Solved.Stats.Screening.product_separable_cost_lower",
+        "Solved.Stats.Screening.union_bound_equal_allocation",
         "Solved.Stats.Screening.symKL_star_lt_log_ratio"
       ]
     },

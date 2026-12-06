@@ -1,192 +1,71 @@
-# Measurement complexity of adaptive threshold screening
+# Measurement cost of adaptive threshold screening: transportation lower bounds and a product-separable cohort bound
 
-**Status: research proof draft with complete Lean 4 / Mathlib formalization; independent
-mathematical review pending.** The adaptive transportation inequality is due to Kaufmann, Cappé,
-and Garivier (2016) and the thresholding bandit problem to Locatelli, Gutzeit, and Carpentier
-(2016). Our contribution is a self-contained Lean 4 / Mathlib formalization of the finite-horizon
-adaptive KL decomposition and transportation lemma from first principles, combined with a clean
-convexity proof of the exact-constant simultaneous-FWER lower bound for product-separable
-protocols that matches the one-sided sub-Gaussian Chernoff upper bound to asymptotic constant $1$.
+## Setting
 
-## 1. Setting
+- `Ω` is a finite outcome set; `K` arms; an environment is `ν : Fin K → Ω → ℝ` with each `ν_a` a probability vector. An *adaptive protocol of horizon T* is a finite decision tree: a leaf emits a decision probability `d ∈ [0,1]` (probability of declaring "above threshold"), a node pulls an arm and branches on the outcome. `E_ν[N_a]` is the expected number of pulls of arm `a`, `E_ν[dec]` the expected decision.
+- `kl(a‖b)` is the binary KL divergence; `KL(p‖q) = Σ p log(p/q)` the finite KL divergence; `symKL(ε) = kl(ε‖1−ε) = (1−2ε) ln((1−ε)/ε)` for `ε ∈ (0, 1/2]`; `ε*(N,δ) = 1 − (1−δ)^{1/N}`.
+- A **single-arm test** of arm `i` is a protocol with `K = 1`. Its *null* law `ν_i` and *alternative* law `ν'_i` (`ν'_i > 0`) encode "arm below / above the threshold".
+- **Modelling assumption (product-separable protocol).** A product-separable protocol is a family of `N` single-arm protocols `π_i` run independently. In configuration `c ∈ {null, alt}^N` the probability that all `N` decisions are correct is taken to be `∏_i C_i(c_i)` with `C_i(null) = 1 − E_{ν_i}[dec_i]`, `C_i(alt) = E_{ν'_i}[dec_i]`. This product form is the modelling assumption (independence across arms); it is not derived from an underlying joint measure in Lean. The simultaneous guarantee is `∏_i C_i(c_i) ≥ 1 − δ` for **every** configuration `c`.
+- **Modelling assumption (tail bound, Result 6 only).** Each arm's error is assumed to be at most `exp(−nΔ²/(8σ²))` at sample size `n`.
+- Margin class (motivation only): Gaussian arms with `|μ_i − τ| ≥ Δ/2`. The two members `τ ∓ Δ/2` of this class on opposite sides of the threshold have per-sample KL `Δ²/(2σ²)`. (Earlier drafts used `Δ²/(8σ²)`, the KL to an alternative *at* the threshold; that alternative is outside the margin class, so no correctness is required there and that value is not a valid lower-bound constant.)
 
-Let $N \ge 1$ candidates have unknown means $\mu_1, \dots, \mu_N \in \mathbb{R}$, and fix a
-classification threshold $\tau \in \mathbb{R}$ and separation scale $\Delta > 0$. Each candidate
-satisfies the margin condition $|\mu_i - \tau| \ge \Delta / 2$ (so nearest above- and
-below-threshold means are separated by $\Delta$). Measuring candidate $i$ produces independent
-$\sigma$-sub-Gaussian observations (in the canonical Gaussian model,
-$X_{i, t} \sim \mathcal{N}(\mu_i, \sigma^2)$).
+## Results
 
-An **adaptive sequential screening protocol** $\pi$ of bounded horizon $T$ chooses at each step,
-as an arbitrary function of the entire realized history, either to stop and emit a (possibly
-randomized) decision probability $d \in [0, 1]$, or to sample an arm $a \in \{1, \dots, N\}$ and
-branch on the observed outcome $\omega \in \Omega$.
+1. (KL decomposition and transportation lemma; Kaufmann–Cappé–Garivier 2016, Lemma 1 (stated there for stopping times and mutually absolutely continuous laws; here the finite tree version with `ν' > 0`)) For a valid protocol and `ν'` strictly positive with `0 < E_{ν'}[dec] < 1`: `kl(E_ν[dec] ‖ E_{ν'}[dec]) ≤ Σ_a E_ν[N_a] KL(ν_a‖ν'_a)`, and the trajectory KL equals the right side. Lean: `Solved.Stats.Screening.protocolKL_eq_sum_expectedPulls`, `Solved.Stats.Screening.adaptive_transportation_lemma`.
+2. (Binary-KL monotonicity, elementary) If `0 ≤ a ≤ δ < 1/2` and `1−δ ≤ b < 1` then `symKL(δ) ≤ kl(a‖b)`. Lean: `Solved.Stats.Screening.symKL_le_binKL_of_errors`.
+3. (Single-arm lower bound; Kaufmann–Cappé–Garivier 2016 type) If a valid protocol has `E_ν[dec] ≤ δ`, `1−δ ≤ E_{ν'}[dec] < 1`, `0 < δ < 1/2`, and `ν'` differs from `ν` only on arm `i`, then `symKL(δ) ≤ E_ν[N_i] KL(ν_i‖ν'_i)`. Lean: `Solved.Stats.Screening.adaptive_arm_pulls_lower`.
+4. (Convexity of `symKL`, elementary) `symKL` is antitone and convex on `(0, 1/2]` (`symKL'' = 1/(ε(1−ε))² > 0`). Lean: `Solved.Stats.Screening.symKL_antitone_and_convex`.
+5. (Jensen step, conditional arithmetic lemma) For `ε_i ∈ (0,1/2]`, `1−δ ≤ ∏(1−ε_i)`, `0<δ<1/2`, `d>0` and **assumed** `m_i ≥ symKL(ε_i)/d`: `Σ m_i ≥ (N/d) symKL(ε*(N,δ))`. Lean: `Solved.Stats.Screening.symKL_sum_lower_of_prod_error`.
+   (5') (Cost bound for product-separable protocols, new combination) Let `π_i` be valid single-arm protocols with laws `ν_i` and `ν'_i > 0`, `KL(ν_i‖ν'_i) ≤ d`, (`E_{ν'_i}[dec_i] < 1`; this hypothesis is redundant: `E_{ν'}[dec]=1` with `ν'>0` forces `E_ν[dec]=1`, contradicting the FWER hypothesis, but redundancy is not proved in Lean), and suppose `∏_i C_i(c_i) ≥ 1−δ` for every configuration `c`, `0<δ<1/2`. Then `Σ_i E_{ν_i}[N_i] ≥ (N/d) symKL(ε*(N,δ))`. The per-arm error rates `ε_i = max(E_{ν_i}[dec], 1−E_{ν'_i}[dec])` and `0 < ε_i < 1/2` are derived. Lean: `Solved.Stats.Screening.product_separable_cost_lower`.
+6. (Union bound under an assumed tail; conditional) If `err_i ≤ exp(−nΔ²/(8σ²))` for all `i` and `n ≥ (8σ²/Δ²) ln(N/δ)` then `Σ err_i ≤ δ`. Lean: `Solved.Stats.Screening.union_bound_equal_allocation`.
+7. (Comparison, elementary) For `N ≥ 1`, `0<δ<1/2`: `δ/N ≤ ε*(N,δ) ≤ −ln(1−δ)/N` and `symKL(ε*) < ln(N/δ)`. Lean: `Solved.Stats.Screening.symKL_star_lt_log_ratio`.
 
-Define the symmetric binary Kullback–Leibler divergence on $(0, \tfrac{1}{2}]$:
+**Corrected claim.** Earlier text asserted that the lower bound matches the equal-allocation cost "to leading constant 1". That is not supported: with the margin-class KL `d = Δ²/(2σ²)` the ratio (equal-allocation total cost)/(lower bound) equals `4 ln(N/δ)/symKL(ε*)`, which exceeds 4 and tends to 4 as `N/δ → ∞` (i.e. `N → ∞` or `δ → 0`). Argument: `ε* ≤ −ln(1−δ)/N ≤ 2ln2·δ/N` for `δ ≤ 1/2` (Result 7 and convexity of `−ln(1−δ)`), so `ε* → 0`, `ln((1−ε*)/ε*) ≥ ln(N/δ) − ln(2ln2) + ln(1−ε*)`, hence `symKL(ε*)/ln(N/δ) → 1`; with Result 7 (`symKL(ε*) < ln(N/δ)`) the ratio is above 4 for all `N, δ`. The tests certify `4 < ratio < 4.001` at `N = 10⁴, δ = 10⁻⁴`. Closing this factor is not claimed.
 
-$$\mathrm{symKL}(\varepsilon) \;:=\; \mathrm{kl}(\varepsilon \| 1 - \varepsilon)
-  \;=\; (1 - 2\varepsilon)\ln\!\left(\frac{1 - \varepsilon}{\varepsilon}\right).$$
+## Proofs
 
-## 2. Adaptive KL decomposition and the transportation lemma
+**1.** Induction on the tree. At a leaf both sides are `0`. At a node pulling arm `a` with children `π_ω`: the trajectory KL splits as `KL(ν_a‖ν'_a) + Σ_ω ν_a(ω) KL(P^{π_ω}_ν‖P^{π_ω}_{ν'})`, giving the decomposition. For the inequality apply the log-sum inequality to `(ν_a(ω)u_ω, ν'_a(ω)v_ω)` and `(ν_a(ω)(1−u_ω), ν'_a(ω)(1−v_ω))` with `u_ω = E_ν^{π_ω}[dec]`, `v_ω = E_{ν'}^{π_ω}[dec]`, obtaining `kl(Σν_a u ‖ Σν'_a v) ≤ KL(ν_a‖ν'_a) + Σ_ω ν_a(ω) kl(u_ω‖v_ω)`; branches with `v_ω ∈ {0,1}` force `u_ω = v_ω` by positivity of `ν'`. (Kaufmann–Cappé–Garivier 2016.)
 
-**Theorem 1 (Adaptive KL decomposition and Kaufmann–Cappé–Garivier transportation lemma).**
-Let $\pi$ be any valid finite-horizon adaptive protocol over $K$ arms with finite outcome space
-$\Omega$, and let $\nu, \nu'$ be two environments such that each $\nu'_a$ is strictly positive on
-$\Omega$. Denote by $\mathbb{E}_\nu^\pi[N_a]$ the expected number of samples drawn from arm $a$
-under $\nu$, and by $\mathbb{E}_\nu^\pi[\mathrm{dec}] \in [0, 1]$ the expected terminal decision
-probability. Then:
+**2.** `a ↦ kl(a‖b)` is decreasing on `[0,b]` and `b ↦ kl(a‖b)` increasing on `[a,1)`... applied in turn: `kl(a‖b) ≥ kl(δ‖b) ≥ kl(δ‖1−δ) = symKL(δ)`.
 
-1. The full trajectory KL divergence decomposes exactly as
-   $$\mathrm{KL}(\mathbb{P}_\nu^\pi \| \mathbb{P}_{\nu'}^\pi)
-     \;=\; \sum_{a=1}^K \mathbb{E}_\nu^\pi[N_a]\,\mathrm{KL}(\nu_a \| \nu'_a).$$
-2. Whenever $0 < \mathbb{E}_{\nu'}^\pi[\mathrm{dec}] < 1$,
-   $$\mathrm{kl}\!\left(\mathbb{E}_\nu^\pi[\mathrm{dec}] \,\|\, \mathbb{E}_{\nu'}^\pi[\mathrm{dec}]\right)
-     \;\le\; \sum_{a=1}^K \mathbb{E}_\nu^\pi[N_a]\,\mathrm{KL}(\nu_a \| \nu'_a).$$
+**3.** Combine 1 and 2; terms with `a ≠ i` vanish because `ν'_a = ν_a`.
 
-*Proof.* Both parts follow by structural induction on the decision tree $\pi$. At a stopping leaf,
-both sides are $0$. At an internal node sampling arm $a$ with continuation $\omega \mapsto
-\pi_\omega$:
-1. Splitting the trajectory KL into the immediate observation $\mathrm{KL}(\nu_a \| \nu'_a)$ plus
-   $\sum_\omega \nu_a(\omega)\,\mathrm{KL}(\mathbb{P}_\nu^{\pi_\omega} \|
-   \mathbb{P}_{\nu'}^{\pi_\omega})$ and applying the induction hypothesis yields the exact
-   sum over arms.
-2. Let $u_\omega = \mathbb{E}_\nu^{\pi_\omega}[\mathrm{dec}]$ and $v_\omega =
-   \mathbb{E}_{\nu'}^{\pi_\omega}[\mathrm{dec}]$. Applying the log-sum inequality separately to
-   $(\nu_a(\omega) u_\omega, \nu'_a(\omega) v_\omega)$ and $(\nu_a(\omega)(1 - u_\omega),
-   \nu'_a(\omega)(1 - v_\omega))$ gives
-   $$\mathrm{kl}\!\left(\sum_\omega \nu_a(\omega) u_\omega \,\Big\|\, \sum_\omega \nu'_a(\omega) v_\omega\right)
-     \;\le\; \mathrm{KL}(\nu_a \| \nu'_a) + \sum_\omega \nu_a(\omega)\,\mathrm{kl}(u_\omega \| v_\omega).$$
-   Boundary branches with $v_\omega \in \{0, 1\}$ force $u_\omega = v_\omega$ (by positivity of
-   $\nu'$), making $\mathrm{kl}(u_\omega \| v_\omega) = 0 \le \mathrm{KL}(\mathbb{P}_\nu^{\pi_\omega}
-   \| \mathbb{P}_{\nu'}^{\pi_\omega})$, while interior branches invoke the induction hypothesis.
-   $\square$
+**4.** Direct differentiation: `symKL'(ε) = −2 ln((1−ε)/ε) − (1−2ε)/(ε(1−ε)) ≤ 0` and `symKL'' = 1/(ε(1−ε))² > 0`.
 
-## 3. Instance-dependent adaptive lower bound
+**5.** Let `ε̄ = mean ε_i`. `ln u ≤ u−1` with `u = (1−ε_i)/(1−ε̄)` gives `Σ ln(1−ε_i) ≤ N ln(1−ε̄)`; with `ln(1−δ) ≤ Σ ln(1−ε_i)` this gives `ε̄ ≤ ε*`. Jensen (4) and antitonicity give `Σ symKL(ε_i) ≥ N symKL(ε̄) ≥ N symKL(ε*)`.
 
-**Theorem 2 (Adaptive single-arm screening lower bound).** Let $0 < \delta < \tfrac{1}{2}$ and
-suppose a valid adaptive protocol $\pi$ satisfies $\mathbb{E}_\nu^\pi[\mathrm{dec}] \le \delta$
-under $\nu$ and $1 - \delta \le \mathbb{E}_{\nu'}^\pi[\mathrm{dec}] < 1$ under an alternative
-$\nu'$ that differs from $\nu$ only on arm $i$. Then
+**5'.** Put `e_i = E_{ν_i}[dec]`, `e'_i = E_{ν'_i}[dec]`, `ε_i = max(e_i, 1−e'_i)`. Choose the configuration `c_i = alt` iff `e'_i ≤ 1−e_i`; then `C_i(c_i) = min(1−e_i, e'_i) = 1−ε_i`, so the hypothesis at this `c` is `1−δ ≤ ∏(1−ε_i)`. Each factor `1−ε_i ∈ [0,1]`, so `∏ ≤ 1−ε_i`, whence `ε_i ≤ δ < 1/2`; `ε_i ≥ 1−e'_i > 0`. Apply 3 with `K=1` and error level `ε_i`: `symKL(ε_i) ≤ E_{ν_i}[N_i] KL(ν_i‖ν'_i) ≤ E_{ν_i}[N_i]·d`. Conclude by 5 with `m_i = E_{ν_i}[N_i]`.
 
-$$\mathbb{E}_\nu^\pi[N_i]\,\mathrm{KL}(\nu_i \| \nu'_i) \;\ge\; \mathrm{symKL}(\delta).$$
+**6.** `n ≥ (8σ²/Δ²) ln(N/δ)` gives `exp(−nΔ²/(8σ²)) ≤ δ/N`; sum over `N` arms.
 
-*Proof.* By monotonicity of $a \mapsto \mathrm{kl}(a \| b)$ on $[0, b]$ and $b \mapsto
-\mathrm{kl}(a \| b)$ on $[a, 1]$, we have $\mathrm{kl}(a \| b) \ge \mathrm{kl}(\delta \|
-1 - \delta) = \mathrm{symKL}(\delta)$ whenever $0 \le a \le \delta < \tfrac{1}{2}$ and
-$1 - \delta \le b < 1$. Because $\nu'_a = \nu_a$ for $a \neq i$, every term $a \neq i$ in
-Theorem 1.2 vanishes. $\square$
+**7.** Bernoulli's inequality `(1−δ/N)^N ≥ 1−δ` gives the left bound; `ln x ≤ x−1` with `x=(1−δ)^{1/N}` gives the right bound; then `(1−ε*)/ε* < N/δ` and `1−2ε* < 1`.
 
-For a Gaussian channel $\mathcal{N}(\mu_i, \sigma^2)$ with margin $|\mu_i - \tau| = \Delta / 2$,
-shifting arm $i$ across the threshold $\tau$ to $\tau \mp \eta$ ($\eta \downarrow 0$) has KL
-divergence $(\Delta/2 + \eta)^2 / (2\sigma^2) \to \Delta^2 / (8\sigma^2)$, giving the
-unconditional adaptive lower bound
+## Novelty and prior work
 
-$$\mathbb{E}_\mu^\pi[N_i] \;\ge\; \frac{8\sigma^2}{\Delta^2}\,\mathrm{symKL}(\delta),
-\qquad
-\sum_{i=1}^N \mathbb{E}_\mu^\pi[N_i] \;\ge\; \frac{8 N \sigma^2}{\Delta^2}\,\mathrm{symKL}(\delta),$$
+- Results 1–3 are known (Kaufmann–Cappé–Garivier, JMLR 17 (2016); the thresholding bandit setting is Locatelli–Gutzeit–Carpentier, ICML 2016). The Lean statements are finite-outcome formalizations.
+- Results 4, 5, 5', 7 are elementary. The union of 3 with a product-FWER hypothesis and Jensen over `symKL` (result 5') appears to be new as a stated combination; FWER and FDR control in bandit multiple testing is treated earlier (e.g. Jamieson–Jain, arXiv:1809.02235; I did not re-check what lower bounds they prove), and the combination here is much weaker than those results. Recorded as `mixed`.
+- Search record (2026-12-06, web search, standard mode): "thresholding bandit FWER sample-complexity lower bound log(N/delta)": found Locatelli et al., Jamieson–Jain, Chen–Li–Qiao; no statement of the product-separable `symKL(ε*)` bound found. GitHub and Mathlib were not searched for prior Lean versions of the transportation lemma. The search may be incomplete.
 
-with **no independence assumption** across arms.
+## Verification
 
-## 4. Exact simultaneous-FWER lower bound for product-separable protocols
+Lean module `formal/Formal/Stats/ThresholdScreening.lean` (namespace `Solved.Stats.Screening`). Python `solved/classification_cost.py` (exact `Fraction` trees, `mpmath.iv` enclosures) and `tests/test_cohort_classification_cost.py`, independent of the proofs:
+- all 885 distinct depth-≤2 two-arm decision trees (leaf decisions in `{0,1/2,1}`) against three environment pairs: trajectory KL computed from explicit path distributions equals `Σ E[N_a] KL` (interval overlap), and the transportation inequality is never refuted; plus fixed-seed random depth-3 trees;
+- all 147 depth-≤2 single-arm trees: `symKL(ε) ≤ E[N]·KL`;
+- all 21 609 pairs of single-arm trees (`N=2`, `δ=2/5`) whose worst-configuration correct probability is ≥ `1−δ`: total cost `≥ (2/d) symKL(ε*)` (oracle for 5');
+- grid checks of monotonicity and convexity of `symKL`, interval checks of 7, the factor-4 correction;
+- exact binomial tails vs `exp(−nΔ²/(8σ²))` for Bernoulli arms (Hoeffding, `σ=1/2`) as an oracle for the assumed tail in 6.
 
-An overall family-wise error guarantee $\mathbb{P}(\bigcup_{i=1}^N E_i) \le \delta$ does *not* in
-general imply $\sum_{i=1}^N \mathbb{P}(E_i) \le \delta$ when arm errors are correlated. However,
-for any **product-separable** protocol (independent per-arm tests with error probabilities
-$\varepsilon_i \in (0, \tfrac{1}{2}]$), simultaneous correctness $1 - \delta \le
-\prod_{i=1}^N (1 - \varepsilon_i)$ enforces a sharp $\ln(N/\delta)$ cost.
+## Scope and limitations
 
-**Theorem 3 (Convexity of $\mathrm{symKL}$ and product-separable FWER lower bound).**
-
-1. On $(0, \tfrac{1}{2}]$, $\mathrm{symKL}$ is strictly decreasing and strictly convex, with
-   $$\mathrm{symKL}''(\varepsilon) \;=\; \frac{1}{\varepsilon^2 (1 - \varepsilon)^2} \;>\; 0.$$
-2. Let $N \ge 1$, $0 < \delta < \tfrac{1}{2}$, $d > 0$, and let $\varepsilon_1, \dots, \varepsilon_N
-   \in (0, \tfrac{1}{2}]$ satisfy $1 - \delta \le \prod_{i=1}^N (1 - \varepsilon_i)$. If each arm
-   spends $m_i \ge \mathrm{symKL}(\varepsilon_i) / d$ measurements, then
-   $$\sum_{i=1}^N m_i \;\ge\; \frac{N}{d}\,\mathrm{symKL}\!\left(\varepsilon^\ast(N, \delta)\right),
-     \qquad \varepsilon^\ast(N, \delta) \;:=\; 1 - (1 - \delta)^{1/N}.$$
-
-*Proof.*
-1. Direct differentiation gives $\mathrm{symKL}'(\varepsilon) = -2\ln\frac{1-\varepsilon}{\varepsilon}
-   - \frac{1 - 2\varepsilon}{\varepsilon(1-\varepsilon)} \le 0$ on $(0, \tfrac{1}{2}]$ and
-   $\mathrm{symKL}''(\varepsilon) = \frac{4\varepsilon(1-\varepsilon) + (1 - 2\varepsilon)^2}{\varepsilon^2(1-\varepsilon)^2}
-   = \frac{1}{\varepsilon^2(1-\varepsilon)^2} > 0$.
-2. Let $\bar{\varepsilon} = \frac{1}{N}\sum_{i=1}^N \varepsilon_i$. By $\ln u \le u - 1$ applied to
-   $u = (1 - \varepsilon_i)/(1 - \bar{\varepsilon})$, we have $\sum_{i=1}^N \ln(1 - \varepsilon_i)
-   \le N \ln(1 - \bar{\varepsilon})$. Combined with $\ln(1 - \delta) \le \sum_{i=1}^N \ln(1 - \varepsilon_i)$,
-   this yields $(1 - \delta)^{1/N} \le 1 - \bar{\varepsilon}$, i.e., $\bar{\varepsilon} \le
-   \varepsilon^\ast(N, \delta)$. Applying Jensen's inequality to convex $\mathrm{symKL}$ and then
-   antitone monotonicity gives
-   $$\sum_{i=1}^N m_i \;\ge\; \frac{1}{d}\sum_{i=1}^N \mathrm{symKL}(\varepsilon_i)
-     \;\ge\; \frac{N}{d}\,\mathrm{symKL}(\bar{\varepsilon})
-     \;\ge\; \frac{N}{d}\,\mathrm{symKL}(\varepsilon^\ast(N, \delta)). \qquad\square$$
-
-*Scope note on correlated adaptive protocols.* Establishing the exact leading $\ln N$ constant
-for arbitrary *correlated* adaptive stopping rules on homogeneous instances involves entropic
-complexity arguments (Chen, Li, and Qiao, 2017; Locatelli, Gutzeit, and Carpentier, 2016) and is
-not claimed by Theorem 3, which explicitly assumes product-separability. Theorem 2 holds without
-any independence assumption.
-
-## 5. Matching sufficient allocation and asymptotic constant-1 tightness
-
-**Theorem 4 (Matching one-sided sub-Gaussian sufficient bound and tightness).**
-
-1. Suppose each of $N \ge 1$ candidates has margin $|\mu_i - \tau| \ge \Delta / 2$ and one-sided
-   sub-Gaussian tail error at sample size $n$ bounded by $\exp(-n \Delta^2 / (8\sigma^2))$
-   (which holds for Gaussian $\mathcal{N}(\mu_i, \sigma^2)$ means thresholded at $\tau$, since
-   each candidate has only one wrong side). Then allocating
-   $$n \;\ge\; \frac{8\sigma^2}{\Delta^2}\ln\!\left(\frac{N}{\delta}\right)
-     \qquad\text{(total } M = N n \ge \frac{8 N \sigma^2}{\Delta^2}\ln\!\left(\frac{N}{\delta}\right)\text{)}$$
-   draws per candidate guarantees simultaneous family-wise error $\sum_{i=1}^N \mathbb{P}(E_i) \le \delta$.
-2. For every $N \ge 1$ and $0 < \delta < \tfrac{1}{2}$,
-   $$\frac{\delta}{N} \;\le\; \varepsilon^\ast(N, \delta) \;\le\; \frac{-\ln(1 - \delta)}{N},
-     \qquad\text{and}\qquad
-     \mathrm{symKL}\!\left(\varepsilon^\ast(N, \delta)\right) \;<\; \ln\!\left(\frac{N}{\delta}\right).$$
-
-*Proof.*
-1. At $n \ge (8\sigma^2/\Delta^2)\ln(N/\delta)$, $\exp(-n\Delta^2/(8\sigma^2)) \le \delta/N$;
-   summing over $N$ arms gives $\le \delta$.
-2. Bernoulli's inequality $(1 - \delta/N)^N \ge 1 - \delta$ gives $\varepsilon^\ast \ge \delta/N$,
-   while $\ln((1 - \delta)^{1/N}) \le (1 - \delta)^{1/N} - 1$ gives $\varepsilon^\ast \le
-   -\ln(1 - \delta)/N$. Hence $(1 - \varepsilon^\ast)/\varepsilon^\ast < N/\delta$ and
-   $1 - 2\varepsilon^\ast < 1$, giving $\mathrm{symKL}(\varepsilon^\ast) < \ln(N/\delta)$. $\square$
-
-Under the boundary-shift KL $d = \Delta^2/(8\sigma^2)$, the ratio of the sufficient equal-allocation
-cost to the product-separable lower bound is $\ln(N/\delta) / \mathrm{symKL}(\varepsilon^\ast(N,
-\delta)) \to 1$ as $\delta \to 0^+$ or $N \to \infty$ — closing the $\Theta(\log(N/\delta))$ gap
-of Pinsker-based bounds to exact leading constant $1$.
-
-## 6. Worked values (normalized at $\sigma / \Delta = 1$)
-
-For unit noise-to-gap ratio $\sigma / \Delta = 1$ (multiply by $(\sigma/\Delta)^2$ for arbitrary
-$\sigma, \Delta$):
-
-| Cohort $N$ | $\delta$ | Adaptive per-arm lower (Thm 2) | Product-FWER per-arm lower (Thm 3) | Equal-allocation sufficient (Thm 4) | Ratio (Thm 4 / Thm 3) |
-|---:|---:|---:|---:|---:|---:|
-| $10$ | $0.05$ | $21.20$ | $41.73$ | $42.39$ | $1.0157$ |
-| $50$ | $0.05$ | $21.20$ | $54.94$ | $55.26$ | $1.0058$ |
-| $100$ | $0.01$ | $36.03$ | $73.63$ | $73.68$ | $1.0008$ |
-| $1000$ | $0.01$ | $36.03$ | $92.06$ | $92.10$ | $1.0005$ |
-
-## 7. Verification and formalization
-
-- **Lean 4 / Mathlib formalization:** All four theorems are proved in
-  [`formal/Formal/Stats/ThresholdScreening.lean`](../../formal/Formal/Stats/ThresholdScreening.lean),
-  mapped in [FORMALIZATION.md](FORMALIZATION.md), and axiom-audited in
-  [`formal/FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean).
-- **Python verification:** [`solved/classification_cost.py`](../../solved/classification_cost.py)
-  and [`tests/test_cohort_classification_cost.py`](../../tests/test_cohort_classification_cost.py)
-  verify concrete adaptive decision trees against Theorem 1, strict convexity of $\mathrm{symKL}$,
-  product-separable FWER bounds across random error allocations, the worked table, and asymptotic
-  convergence of the upper/lower ratio to $1$.
+- No Gaussian model is formalized: the Gaussian KL `Δ²/(2σ²)` and the Gaussian tail are used only in motivation and tests. The lower bound is for finite outcome spaces with the KL as a parameter `d`.
+- Independence across arms is a modelling assumption (product form of the joint correct probability); correlated adaptive protocols are not covered by 5'. Result 3 holds without independence.
+- Result 6 is conditional on the tail bound; the sub-Gaussian tail is not derived in Lean.
+- No claim of matching constants (see Corrected claim). Hoeffding's inequality (1963) is cited, not formalized.
 
 ## References
 
-- Chen, L., Li, J., and Qiao, M., "Nearly instance optimal sample complexity bounds for top-$k$
-  arm selection", *AISTATS* (2017), [arxiv](https://arxiv.org/abs/1702.03605).
-- Kaufmann, E., Cappé, O., and Garivier, A., "On the complexity of best-arm identification in
-  multi-armed bandit models", *J. Mach. Learn. Res.* 17 (2016), 1–42,
-  [jmlr](https://jmlr.org/papers/v17/kaufman16a.html).
-- Locatelli, A., Gutzeit, M., and Carpentier, A., "An optimal algorithm for the thresholding
-  bandit problem", *ICML* (2016), [arxiv](https://arxiv.org/abs/1605.08671).
-- Tsybakov, A. B., *Introduction to Nonparametric Estimation*, Springer, 2009,
-  [doi](https://doi.org/10.1007/978-0-387-79052-7).
+- Kaufmann, Cappé, Garivier, *On the Complexity of Best-Arm Identification in Multi-Armed Bandit Models*, JMLR 17 (2016) 1–42. <https://jmlr.org/papers/v17/kaufman16a.html>
+- Locatelli, Gutzeit, Carpentier, *An optimal algorithm for the Thresholding Bandit Problem*, ICML 2016. arXiv:1605.08671
+- Chen, Li, Qiao, *Nearly Instance Optimal Sample Complexity Bounds for Top-k Arm Selection*, AISTATS 2017. arXiv:1702.03605
+- Jamieson, Jain, *A Bandit Approach to Multiple Testing with False Discovery Control*, NeurIPS 2018. arXiv:1809.02235 (title and authors verified against the arXiv API).
+- Hoeffding, *Probability Inequalities for Sums of Bounded Random Variables*, J. Amer. Statist. Assoc. 58 (1963). doi:10.1080/01621459.1963.10500830

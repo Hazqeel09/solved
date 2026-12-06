@@ -1553,11 +1553,11 @@
     },
     {
       "id": "separability-ceiling",
-      "title": "Sharp ranking envelopes under total variation overlap",
+      "title": "Ranking-metric ceilings under total variation overlap",
       "subject": "Statistical certification",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For distributions P and Q with total variation delta and positive prevalence pi in (0, 1): every scoring function obeys ROC-AUC <= 1/2 + delta - delta^2/2 (attained on 3 points, whereas (1 + delta)/2 is the sharp lower bound on convex optimal ROC curves); PR-AUC satisfies the sharp two-sided envelope pi/(1-(1-pi)*delta) <= PR-AUC* <= delta + pi*(1-delta) + pi*(1-pi)*delta*ln((1-(1-pi)*delta)/(pi*delta)); Top-chi Enrichment Factor obeys EF_chi <= min(1/chi, 1/pi, 1+(1-pi)*delta/chi); and population BEDROC(alpha) obeys a sharp closed-form ceiling converging to 1/2 + delta - delta^2/2 as alpha -> 0+.",
+      "statement": "For finite distributions P and Q with total variation delta, every score has tie-averaged Mann-Whitney ROC-AUC <= 1/2 + delta - delta^2/2 (attained on three points), and every randomised test has an operating point (t, r) with t >= 0, r <= 1 and r - t <= delta. For abstract FPR-vs-recall curves t satisfying the feasibility hypotheses (t >= 0 and t(r) >= r - delta): ROC-AUC <= 1/2 + delta - delta^2/2, PR-AUC <= delta + pi(1-delta) + pi(1-pi) delta ln((1-(1-pi)delta)/(pi delta)), both attained by t_min(r) = max(0, r - delta); for delta > 0 and convex curves with t >= 0, t(0) = 0, t(1) <= 1 and t(r0) = r0 - delta for some r0 in [delta, 1]: ROC-AUC >= (1+delta)/2 and PR-AUC >= pi/(1-(1-pi)delta), both attained by t_lin(r) = (1-delta) r. At an operating point, Enrichment Factor EF_chi <= min(1/chi, 1/pi, 1 + (1-pi) delta/chi), attained at a feasible operating point (not necessarily on t_min); for recall curves R <= min(1, x/pi, x + (1-pi) delta) the population BEDROC(alpha) is at most a closed-form ceiling that tends to 1/2 + delta - delta^2/2 as alpha -> 0+, and its normalisers are the Boltzmann recalls of the perfect and worst rankings. Not formalized: that the ROC curve of a score on finite distributions satisfies the curve hypotheses, and realisation of the extremal curves by distributions (except the ROC-AUC three-point witness).",
       "proof": "results/separability-ceiling/PROOF.md",
       "tests": [
         "test_separability_ceiling.py"
@@ -1566,15 +1566,17 @@
         "solved/separability.py"
       ],
       "formalization": {
-        "status": "complete",
+        "status": "supporting-lemmas",
         "files": [
           "formal/Formal/Stats/Divergence.lean",
           "formal/Formal/Stats/RankingEnvelopes.lean"
         ],
-        "statement_correspondence": "results/separability-ceiling/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib. Distribution level (finite probability vectors): the ROC-AUC ceiling for every score with three-point attainment, and feasibility of every randomised test's operating point (r - t <= TV, recall <= rMax). Curve level: the ROC-AUC, PR-AUC, enrichment and population BEDROC envelopes for abstract curves satisfying feasibility hypotheses taken as assumptions, with attainment by the explicit abstract curves tMin, tLin, rMax, and the BEDROC normalisers identified as Boltzmann recalls of the perfect and worst rankings. Not formalized: that the whole ROC curve of a score on finite distributions satisfies the curve hypotheses, convexity of the likelihood-ratio curve, realisation of the extremal curves by distributions (other than the three-point ROC-AUC witness), non-finite spaces.",
         "theorems": [
           "Solved.Stats.Ranking.finAUC_le_tv_ceiling",
           "Solved.Stats.Ranking.finAUC_ceiling_attained",
+          "Solved.Stats.Ranking.test_operating_point_feasible",
+          "Solved.Stats.Ranking.recall_le_rMax_of_test",
           "Solved.Stats.Ranking.rocAUC_tMin",
           "Solved.Stats.Ranking.rocAUC_le_ceiling",
           "Solved.Stats.Ranking.rocAUC_ge_lower",
@@ -1587,47 +1589,56 @@
           "Solved.Stats.Ranking.ef_le_max",
           "Solved.Stats.Ranking.ef_max_attained",
           "Solved.Stats.Ranking.boltzRecall_rMax_eq",
+          "Solved.Stats.Ranking.boltzRecall_rPerf_eq",
+          "Solved.Stats.Ranking.boltzRecall_rWorst_eq",
           "Solved.Stats.Ranking.popBEDROC_le_max",
           "Solved.Stats.Ranking.popBEDROC_rMax_eq",
           "Solved.Stats.Ranking.bedrocMax_tendsto_rocAUC_ceiling"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of all five theorems and sharpness witnesses covering discrete and continuous ROC-AUC envelopes, the two-sided PR-AUC envelope (including the secant-integral lemma), the Enrichment Factor ceiling, and the population BEDROC(alpha) ceiling with its alpha -> 0+ limit."
+        "statement_correspondence": "results/separability-ceiling/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://onlinelibrary.wiley.com/doi/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3",
-          "recorded": "2026-11-29"
-        },
-        {
-          "url": "https://doi.org/10.1002/047174882X",
-          "recorded": "2026-11-29"
+          "url": "https://doi.org/10.1007/978-1-4615-7379-1",
+          "recorded": "2026-12-06",
+          "title": "Majorization and the Lorenz Order: A Brief Introduction"
         },
         {
           "url": "https://doi.org/10.2307/1937992",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "The Estimation of the Lorenz Curve and Gini Index"
         },
         {
-          "url": "https://doi.org/10.1007/978-1-4615-7379-1",
-          "recorded": "2026-11-29"
+          "url": "https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3",
+          "recorded": "2026-12-06",
+          "title": "Index for rating diagnostic tests"
+        },
+        {
+          "url": "https://doi.org/10.1002/047174882X",
+          "recorded": "2026-12-06",
+          "title": "Elements of Information Theory"
         },
         {
           "url": "https://doi.org/10.1021/ci600426e",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Evaluating Virtual Screening Methods: Good and Bad Metrics for the “Early Recognition” Problem"
         },
         {
           "url": "https://arxiv.org/abs/1206.4667",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Unachievable Region in Precision-Recall Space and Its Effect on Empirical Evaluation"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "mixed"
     },
     {
       "id": "cohort-classification-cost",
-      "title": "Measurement complexity of adaptive threshold screening",
+      "title": "Measurement cost of adaptive threshold screening: transportation lower bounds and a product-separable cohort bound",
       "subject": "Statistical certification",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For every finite-horizon adaptive sequential screening protocol over K arms, the trajectory KL decomposes as sum_a E[N_a]*KL(nu_a || nu'_a) >= kl(E_nu[dec] || E_{nu'}[dec]), yielding the unconditional per-arm lower bound E[N_i] >= symKL(delta)/KL(nu_i || nu'_i). For product-separable protocols achieving simultaneous FWER <= delta across N arms with per-arm KL d, convexity of symKL gives total cost >= (N/d)*symKL(1 - (1 - delta)^(1/N)), matching the one-sided sub-Gaussian sufficient equal allocation (8*N*sigma^2/gap^2)*ln(N/delta) to asymptotic leading constant 1 under boundary KL d = gap^2/(8*sigma^2).",
+      "statement": "For finite-horizon adaptive protocols on a finite outcome space, the trajectory KL decomposes as sum_a E[N_a] KL(nu_a || nu'_a) and kl(E_nu[dec] || E_nu'[dec]) is at most this sum when nu' is strictly positive and 0 < E_nu'[dec] < 1 (Kaufmann-Cappe-Garivier, Lemma 1). For 0 < delta < 1/2, a valid protocol with E_nu[dec] <= delta, 1 - delta <= E_nu'[dec] < 1 (dec = decision probability, nu' strictly positive and equal to nu except on arm i) has E_nu[N_i] KL(nu_i || nu'_i) >= symKL(delta). For N independent single-arm protocols (product form of the joint correct probability taken as a modelling assumption) that are simultaneously correct with probability >= 1 - delta in every null/alternative configuration, with per-arm KL at most d, nu' strictly positive and 0 < delta < 1/2 (and E_nu'[dec] < 1, which is redundant), the total expected pulls under the all-null configuration is at least (N/d) symKL(1 - (1-delta)^(1/N)). Under an assumed per-arm tail exp(-n gap^2/(8 sigma^2)), equal allocation n >= (8 sigma^2/gap^2) ln(N/delta) gives a union bound <= delta. No matching-constant claim: with the margin-class KL gap^2/(2 sigma^2) the ratio of that allocation to the lower bound exceeds 4 and tends to 4 as N/delta -> infinity (since eps* <= 2 ln2 delta/N, symKL(eps*)/ln(N/delta) -> 1).",
       "proof": "results/cohort-classification-cost/PROOF.md",
       "tests": [
         "test_cohort_classification_cost.py"
@@ -1641,48 +1652,59 @@
           "formal/Formal/Stats/Divergence.lean",
           "formal/Formal/Stats/ThresholdScreening.lean"
         ],
-        "statement_correspondence": "results/cohort-classification-cost/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib, finite outcome spaces: the KL decomposition and transportation lemma for tree-structured adaptive protocols, the single-arm lower bound, convexity of symKL, the Jensen cost lemma, its derivation for product-separable families of single-arm protocols (independence across arms is a modelling assumption encoded as a product of per-arm correct probabilities), a union bound under an assumed per-arm tail, and elementary comparisons of eps*(N, delta). Not formalized: Gaussian models and tails, any matching-constant claim, correlated adaptive protocols.",
         "theorems": [
           "Solved.Stats.Screening.protocolKL_eq_sum_expectedPulls",
           "Solved.Stats.Screening.adaptive_transportation_lemma",
           "Solved.Stats.Screening.symKL_le_binKL_of_errors",
           "Solved.Stats.Screening.adaptive_arm_pulls_lower",
           "Solved.Stats.Screening.symKL_antitone_and_convex",
-          "Solved.Stats.Screening.product_separable_fwer_lower",
-          "Solved.Stats.Screening.sufficient_equal_allocation",
+          "Solved.Stats.Screening.symKL_sum_lower_of_prod_error",
+          "Solved.Stats.Screening.product_separable_cost_lower",
+          "Solved.Stats.Screening.union_bound_equal_allocation",
           "Solved.Stats.Screening.symKL_star_lt_log_ratio"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the finite-horizon adaptive KL decomposition and Kaufmann-Cappe-Garivier transportation lemma, unconditional adaptive single-arm lower bound, strict convexity of symKL and product-separable simultaneous-FWER lower bound, matching one-sided sub-Gaussian sufficient allocation, and tight comparison bounds."
+        "statement_correspondence": "results/cohort-classification-cost/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://jmlr.org/papers/v17/kaufman16a.html",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "On the Complexity of Best-Arm Identification in Multi-Armed Bandit Models"
         },
         {
           "url": "https://arxiv.org/abs/1605.08671",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "An optimal algorithm for the Thresholding Bandit Problem"
         },
         {
           "url": "https://arxiv.org/abs/1702.03605",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Nearly Instance Optimal Sample Complexity Bounds for Top-k Arm Selection"
         },
         {
-          "url": "https://doi.org/10.1007/978-0-387-79052-7",
-          "recorded": "2026-11-29"
+          "url": "https://doi.org/10.1080/01621459.1963.10500830",
+          "recorded": "2026-12-06",
+          "title": "Probability Inequalities for Sums of Bounded Random Variables"
+        },
+        {
+          "url": "https://arxiv.org/abs/1809.02235",
+          "recorded": "2026-12-06",
+          "title": "A Bandit Approach to Multiple Testing with False Discovery Control"
         }
       ],
       "dependencies": [
         "certification-samples"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "correlated-portfolio-bounds",
-      "title": "Sharp correlated portfolio hit-probability bounds and submodular certificates",
+      "title": "Correlated portfolio hit-probability bounds: submodular certificates, pairwise union bounds and an exchangeable moment envelope",
       "subject": "Statistical certification",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For any finite weighted portfolio hit objective F(S) = mu(Union_{i in S} H_i), F is monotone submodular, greedy selection satisfies F(S_k) >= (1 - (1 - 1/k)^k)*F(S*) >= (1 - e^{-1})*F(S*) with exact online certificate F(S*) <= F(S) + sum_{e in S*} Delta(e|S), and F(S) obeys the Dawson-Sankoff, Chung-Erdos, and Hunter-Worsley pairwise bounds. For every exchangeable latent-factor portfolio with marginal hit rate p in (0, 1) and intra-class correlation rho in [0, 1], hit probability satisfies the sharp two-sided envelope (p/(p + rho*(1-p)))*(1 - (1-p)^k*(1-rho)^k) <= 1 - E[(1 - Q)^k] <= 1 - (1-p)*(1 - p*(1-rho))^(k-1), attained simultaneously for all k >= 1 by two explicit k-independent two-point latent distributions.",
+      "statement": "For a finite weighted hit objective F(S) = mu(Union_{i in S} H_i): F is monotone submodular; any S gives the online bound F(S*) <= F(S) + sum_{e in S*} Delta(e|S); greedy selection gives F(S_k) >= (1 - (1 - 1/k)^k) F(S*) (Nemhauser-Wolsey-Fisher). F satisfies the Dawson-Sankoff bound for every integer m >= 1 (the maximising m is floor(2 S_2 / S_1) + 1, proved; attainment of the bound is classical and not formalized), the Chung-Erdos bound, and the Hunter-Worsley spanning-tree upper bound in parent-function form (the path case is a corollary and is not the optimised bound). For a finite latent law Q on [0,1] with mean p in (0,1) and Var Q = rho p (1-p), rho in [0,1], every k >= 1 satisfies (p/(p + rho(1-p)))(1 - (1-p)^k (1-rho)^k) <= 1 - E[(1-Q)^k] <= 1 - (1-p)(1 - p(1-rho))^(k-1), and for fixed (p, rho) two k-independent two-point laws attain the upper and the lower bound respectively for all k >= 1.",
       "proof": "results/correlated-portfolio-bounds/PROOF.md",
       "tests": [
         "test_correlated_portfolio_bounds.py"
@@ -1695,47 +1717,71 @@
         "files": [
           "formal/Formal/Stats/PortfolioBounds.lean"
         ],
-        "statement_correspondence": "results/correlated-portfolio-bounds/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: coverage monotonicity and submodularity, the online certificate, the greedy guarantee, the Dawson-Sankoff bound for each m and the maximising m, Chung-Erdos, the Hunter-Worsley spanning-tree bound (parent-function form) with the path corollary, and the exchangeable two-sided envelope on finite latent laws with k-independent two-point attaining laws. Not formalized: attainment of the Dawson-Sankoff and Hunter-Worsley bounds, optimality of the maximum-weight spanning tree, general (non-finite) latent measures. PROOF.md claims none of the non-formalized items as results.",
         "theorems": [
           "Solved.Stats.Portfolio.portfolioHit_monotone_and_submodular",
           "Solved.Stats.Portfolio.submodular_online_upper_bound",
           "Solved.Stats.Portfolio.greedy_submodular_guarantee",
           "Solved.Stats.Portfolio.dawson_sankoff_lower",
+          "Solved.Stats.Portfolio.dawson_sankoff_optimal_m",
           "Solved.Stats.Portfolio.chung_erdos_lower",
-          "Solved.Stats.Portfolio.hunter_worsley_chain_upper",
+          "Solved.Stats.Portfolio.hunter_worsley_tree_upper",
+          "Solved.Stats.Portfolio.chain_union_upper",
           "Solved.Stats.Portfolio.exchangeable_portfolio_upper",
           "Solved.Stats.Portfolio.exchangeable_portfolio_lower",
           "Solved.Stats.Portfolio.exchangeable_bounds_attained"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of weighted coverage monotonicity and submodularity, the online submodular optimality certificate, the Nemhauser-Wolsey-Fisher greedy guarantee, the Dawson-Sankoff, Chung-Erdos, and Hunter-Worsley pairwise bounds, and the sharp two-sided exchangeable hit-portfolio moment envelope with universal two-point attainment witnesses."
+        "statement_correspondence": "results/correlated-portfolio-bounds/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1090/S0002-9947-1952-0045327-5",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "On the application of the Borel-Cantelli lemma"
         },
         {
           "url": "https://doi.org/10.1090/S0002-9939-1967-0211424-0",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "An inequality for probabilities"
         },
         {
           "url": "https://doi.org/10.2307/3212481",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "An upper bound for the probability of a union"
         },
         {
           "url": "https://doi.org/10.1093/biomet/69.2.297",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "An improved Bonferroni inequality and applications"
         },
         {
           "url": "https://doi.org/10.1007/BF01588971",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "An analysis of approximations for maximizing submodular set functions—I"
         },
         {
           "url": "https://doi.org/10.1007/BFb0006528",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Accelerated greedy algorithms for maximizing submodular set functions"
+        },
+        {
+          "url": "https://doi.org/10.1145/1281192.1281239",
+          "recorded": "2026-12-06",
+          "title": "Cost-effective outbreak detection in networks"
+        },
+        {
+          "url": "https://doi.org/10.1080/01621459.1975.10479893",
+          "recorded": "2026-12-06",
+          "title": "Most Stringent Bounds on Aggregated Probabilities of Partially Specified Dependent Probability Systems"
+        },
+        {
+          "url": "https://doi.org/10.1287/moor.14.2.317",
+          "recorded": "2026-12-06",
+          "title": "Closed Form Two-Sided Bounds for Probabilities that At Least r and Exactly r Out of n Events Occur"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "mixed"
     },
     {
       "id": "spherical-epitope-separation",

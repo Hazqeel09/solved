@@ -85,9 +85,13 @@ def binomial_moments(
 def dawson_sankoff_lower(
     s1: Fraction | int, two_s2: Fraction | int, m: int | None = None
 ) -> Fraction:
-    """Sharp Dawson–Sankoff (1967) lower bound ``2/(m+1) * S1 - 1/(m(m+1)) * (2*S2)``.
+    """Dawson–Sankoff (1967) lower bound ``2/(m+1) * S1 - 1/(m(m+1)) * (2*S2)`` on ``P(union)``.
 
-    If ``m`` is omitted, uses the exact maximizer ``m* = floor(two_S2 / S1) + 1`` when ``S1 > 0``.
+    Valid for every integer ``m >= 1``. If ``m`` is omitted, uses ``m* = floor(two_S2 / S1) + 1``
+    when ``S1 > 0``, which maximises the bound over ``m >= 1`` (ties with ``m* - 1`` when
+    ``two_S2 / S1`` is an integer). Attainment of the bound (best possible given only
+    ``S1, two_S2``) is a classical fact (Kwerel 1975; Prekopa 1988) not formalized here; see
+    :func:`dawson_sankoff_extremal_counts` for the explicit extremal law.
     """
     s1f = _to_fraction("s1", s1)
     ts2f = _to_fraction("two_s2", two_s2)
@@ -113,12 +117,48 @@ def chung_erdos_lower(s1: Fraction | int, two_s2: Fraction | int) -> Fraction:
     return (s1f * s1f) / (s1f + ts2f)
 
 
-def hunter_worsley_chain_upper(
+def _pairwise_masses(
+    mu: Mapping[W, Fraction],
+    sets: Sequence[frozenset[W]],
+) -> dict[tuple[int, int], Fraction]:
+    return {
+        (i, j): sum((mu[w] for w in sets[i] & sets[j]), Fraction(0))
+        for i in range(len(sets))
+        for j in range(i + 1, len(sets))
+    }
+
+
+def _is_spanning_tree(n: int, edges: Sequence[tuple[int, int]]) -> bool:
+    if len(edges) != n - 1:
+        return False
+    parent = list(range(n))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for i, j in edges:
+        if not (0 <= i < n and 0 <= j < n) or i == j:
+            return False
+        ri, rj = find(i), find(j)
+        if ri == rj:
+            return False
+        parent[ri] = rj
+    return True
+
+
+def chain_union_upper(
     weights: Mapping[W, Fraction | int],
     hit_events: Mapping[T, Iterable[W]],
     ordered_selection: Sequence[T],
 ) -> Fraction:
-    """Hunter–Worsley chain upper bound ``sum_r P(A_r) - sum_{r < k-1} P(A_r & A_{r+1})``."""
+    """Path-tree bound ``sum_r P(A_r) - sum_{r < k-1} P(A_r & A_{r+1})``.
+
+    This is the Hunter-Worsley bound for the spanning *path* in the given order only; the
+    optimised bound is :func:`hunter_worsley_tree_upper`.
+    """
     mu = {w: _to_fraction("weight", val) for w, val in weights.items()}
     if any(v < 0 for v in mu.values()):
         raise ValueError("weights must be non-negative")
@@ -131,6 +171,49 @@ def hunter_worsley_chain_upper(
         Fraction(0),
     )
     return total - overlap
+
+
+def hunter_worsley_tree_upper(
+    weights: Mapping[W, Fraction | int],
+    hit_events: Mapping[T, Iterable[W]],
+    selection: Sequence[T],
+    tree_edges: Sequence[tuple[int, int]] | None = None,
+) -> Fraction:
+    """Hunter (1976) / Worsley (1982) bound ``sum_i P(A_i) - sum_{(i,j) in T} P(A_i & A_j)``.
+
+    ``T`` is a spanning tree on the positions ``0..n-1`` of ``selection``. Every spanning tree
+    gives a valid upper bound on ``P(Union A_i)``; if ``tree_edges`` is omitted a maximum-weight
+    spanning tree (Kruskal, exact rational weights) is used, which minimises the bound.
+    """
+    mu = {w: _to_fraction("weight", val) for w, val in weights.items()}
+    if any(v < 0 for v in mu.values()):
+        raise ValueError("weights must be non-negative")
+    sets = [frozenset(hit_events[item]) for item in selection]
+    n = len(sets)
+    if n == 0:
+        return Fraction(0)
+    total = sum((sum((mu[w] for w in s), Fraction(0)) for s in sets), Fraction(0))
+    pair = _pairwise_masses(mu, sets)
+    if tree_edges is None:
+        parent = list(range(n))
+
+        def find(x: int) -> int:
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        edges: list[tuple[int, int]] = []
+        for (i, j), _ in sorted(pair.items(), key=lambda kv: (-kv[1], kv[0])):
+            ri, rj = find(i), find(j)
+            if ri != rj:
+                parent[ri] = rj
+                edges.append((i, j))
+    else:
+        edges = [(min(i, j), max(i, j)) for i, j in tree_edges]
+        if not _is_spanning_tree(n, edges):
+            raise ValueError("tree_edges must form a spanning tree on the selection positions")
+    return total - sum((pair[e] for e in edges), Fraction(0))
 
 
 def submodular_online_upper_bound(
@@ -216,7 +299,7 @@ def exchangeable_portfolio_upper(
     rho: Fraction | int | float | str,
     k: int,
 ) -> Fraction:
-    """Sharp upper envelope ``1 - (1 - p) * (1 - p * (1 - rho))^(k - 1)``."""
+    """Upper envelope ``1 - (1 - p) * (1 - p * (1 - rho))^(k - 1)``."""
     pf, rf, ki = _check_prob_corr(p, rho, k)
     return Fraction(1) - (Fraction(1) - pf) * (Fraction(1) - pf * (Fraction(1) - rf)) ** (ki - 1)
 
@@ -226,7 +309,7 @@ def exchangeable_portfolio_lower(
     rho: Fraction | int | float | str,
     k: int,
 ) -> Fraction:
-    """Sharp lower envelope ``(p / (p + rho * (1 - p))) * (1 - (1 - p)^k * (1 - rho)^k)``."""
+    """Lower envelope ``(p / (p + rho * (1 - p))) * (1 - (1 - p)^k * (1 - rho)^k)``."""
     pf, rf, ki = _check_prob_corr(p, rho, k)
     denom = pf + rf * (Fraction(1) - pf)
     return (pf / denom) * (Fraction(1) - (Fraction(1) - pf) ** ki * (Fraction(1) - rf) ** ki)
@@ -245,7 +328,7 @@ def exchangeable_upper_witness(
     p: Fraction | int | float | str,
     rho: Fraction | int | float | str,
 ) -> tuple[tuple[Fraction, Fraction], tuple[Fraction, Fraction]]:
-    """Exact universal two-point witness ``((w_0, q_0), (w_1, q_1))`` attaining the upper envelope for all ``k >= 1``."""
+    """Exact universal two-point witness ``((w_0, q_0), (w_1, q_1))`` attaining the upper envelope for all ``k >= 1`` (Lean: ``exchangeable_bounds_attained``)."""
     pf, rf, _ = _check_prob_corr(p, rho, 1)
     x1 = Fraction(1) - pf * (Fraction(1) - rf)
     w_low = (Fraction(1) - pf) / x1
@@ -286,3 +369,26 @@ def exchangeable_latent_hit_prob(
     if total_w != Fraction(1):
         raise ValueError(f"weights must sum to 1, got {total_w}")
     return Fraction(1) - miss
+
+
+def dawson_sankoff_extremal_counts(
+    s1: Fraction | int, two_s2: Fraction | int
+) -> tuple[int, Fraction, Fraction]:
+    """Extremal hit-count law for the Dawson-Sankoff bound at ``m* = floor(two_S2/S1) + 1``.
+
+    Returns ``(m, a, b)`` with ``a = P(N = m)``, ``b = P(N = m + 1)`` and the remaining mass
+    ``1 - a - b`` at ``N = 0``, matching ``E[N] = S1`` and ``E[N(N-1)] = two_S2``; for this law
+    the bound equals ``P(N >= 1) = a + b``. Raises ``ValueError`` if ``S1 <= 0`` or the moments
+    are not realisable by such a law (``a + b > 1``), in which case the bound need not be attained
+    by this construction.
+    """
+    s1f = _to_fraction("s1", s1)
+    ts2f = _to_fraction("two_s2", two_s2)
+    if s1f <= 0 or ts2f < 0:
+        raise ValueError("need S1 > 0 and two_S2 >= 0")
+    m = int(ts2f // s1f) + 1
+    b = (ts2f - (m - 1) * s1f) / (m + 1)
+    a = (m * s1f - ts2f) / m
+    if a + b > 1:
+        raise ValueError("moments not realisable by a law supported on {0, m, m+1}")
+    return m, a, b

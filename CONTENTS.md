@@ -381,9 +381,9 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Zero-violation sample sizes, two-point detection lower bounds, and the bounding-versus-detecting gap](results/certification-samples/PROOF.md) | proof-draft | complete |
-| [Sharp ranking envelopes under total variation overlap](results/separability-ceiling/PROOF.md) | proof-draft | complete |
-| [Measurement complexity of adaptive threshold screening](results/cohort-classification-cost/PROOF.md) | proof-draft | complete |
-| [Sharp correlated portfolio hit-probability bounds and submodular certificates](results/correlated-portfolio-bounds/PROOF.md) | proof-draft | complete |
+| [Ranking-metric ceilings under total variation overlap](results/separability-ceiling/PROOF.md) | proof-draft | supporting-lemmas |
+| [Measurement cost of adaptive threshold screening: transportation lower bounds and a product-separable cohort bound](results/cohort-classification-cost/PROOF.md) | proof-draft | complete |
+| [Correlated portfolio hit-probability bounds: submodular certificates, pairwise union bounds and an exchangeable moment envelope](results/correlated-portfolio-bounds/PROOF.md) | proof-draft | complete |
 | [Finite-space KL, chi-squared and Gibbs bounds for proxy over-optimization (Goodhart)](results/variational-goodhart-bounds/PROOF.md) | proof-draft | complete |
 | [Information-geometric active experimental design, Kiefer-Wolfowitz duality, and batch correlation loss](results/active-design-optimality/PROOF.md) | proof-draft | complete |
 | [Finite-space distribution-shift bounds: TV, importance weights, anchoring, and a Ben-David d_HΔH bound](results/distribution-shift-barriers/PROOF.md) | proof-draft | complete |

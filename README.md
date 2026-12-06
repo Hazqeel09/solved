@@ -30,9 +30,8 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Maximal-energy integral circulant graphs with two symbolic primes](results/icg-energy-two-symbolic-primes/PROOF.md) | [✅ Complete](results/icg-energy-two-symbolic-primes/FORMALIZATION.md) |
 | [The maximal energy of integral circulant graphs of order 2p^b](results/icg-energy-2pb/PROOF.md) | [✅ Complete](results/icg-energy-2pb/FORMALIZATION.md) |
 | [Zero-violation sample sizes, two-point detection lower bounds, and the bounding-versus-detecting gap](results/certification-samples/PROOF.md) | [✅ Complete](results/certification-samples/FORMALIZATION.md) |
-| [Sharp ranking envelopes under total variation overlap](results/separability-ceiling/PROOF.md) | [✅ Complete](results/separability-ceiling/FORMALIZATION.md) |
-| [Measurement complexity of adaptive threshold screening](results/cohort-classification-cost/PROOF.md) | [✅ Complete](results/cohort-classification-cost/FORMALIZATION.md) |
-| [Sharp correlated portfolio hit-probability bounds and submodular certificates](results/correlated-portfolio-bounds/PROOF.md) | [✅ Complete](results/correlated-portfolio-bounds/FORMALIZATION.md) |
+| [Measurement cost of adaptive threshold screening: transportation lower bounds and a product-separable cohort bound](results/cohort-classification-cost/PROOF.md) | [✅ Complete](results/cohort-classification-cost/FORMALIZATION.md) |
+| [Correlated portfolio hit-probability bounds: submodular certificates, pairwise union bounds and an exchangeable moment envelope](results/correlated-portfolio-bounds/PROOF.md) | [✅ Complete](results/correlated-portfolio-bounds/FORMALIZATION.md) |
 | [Spherical separation obstructions and bipartite reconciliation duality](results/spherical-epitope-separation/PROOF.md) | [✅ Complete](results/spherical-epitope-separation/FORMALIZATION.md) |
 | [Multi-species equilibrium Hopfield barriers and therapeutic-window limits](results/equilibrium-hopfield-barrier/PROOF.md) | [✅ Complete](results/equilibrium-hopfield-barrier/FORMALIZATION.md) |
 | [Sharp nonlinear thermodynamic response bounds for nonequilibrium Markov networks](results/nonequilibrium-nonlinear-response/PROOF.md) | [✅ Complete](results/nonequilibrium-nonlinear-response/FORMALIZATION.md) |
@@ -159,6 +158,7 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Unique integer recovery from narrow product intervals](results/narrow-products/PROOF.md) | 🟡 Supporting lemmas |
 | [Directed recovery from monotone polynomial intervals](results/directed-monotone-recovery/PROOF.md) | 🟡 Supporting lemmas |
 | [Square-root reconstruction in low-defect sectors](results/root-closure-sectors/PROOF.md) | 🟡 Supporting lemmas |
+| [Ranking-metric ceilings under total variation overlap](results/separability-ceiling/PROOF.md) | 🟡 Supporting lemmas |
 | [At most two assignments from an informative arithmetic cycle](results/informative-cycles/PROOF.md) | ⬜ Not formalized |
 | [Complete bounded enumeration of two-small-step AM chains](results/bounded-am-chains/PROOF.md) | ⬜ Not formalized |
 | [Exact affine root domains in balanced components](results/affine-domains/PROOF.md) | ⬜ Not formalized |
