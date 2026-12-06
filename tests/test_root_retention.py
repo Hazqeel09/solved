@@ -1,8 +1,7 @@
 import unittest
 from math import isqrt
 
-from test_root_sectors import explicit_chain
-
+from checks.fixtures import explicit_chain
 from checks.verify_root_retention import ALTERNATIVE, CONTROL, SOURCE, verify
 from checks.verify_root_sectors import replay
 from solved.chains import level

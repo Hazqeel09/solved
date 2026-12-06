@@ -2,28 +2,12 @@ import unittest
 from itertools import combinations_with_replacement
 from math import isqrt
 
+from checks.fixtures import explicit_chain
 from checks.verify_root_sectors import replay, verify
 from solved.chains import Chain, chains, level
 from solved.limits import ResourceLimit
 from solved.menu_programs import shortest_from_menu
 from solved.root_sectors import four_event_menu, reduce_square
-
-
-def explicit_chain(values):
-    """Independent all-pairs recipe search for short hand-written fixtures."""
-    recipes = []
-    for i, target in enumerate(values[1:], 1):
-        candidates = [
-            (op, a, b)
-            for a in range(i)
-            for b in range(a, i)
-            for op, value in (("+", values[a] + values[b]), ("*", values[a] * values[b]))
-            if value == target
-        ]
-        if not candidates:
-            raise AssertionError("fixture is not an AM chain")
-        recipes.append(candidates[0])
-    return Chain(tuple(values), tuple(recipes))
 
 
 class RootSectorTests(unittest.TestCase):
@@ -543,3 +527,48 @@ class RootSectorTests(unittest.TestCase):
                         self.assertLess(suffix[-1], U ** (1 << (d + 1)))
                 checked += 1
         self.assertGreater(checked, 1000)
+
+
+class EventWordCensusTests(unittest.TestCase):
+    """Finite census (endpoints below 2^24): which event words occur among shortest defect-two squares."""
+
+    def test_event_words_of_shortest_defect_two_square_endpoints(self):
+        from collections import defaultdict
+
+        from solved.chains import catalogue
+
+        limit = 1 << 24
+        shortest, _, _ = catalogue(limit, 2)
+        by_endpoint = defaultdict(list)
+        for _, chain in chains(limit, 2):
+            n = chain.values[-1]
+            if len(chain.recipes) - level(n) == 2 and isqrt(n) ** 2 == n:
+                by_endpoint[n].append(chain)
+        words = set()
+        for n, found in by_endpoint.items():
+            if len(shortest[n].recipes) != len(found[0].recipes):
+                continue  # a chain of smaller defect exists, so the minimum defect is not two
+            for chain in found:
+                v = chain.values
+                events = [i for i in range(1, len(v)) if v[i] != v[i - 1] ** 2]
+                words.add(
+                    (
+                        len(events),
+                        "".join("S" if level(v[i]) == level(v[i - 1]) else "G" for i in events[2:]),
+                    )
+                )
+        self.assertEqual(
+            words,
+            {
+                (3, "S"),
+                (4, "GS"),
+                (4, "SG"),
+                (5, "GGS"),
+                (5, "GSG"),
+                (5, "SGG"),
+                (6, "GGSG"),
+                (6, "GSGG"),
+                (6, "SGGG"),
+            },
+        )
+        self.assertNotIn((6, "GGGS"), words)

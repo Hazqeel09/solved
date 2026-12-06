@@ -762,7 +762,7 @@
       "subject": "Program synthesis",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "With unlimited retention, bounded positive four-operation synthesis can branch only on new non-target values after target closure; cost is polynomial for each fixed helper budget.",
+      "statement": "With unlimited retention, bounded positive four-operation synthesis (+, -, x and exact division, cap C) is decided by a search that, after target closure, branches only on new non-target values. For helper budget h and q=|S u T|+h it explores at most [2q(q+1)]^h helper sets, each at polynomial cost, so it is polynomial for each fixed h (the bound does not show fixed-parameter tractability in h alone).",
       "proof": "results/target-saturation/PROOF.md",
       "tests": [
         "test_helper_search.py"
@@ -778,10 +778,27 @@
       "sources": [
         {
           "url": "https://doi.org/10.4230/LIPIcs.CP.2026.11",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Solving the Multiple Constant Multiplication Problem with Constraint Programming"
+        },
+        {
+          "url": "https://doi.org/10.1049/ip-cds:19941191",
+          "recorded": "2026-12-06",
+          "title": "Constant integer multiplication using minimum adders"
+        },
+        {
+          "url": "https://doi.org/10.1145/1240233.1240234",
+          "recorded": "2026-12-06",
+          "title": "Multiplierless multiple constant multiplication"
+        },
+        {
+          "url": "https://doi.org/10.1137/0210047",
+          "recorded": "2026-12-06",
+          "title": "Computing Sequences with Addition Chains"
         }
       ],
       "dependencies": [],
+      "novelty": "mixed",
       "source_digest": "b0e414650273d979191f85aa56cdf4e6c9f71b4957d6f1fc6583955399fbfeee"
     },
     {
@@ -790,7 +807,7 @@
       "subject": "Program synthesis",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "After target saturation, a final useful helper belongs to at most (6|K|+2)|T minus K| inverse candidates before deduplication.",
+      "statement": "After target saturation, with unlimited retention and exactly one helper remaining, that helper lies in a menu of at most (6|K|+2)|T minus K| inverse candidates before deduplication. The menu is a necessary condition; each candidate is still checked by saturation.",
       "proof": "results/final-helper/PROOF.md",
       "tests": [
         "test_helper_search.py"
@@ -806,12 +823,14 @@
       "sources": [
         {
           "url": "https://doi.org/10.4230/LIPIcs.CP.2026.11",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Solving the Multiple Constant Multiplication Problem with Constraint Programming"
         }
       ],
       "dependencies": [
         "target-saturation"
       ],
+      "novelty": "mixed",
       "source_digest": "25fd8adfb1992d494386f80f00da4e10c2f22d92f020b8396aca936bf183b426"
     },
     {
@@ -820,7 +839,7 @@
       "subject": "Discrete inverse problems",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "A connected product graph with widths below both factor lower bounds has at most one solution if anchored or non-bipartite; exact reconstruction is polynomial in input bit length.",
+      "statement": "A connected product graph (loops and parallel edges allowed) whose interval widths are below both factor lower bounds has at most one positive-integer solution if it has an odd cycle or an exactly anchored vertex. For a uniform factor lower bound m and error E the condition 2E<m cannot be weakened to 2E<=m (shown for every even m). Reconstruction uses O(|V| log M + |E|) arithmetic operations, polynomial in the input bit length.",
       "proof": "results/narrow-products/PROOF.md",
       "tests": [
         "test_product_intervals.py"
@@ -833,15 +852,27 @@
         "files": [
           "lean/ProductIntervals.lean"
         ],
-        "scope": "Integer transport, unique-neighbor and antitone fixed-point lemmas. Global graph uniqueness, traversal correctness and complexity remain written."
+        "scope": "Integer transport, unique-neighbor and antitone fixed-point lemmas. Global graph uniqueness, traversal correctness and complexity remain written.",
+        "theorems": [
+          "SolvedProducts.transport",
+          "SolvedProducts.unique_neighbor",
+          "SolvedProducts.fixed_point_unique"
+        ]
       },
       "sources": [
         {
           "url": "https://jmlr.org/papers/volume21/19-359/19-359.pdf",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Gradient Descent for Sparse Rank-One Matrix Completion for Crowd-Sourced Aggregation of Sparsely Interacting Workers"
+        },
+        {
+          "url": "https://arxiv.org/abs/1211.4116",
+          "recorded": "2026-12-06",
+          "title": "The Algebraic Combinatorial Approach for Low-Rank Matrix Completion"
         }
       ],
       "dependencies": [],
+      "novelty": "mixed",
       "source_digest": "af9d10a563fb89441ca304f8f543434633a35d684ecc69193cc25dfc279b5594"
     },
     {
@@ -850,7 +881,7 @@
       "subject": "Constraint satisfaction",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Product-interval feasibility reduces to 2-SAT; bottleneck cost is polynomial, sum cost is hard in general and polynomial below the sharp narrow-width boundary.",
+      "statement": "Product-interval feasibility over explicit finite palettes reduces to 2-SAT. Bottleneck cost is polynomial. Sum of unary costs is NP-hard in general, already at width exactly equal to the factor lower bound (palettes {m,m+1}, bounds m^2 and m(m+1)); a connected component whose widths are below the palette minima has at most min|D_i| feasible tuples, so separable costs are polynomial there.",
       "proof": "results/product-palettes/PROOF.md",
       "tests": [
         "test_product_palettes.py"
@@ -866,16 +897,39 @@
       "sources": [
         {
           "url": "https://ijcai.org/proceedings/2009/78",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Making Bound Consistency as Effective as Arc Consistency"
         },
         {
           "url": "https://ijcai.org/proceedings/2007/0029.pdf",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Fast Algorithm for Connected Row Convex Constraints"
+        },
+        {
+          "url": "https://doi.org/10.1016/0020-0190(79)90002-4",
+          "recorded": "2026-12-06",
+          "title": "A linear-time algorithm for testing the truth of certain quantified boolean formulas"
+        },
+        {
+          "url": "https://doi.org/10.1007/s10601-008-9061-0",
+          "recorded": "2026-12-06",
+          "title": "Compiling finite linear CSP into SAT"
+        },
+        {
+          "url": "https://doi.org/10.1145/210346.210347",
+          "recorded": "2026-12-06",
+          "title": "On the minimality and global consistency of row-convex constraint networks"
+        },
+        {
+          "url": "https://doi.org/10.1016/S0004-3702(99)00012-0",
+          "recorded": "2026-12-06",
+          "title": "Constraint satisfaction over connected row-convex constraints"
         }
       ],
       "dependencies": [
         "narrow-products"
       ],
+      "novelty": "mixed",
       "source_digest": "7bee806d63df6f45a317ac637b1b8d25a07204d11cdbec1f1e54eb5bc76c7ccd"
     },
     {
@@ -884,7 +938,7 @@
       "subject": "Discrete inverse problems",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Backward inverse intervals preserve every legal path input. Combined with unique narrow-product recovery and exact replay, they decide the guarded factor system.",
+      "statement": "Backward inverse intervals along a guarded positive-integer path contain every legal input (exactly, for division-free paths). If the backward product intervals satisfy the narrow-width condition and the constraint graph is connected with an odd cycle or an anchor, unique narrow-product recovery followed by exact replay decides the guarded factor system in polynomial bit complexity.",
       "proof": "results/guarded-product-paths/PROOF.md",
       "tests": [
         "test_path_intervals.py"
@@ -900,13 +954,20 @@
       "sources": [
         {
           "url": "https://doi.org/10.1145/3776694",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Inductive Program Synthesis by Meta-Analysis-Guided Hole Filling"
+        },
+        {
+          "url": "https://doi.org/10.7551/mitpress/4304.003.0024",
+          "recorded": "2026-12-06",
+          "title": "Revising hull and box consistency"
         }
       ],
       "dependencies": [
         "narrow-products",
         "product-palettes"
       ],
+      "novelty": "mixed",
       "source_digest": "6aab7f9b835a9044e1bc92a53c4ae875367e5fc8ffbe352b4be1c517130e6033"
     },
     {
@@ -915,12 +976,14 @@
       "subject": "Arithmetic complexity",
       "status": "finite-verification",
       "review": "independent-review-pending",
-      "statement": "The minimum from-1 cost for 255 is six with addition/multiplication and five when subtraction is allowed.",
+      "statement": "Among programs from 1 with unrestricted retention, no magnitude cap and arbitrary integer values, the minimum number of writes for the integer 255 is six with addition and multiplication and five when subtraction is also allowed. Both values are certified by exhaustive exact search with an independent breadth-first oracle; this is a finite verification for the single integer 255.",
       "proof": "results/integer-255/PROOF.md",
       "tests": [
         "test_classical.py"
       ],
-      "implementation": [],
+      "implementation": [
+        "checks/classical.py"
+      ],
       "formalization": {
         "status": "none",
         "files": [],
@@ -929,10 +992,47 @@
       "sources": [
         {
           "url": "https://arxiv.org/abs/1212.2549",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Subtraction makes computing integers faster"
+        },
+        {
+          "url": "https://oeis.org/A230697/b230697.txt",
+          "recorded": "2026-12-06",
+          "title": "Table of n, a(n) for n = 1..10000 (OEIS A230697)"
+        },
+        {
+          "url": "https://oeis.org/A173419/b173419.txt",
+          "recorded": "2026-12-06",
+          "title": "Table of n, a(n) for n = 1..1800 (OEIS A173419)"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.disc.2007.04.015",
+          "recorded": "2026-12-06",
+          "title": "On a generalization of addition chains: Addition–multiplication chains"
+        },
+        {
+          "url": "https://doi.org/10.1215/S0012-7094-95-08105-8",
+          "recorded": "2026-12-06",
+          "title": "On the intractability of Hilbert’s Nullstellensatz and an algebraic version of “NP≠P?”"
+        },
+        {
+          "url": "https://doi.org/10.1090/S0002-9939-96-03173-5",
+          "recorded": "2026-12-06",
+          "title": "The cost of computing integers"
+        },
+        {
+          "url": "https://doi.org/10.1090/S0002-9939-97-03583-1",
+          "recorded": "2026-12-06",
+          "title": "On asymptotic estimates for arithmetic cost functions"
+        },
+        {
+          "url": "https://doi.org/10.1007/s00037-004-0186-2",
+          "recorded": "2026-12-06",
+          "title": "Valiant’s model and the cost of computing integers"
         }
       ],
       "dependencies": [],
+      "novelty": "known",
       "source_digest": "9789504e8f58cc17ff1efe8b6ea9e520cde89d50826e296b491e51cbb524c1fe"
     },
     {
@@ -941,7 +1041,7 @@
       "subject": "Graph algorithms",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Dynamic programming over executed ideals gives the exact destructive-overwrite register minimum for a fixed DAG with exit pins and no recomputation.",
+      "statement": "Dynamic programming over executed ideals gives the exact destructive-overwrite register minimum for a fixed DAG with pinned exit values, seeds initially occupying distinct registers and no recomputation. It is exponential in the number of rules; models that allow recomputation are not covered.",
       "proof": "results/one-shot-registers/PROOF.md",
       "tests": [
         "test_registers.py"
@@ -957,14 +1057,37 @@
       "sources": [
         {
           "url": "https://doi.org/10.1137/0204020",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Complete Register Allocation Problems"
         },
         {
           "url": "https://doi.org/10.4230/LIPIcs.FSTTCS.2022.7",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "The DAG Visit Approach for Pebbling and I/O Lower Bounds"
+        },
+        {
+          "url": "https://doi.org/10.1145/321607.321620",
+          "recorded": "2026-12-06",
+          "title": "The Generation of Optimal Code for Arithmetic Expressions"
+        },
+        {
+          "url": "https://doi.org/10.1145/321992.322001",
+          "recorded": "2026-12-06",
+          "title": "Code Generation for Expressions with Common Subexpressions"
+        },
+        {
+          "url": "https://doi.org/10.1145/321958.321971",
+          "recorded": "2026-12-06",
+          "title": "Code Generation for a One-Register Machine"
+        },
+        {
+          "url": "https://doi.org/10.1137/0209038",
+          "recorded": "2026-12-06",
+          "title": "The Pebbling Problem is Complete in Polynomial Space"
         }
       ],
       "dependencies": [],
+      "novelty": "known",
       "source_digest": "9789504e8f58cc17ff1efe8b6ea9e520cde89d50826e296b491e51cbb524c1fe"
     },
     {
@@ -973,12 +1096,14 @@
       "subject": "Addition chains",
       "status": "finite-verification",
       "review": "independent-review-pending",
-      "statement": "The classical star-chain lifting gives the Scholz–Brauer upper bound whenever a shortest exponent chain is a star chain; verification here covers n=1,…,59.",
+      "statement": "Brauer's star-chain lifting gives l(2^n-1) <= n-1+l*(n), so the Scholz-Brauer inequality l(2^n-1) <= n-1+l(n) holds whenever l(n)=l*(n). The finite check here (n=1,...,59: l=l* and the lifted chains are valid) is a regression check far inside the range known in the literature (the conjecture is reported verified for n<5784689).",
       "proof": "results/scholz-finite/PROOF.md",
       "tests": [
         "test_classical.py"
       ],
-      "implementation": [],
+      "implementation": [
+        "checks/classical.py"
+      ],
       "formalization": {
         "status": "none",
         "files": [],
@@ -987,14 +1112,37 @@
       "sources": [
         {
           "url": "https://www.additionchains.com/ScholzBrauer.html",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Scholz-Brauer"
         },
         {
           "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/ScholzConjecture.lean",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "formal-conjectures/FormalConjectures/Wikipedia/ScholzConjecture.lean at main · google-deepmind/formal-conjectures · GitHub"
+        },
+        {
+          "url": "https://doi.org/10.1090/S0002-9904-1939-07068-7",
+          "recorded": "2026-12-06",
+          "title": "On addition chains"
+        },
+        {
+          "url": "https://doi.org/10.1007/s00607-010-0118-8",
+          "recorded": "2026-12-06",
+          "title": "Calculating optimal addition chains"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Addition_chain",
+          "recorded": "2026-12-06",
+          "title": "Addition chain"
+        },
+        {
+          "url": "https://oeis.org/A003313",
+          "recorded": "2026-12-06",
+          "title": "A003313 - OEIS"
         }
       ],
       "dependencies": [],
+      "novelty": "known",
       "source_digest": "9789504e8f58cc17ff1efe8b6ea9e520cde89d50826e296b491e51cbb524c1fe"
     },
     {
@@ -1003,12 +1151,14 @@
       "subject": "Additive number theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Adding {0,1} strictly raises intermediate Schnirelmann density for eventually periodic sets; arbitrary sets are outside this result.",
+      "statement": "For every eventually periodic A with 0<sigma(A)<1 (Schnirelmann density), adding {0,1} strictly raises the density: sigma((A u {0})+{0,1})>sigma(A), hence also for every component containing {0,1}. Arbitrary A, and Erdos problem 1146, are outside this result.",
       "proof": "results/periodic-essential-components/PROOF.md",
       "tests": [
         "test_classical.py"
       ],
-      "implementation": [],
+      "implementation": [
+        "checks/classical.py"
+      ],
       "formalization": {
         "status": "none",
         "files": [],
@@ -1017,14 +1167,22 @@
       "sources": [
         {
           "url": "https://www.erdosproblems.com/1146",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "1146 | Erdős Problems"
         },
         {
           "url": "https://home.olemiss.edu/~leth/papers/essential_components.pdf",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Essential components in vector spaces over finite fields"
+        },
+        {
+          "url": "https://arxiv.org/abs/1401.7598",
+          "recorded": "2026-12-06",
+          "title": "Paul Erdős and additive bases"
         }
       ],
       "dependencies": [],
+      "novelty": "mixed",
       "source_digest": "9789504e8f58cc17ff1efe8b6ea9e520cde89d50826e296b491e51cbb524c1fe"
     },
     {
@@ -1033,7 +1191,7 @@
       "subject": "Arithmetic complexity",
       "status": "finite-verification",
       "review": "independent-review-pending",
-      "statement": "The minimum increasing AM-chain cost from 1 is eight for both 267 and 267 squared, so squaring need not add an instruction. An explicit one-write advantage over base-then-square construction persists along its iterated-square ray.",
+      "statement": "The minimum increasing AM-chain cost from 1 is eight for both 267 and 267 squared (kernel-checked), so squaring need not add an instruction. For every k>=0 the number 267^(2^(k+1)) has an AM chain of 8+k writes, one fewer than squaring an optimal chain for 267 k+1 times; minimality of 8+k is not claimed beyond a finite census.",
       "proof": "results/square-instability/PROOF.md",
       "tests": [
         "test_square_instability.py"
@@ -1044,29 +1202,38 @@
         "files": [
           "lean/SquareInstability.lean"
         ],
-        "scope": "Exact minima for 267 and 71289, failure of universal one-write growth, and an explicit infinite family saving one write over first constructing 267. The least-exception search and finite power optimality census are outside this formalization.",
-        "statement_correspondence": "results/square-instability/FORMALIZATION.md",
+        "scope": "Exact minima for 267 and 71289, failure of universal one-write growth, and an upper-bound family: 267^(2^(k+1)) has a chain of 8+k writes, against 9+k for squaring the optimal 267 chain k+1 times (optimality of 8+k is not formalized). The least-exception search and finite power optimality census are outside this formalization.",
         "theorems": [
           "SolvedInstability.exact_pair",
           "SolvedInstability.no_universal_increment",
           "SolvedInstability.cheaper_power_family"
-        ]
+        ],
+        "statement_correspondence": "results/square-instability/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://oeis.org/A230697/internal",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "A230697 - OEIS"
         },
         {
           "url": "https://oeis.org/A230697/b230697.txt",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Table of n, a(n) for n = 1..10000 (OEIS A230697)"
         },
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.disc.2007.04.015",
+          "recorded": "2026-12-06",
+          "title": "On a generalization of addition chains: Addition–multiplication chains"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "mixed"
     },
     {
       "id": "directed-monotone-recovery",
@@ -1074,7 +1241,7 @@
       "subject": "Discrete inverse problems",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "One-sided discrete gaps certify functional directions. When directed paths from fixed or univariate seeds and odd closed walks cover all variables, nonnegative polynomial interval observations admit at most one assignment and allow complete reconstruction in polynomial bit complexity.",
+      "statement": "One-sided discrete gaps certify functional directions. When directed certified paths from fixed or univariate seeds and odd directed closed walks cover all variables, nonnegative polynomial interval observations admit at most one assignment, and the covered class is decided (assignment recovered or infeasibility proved) in polynomial bit complexity; outside it the procedure may return undetermined.",
       "proof": "results/directed-monotone-recovery/PROOF.md",
       "tests": [
         "test_monotone_recovery.py"
@@ -1087,25 +1254,37 @@
         "files": [
           "lean/DirectedRecovery.lean"
         ],
-        "scope": "The abstract signed-transport uniqueness theorem, path realization and order composition are formalized. Polynomial gap certificates, saturated arithmetic, graph coverage detection, reconstruction completeness and bit complexity remain written arguments tested by exact finite checks."
+        "scope": "The abstract signed-transport uniqueness theorem, path realization and order composition are formalized. Polynomial gap certificates, saturated arithmetic, graph coverage detection, reconstruction completeness and bit complexity remain written arguments tested by exact finite checks.",
+        "theorems": [
+          "SolvedDirected.compose_order",
+          "SolvedDirected.run_order",
+          "SolvedDirected.run_realizes",
+          "SolvedDirected.agreement_along_path",
+          "SolvedDirected.negative_closed_agreement",
+          "SolvedDirected.unique_assignment"
+        ]
       },
       "sources": [
         {
           "url": "https://ijcai.org/proceedings/1993/32",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "When Functional and Bijective Constraints Make a CSP Polynomial"
         },
         {
           "url": "https://jmlr.org/papers/volume21/19-359/19-359.pdf",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Gradient Descent for Sparse Rank-One Matrix Completion for Crowd-Sourced Aggregation of Sparsely Interacting Workers"
         },
         {
           "url": "https://arxiv.org/abs/1509.07702",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Fixed points and connections between positive and negative cycles in Boolean networks"
         }
       ],
       "dependencies": [
         "narrow-products"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "effective-control-cutoffs",
@@ -1113,7 +1292,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Integer diagonal profiles decide ideal intersection for positive square-run controls. A Valk–Jantzen basis computation gives complete control-specific cutoffs and, with bounded marked-code coverage, a computable universal additive-gap threshold. No practical universal threshold or complexity bound is claimed.",
+      "statement": "Integer diagonal profiles decide ideal intersection for positive square-run controls. A Valk-Jantzen basis computation gives complete control-specific cutoffs and, with bounded marked-code coverage, a computable universal additive-gap threshold. 'Effective' means computable (a total Lean definition): the threshold is never evaluated and no practical value or complexity bound is claimed.",
       "proof": "results/effective-control-cutoffs/PROOF.md",
       "tests": [
         "test_control_profiles.py",
@@ -1138,7 +1317,6 @@
           "lean/UniversalCutoff.lean"
         ],
         "scope": "The stated main claims are proved end to end: ideal intersection, complete minimal bases, inclusion of canonical exact solutions, per-domain cutoffs, finite corner and control coverage, and a concrete computable universal threshold for arbitrary AM programs and the additive subtraction gap. No practical evaluation of that universal threshold, complexity bound, or universal refinement proof for the optimized Python implementation is claimed.",
-        "statement_correspondence": "results/effective-control-cutoffs/FORMALIZATION.md",
         "theorems": [
           "SolvedIdeal.decision_correct",
           "SolvedArithmeticBasis.basis_membership_iff",
@@ -1147,37 +1325,45 @@
           "SolvedUniversal.effective_program_bound",
           "SolvedUniversal.effective_additive_gap",
           "SolvedUniversal.effective_minima"
-        ]
+        ],
+        "statement_correspondence": "results/effective-control-cutoffs/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1007/BF00289715",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "The residue of vector sets with applications to decidability problems in Petri nets"
         },
         {
           "url": "https://doi.org/10.4230/LIPIcs.CALCO.2025.16",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Active Learning of Upward-Closed Sets of Words ((Co)algebraic pearl)"
         },
         {
           "url": "https://arxiv.org/abs/1603.06122",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Integer Complexity: Representing Numbers of Bounded Defect"
         },
         {
           "url": "https://arxiv.org/abs/2111.00671v6",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Integer complexity: Stability and self-similarity"
         },
         {
           "url": "https://doi.org/10.4230/LIPIcs.ICALP.2024.153",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "On the Length of Strongly Monotone Descending Chains over ℕ^d"
         },
         {
           "url": "https://arxiv.org/abs/1212.2549",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Subtraction makes computing integers faster"
         }
       ],
       "dependencies": [
         "subtraction-gap"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "root-closure-sectors",
@@ -1185,7 +1371,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Square endpoints of two-small-step AM chains in the three-, four- and seven-nonsquare sectors, the GGS/GGSG/GSG/GSGG event orders, or power-only histories have root witnesses using at least one fewer instruction. Power-only reconstruction uses classical two-small-step addition-chain halving, and supplies endpoint normal forms with at most four canonical nonsquares without increasing cost. Remaining counterexamples must have event order SGG or SGGG and a non-power-of-two value in every shortest chain for their square.",
+      "statement": "Square endpoints of two-small-step AM chains have root witnesses using at least one fewer instruction when the chain has three, four or seven canonical nonsquares, or its event word after the first small step is GGS, GGSG, GSG or GSGG, or its history consists of powers of two. These are individual event words, not a classification of all five- and six-nonsquare chains: remaining counterexamples to defect-two root closure must have event word SGG or SGGG and a non-power-of-two value in every shortest chain for the square (the omission of GGGS rests on a cited prefix classification). The proofs are written, not formalized; unmarked root closure is open.",
       "proof": "results/root-closure-sectors/PROOF.md",
       "tests": [
         "test_root_sectors.py",
@@ -1196,7 +1382,8 @@
         "solved/root_sectors.py",
         "checks/verify_root_sectors.py",
         "solved/menu_programs.py",
-        "solved/power_roots.py"
+        "solved/power_roots.py",
+        "checks/fixtures.py"
       ],
       "formalization": {
         "status": "supporting-lemmas",
@@ -1205,34 +1392,66 @@
           "lean/PowerChainLift.lean",
           "lean/NonsquareBound.lean"
         ],
-        "scope": "Checked program identities, exact suffix costs, power lifting and an arbitrary-prefix Fibonacci envelope support the root constructions. The cubic barrier excludes two later big nonsquares under its precise growth hypothesis. The full sector classification, classical low-step addition dependency and program case coverage retain written proofs; unmarked root closure remains unresolved."
+        "scope": "Checked program identities, exact suffix costs, power lifting and an arbitrary-prefix Fibonacci envelope support the root constructions. The cubic barrier excludes two later big nonsquares under its precise growth hypothesis. The full sector classification, classical low-step addition dependency and program case coverage retain written proofs; unmarked root closure remains unresolved.",
+        "theorems": [
+          "SolvedRootBlocks.square_gap",
+          "SolvedRootBlocks.between_not_square",
+          "SolvedRootBlocks.proper_additions_not_square",
+          "SolvedRootBlocks.product_roots",
+          "SolvedRootBlocks.halved_run_product",
+          "SolvedRootBlocks.halved_first_product",
+          "SolvedRootBlocks.odd_factor_power_two",
+          "SolvedRootBlocks.adjacent_power_two_factors",
+          "SolvedRootBlocks.square_one_plus_power_two",
+          "SolvedRootBlocks.exchanged_square",
+          "SolvedRootBlocks.exchange_program",
+          "SolvedRootBlocks.exchange_cost",
+          "SolvedRootBlocks.paired_cofactors",
+          "SolvedRootBlocks.square_at_boundary",
+          "SolvedRootBlocks.scalar_cubic_gap",
+          "SolvedRootBlocks.one_big_sum_cube",
+          "SolvedRootBlocks.one_big_head_gap",
+          "SolvedRootBlocks.thirteen_program",
+          "SolvedRootBlocks.thirteen_cost",
+          "SolvedRootBlocks.twenty_one_program",
+          "SolvedRootBlocks.twenty_one_cost",
+          "SolvedPowerLift.values_increasing",
+          "SolvedPowerLift.lift_endpoint",
+          "SolvedPowerLift.lift_root"
+        ]
       },
       "sources": [
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
         },
         {
           "url": "https://doi.org/10.4230/LIPIcs.CP.2026.11",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Solving the Multiple Constant Multiplication Problem with Constraint Programming"
         },
         {
           "url": "https://hjaltman.github.io/thesis-FIXED.pdf",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Integer Complexity, Addition Chains, and Well-Ordering"
         },
         {
           "url": "https://arxiv.org/abs/1409.1627",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Internal Structure of Addition Chains: Well-Ordering"
         },
         {
           "url": "https://www.additionchains.com/DoublingConjecture.html",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Doubling and Trailing Zeros"
         }
       ],
       "dependencies": [
         "seven-nonsquares",
         "two-small-steps"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "root-retention-obstruction",
@@ -1240,7 +1459,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "In increasing AM chains from 1, the minimum costs for 2000, 4,000,000, and the joint requirement {10,2000} are respectively 6,7,7. An optimal defect-two source for 4,000,000 visits 100, so requiring its square root 10 prevents a shorter root program. This refutes uniform marked-root reconstruction, not unmarked root closure.",
+      "statement": "In increasing AM chains from 1, the minimum costs of 2000, of 4,000,000, and of a chain ending at 2000 that contains 10 are 6, 7 and 7. An optimal defect-two source for 4,000,000 visits 100, so requiring its square root 10 prevents a shorter root program. This refutes uniform marked-root reconstruction for this single instance, not unmarked root closure.",
       "proof": "results/root-retention-obstruction/PROOF.md",
       "tests": [
         "test_root_retention.py",
@@ -1248,7 +1467,8 @@
       ],
       "implementation": [
         "checks/verify_root_retention.py",
-        "solved/menu_programs.py"
+        "solved/menu_programs.py",
+        "checks/fixtures.py"
       ],
       "formalization": {
         "status": "complete",
@@ -1257,31 +1477,45 @@
           "lean/SquareInstability.lean"
         ],
         "scope": "Complete Lean proofs of the exact increasing-AM costs 6,7,7 and the counterexample to uniform root retention for shortest sources of defect at most two. Generic finite-menu joint optimality and the separate 640 menu-gap control remain outside this formalization; unmarked root closure remains open.",
-        "statement_correspondence": "results/root-retention-obstruction/FORMALIZATION.md",
         "theorems": [
           "SolvedRootRetention.exact_costs",
           "SolvedRootRetention.source_level",
           "SolvedRootRetention.no_uniform_root_retention"
-        ]
+        ],
+        "statement_correspondence": "results/root-retention-obstruction/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
         },
         {
           "url": "https://arxiv.org/abs/2011.11767",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Arithmetic Expression Construction"
         },
         {
           "url": "https://doi.org/10.4230/LIPIcs.CP.2026.11",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Solving the Multiple Constant Multiplication Problem with Constraint Programming"
+        },
+        {
+          "url": "https://oeis.org/A230697/b230697.txt",
+          "recorded": "2026-12-06",
+          "title": "Table of n, a(n) for n = 1..10000 (OEIS A230697)"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.disc.2007.04.015",
+          "recorded": "2026-12-06",
+          "title": "On a generalization of addition chains: Addition–multiplication chains"
         }
       ],
       "dependencies": [
         "square-instability",
         "bounded-am-chains"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "q-uniform-matroid-checks",

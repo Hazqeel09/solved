@@ -8,7 +8,7 @@ An addition–multiplication chain starts at 1, strictly increases, and produces
 
 **Theorem.** ℓ(267)=ℓ(267²)=8, where 267²=71,289. Consequently the proposed universal identity ℓ(n²)=ℓ(n)+1 is false. In defect notation, δ(267)=4 while δ(71,289)=3.
 
-This tests a natural extension of the repository's [stability result through defect two](../seven-nonsquares/PROOF.md). We do not attribute that universal conjecture to the authors of the cited literature, and we make no novelty claim for the counterexample. [OEIS A230697](https://oeis.org/A230697/internal) already records the shortest-chain function, and [its table](https://oeis.org/A230697/b230697.txt) independently confirms ℓ(267)=8. The current AM-chain model is also the one used by [Tarek, Bahig and Anwar](https://doi.org/10.3934/Math.2026667).
+This tests a natural extension of the repository's [stability result through defect two](../seven-nonsquares/PROOF.md). We do not attribute that universal conjecture to the authors of the cited literature. See "Novelty and prior work" below for what is and is not known. The AM-chain model is the one of Bahig (2008) and of [Tarek, Bahig and Anwar](https://doi.org/10.3934/Math.2026667).
 
 ## Upper bounds
 
@@ -37,7 +37,7 @@ A separate Python verifier uses two existing exact methods: iterative deepening 
 
 ## An infinite construction consequence
 
-For every k≥1, append k−1 squares to the eight-write construction of 71,289. This produces 267^(2^k) in k+7 writes. Constructing 267 optimally and then squaring k times takes k+8 writes. Thus a one-instruction advantage over that particular strategy persists for an infinite family of targets. The Lean theorem `cheaper_power_family` formalizes this construction and strict cost comparison.
+For every k≥1, append k−1 squares to the eight-write construction of 71,289. This produces 267^(2^k) in k+7 writes. Constructing 267 optimally (8 writes, proved) and then squaring k times takes exactly k+8 writes by definition of that strategy. Thus a one-write advantage over that particular strategy persists for an infinite family of targets. The Lean theorem `cheaper_power_family` proves the upper bound `Reach (267^(2^(k+1))) (8+k)` for every k≥0, together with the arithmetic comparison `8+k < 8+(k+1)` with the base-then-square cost; it does not prove that 8+k is the minimum.
 
 This does not assert that every member costs exactly k+7, or that infinitely many different bases exhibit a fresh defect drop. The exact finite census verifies the optimum k+7 for k=1,…,8. Its largest target has 2,064 bits. Any shorter chain for those targets would have defect at most two, and the complete bounded enumeration excludes it. Optimality for all larger powers remains open here.
 
@@ -56,3 +56,9 @@ python -m scripts.check_formalization
 ```
 
 [Stored certificate](../../checks/expected/square-instability.json) · [Verifier](../../checks/verify_square_instability.py) · [Tests](../../tests/test_square_instability.py).
+
+## Novelty and prior work
+
+Novelty: **mixed**. The *values* ℓ(267)=8 (and the table of AM-chain lengths for n up to 10,000) are already published in [OEIS A230697](https://oeis.org/A230697/internal) and [its b-file](https://oeis.org/A230697/b230697.txt), whose chain notion is that of Bahig, *On a generalization of addition chains: Addition-multiplication chains*, Discrete Mathematics 308 (2008) 611-616 (DOI 10.1016/j.disc.2007.04.015).
+A reader of that table can see ℓ(267)=8, but the table does not show or discuss ℓ(267²); it stops at 10,000, so ℓ(71,289)=8 is not there. What is new here, as far as a search found, is: the observation that `ℓ(n²)=ℓ(n)+1` fails for AM chains (least base 267 by the finite scan), the kernel-checked lower bounds for 267 and 71,289 (`SolvedInstability.exact_pair`), and the infinite family with a one-write saving over base-then-square. The analogous question for ordinary addition chains and for integer complexity (Altman's integer-complexity papers, [arXiv 1603.06122](https://arxiv.org/abs/1603.06122) and [arXiv 2111.00671](https://arxiv.org/abs/2111.00671)) is a different model and is not transferred.
+Search record (2026-12-06): web search for "addition-multiplication chain" with "267", "square", "stability", "ℓ(n²)=ℓ(n)+1"; the OEIS entry and its b-file; the AIMS Mathematics 2026 paper's abstract and citations; no earlier statement of this counterexample or the family was found; the search may be incomplete.

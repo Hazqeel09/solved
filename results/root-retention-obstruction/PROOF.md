@@ -14,7 +14,7 @@ and costs one write. Storage is unrestricted. There are no additional seeds,
 subtraction, division or free square-root operations.
 
 Let ℓ(n) be the minimum cost to end at n. Let ℓ(n; m) be the minimum cost
-to end at n while also producing and retaining m. Then
+to end at n while also containing m among its values (the *joint requirement* {m, n}: the chain ends at n and m is one of its values). Then
 
     ℓ(2000)=6,      ℓ(4,000,000)=7,      ℓ(2000;10)=7.
 
@@ -186,3 +186,10 @@ needs and whether its growth conditions exclude costly retention patterns.
 It cannot assume blanket root enrichment. This result records that failed
 strengthening explicitly so it cannot silently become a hypothesis in a
 later proof.
+
+## 7. Novelty and prior work
+
+Novelty: **mixed**. The AM-chain model, level and defect are those of Bahig (2008, DOI 10.1016/j.disc.2007.04.015) and Tarek, Bahig and Anwar; the single value ℓ(2000)=6 is also listed in the published table of
+[OEIS A230697](https://oeis.org/A230697/b230697.txt) (checked 2026-12-06; the table stops at n=10,000, so 4,000,000 and the joint cost 7 are not there). The counterexample to *uniform marked-root reconstruction* is a locally posed strengthening, not a statement attributed to the literature;
+no earlier treatment of marked-root requirements for AM chains was found. Search record (2026-12-06): web search for "addition-multiplication chain" with "square root" and "retained" or "marked"; the AIMS Mathematics 2026 paper's abstract and references; the OEIS entry; no earlier statement of this obstruction was found; the search may be incomplete.
+It is a single finite instance (N=4,000,000), not a general structural theorem.

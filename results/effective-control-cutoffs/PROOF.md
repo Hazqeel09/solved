@@ -366,3 +366,11 @@ cases. The aggregates deliberately use independently selected block bounds
 at most two; they are not values of the universal F. Universal refinement
 of the optimized Python implementation remains outside the formalization.
 See the [formal scope](FORMALIZATION.md).
+
+## Novelty and prior work
+
+Novelty: **mixed**. Known: the Valk–Jantzen basis computation for upward-closed subsets of `ℕ^d` given an oracle for intersection with boxes ([Valk and Jantzen, *The residue of vector sets with applications to decidability problems in Petri nets*, Acta Informatica 21 (1985), DOI 10.1007/BF00289715](https://doi.org/10.1007/BF00289715)), restated by
+Aristote ([*Active Learning of Upward-Closed Sets of Words*, CALCO 2025, DOI 10.4230/LIPIcs.CALCO.2025.16](https://doi.org/10.4230/LIPIcs.CALCO.2025.16)); Dickson's lemma (finiteness of minimal elements); the additive subtraction-gap statement itself, credited in the [subtraction-gap](../subtraction-gap/PROOF.md) entry;
+and, for lengths of controlled descending chains, Schmitz and Schütze, *On the Length of Strongly Monotone Descending Chains over ℕ^d* (ICALP 2024, DOI 10.4230/LIPIcs.ICALP.2024.153), whose hypotheses are not claimed for this algorithm. Written here (no earlier treatment found): the integer diagonal-profile oracle for positive square-run
+controls, the finite cover of marked controls with clipped runs, and the resulting explicit computable threshold `SolvedUniversal.threshold` for AM programs and the signed additive gap. Search record (2026-12-06): web and arXiv keyword searches ("effective bound" with "addition-multiplication chain", "Valk-Jantzen" with "arithmetic chain", "square run control"),
+Mathlib and GitHub repository searches for the Valk–Jantzen procedure; none found; the search may be incomplete. "Effective" here means *computable* in the sense of a total Lean definition; no complexity bound or numerical value of the threshold is claimed, and the construction is not a practical algorithm.

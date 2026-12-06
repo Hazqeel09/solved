@@ -49,6 +49,131 @@ def shortest_chain(n, product=False, star=False, *, admissible=None, counts=None
         depth += 1
 
 
+def write_results(values, subtract=False):
+    """All values obtainable by one further write from the retained ``values``.
+
+    A write adds or multiplies two retained values (the same value twice is allowed) and,
+    with ``subtract``, also subtracts one retained value from another. Values are
+    arbitrary integers: there is no magnitude cap, no ordering and no positivity rule.
+    """
+    out = set()
+    for i, a in enumerate(values):
+        for b in values[i:]:
+            out.add(a + b)
+            out.add(a * b)
+        if subtract:
+            for b in values:
+                out.add(a - b)
+    return out
+
+
+def exhaustive_reach(target, writes, *, subtract=False, stats=None):
+    """True iff some program of at most ``writes`` writes from {1} computes ``target``.
+
+    Exhaustive depth-first search over every instruction sequence with no pruning other
+    than a memo on (retained value set, writes left): a repeated write is useless, and the
+    order of writes cannot matter for which sets are reachable. ``stats['states']``
+    counts the distinct (set, writes-left) states expanded.
+    """
+    if type(target) is not int or type(writes) is not int or writes < 0:
+        raise ValueError("integer target and nonnegative integer write budget required")
+    seen = set()
+
+    def reach(values, left):
+        if target in values:
+            return True
+        if left == 0:
+            return False
+        key = (values, left)
+        if key in seen:
+            return False
+        seen.add(key)
+        if stats is not None:
+            stats["states"] = stats.get("states", 0) + 1
+        options = write_results(sorted(values), subtract) - values
+        if left == 1:
+            return target in options
+        return any(reach(values | {v}, left - 1) for v in sorted(options))
+
+    return reach(frozenset({1}), writes)
+
+
+def exhaustive_minimum(target, *, subtract=False, limit=8):
+    """Least write budget with ``exhaustive_reach`` true, or None if above ``limit``."""
+    for writes in range(limit + 1):
+        if exhaustive_reach(target, writes, subtract=subtract):
+            return writes
+    return None
+
+
+def replay(program, *, subtract=False):
+    """Check a written program ``[(value, op, a, b), ...]`` from 1 and return its final value.
+
+    Each ``op`` is '+', '*' or (with ``subtract``) '-', and ``a``, ``b`` are retained values.
+    """
+    have = [1]
+    for value, op, a, b in program:
+        if a not in have or b not in have:
+            raise ValueError("operand not retained")
+        if op == "+":
+            got = a + b
+        elif op == "*":
+            got = a * b
+        elif op == "-" and subtract:
+            got = a - b
+        else:
+            raise ValueError("operation not allowed")
+        if got != value:
+            raise ValueError("wrong value")
+        have.append(value)
+    return have[-1]
+
+
+# Explicit witnesses for 255; the first uses only + and *, the second also -.
+WITNESS_255_ADD_MUL = [
+    (2, "+", 1, 1),
+    (3, "+", 1, 2),
+    (5, "+", 2, 3),
+    (15, "*", 3, 5),
+    (17, "+", 2, 15),
+    (255, "*", 15, 17),
+]
+WITNESS_255_SIGNED = [
+    (2, "+", 1, 1),
+    (4, "*", 2, 2),
+    (16, "*", 4, 4),
+    (256, "*", 16, 16),
+    (255, "-", 256, 1),
+]
+
+
+def integer_255_certificate():
+    """Exact exhaustive certificate that the cost of 255 is 6 (+,*) and 5 (+,-,*)."""
+    out = {}
+    for name, subtract, witness in (
+        ("add_mul", False, WITNESS_255_ADD_MUL),
+        ("add_sub_mul", True, WITNESS_255_SIGNED),
+    ):
+        if replay(witness, subtract=subtract) != 255:
+            raise AssertionError("witness failed")
+        cost = len(witness)
+        failed = {}
+        for budget in range(cost):
+            stats = {}
+            if exhaustive_reach(255, budget, subtract=subtract, stats=stats):
+                raise AssertionError("shorter program exists")
+            failed[str(budget)] = stats.get("states", 0)
+        stats = {}
+        if not exhaustive_reach(255, cost, subtract=subtract, stats=stats):
+            raise AssertionError("search misses the witness")
+        out[name] = {
+            "minimum_writes": cost,
+            "witness": [list(row) for row in witness],
+            "exhausted_budgets_without_255": failed,
+        }
+    return out
+
+
 def mersenne_chain(exponents):
     if not exponents or exponents[0] != 1:
         raise ValueError("start from exponent 1")
@@ -84,6 +209,42 @@ def expanded_lower_bound(bits):
     return min(Fraction(sum(expanded), q), *first_period)
 
 
+def eventually_periodic_membership(prefix, period):
+    """Membership function n -> bool (n>=1): ``prefix`` for n=1..len(prefix), then ``period`` repeated."""
+    if not period or any(type(b) is not bool for b in (*prefix, *period)):
+        raise ValueError("Boolean prefix and nonempty Boolean period required")
+    pre, q = tuple(prefix), len(period)
+    return lambda n: pre[n - 1] if n <= len(pre) else period[(n - len(pre) - 1) % q]
+
+
+def schnirelmann_density_eventually_periodic(prefix, period, *, enlarged=False):
+    """Exact Schnirelmann density (infimum over n>=1 of |X∩[1,n]|/n) of an eventually periodic set.
+
+    X is B (given by prefix and period) or, with ``enlarged``, (B∪{0})+{0,1} counted on [1,n],
+    i.e. B∪(B+1)∪{1}. After the prefix, along each residue class mod q the ratio is monotone in
+    the number of periods, so the infimum is the minimum of the ratios for n<=len(prefix)+q+1
+    and of the limit density. Returns (density, limit_density).
+    """
+    member = eventually_periodic_membership(prefix, period)
+    q = len(period)
+    if enlarged:
+
+        def inside(n):
+            return n == 1 or member(n) or (n > 1 and member(n - 1))
+
+    else:
+        inside = member
+    horizon = len(prefix) + 2 * q + 1
+    count, ratios = 0, []
+    for n in range(1, horizon + 1):
+        count += inside(n)
+        ratios.append(Fraction(count, n))
+    block = sum(inside(n) for n in range(horizon - q + 1, horizon + 1))
+    limit = Fraction(block, q)
+    first = ratios[: len(prefix) + q + 1]
+    return min(*first, limit), limit
+
+
 def main():
     checks = []
     for n in range(1, 60):
@@ -111,7 +272,11 @@ def main():
         )
     print(
         json.dumps(
-            {"am_255": shortest_chain(255, product=True), "scholz_range": checks},
+            {
+                "am_255": shortest_chain(255, product=True),
+                "integer_255": integer_255_certificate(),
+                "scholz_range": checks,
+            },
             indent=2,
         )
     )

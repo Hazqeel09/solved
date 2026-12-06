@@ -1,17 +1,28 @@
 # Directed recovery from monotone polynomial intervals
 
-**Status: research proof draft; independent mathematical review pending.** Lean proves the abstract signed-transport uniqueness theorem. The polynomial gap certificates, reconstruction algorithm and bit-complexity analysis below have written proofs and differential tests, and are not formalized end to end.
+**Status: research proof draft; independent mathematical review pending.** Lean proves the abstract signed-transport uniqueness theorem
+(`SolvedDirected.unique_assignment`, with `SolvedDirected.compose_order`, `SolvedDirected.run_order`, `SolvedDirected.run_realizes`, `SolvedDirected.agreement_along_path` and `SolvedDirected.negative_closed_agreement`).
+The polynomial gap certificates, the reconstruction algorithm and the bit-complexity analysis below are written proofs with exact finite differential tests; they are not formalized.
 
-## Model and prior work
+## Setting
 
-For a finite nonempty set of variables, each xᵢ ranges over a nonempty positive integer interval [mᵢ,Mᵢ]. Each observation e=(i,j) specifies
+A finite nonempty set of variables; each `x_i` ranges over a positive integer interval `[m_i, M_i]`. Each observation `e = (i, j)` specifies
 
-    Lₑ ≤ Fₑ(xᵢ,xⱼ) ≤ Uₑ,
-    Fₑ(x,y) = Σ cₚq x^p y^q,
+    L_e ≤ F_e(x_i, x_j) ≤ U_e,     F_e(x, y) = Σ c_{pq} x^p y^q,
 
-with nonnegative integer coefficients and exponents. Coefficients, exponents, domain bounds and observation bounds are binary encoded. Zero polynomials, loops and parallel observations are allowed. Negative coefficients and divisions are outside this representation.
+with nonnegative integer coefficients and exponents. Coefficients, exponents, domain bounds and observation bounds are binary encoded. Zero polynomials, loops and parallel observations are allowed. Negative coefficients and divisions are outside this
+representation. Write `w_e = U_e − L_e`.
 
-Functional binary constraints and directed propagation are established ideas. The [1993 IJCAI paper](https://ijcai.org/proceedings/1993/32) develops directed root sets and reductions through functional constraints. [Ma et al.](https://jmlr.org/papers/volume21/19-359/19-359.pdf) study the non-bipartite criterion for real rank-one recovery. Our [narrow-product result](../narrow-products/PROOF.md) uses integer spacing and finite intervals. The present result combines one-sided spacing certificates, antitone cycle inversion and succinct polynomial arithmetic. No priority claim is made for functional propagation or cycle-based identifiability.
+## Results
+
+1. **Gap certificate** (Section 1). If `Δ_y(e) := F_e(m_i, m_j + 1) − F_e(m_i, m_j) > w_e`, then for every fixed `x_i` in its domain at most one `x_j` is feasible for `e`; this defines a directed arc `i → j`.
+2. **Antitone transport** (Section 2). Every feasible pair `(a, b)` of a certified arc satisfies `b = T_e(a)`, with `T_e` non-increasing.
+3. **Uniqueness** (Section 3, Lean: `SolvedDirected.unique_assignment` for the abstract transport system). If every vertex is reachable along certified arcs from a seed (a variable fixed by its domain or by a certified univariate observation) or from a vertex on an
+   odd directed closed walk, the system has at most one assignment, also for disconnected systems.
+4. **Complete reconstruction** (Section 4). On that class the algorithm returns the unique assignment or proves infeasibility; outside it, it returns *undetermined*, which is not a feasibility claim.
+5. **Complexity** (Section 5). The covered class is decided in `O(V B² + E B + E)` polynomial-evaluation calls, `B` the maximal bit length of the integer domains, hence in polynomial bit complexity even with binary-encoded exponents.
+
+The proofs are in Sections 1-6 below.
 
 ## 1. A directed functional certificate
 
@@ -66,10 +77,25 @@ All three quantities can be saturated after each operation. Starting at P₀=Q�
 
 Strongly connected components and parity searches use O(V+E) graph work. Odd walks selected in distinct components have total length O(V). Their root searches use O(B) walk evaluations, and each general transport uses O(B) polynomial comparisons. Propagation and final checking add O(EB+E) comparisons. Thus O(VB²+EB+E) polynomial-evaluation or coefficient-evaluation calls suffice, plus gap computation. Since each call costs polynomial time in the binary input size, the covered class is decidable in polynomial bit complexity. This bound does not enumerate the values in an interval. Affine destination dependence removes the inner O(B) inversion cost for those arcs.
 
-## 6. Examples and verification
+## Novelty and prior work
+
+Novelty: **mixed**. Functional constraints and directed propagation are classical constraint-programming ideas: the [1993 IJCAI paper](https://ijcai.org/proceedings/1993/32), *When Functional and Bijective Constraints Make a CSP Polynomial*,
+develops directed root sets and reductions through functional constraints. For the sign/odd-cycle uniqueness criterion: Ma et al., *Gradient Descent for Sparse Rank-One Matrix Completion for Crowd-Sourced Aggregation of Sparsely Interacting Workers*
+([JMLR 21 (2020)](https://jmlr.org/papers/volume21/19-359/19-359.pdf), Theorem 8) characterize learnability in terms of a connected non-bipartite graph for real rank-one completion. The relation between odd/antitone cycles and uniqueness of fixed points is also familiar from Boolean networks (positive versus negative cycles;
+[arXiv 1509.07702](https://arxiv.org/abs/1509.07702), *Fixed points and connections between positive and negative cycles in Boolean networks*): an antitone self-map of a totally ordered set has at most one fixed point, which is the elementary core of Section 3. The [narrow-product result](../narrow-products/PROOF.md) is the two-sided special case. What is written here is the
+one-sided gap certificate, the signed (monotone/antitone) cycle-coverage criterion proved in Lean in the abstract, and the saturating arithmetic that gives polynomial bit complexity for binary-encoded polynomial degrees. No priority claim is made for functional propagation or cycle-based identifiability. Search record (2026-12-06): web, arXiv and
+Mathlib keyword searches ("functional constraint directed propagation antitone odd cycle", "polynomial interval observations integer recovery saturated evaluation"); no earlier treatment of this exact statement was found; the search may be incomplete.
+
+## 6. Examples and verification (finite evidence)
 
 Three one-way observations of xᵢ+100xⱼ on a directed triangle, each within one unit of the values generated by (5,7,11), recover that tuple over domains [1,100]. A noisy-product triangle recovering (101,107,109) can determine an additional factor 3 through a one-way product observation even when that factor's domain starts at 1. The old two-sided condition rejects that leaf edge.
 
 Tests compare recovery with every assignment on 800 fixed-seed random small systems and check 1,200 capped polynomial evaluations and increments against full integer arithmetic. They also cover reversed non-symmetric edges, anchors, multiple components, parallel observations, loops, empty integer preimages, equality at the spacing boundary, an odd cycle away from the chosen root, and unsupported even components. Large cases use domains up to 10^18 and exponents as large as 10^100 without constructing their expanded powers.
 
 [Implementation](../../solved/monotone_recovery.py) · [Tests](../../tests/test_monotone_recovery.py). The existing specialized product algorithm remains available. The generalized engine uses the same exact quotient principle for affine inversion; it incurs additional graph and polynomial bookkeeping.
+
+## Scope and limitations
+
+* The coverage condition is sufficient, not necessary; outside it the procedure may return *undetermined*.
+* Only nonnegative-coefficient polynomials in two variables per observation; no negative coefficients, no division.
+* Recovery is numerical; no minimum-cost arithmetic program is supplied.

@@ -26,13 +26,17 @@ answer would also prove stability for every base of minimum defect three.
 The [267 counterexample](../square-instability/PROOF.md) already disproves
 root closure at defect three.
 
-**Theorem.** Suppose an increasing chain has exactly two small steps and
-an integer-square endpoint N. If it has three, four or seven canonical
-nonsquares, event order GGS, GGSG, GSG or GSGG after the first small step, or only
+**Theorem (sector coverage).** Suppose an increasing chain has exactly two small steps and
+an integer-square endpoint N. Write its *event word* by listing, after the initial write 2 and the first
+small step, the later canonical nonsquares in order, `S` for the second small step and `G` for a big nonsquare. If the chain has three, four
+or seven canonical nonsquares (every event word of those lengths), or the event word is GGS, GGSG, GSG or GSGG, or it has only
 powers of two throughout its history, one can
 construct an increasing chain for √N using at least one fewer instruction.
 Its defect is at most two. Arbitrarily long square runs are included. Here
 S is the second small step and G a big canonical nonsquare.
+
+This is a statement about *each listed individual word*, not a classification of all five- and six-nonsquare chains: the words SGG (five nonsquares) and SGGG (six
+nonsquares) are **not** covered unless the history consists of powers of two, and root closure for them is open. The arrangements of the single `S` among two or three `G` letters are GGS, GSG, SGG (five nonsquares) and GGGS, GGSG, GSGG, SGGG (six nonsquares). The word GGGS (three big nonsquares before the second small step) has no manuscript of its own and does not appear in the lists of remaining orders; its absence follows from the bound of at most two big nonsquares before the second small step (event words G^r S G^s with r ≤ 2), derived in [two-small-steps](../two-small-steps/PROOF.md) from Corollary 3.1 of Tarek, Bahig and Anwar and used in [LATE-SMALL §1](LATE-SMALL.md); that external corollary was not re-derived here. As a finite consistency check only, an exhaustive scan of all shortest defect-two AM chains with square endpoint below 2^32 (run 2026-12-06; the re-runnable test `EventWordCensusTests` in `tests/test_root_sectors.py` covers endpoints below 2^24) found event words S, GS, SG, GGS, GSG, SGG, GGSG, GSGG and SGGG, and no GGGS.
 
 The [executable reconstruction](../../solved/root_sectors.py) accepts
 precisely these sectors and supplies every instruction of the new chain.
@@ -281,3 +285,14 @@ formalize Knuth’s classification or exponent extraction.
     python -m checks.verify_root_sectors
     python -m checks.verify_root_sectors --level 8 --aliases
     python -m scripts.check_formalization
+
+## Lean theorem names
+
+`lean/RootSectorLemmas.lean` (namespace `SolvedRootBlocks`): `square_gap`, `between_not_square`, `proper_additions_not_square`, `product_roots`, `halved_run_product`, `halved_first_product`, `odd_factor_power_two`, `adjacent_power_two_factors`, `square_one_plus_power_two`, `exchanged_square`, `exchange_program`, `exchange_cost`, `paired_cofactors`,
+`square_at_boundary`, `scalar_cubic_gap`, `one_big_sum_cube`, `one_big_head_gap`, `thirteen_program`, `thirteen_cost`, `twenty_one_program`, `twenty_one_cost`; `lean/PowerChainLift.lean` (namespace `SolvedPowerLift`): `values_increasing`, `lift_endpoint`, `lift_root`. These are supporting lemmas; no Lean statement covers a sector classification.
+
+## Novelty and prior work
+
+Novelty: **mixed**. The model, the level and defect notions, the one-small-step and seven-nonsquare classifications and the question of §7 are from Tarek, Bahig and Anwar, *Addition-multiplication chains with one small step* (AIMS Mathematics 2026, DOI 10.3934/Math.2026667); the power-only part uses Knuth's classical low-step classification of addition chains (TAOCP vol. 2, §4.6.3)
+via the addition-chain halving described at [additionchains.com](https://www.additionchains.com/DoublingConjecture.html); Altman's thesis ([Altman](https://hjaltman.github.io/thesis-FIXED.pdf)) treats the analogous low-defect questions for integer complexity, a different model, and [arXiv 1409.1627](https://arxiv.org/abs/1409.1627) (Internal Structure of Addition Chains: Well-Ordering) is a related addition-chain structure paper.
+The sector constructions and the reduction to SGG/SGGG here are written proof drafts. They depend on the cited prefix classifications and have not been independently reviewed. Search record (2026-12-06): web and arXiv search for "addition-multiplication chain" with "square root", "root closure", "stability"; the AIMS 2026 paper's abstract; OEIS A230697 and its comments; no earlier statement of the sector results was found; the search may be incomplete.

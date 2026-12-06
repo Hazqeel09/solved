@@ -1,19 +1,93 @@
 # Exact synthesis by target saturation and helper branching
 
-**Status: research proof draft; independent mathematical review pending.** Automated evidence is scoped below and does not certify the complete argument.
+**Status: research proof draft; independent mathematical review pending.** The argument below
+is written in full. `tests/test_helper_search.py` compares the implementation with an
+independent exhaustive search on small instances; that is finite evidence, separate from the proof.
 
-Cantaloube and coauthors organize MCM search around non-target intermediates and propose generalizing their propagator to straight-line programs. The following gives a complete construction for bounded positive integer arithmetic with fixed-cost +, −, × and exact division, arbitrary finite seeds and multiple required targets. Storage is unrestricted. This is an adaptation of the target-saturation principle to our arithmetic model. [2026 paper, Property 4.5 and conclusion](https://drops.dagstuhl.de/storage/00lipics/lipics-vol379-cp2026/html/LIPIcs.CP.2026.11/LIPIcs.CP.2026.11.html)
+## Setting
 
-Fix seed set S, target set T, magnitude cap C and helper budget h. A helper is a distinct computed value outside S∪T. Let q=|S∪T|+h and w be the bit length of C.
+* A finite set `S` of positive integer *seeds*, a finite set `T` of positive integer *targets*, a cap `C ≥ 1`,
+  and a *helper budget* `h ≥ 0`. All of `S ∪ T` lie in `[1, C]`.
+* A *program* is a sequence of writes. Each write is `x ∘ y` with `∘ ∈ {+, −, ×, ÷}` and `x, y`
+  earlier values or seeds (`x = y` allowed), the result must be a positive integer `≤ C`, and
+  division must be exact. The same value is never written twice. **Storage is unrestricted**:
+  every value stays available. (A bounded number of registers is a different problem; see the last section.)
+* A *helper* is a written value outside `S ∪ T`. The *cost* is the number of writes. The program is
+  *target-covering* if every target is a seed or is written.
+* `q = |S ∪ T| + h`; `w` is the bit length of `C`.
 
-**Theorem.** A target-covering arithmetic program using at most h helpers exists if and only if the following search succeeds. Before every helper decision, repeatedly compute every currently obtainable missing target until this closure stops changing. Then branch only on a new non-target result of one legal operation on two available operands. Stop once every target is available. Search helper layers in increasing order. At most [2q(q+1)]ʰ times a polynomial in q and w arithmetic work is sufficient. The procedure is polynomial for each fixed h. This bound is exponential in h and depends on the number of targets; it does not establish fixed-parameter tractability in h alone.
+*Saturation* of an available set `A` repeatedly adds every target missing from `A` that is the result of one legal
+write from `A`, until nothing is added.
 
-**Proof.** In unlimited storage any repeated write can use its earliest occurrence. Every target outside S is written once and every helper adds one write. The optimum has cost |T∖S| plus the minimum number of helpers. Computing an already reachable target early cannot remove a value or invalidate an operation. Its write is owed in every completed program. Thus all target writes may be saturated before the next helper without increasing final cost. Any given feasible program has a first remaining helper whose operands are seeds, earlier helpers or earlier targets. The saturation closure contains all those earlier targets by induction on their original order. Branching on this helper therefore preserves a route to the given solution. Repeating proves completeness. Every emitted operation is checked for positivity, cap and divisibility, which proves soundness.
+## Results
 
-There are at most q available values. Each unordered operand pair offers at most four distinct positive results for these operations. Thus at most 2q(q+1) helper branches are possible at each of h levels. Saturation performs at most |T| rounds of finite pair enumeration. The procedure branches on generated values, with no enumeration of every integer up to C. Histories reaching the same helper set have the same target closure and may be merged. Their retained witness supplies a construction. The same argument applies to any fixed finite collection of deterministic bounded-arity operations whenever feasibility is testable and values can be retained freely.
+**Theorem 1 (completeness, soundness).** A target-covering program with at most `h` helpers exists
+if and only if the following search succeeds: start from `A = saturation(S)`; at each of at most `h` layers
+branch only on a value that is a *new non-target* result of one legal write from `A`, add it, and saturate
+again; stop as soon as every target is in `A`. Searching layers in increasing order yields a program of minimum
+cost `|T ∖ S| + (minimum number of helpers)` (`solved.helper_search.synthesize`).
 
-## Verification and scope
+**Theorem 2 (cost).** With `q` as above, the number of helper branches at each layer is at most `2q(q+1)`, so
+at most `[2q(q+1)]^h` helper sets are explored, each with `O(|T|)` saturation rounds of finite pair enumeration
+over at most `q` values; the work is `[2q(q+1)]^h` times a polynomial in `q` and `w`. For fixed `h` this is
+polynomial. The bound is exponential in `h` and depends on `|T|` through `q`; it does **not** show fixed-parameter
+tractability in `h` alone.
 
-The implementation uses exact positive-integer arithmetic with explicit cap and divisibility checks. Against a separate search over every instruction and every retained value set, all 180 randomized small instances agreed for helper budgets zero through two, including multi-target dependencies, subtraction, exact division, duplicate seeds and infeasible cases. Every emitted witness was replayed. Starting from 1, targets 15 and 17 require exactly three helpers and five writes. Targets 5 and 6 from seeds 2 and 3 require zero helpers and two writes in this model. [Implementation](../../solved/helper_search.py) · [Exhaustive-state comparison](../../tests/test_helper_search.py)
+## Proofs
 
-The latter example also exposes the storage condition. With only two registers, producing 5 overwrites a needed seed and producing 6 first does the same. Two instructions cannot visit both targets. Three suffice by writing 5, restoring 2=5−3 and multiplying 2×3. Thus target saturation preserves the optimum only under its retention hypothesis. A fixed-register execution requires a separate scheduling argument.
+**Theorem 1.** *Soundness.* Every write the search emits is a legal operation on available values, with an explicit check
+of positivity, the cap and exact division. Targets are written only by saturation, helpers only by branching, and
+the search stops only when `T ⊆ A`.
+
+*Normal form.* With unrestricted storage a program that writes a value twice is shortened by deleting the later write,
+and a write of a seed is useless. So an optimal program writes each value of `(T ∖ S) ∪ (helpers)` exactly once; its cost is
+`|T ∖ S|` plus its number of helpers. Computing a target as early as possible cannot invalidate any later operation, because
+values are never removed.
+
+*Completeness.* Let `P` be a program without repeated writes and with `j ≤ h` helpers `x₁, …, x_j` in order of appearance.
+Claim: after the search has chosen `x₁, …, x_i` and saturated, the available set `A_i` contains every value that `P` writes before `x_{i+1}`
+(with `x_{j+1}` the end of `P`). For `i = 0` and `i` general, induct along `P`: a target `t` written by `P` before `x_{i+1}` has operands that
+`P` wrote or had earlier, hence in `A_i` by the inductive hypothesis (earlier targets) or because they are seeds or among `x₁..x_i`; so
+`t` is the result of one legal write from `A_i` and saturation adds it. Then `x_{i+1}` itself is the result of a legal write from
+`A_i` (its operands are among those values), it is not in `A_i` (no repeats) and is not a target, so the search branches on it. After the last
+helper, every remaining target is written by `P` from earlier values, so saturation completes `T`. Hence the search with budget `h`
+succeeds whenever a program with at most `h` helpers exists. Histories that reach the same helper *set* have the same saturated available set
+(saturation is the least fixed point of a monotone operator), so merging them loses nothing; the retained witness is a valid construction.
+The final-helper restriction used by the implementation is proved in [final-helper](../final-helper/PROOF.md). ∎
+
+**Theorem 2.** At most `q` values are available. Two operands (unordered, repetition allowed) give `q(q+1)/2` pairs; each pair gives at
+most four distinct positive results (`a+b`, `|a−b|`, `ab`, exact quotient), so there are at most `2q(q+1)` candidates per layer. Saturation
+performs at most `|T|` rounds, each a pair enumeration. No integer in `[1, C]` is enumerated: the search branches on generated values only. ∎
+
+## Worked examples (checked by the tests)
+
+* `S = {1}`, `T = {15, 17}`, cap 256: no program with one helper, and a program with three helpers and five writes, e.g. `2 = 1+1`, `4 = 2·2`, `16 = 4·4`, `15 = 16−1`, `17 = 16+1`.
+* `S = {2, 3}`, `T = {5, 6}`: zero helpers and two writes.
+
+## Novelty and prior work
+
+Novelty: **mixed**. The target-saturation principle (compute missing targets as soon as they are obtainable, and branch only on
+non-target intermediates) is taken from the multiple-constant-multiplication (MCM) literature: Cantaloube and coauthors,
+*Solving the Multiple Constant Multiplication Problem with Constraint Programming* (CP 2026, DOI 10.4230/LIPIcs.CP.2026.11),
+organize their search around non-target intermediates (their Property 4.5) and propose generalizing it to straight-line programs.
+The adaptation to positive integer arithmetic with `+ − × ÷`, arbitrary seeds, several targets and a polynomial bound for fixed
+helper budget is written here in full; it is a straightforward adaptation, and no claim of priority is made.
+Other related work, checked by title and DOI on 2026-12-06: Dempster and Macleod, *Constant integer multiplication using minimum adders*
+(IEE Proc. Circuits Devices Syst. 141 (1994), DOI 10.1049/ip-cds:19941191); Voronenko and Püschel, *Multiplierless multiple constant multiplication*
+(ACM Trans. Algorithms 3 (2007), DOI 10.1145/1240233.1240234); and, for the NP-hardness of multi-target addition chains,
+Downey, Leong and Sethi, *Computing Sequences with Addition Chains* (SIAM J. Comput. 10 (1981), DOI 10.1137/0210047).
+Search record (2026-12-06): web search for "target saturation" with "helper"/"non-target intermediates" and straight-line program synthesis found only the
+CP 2026 paper; no earlier treatment for the general arithmetic setting was found; the search may be incomplete.
+
+## Verification
+
+`tests/test_helper_search.py` compares `synthesize` with a breadth-first search over all value sets (every instruction, every retained set)
+on 180 random instances (fixed seed) with caps 3-12, up to 4 targets, helper budgets 0-2, including subtraction, exact division, duplicate seeds and infeasible
+cases; every emitted tape is replayed. A second test checks the final-helper menu against every forward final helper on 200 random instances and the equality of costs with and without terminal pruning. Finite evidence only.
+
+## Scope and limitations
+
+* Unrestricted retention. With two registers, producing 5 overwrites a needed seed and producing 6 first does the same, so two instructions cannot visit both
+  targets `5, 6` from seeds `2, 3`; three suffice by writing 5, restoring `2 = 5 − 3` and multiplying `2 × 3`. Target saturation preserves the optimum only under unlimited retention.
+  A register-bounded execution needs a separate scheduling argument (see [one-shot-registers](../one-shot-registers/PROOF.md) for a fixed one-shot DAG).
+* No formalization is claimed. The same argument holds for any fixed finite collection of deterministic bounded-arity operations whose feasibility is testable and whose values can be retained freely.
