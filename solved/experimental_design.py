@@ -1,6 +1,6 @@
-"""Exact and numerical certificates for active experimental design optimality.
+"""Exact and numerical oracles for optimal experimental design (Gaussian-information view).
 
-Implements the exact algebraic identities, information-geometric inequalities,
+Implements the exact algebraic identities, matrix inequalities
 and small-instance oracles corresponding to ``results/active-design-optimality``
 and ``formal/Formal/Stats/ExperimentalDesign.lean``:
 

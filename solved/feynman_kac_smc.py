@@ -1,11 +1,11 @@
-"""Exact rational and numerical certificates for Feynman--Kac / SMC barriers.
+"""Exact and floating-point oracles for finite-space Feynman--Kac and importance-sampling bounds.
 
-Implements the exact algebraic recursions, ESS collapse laws, finite-sample
-Chatterjee--Diaconis KL sample-size barrier, SMC annealing bridge collapse,
-optimal thermodynamic-length schedules, multinomial resampling variance, and
-Rao--Blackwell variance decomposition corresponding to
-``results/feynman-kac-smc-barriers`` and
-``formal/Formal/Physics/FeynmanKacSMC.lean``.
+Companion to ``results/feynman-kac-smc-barriers`` and
+``formal/Formal/Physics/FeynmanKacSMC.lean``. Implements the Feynman--Kac mass recursion, Kish ESS,
+chi-square tensorization for product laws, a Chebyshev-type finite-sample importance-sampling
+lower bound (in the spirit of, but not equal to, Chatterjee--Diaconis 2018, Thm 1.1), Renyi-2
+costs along a Gibbs tempering curve, the Cauchy--Schwarz schedule, and the law of total variance.
+Nothing here simulates an SMC sampler.
 """
 
 from __future__ import annotations
@@ -111,7 +111,7 @@ def sis_product_collapse_exact(
     step_p: Sequence[Sequence[Number]],
     step_q: Sequence[Sequence[Number]],
 ) -> tuple[Fraction, float, float]:
-    """Return ``(1 + chi^2(Q^T || P^T), D_2(Q^T || P^T), relESS)`` for product trajectory laws."""
+    """Return ``(1 + chi^2, D_2, relESS)`` of ``Q^T`` vs ``P^T`` for PRODUCT laws (tensorization)."""
     if len(step_p) != len(step_q):
         raise ValueError("step_p and step_q must have equal horizon")
     prod_moment = Fraction(1)
@@ -132,7 +132,7 @@ def sis_product_collapse_exact(
 
 @dataclass(frozen=True)
 class ChatterjeeDiaconisAudit:
-    """Non-asymptotic Chatterjee--Diaconis KL barrier quantities."""
+    """Quantities of the finite-sample importance-sampling lower bound (Chebyshev, KL + varentropy)."""
 
     kl: float
     varentropy: float
@@ -151,7 +151,7 @@ def chatterjee_diaconis_audit(
     t_dev: float,
     compute_exact_l1: bool = False,
 ) -> ChatterjeeDiaconisAudit:
-    """Evaluate the non-asymptotic Chatterjee--Diaconis barrier (and exact ``L^1`` oracle on small spaces)."""
+    """Evaluate the finite-sample lower bound and, on small spaces, the exact ``L^1`` error."""
     if not p or len(p) != len(q):
         raise ValueError("p and q must be non-empty of equal length")
     if any(x <= 0.0 for x in p) or abs(sum(p) - 1.0) > 1e-12:

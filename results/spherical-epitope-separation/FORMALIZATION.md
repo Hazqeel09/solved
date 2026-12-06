@@ -1,30 +1,49 @@
-# Formal statement correspondence
+# Formalization: `spherical-epitope-separation`
 
-All five theorems of [PROOF.md](PROOF.md) are formalized in the Lean 4.34.1 / Mathlib project
-`formal/` in
-[`formal/Formal/Geometry/SphericalSeparation.lean`](../../formal/Formal/Geometry/SphericalSeparation.lean).
+- **Module:** [`formal/Formal/Geometry/SphericalSeparation.lean`](../../formal/Formal/Geometry/SphericalSeparation.lean)
+- **Namespace:** `Solved.Geometry.Spherical`
+- **Toolchain:** Lean 4.34.1 + Mathlib (commit pinned in `formal/lake-manifest.json`)
 
-| Mathematical object or theorem | Lean definition or theorem |
-|---|---|
-| Weighted barycenter $x_w = \sum_{i \in S} w_i r_i$ and dispersion $V_w(S, r) = \sum_{i \in S} w_i \|r_i - x_w\|^2$ | `Solved.Geometry.Spherical.barycenter`, `dispersion` |
-| Theorem 1a: weighted Huygens–Steiner / parallel-axis identity $\sum w_i \|r_i - p\|^2 = \|x_w - p\|^2 + V_w(S, r)$ | `Solved.Geometry.Spherical.huygens_steiner` |
-| Theorem 1b: pairwise squared-distance dispersion identity $V_w(S, r) = \frac{1}{2} \sum_{i,j} w_i w_j \|r_i - r_j\|^2$ | `Solved.Geometry.Spherical.dispersion_eq_half_pairwise` |
-| Enclosing ball dispersion bound $\|x_w - p\|^2 + V_w(R, r) \le \rho^2$ | `Solved.Geometry.Spherical.enclosing_ball_dispersion_bound` |
-| Theorem 2a: arbitrary-radius spherical separation dual obstruction ($x_{w_R} = x_{w_F} \land V_{w_F} \le V_{w_R}$) | `Solved.Geometry.Spherical.barycenter_dispersion_obstruction` |
-| Theorem 2b: two-sided fixed-radius / asymmetric clearance dispersion obstruction | `Solved.Geometry.Spherical.two_sided_dispersion_obstruction` |
-| Theorem 2c: single forbidden-point clearance trap bound $\|f - p\| \le \|f - x_w\| + \sqrt{\rho^2 - V_w(R, r)}$ | `Solved.Geometry.Spherical.forbidden_trap_clearance_bound` |
-| Theorem 3a: Jung-type simplex pairwise-span obstruction $D^2 \le \frac{2(m+1)}{m} \rho^2$ | `Solved.Geometry.Spherical.simplex_pairwise_span_bound` |
-| Theorem 3b: simultaneous sharp regular-simplex witness in `EuclideanSpace ℝ (Fin (m + 1))` | `Solved.Geometry.Spherical.regular_simplex_sharp_witness` |
-| Theorem 4a: parallelogram midpoint radius shrinkage $\|r_i - \frac{p_1+p_2}{2}\|^2 \le \rho^2 - \frac{1}{4}\|p_1 - p_2\|^2$ | `Solved.Geometry.Spherical.enclosing_ball_midpoint_shrink` |
-| Theorem 4b: uniqueness of minimum enclosing ball center for every nonempty finite set $R$ | `Solved.Geometry.Spherical.meb_center_unique` |
-| Theorem 5a: weighted bipartite conflict reconciliation weak duality | `Solved.Geometry.Spherical.bipartite_reconciliation_duality` |
-| Theorem 5b: exact $k$-to-$1$ suboptimality gap of one-sided constraint dropping on $K_{1, k}$ | `Solved.Geometry.Spherical.one_sided_drop_gap` |
+Definitions: `barycenter S w r = ∑ i ∈ S, w i • r i`; `dispersion S w r = ∑ i ∈ S, w i * ‖r i - barycenter S w r‖ ^ 2`;
+`coverRadius R hR r q = R.sup' hR (fun i => ‖r i - q‖)`.
 
-Every registered theorem is checked by `#guard_msgs` in
-[`formal/FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean) to depend only on the
-standard Lean axioms `[propext, Classical.choice, Quot.sound]`, with no `sorry`, `admit`, or
-`native_decide`.
+| PROOF.md result | Lean theorem (`Solved.Geometry.Spherical.*`) | Exact content of the Lean statement |
+|---|---|---|
+| 1 (identity) | `huygens_steiner` | `E` real inner-product space, `S` finset, `∑ i ∈ S, w i = 1`: `∑ w i * ‖r i - p‖^2 = ‖barycenter S w r - p‖^2 + dispersion S w r` for all `p`. No sign condition on `w`. |
+| 1 (pairwise) | `dispersion_eq_half_pairwise` | Same hypotheses: `dispersion S w r = (1/2) * ∑ i ∈ S, ∑ j ∈ S, w i * w j * ‖r i - r j‖^2`. |
+| 2 | `enclosing_ball_dispersion_bound` | `0 ≤ w i` on `R`, `∑ w = 1`, `∀ i ∈ R, ‖r i - p‖ ≤ ρ`: `‖barycenter R w r - p‖^2 + dispersion R w r ≤ ρ^2`. |
+| 3 | `barycenter_dispersion_obstruction` | Probability weights `wR` on `R`, `wF` on `F`, `barycenter R wR r = barycenter F wF f`, `dispersion F wF f ≤ dispersion R wR r`: `¬ ∃ p ρ, 0 ≤ ρ ∧ (∀ i ∈ R, ‖r i - p‖ ≤ ρ) ∧ (∀ j ∈ F, ρ < ‖f j - p‖)`. |
+| 4 | `two_sided_dispersion_obstruction` | Probability weights on `R`, `F`; `0 ≤ ρ_excl`; `∀ i ∈ R, ‖r i - p‖ ≤ ρ`; `∀ j ∈ F, ρ_excl ≤ ‖f j - p‖`: `Real.sqrt (ρ_excl^2 - V_F) ≤ ‖x_F - x_R‖ + Real.sqrt (ρ^2 - V_R)` (`Real.sqrt` is `0` on negative arguments, matching `max(0, ·)`). |
+| 4 | `forbidden_trap_clearance_bound` | Probability weights on `R`, a covering ball `(p, ρ)`, any `f : E`: `‖f - p‖ ≤ ‖f - barycenter R w r‖ + √(ρ² − dispersion R w r)`. |
+| 5 | `simplex_pairwise_span_bound` | `0 < m`, `r : Fin (m+1) → E`, `0 ≤ D`, `∀ i, ‖r i - p‖ ≤ ρ`, `∀ i ≠ j, D ≤ ‖r i - r j‖`: `D^2 ≤ (2 * (m+1) / m) * ρ^2`. |
+| 6 | `regular_simplex_sharp_witness` | `0 < m`, `0 < ρ`: there are `r : Fin (m+1) → EuclideanSpace ℝ (Fin (m+1))` and `f` with `∀ i, ‖r i - f‖ = ρ`, `∀ i ≠ j, ‖r i - r j‖^2 = (2*(m+1)/m) * ρ^2`, and `∀ p, (∀ i, ‖r i - p‖ ≤ ρ) → p = f`. |
+| 7 | `enclosing_ball_midpoint_shrink` | If `p₁`, `p₂` both cover `R` with radius `ρ`: `∀ i ∈ R, ‖r i - (1/2) • (p₁ + p₂)‖^2 ≤ ρ^2 - (1/4) * ‖p₁ - p₂‖^2`. |
+| 8 | `meb_center_unique` | `R` nonempty; `p₁`, `p₂` cover `R` with radius `ρ_star`; `hmin : ∀ q ρ, 0 ≤ ρ → (∀ i ∈ R, ‖r i - q‖ ≤ ρ) → ρ_star ≤ ρ`: `p₁ = p₂`. (`hmin` says `ρ_star` is the minimal covering radius; existence of such a `ρ_star` is result 9.) |
+| 9 | `meb_exists_unique` | `[FiniteDimensional ℝ E]`, `R` nonempty: `∃! p, ∀ q, coverRadius R hR r p ≤ coverRadius R hR r q`. |
+| 10 | `bipartite_cover_weak_duality` | `Econf : Finset (α × β)`, `y e ≥ 0` on `Econf`, load bounds `∑_{e ∋ a} y e ≤ wR a` for `a ∈ A` and `∑_{e ∋ b} y e ≤ wF b` for `b ∈ B`, and `∀ e ∈ Econf, e.1 ∈ A ∨ e.2 ∈ B`: `∑ e ∈ Econf, y e ≤ ∑ a ∈ A, wR a + ∑ b ∈ B, wF b`. Weak duality only. |
+| 11 | `one_sided_drop_gap` | On `Fin 1 × Fin k` with unit weights: a cover of total weight `1` exists, and every `B` such that `A = ∅` covers all edges has `(k : ℝ) ≤ ∑ b ∈ B, 1`. |
 
-**Outside this formalization.** Strong duality for weighted bipartite vertex cover (König–Egerváry
-and total unimodularity) is cited from Schrijver (2003); weak duality and the exact $k$-to-$1$
-one-sided gap are formalized directly. Decimal table values are verified in Python.
+## Modelling assumptions taken as hypotheses
+
+None. Results 3 and 4 are conditional on the stated barycenter/dispersion hypotheses, which are
+ordinary hypotheses of the obstruction theorems, not assumptions about any physical model.
+
+## Not formalized
+
+- Jung's theorem (diameter versus enclosing radius). The Lean theorem `simplex_pairwise_span_bound` is a
+  different, simpler statement and is not Jung's theorem.
+- Strong duality (König–Egerváry, or LP duality) for weighted bipartite vertex cover versus fractional
+  packing. Only weak duality (result 10) is proved; the equality observed in the Python tests on random small
+  graphs is finite evidence, not a proof.
+- Any converse of results 3 and 4 (existence of a separating sphere).
+- Kirchberger's theorem is cited as background only.
+
+## Trust
+
+All theorems are kernel-checked. The generated file
+[`formal/FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean) records, for every theorem
+listed in the catalogue entry, that it depends only on `propext`, `Classical.choice`, `Quot.sound`. The
+repository checker rejects `sorry`, `admit`, `native_decide`, `axiom`, `implemented_by`, `unsafe` and
+`debug.skipKernelTC`.
+
+Renamed in this revision: `bipartite_reconciliation_duality` is now `bipartite_cover_weak_duality`.

@@ -1,147 +1,147 @@
-# Information-Geometric Active Experimental Design: Kiefer–Wolfowitz Duality, Batch Correlation Loss, and Greedy Submodular Optimality
+# Rank-one precision updates, Gaussian information gain as a submodular set function, Kiefer–Wolfowitz equivalence, and greedy selection
 
-**Status:** `proof-draft` (all nine theorems machine-checked in Lean 4 / Mathlib in `formal/Formal/Stats/ExperimentalDesign.lean`, with zero `sorry`, zero `admit`, and axioms audited to `[propext, Classical.choice, Quot.sound]`).
+("Information-geometric" in earlier versions of the title was decoration; no information-geometric
+result is used or proved.)
 
----
+## Setting
 
-## 1. Problem Statement and Setting
+- `n` is a finite index type, `d = |n| ≥ 1`. `A ∈ ℝ^{n×n}` is symmetric positive definite (`A ≻ 0`), read as the
+  precision of a Gaussian prior (or posterior) on a parameter in `ℝ^n`; a candidate measurement is a vector
+  `v ∈ ℝ^n` (already scaled by the noise level), and observing it replaces `A` by `A + v vᵀ`. This
+  Gaussian reading is *motivation*; every theorem below is a statement about matrices.
+- Notation: `q_A(u, v) = uᵀ A⁻¹ v`; `ΔI(A → B) = ½ ln(det B / det A)` (the Gaussian mutual-information gain
+  when `B` is the precision after the observation; this is the definition used in Lean, `mutualInfoGain`).
+- For a finite index set `ι` of candidates `v : ι → ℝ^n` and `S ⊆ ι`: `A_S = A + Σ_{i∈S} v_i v_iᵀ` and
+  `f(S) = ΔI(A → A_S) = ½ ln(det A_S / det A)`.
+- A *design space* is a finite nonempty set `α` with feature map `φ : α → ℝ^n`; a *design* is
+  `w : α → ℝ_{≥0}` with `Σ w = 1`; `M(w) = Σ_x w(x) φ(x) φ(x)ᵀ`.
+  `w` is *D-optimal* if `det M(w') ≤ det M(w)` for every design `w'`.
+- No modelling assumption other than the above is used.
 
-Consider a Bayesian linear or finite-feature Gaussian-process experimental design problem in dimension $d = |n| \ge 1$ with prior (or current posterior) precision matrix $A \in \mathbb{R}^{n \times n}$, $A \succ 0$, and candidate measurement feature vectors $v, w, \phi(x) \in \mathbb{R}^n$ (normalized by observation noise $\sigma$, so observing $v$ updates precision via $A \mapsto A + v v^\top$).
+## Results
 
-Define:
-- the rank-1 Fisher information update $\operatorname{rankOne}(v) := v v^\top$,
-- the predictive variance / bilinear covariance form $q_A(u, v) := u^\top A^{-1} v$,
-- the Gaussian mutual-information gain $\Delta I(A \to B) := \frac{1}{2}\ln\bigl(\det B / \det A\bigr)$,
-- and, for a finite design space $\alpha$ with feature map $\phi : \alpha \to \mathbb{R}^n$ and probability weighting $w \in \Delta(\alpha)$, the design information matrix $M(w) := \sum_{x \in \alpha} w(x)\,\phi(x)\phi(x)^\top$.
+1. **Sherman–Morrison update** (Sherman–Morrison 1950; Bartlett 1951). For `A ≻ 0`, `v, u ∈ ℝ^n`, `s = vᵀA⁻¹v`:
+   `(A + vvᵀ)⁻¹ = A⁻¹ − (1+s)⁻¹ (A⁻¹v)(A⁻¹v)ᵀ` and
+   `uᵀA⁻¹u − uᵀ(A+vvᵀ)⁻¹u = (uᵀA⁻¹v)²/(1+s) ≥ 0`. Lean: `sherman_morrison_update`.
+2. **Matrix determinant lemma.** For all `u, v`: `det(I + u vᵀ) = 1 + vᵀu`; for `A ≻ 0`:
+   `det(A + vvᵀ) = det A · (1 + vᵀA⁻¹v)`, hence `ΔI(A → A+vvᵀ) = ½ ln(1 + vᵀA⁻¹v)`. Lean: `matrix_det_lemma`.
+3. **One-step comparison of two marginal gains** (elementary consequence of 1, 2). For `A ≻ 0`, `v, w`:
+   `0 ≤ ΔI(A → A+vvᵀ)`; `ΔI(A+wwᵀ → A+wwᵀ+vvᵀ) ≤ ΔI(A → A+vvᵀ)`; and equality in the second iff
+   `vᵀA⁻¹w = 0`. Lean: `mi_monotone_submodular`. (This is the one-step statement only; the set-function
+   statement is result 3'.)
+3'. **`f` is a normalized, monotone, submodular set function** (stated for Gaussian processes in Srinivas et al.
+   2012, §2 and §5.1, citing Krause–Guestrin 2005; here a self-contained matrix proof). For `A ≻ 0`
+   and `v : ι → ℝ^n` on a finite (decidable) index type: `f(∅) = 0`; `S ⊆ T ⇒ f(S) ≤ f(T)`; and
+   `S ⊆ T ⇒ f(T ∪ {x}) − f(T) ≤ f(S ∪ {x}) − f(S)` for every `x`. Lean:
+   `gaussian_mi_set_function_monotone_submodular`.
+4. **Two-candidate determinant.** `det(A + v₁v₁ᵀ + v₂v₂ᵀ)/det A = (1+s₁)(1+s₂) − c²` with `s_i = v_iᵀA⁻¹v_i`,
+   `c = v₁ᵀA⁻¹v₂`; hence `ΔI(A → A+v₁v₁ᵀ+v₂v₂ᵀ) ≤ ½ln(1+s₁) + ½ln(1+s₂)`. Lean: `two_candidate_corr_loss`.
+5. **Batch subadditivity** (Hadamard–Fischer type inequality). For `A ≻ 0` and any `k` vectors,
+   `ΔI(A → A + Σ v_i v_iᵀ) ≤ ½ Σ ln(1 + v_iᵀA⁻¹v_i)`. Lean: `batch_mi_subadditive`.
+6. **Equicorrelated batches.** For `K(s, ρ) = (1−ρ)s·I_k + ρs·𝟙𝟙ᵀ`, `s > 0`, `1 + (1−ρ)s > 0`:
+   `det(I_k + K(s,ρ)) = (1+(1−ρ)s)^{k−1}(1+(1+(k−1)ρ)s)`; for `k ≥ 2` and `0 ≤ ρ₁ < ρ₂ ≤ 1` the determinant
+   strictly decreases from `ρ₁` to `ρ₂`. Lean: `equicorrelated_batch_mi`.
+7. **Kiefer–Wolfowitz equivalence on a finite design space** (Kiefer–Wolfowitz 1960). For a design `w` with
+   `M = M(w) ≻ 0` and `q(x) = φ(x)ᵀM⁻¹φ(x)`: (a) `Σ_x w(x) q(x) = d`, hence `max_x q(x) ≥ d`;
+   (b) `(d/dt) ln det((1−t)M + tφ(x)φ(x)ᵀ)|_{t=0} = q(x) − d`; (c) `w` is D-optimal among designs with
+   `M(w') ≻ 0` iff `max_x q(x) ≤ d` (so `= d`). Lean: `kiefer_wolfowitz_equiv`.
+7'. **Existence of a D-optimal design.** If some design has `M ≻ 0`, there is a design `w*` with `M(w*) ≻ 0`
+   and `det M(w) ≤ det M(w*)` for **all** designs `w`. Lean: `exists_d_optimal_design`. Combined with 7 this
+   gives a design with `max_x q(x) = d`.
+8. **A-, D-optimality and trace chain** (AM–GM on eigenvalues; Pukelsheim 2006). For `Λ ≻ 0` of dimension `d`:
+   `((1/d) tr Λ)⁻¹ ≤ (det Λ)^{−1/d} ≤ (1/d) tr(Λ⁻¹)`. Lean: `a_opt_d_opt_trace_chain`.
+9. **Greedy guarantee for monotone submodular functions** (Nemhauser–Wolsey–Fisher 1978). If `f` is a
+   normalized monotone submodular set function (`f ∅ = 0`), `O ⊆ U`, `k = |O| ≥ 1`, and `S_0 = ∅` with every
+   step choosing an element of maximal marginal gain over `U` (formally: the gain of every `x ∈ U` is at most
+   the gain actually realised), then `f(O) − f(S_{t+1}) ≤ (1 − 1/k)(f(O) − f(S_t))`,
+   `f(S_m) ≥ (1 − (1−1/k)^m) f(O)` for all `m`, and `f(S_k) ≥ (1 − 1/e) f(O)`. Lean:
+   `greedy_submodular_ratio`.
+9'. **Greedy guarantee for Gaussian information gain.** Result 9 applies to `f(S) = ΔI(A → A_S)` by result 3'.
+   Lean: `greedy_gaussian_mi_ratio`.
 
-We establish a unified, exact, non-asymptotic information-geometric theory governing sequential updates, batch correlation loss, global D/G-optimality, A-opt/D-opt/trace ordering, and greedy sequential active learning.
+## Proofs
 
----
+1. Let `R = A⁻¹ − (1+s)⁻¹(A⁻¹v)(A⁻¹v)ᵀ`. Then `(A + vvᵀ)R = I + vvᵀA⁻¹ − (1+s)⁻¹ v vᵀA⁻¹ − (1+s)⁻¹ s
+   v vᵀA⁻¹ = I + (1 − (1+s)(1+s)⁻¹) vvᵀA⁻¹ = I`, so `R = (A+vvᵀ)⁻¹`.
+   The variance identity follows by applying
+   `uᵀ·u` to `R` and noting `(uᵀA⁻¹v)² ≥ 0`, `1 + s > 0` (as `A⁻¹ ≻ 0`).
+2. Apply Schur complements to `[[1, −vᵀ],[u, I]]` in both orders to get `det(I + uvᵀ) = 1 + vᵀu`. Then
+   `A + vvᵀ = A(I + (A⁻¹v)vᵀ)` and multiplicativity of `det`. The gain formula is `ln(det(A+vvᵀ)/det A)`.
+3. By 2, the gain of `v` at `A` is `½ln(1+q_A(v,v))` and at `A + wwᵀ` is `½ln(1+q_{A+wwᵀ}(v,v))`. By 1,
+   `q_{A+wwᵀ}(v,v) = q_A(v,v) − q_A(v,w)²/(1+q_A(w,w))`. So the second gain is no larger (log is monotone),
+   with equality iff `q_A(v,w)² = 0`.
+3'. With `P_S = A_S ≻ 0` (induction using `vvᵀ ⪰ 0`): for `x ∉ S`, 2 gives
+   `f(S ∪ {x}) − f(S) = ½ ln(1 + q_{P_S}(v_x,v_x)) ≥ 0`. Monotonicity follows by adding the elements of
+   `T \ S` one at a time. For submodularity, take `S ⊆ T`; if `x ∈ T` the left difference is `0` and the right
+   is `≥ 0` by monotonicity. If `x ∉ T`, adding the elements of `T \ S` to `A_S` one at a time lowers
+   `q(v_x, v_x)` at each step by result 1 (the drop is `≥ 0`), so `q_{P_T}(v_x,v_x) ≤ q_{P_S}(v_x,v_x)`, and
+   the logarithm is monotone.
+4. Expand `det(A + [v₁ v₂][v₁ v₂]ᵀ) = det A · det(I₂ + G)` with the Gram matrix `G` in the `A⁻¹` inner product;
+   `det(I₂ + G) = (1+s₁)(1+s₂) − c²`. Since `c² ≥ 0`, the ratio is at most `(1+s₁)(1+s₂)`.
+5. With `G = Vᵀ A⁻¹ V` (PSD), `det(A + VVᵀ)/det A = det(I + G) ≤ Π (1 + G_ii)` (Hadamard–Fischer);
+   (the Lean proof is by induction on `k` using 2).
+6. `K(s,ρ)` has eigenvalue `(1−ρ)s` with multiplicity `k−1` and eigenvalue `(1+(k−1)ρ)s`, which gives the
+   determinant. Writing `φ(ρ) = (1+(1−ρ)s)^{k−1}(1+(1+(k−1)ρ)s)`, `φ'(ρ) = −k(k−1)s²ρ(1+(1−ρ)s)^{k−2} < 0`
+   for `ρ ∈ (0,1]`, so `φ` is strictly decreasing on `[0,1]`.
+7. (a) `Σ w(x) q(x) = tr(M⁻¹ Σ w(x)φφᵀ) = tr(I) = d`, and a weighted average is at most the maximum.
+   (b) For small `t`, `(1−t)M + tφφᵀ = (1−t)M(I + (t/(1−t))(M⁻¹φ)φᵀ)`, so
+   `ln det = ln det M + d ln(1−t) + ln(1 + (t/(1−t)) q(x))`, with derivative `q(x) − d` at `0`.
+   (c) If `w` is D-optimal then moving mass toward `x` cannot increase `ln det`, so the derivative in (b) is
+   `≤ 0`: `q(x) ≤ d`. Conversely, if `q ≤ d` everywhere, for any design `w'` with `M' ≻ 0`, the inequality
+   `ln det(M⁻¹M') ≤ tr(M⁻¹M') − d` (`ln λ ≤ λ − 1` on the eigenvalues of `M^{-1/2}M'M^{-1/2}`) gives
+   `ln det M' − ln det M ≤ Σ w'(x) q(x) − d ≤ 0`.
+7'. The set `K` of designs is closed and bounded in `ℝ^α`, hence compact; `w ↦ det M(w)` is continuous (a
+   polynomial in the entries of `w`). It attains a maximum at some `w*` on `K`. Because a design `w₀` with
+   `M(w₀) ≻ 0` exists, `det M(w*) ≥ det M(w₀) > 0`; `M(w*) ⪰ 0` as a nonnegative combination of `φφᵀ`, and a
+   positive semidefinite matrix with nonzero determinant is positive definite.
+8. With `λ_i` the eigenvalues of `Λ`: `(Πλ_i)^{1/d} ≤ (Σλ_i)/d` (AM–GM) gives the left inequality
+   after inverting; AM–GM for `λ_i⁻¹` gives the right one.
+9. Telescoping with submodularity: `f(O) − f(S_t) ≤ f(S_t ∪ O) − f(S_t) ≤ Σ_{x∈O}(f(S_t ∪ {x}) − f(S_t))
+   ≤ k (f(S_{t+1}) − f(S_t))`; rearrange to the contraction, iterate with `f(S_0)=0`, and use `1 − 1/k ≤ e^{−1/k}`.
+9'. Hypotheses of 9 for `f` are results 3' (and `f(∅) = 0`).
 
-## 2. Main Theorems
+## Novelty and prior work
 
-### Theorem 1 (`sherman_morrison_update` — Exact Rank-1 Posterior Update & Variance Drop)
-For any $A \succ 0$ and $v, u \in \mathbb{R}^n$ with $s := v^\top A^{-1} v \ge 0$ and $B := A + v v^\top$:
-1. $B^{-1} = A^{-1} - \frac{1}{1 + s}(A^{-1} v)(A^{-1} v)^\top$.
-2. The posterior predictive variance at any test point $u$ drops by exactly
-$$
-u^\top A^{-1} u - u^\top B^{-1} u = \frac{(u^\top A^{-1} v)^2}{1 + v^\top A^{-1} v} \ge 0.
-$$
+Status: **known**. Every result is classical or a direct combination of classical results:
 
-### Theorem 2 (`matrix_det_lemma` — Exact Matrix Determinant Lemma & Rank-1 MI Gain)
-1. For every $u, v \in \mathbb{R}^n$, $\det(I_n + u v^\top) = 1 + v^\top u$.
-2. For every $A \succ 0$ and $v \in \mathbb{R}^n$,
-$$
-\det(A + v v^\top) = \det(A)\bigl(1 + v^\top A^{-1} v\bigr), \qquad \Delta I(A \to A + v v^\top) = \frac{1}{2}\ln\bigl(1 + v^\top A^{-1} v\bigr).
-$$
+- Sherman–Morrison (doi:10.1214/aoms/1177729893), Bartlett (doi:10.1214/aoms/1177729698); matrix determinant lemma;
+  Hadamard–Fischer inequality: standard matrix analysis.
+- Kiefer–Wolfowitz, *Canad. J. Math.* 12 (1960) 363–366 (doi:10.4153/CJM-1960-030-4); existence of optimal
+  designs and the criteria chain: Pukelsheim, *Optimal Design of Experiments*, SIAM 2006
+  (doi:10.1137/1.9780898719109).
+- Submodularity of Gaussian information gain: Srinivas, Krause, Kakade, Seeger, *IEEE Trans. Inf. Theory* 58 (2012)
+  3250–3265 (doi:10.1109/TIT.2011.2182033), §2 and §5.1, who attribute it to Krause and Guestrin (UAI 2005; not
+  independently checked). (Krause–Singh–Guestrin 2008 treat a different, non-monotone criterion and are not used.)
+- Greedy `(1 − (1−1/k)^k)` bound: Nemhauser, Wolsey, Fisher, *Math. Programming* 14 (1978) 265–294
+  (doi:10.1007/BF01588971).
 
-### Theorem 3 (`mi_monotone_submodular` — Monotonicity & Diminishing-Returns Submodularity)
-For any $A \succ 0$ and $v, w \in \mathbb{R}^n$:
-1. $\Delta I(A \to A + v v^\top) \ge 0$.
-2. $\Delta I(A + w w^\top \to A + w w^\top + v v^\top) \le \Delta I(A \to A + v v^\top)$.
-3. Equality holds in (2) **if and only if** $v^\top A^{-1} w = 0$ ($A^{-1}$-orthogonality).
+Search record (2026-12-06): Crossref DOI/title lookups for all of the above; arXiv text of Srinivas et al.
+(arXiv:0912.3995) checked for the placement of the submodularity statement. No search of GitHub or of
+Lean/Mathlib trackers for a prior formalization of the Kiefer–Wolfowitz theorem was performed beyond a
+grep of the pinned Mathlib. Nothing here is claimed to be new.
 
-### Theorem 4 (`two_candidate_corr_loss` — Exact 2-Candidate Correlation Loss)
-For any $A \succ 0$ and $v_1, v_2 \in \mathbb{R}^n$ with $s_1 = v_1^\top A^{-1} v_1$, $s_2 = v_2^\top A^{-1} v_2$, and $c = v_1^\top A^{-1} v_2$:
-$$
-\frac{\det(A + v_1 v_1^\top + v_2 v_2^\top)}{\det(A)} = (1 + s_1)(1 + s_2) - c^2,
-$$
-and hence $\Delta I(A \to A + v_1 v_1^\top + v_2 v_2^\top) \le \frac{1}{2}\ln(1 + s_1) + \frac{1}{2}\ln(1 + s_2)$.
+## Verification
 
-### Theorem 5 (`batch_mi_subadditive` — Universal Batch Subadditivity Ceiling)
-For any $A \succ 0$ and any $k$-candidate batch $v_1, \dots, v_k \in \mathbb{R}^n$,
-$$
-\Delta I\!\left(A \to A + \sum_{i=1}^k v_i v_i^\top\right) \le \sum_{i=1}^k \frac{1}{2}\ln\bigl(1 + v_i^\top A^{-1} v_i\bigr).
-$$
+Lean module `formal/Formal/Stats/ExperimentalDesign.lean` (namespace `Solved.Stats.Design`) proves results
+1–9'. The Python tests (`tests/test_experimental_design.py`) use exact `Fraction` arithmetic and independent
+oracles:
 
-### Theorem 6 (`equicorrelated_batch_mi` — Exact Equicorrelated Batch MI & Strict Monotonicity)
-Let $K(s, \rho) = (1 - \rho) s I_k + \rho s \mathbf{1}\mathbf{1}^\top \in \mathbb{R}^{k \times k}$ be the equicorrelated GP Gram matrix with signal-to-noise ratio $s > 0$ and pairwise correlation $\rho$ satisfying $1 + (1 - \rho) s > 0$. Then:
-1. For all $k \ge 1$,
-$$
-\det\bigl(I_k + K(s, \rho)\bigr) = \bigl(1 + (1 - \rho) s\bigr)^{k - 1}\bigl(1 + (1 + (k - 1)\rho) s\bigr).
-$$
-2. For all $k \ge 2$ and $0 \le \rho_1 < \rho_2 \le 1$, strictly higher pairwise correlation **strictly reduces** batch mutual information:
-$$
-\det\bigl(I_k + K(s, \rho_2)\bigr) < \det\bigl(I_k + K(s, \rho_1)\bigr).
-$$
+- exhaustive enumeration of all pairs `S ⊆ T` and elements `x` on random positive-definite instances to check
+  monotonicity and diminishing returns of `det(A + Σ_S v vᵀ)/det A`, via exact ratio comparison (no logarithms);
+- exact brute-force optimal `k`-subsets versus greedy, checking the greedy ratio bound as the exact integer
+  inequality `R(S_m)^{k^m} ≥ R(O)^{k^m − (k−1)^m}`;
+- an exact rational grid search over designs on `{−1, 0, 1}` for the quadratic model, finding the D-optimum
+  `(1/3,1/3,1/3)` with exact maximum leverage `3 = d`, and comparison of a floating-point solver with a
+  grid maximum on random feature sets (float sanity check, not a certificate);
+- the closed forms of results 1, 2, 4, 6 against direct determinant and inverse computations.
 
-### Theorem 7 (`kiefer_wolfowitz_equiv` — Kiefer–Wolfowitz Equivalence Theorem)
-For any finite nonempty design space $\alpha$, feature map $\phi : \alpha \to \mathbb{R}^n$, and design distribution $w \in \Delta(\alpha)$ with $M := M(w) \succ 0$:
-1. **Trace identity & G-optimality floor:** $\sum_{x \in \alpha} w(x)\,\phi(x)^\top M^{-1}\phi(x) = d$, hence $\max_{x \in \alpha} \phi(x)^\top M^{-1}\phi(x) \ge d$.
-2. **Exact directional derivative:** For every $x \in \alpha$,
-$$
-\left.\frac{d}{dt}\ln\det\bigl((1 - t) M + t\,\phi(x)\phi(x)^\top\bigr)\right|_{t=0} = \phi(x)^\top M^{-1}\phi(x) - d.
-$$
-3. **D-optimality $\iff$ G-optimality:** $w$ maximizes $\det M(w')$ over all $w' \in \Delta(\alpha)$ with $M(w') \succ 0$ **if and only if** $\max_{x \in \alpha} \phi(x)^\top M(w)^{-1}\phi(x) = d$.
+## Scope and limitations
 
-### Theorem 8 (`a_opt_d_opt_trace_chain` — A-opt / D-opt / Fisher-Trace Chain)
-For every $d \ge 1$ and positive definite precision matrix $\Lambda \in \mathbb{R}^{n \times n}$, $\Lambda \succ 0$,
-$$
-\left(\frac{1}{d}\operatorname{tr}(\Lambda)\right)^{-1} \le (\det \Lambda)^{-1/d} \le \frac{1}{d}\operatorname{tr}(\Lambda^{-1}).
-$$
-
-### Theorem 9 (`greedy_submodular_ratio` — Finite-$k$ and $1 - 1/e$ Greedy Submodular Optimality)
-For any monotone submodular set function $f : \operatorname{Finset}\alpha \to \mathbb{R}$ with $f(\emptyset) = 0$ (such as Gaussian mutual information via Theorem 3), ground set $U$, target $O \subseteq U$ with $k = |O| \ge 1$, and greedy sequence $S_0 = \emptyset$, $S_{t+1} = S_t \cup \{x_t\}$ where $x_t$ maximizes $f(S_t \cup \{x\}) - f(S_t)$ over $x \in U$:
-1. $f(O) - f(S_{t+1}) \le (1 - 1/k)(f(O) - f(S_t))$ for all $t \ge 0$,
-2. $f(S_m) \ge \bigl(1 - (1 - 1/k)^m\bigr) f(O)$ for all $m \ge 0$,
-3. $f(S_k) \ge (1 - e^{-1}) f(O)$.
-
----
-
-## 3. Proof Ideas
-
-- **Matrix Determinant Lemma (Theorem 2):** Apply Schur's determinant identity (`det_fromBlocks₁₁` and `det_fromBlocks₂₂`) to the $(1 + n) \times (1 + n)$ block matrix
-$$
-\begin{pmatrix} 1 & -v^\top \\ u & I_n \end{pmatrix}
-$$
-in both directions, yielding $\det(I_n + u v^\top) = 1 + v^\top u$ without needing eigenvalue perturbation or continuity arguments.
-- **Spectral log-det / trace inequality:** Using the symmetric inverse square root $S = A^{-1/2}$ from the spectral theorem, $C = S B S \succ 0$ has $\det C = \det B / \det A$ and $\operatorname{tr}(C) = \operatorname{tr}(A^{-1} B)$. Applying $\ln \lambda_i \le \lambda_i - 1$ eigenvalue-by-eigenvalue yields
-$$
-\ln\frac{\det B}{\det A} \le \operatorname{tr}(A^{-1} B) - d,
-$$
-which simultaneously proves the G-opt $\implies$ D-opt direction of Theorem 7 and both halves of Theorem 8 (comparing $\Lambda$ and $\Lambda^{-1}$ against isotropic multiples of $I_n$).
-- **D-opt $\implies$ G-opt (Theorem 7):** Factoring $(1 - t)M + t\phi(x)\phi(x)^\top = (1 - t)M\bigl(I_n + \frac{t}{1-t}(M^{-1}\phi(x))\phi(x)^\top\bigr)$ on a neighborhood of $t = 0$ turns $\ln\det\bigl((1-t)M + t\phi(x)\phi(x)^\top\bigr)$ into the scalar function $\ln\det M + d\ln(1-t) + \ln(1 + \frac{t}{1-t}q(x))$, whose exact derivative at $t = 0$ is $q(x) - d$ with no matrix calculus required.
-- **Equicorrelated monotonicity (Theorem 6):** Differentiating $f(\rho) = (1 + (1 - \rho)s)^{k-1}(1 + (1 + (k - 1)\rho)s)$ gives the factored derivative
-$$
-f'(\rho) = -(k - 1)k s^2 \rho \bigl(1 + (1 - \rho)s\bigr)^{k - 2} < 0 \quad (\rho \in (0, 1],\, k \ge 2),
-$$
-and the mean value theorem yields strict monotonicity.
-- **Greedy submodular ratio (Theorem 9):** Telescoping $f(S_t \cup O) - f(S_t)$ over the elements of $O$ via submodularity gives $f(O) - f(S_t) \le k\bigl(f(S_{t+1}) - f(S_t)\bigr)$, followed by induction and $1 - 1/k \le e^{-1/k}$.
-
----
-
-## 4. Exact Worked Examples (`solved/experimental_design.py`)
-
-### 4.1 Equicorrelated Batch Correlation Collapse ($s = 4.0$)
-
-Let $k_{\mathrm{eff}}(k, s, \rho) := \Delta I(k, s, \rho) / \Delta I(1, s, 0) = \ln\det(I_k + K(s, \rho)) / \ln(1 + s)$ denote the equivalent number of independent measurements.
-
-| Batch $k$ | $\rho = 0.0$ | $\rho = 0.25$ | $\rho = 0.50$ | $\rho = 0.75$ | $\rho = 0.90$ | $\rho = 1.00$ |
-|---:|---:|---:|---:|---:|---:|---:|
-| $2$ | $1.6094$ ($k_{\mathrm{eff}} = 2.00$) | $1.5890$ ($1.97$) | $1.5223$ ($1.89$) | $1.3863$ ($1.72$) | $1.2441$ ($1.55$) | $1.0986$ ($1.37$) |
-| $4$ | $3.2189$ ($k_{\mathrm{eff}} = 4.00$) | $3.1192$ ($3.88$) | $2.8469$ ($3.54$) | $2.3592$ ($2.93$) | $1.8847$ ($2.34$) | $1.4166$ ($1.76$) |
-| $8$ | $6.4378$ ($k_{\mathrm{eff}} = 8.00$) | $6.0945$ ($7.57$) | $5.3174$ ($6.61$) | $4.0551$ ($5.04$) | $2.8816$ ($3.58$) | $1.7483$ ($2.17$) |
-| $16$ | $12.8755$ ($k_{\mathrm{eff}} = 16.00$) | $11.8951$ ($14.78$) | $10.0173$ ($12.45$) | $7.1546$ ($8.89$) | $4.5623$ ($5.67$) | $2.0872$ ($2.59$) |
-
-Selecting a correlated $k = 16$ batch at $\rho = 0.90$ discards nearly two-thirds of the mutual information ($k_{\mathrm{eff}} = 5.67$), and duplicate sampling ($\rho = 1.0$) collapses $16$ assays to $2.59$ independent equivalents.
-
-### 4.2 Kiefer–Wolfowitz D/G-Optimal Designs on $\{-1, -1/2, 0, 1/2, 1\}$
-
-- **Quadratic model** ($\phi(x) = (1, x, x^2)$, $d = 3$): Titterington's trace-preserving update converges in 85 iterations (`duality_gap = 9.25e-13`) to $w^* = (1/3, 0, 1/3, 0, 1/3)$ with leverages $(3, 69/32, 3, 69/32, 3)$, achieving $\max_x q(x) = 3 = d$.
-- **Cubic model** ($\phi(x) = (1, x, x^2, x^3)$, $d = 4$): converges in 405 iterations (`duality_gap = 9.43e-13`) to $w^* = (1/4, 1/4, 0, 1/4, 1/4)$ with leverages $(4, 4, 34/9, 4, 4)$, achieving $\max_x q(x) = 4 = d$.
-
-### 4.3 Exact Greedy vs. Optimal 2-Subset Oracle
-
-With $A = I_3$ and candidates $\{(3,0,0), (2,2,0), (2,-2,0), (0,0,2), (2,1,1), (1,2,-1)\}$, greedy max-MI selects $(0, 5)$ with $\Delta I_{\mathrm{greedy}} = 2.055437$, whereas the globally optimal 2-subset $(1, 2)$ achieves $\Delta I_{\mathrm{opt}} = \ln 9 \approx 2.197225$. The ratio $0.935470$ lies strictly above the finite-$k$ guarantee $1 - (1 - 1/2)^2 = 0.75$ and universal bound $1 - e^{-1} \approx 0.632121$.
-
----
-
-## 5. Primary Literature & Attribution
-
-- **Sherman & Morrison (1950)**, *Annals of Mathematical Statistics* 21(1), 124–127: rank-1 matrix inverse update (Theorem 1).
-- **Kiefer & Wolfowitz (1960)**, *Canadian Journal of Mathematics* 12, 363–366: equivalence of D-optimal and G-optimal experimental designs (Theorem 7).
-- **Titterington (1976)**, *Metrika* 23, 65–72; **Pukelsheim (1993)**, *Optimal Design of Experiments* (Wiley): multiplicative updates and Loewner/information-geometric optimality chains (Theorem 8).
-- **Nemhauser, Wolsey & Fisher (1978)**, *Mathematical Programming* 14, 265–294: exact $(1 - (1 - 1/k)^k) \ge 1 - 1/e$ guarantee for monotone submodular maximization (Theorem 9).
-- **Krause, Singh & Guestrin (2008)**, *JMLR* 9, 235–284; **Srinivas, Krause, Kakade & Seeger (2010/2012)**, *ICML* / *IEEE Trans. Inform. Theory* 58(5): submodularity and information-gain analysis of Gaussian-process active experimental design (Theorems 3–6).
-
-**Novelty label:** Certified unifying formalization. The constituent theorems are classical foundations of optimal experimental design, linear algebra, and submodular optimization; this entry consolidates them into one self-contained, axiom-audited Lean 4 / Mathlib kernel development together with exact rational verification oracles.
+- Results are for finite design spaces and finite-dimensional parameters. The Gaussian interpretation of
+  `ΔI` is motivation only: no statement about a Gaussian process, or about the performance of an experiment
+  campaign, is proved.
+- Result 7 concerns the finite-space Kiefer–Wolfowitz theorem as stated; the continuous-design theory
+  (Kiefer–Wolfowitz for compact design spaces) is not formalized. Uniqueness of the D-optimal information
+  matrix is not claimed.
+- The greedy result 9 requires the greedy step to attain the maximal marginal gain over `U`; approximate
+  greedy and lazy greedy are not treated.

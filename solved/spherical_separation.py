@@ -1,4 +1,4 @@
-"""Exact Euclidean spherical-separation obstructions and bipartite reconciliation duality.
+"""Exact Euclidean spherical-separation obstructions and bipartite cover weak duality.
 
 Companion to ``results/spherical-epitope-separation/PROOF.md`` and the Lean 4 / Mathlib
 formalization in ``formal/Formal/Geometry/SphericalSeparation.lean``.

@@ -1,127 +1,136 @@
-# Feynman–Kac / Sequential Monte Carlo Particle Steering, Importance-Sampling Collapse, and Optimal Annealing Barriers
+# Feynman–Kac normalizer identity and finite-space importance-sampling, ESS and tempering bounds
 
-**Status:** `proof-draft` (all eight theorems machine-checked in Lean 4 / Mathlib in `formal/Formal/Physics/FeynmanKacSMC.lean`, with zero `sorry`, zero `admit`, and axioms audited to `[propext, Classical.choice, Quot.sound]`).
+Scope note. Only Result 1 concerns the Feynman–Kac recursion. Results 2–9 are finite-space statements about
+importance sampling, effective sample size, Rényi-2 divergence along a tempering curve, i.i.d. sample
+averages and conditional variance; they are tools used in the analysis of SMC samplers, but nothing here
+formalizes a sequential Monte Carlo algorithm, resampling schemes beyond i.i.d. draws, or SMC convergence.
+(The catalogue id keeps the word "barriers" for historical reasons.)
 
----
+## Setting
 
-## 1. Problem Statement and Setting
+- All state spaces `α` are finite (Lean: `[Fintype α]`). A *distribution* is `p : α → ℝ`, `p ≥ 0`, `Σ p = 1`.
+  Expectation `E_p[f] = Σ p f`, `Var_p(f) = E_p[(f − E_p f)²]`. `KL(q‖p) = Σ q ln(q/p)`,
+  `χ²(q‖p) = Σ p (q/p − 1)²`, and for `p > 0` the Rényi-2 divergence `D_2(q‖p) = ln Σ q²/p = ln(1 + χ²(q‖p))`;
+  `relESS(q‖p) = 1/(1 + χ²(q‖p)) = e^{−D_2}`.
+- Feynman–Kac model: `μ₀` a distribution on `α`, potentials `G_t : α → ℝ_{>0}`, Markov kernels `M_t(x, ·)`
+  (`M_t ≥ 0`, rows sum to 1). `γ_0 = μ₀`, `γ_{t+1}(y) = Σ_x γ_t(x) G_t(x) M_t(x, y)`, `η_t = γ_t/Σγ_t`,
+  `Z_t = Σ_x η_t(x) G_t(x)`.
+- Kish effective sample size of weights `w ∈ ℝ_{≥0}^N` with `S = Σ w > 0`: `ESS(w) = S²/Σ w_i²`;
+  `CV²(w) = (1/N) Σ (w_i/(S/N) − 1)²`.
+- Gibbs tempering curve: `p₀ > 0` a distribution, `U : α → ℝ`, `P_γ ∝ p₀ e^{−γU}`.
+- No modelling assumptions are made: every statement below is a mathematical statement about these finite
+  objects.
 
-Sequential Monte Carlo (SMC), Annealed Importance Sampling (AIS), and Feynman–Kac particle steering evolve weighted ensembles under Markov transition kernels $M_t$ and positive potential tilting functions $G_t > 0$ on a state space $\alpha$, aiming to sample a tilted target $Q$ or estimate its normalizing constant $Z = \mathbb{E}_P[g]$.
+## Results
 
-This entry establishes exact, non-asymptotic identities and impossibility barriers governing:
-1. the discrete-time Feynman–Kac recursion and telescoping normalizing constant,
-2. Kish's empirical effective sample size (ESS) envelope and uniformity/collapse rigidity,
-3. exponential ESS collapse in unresampled Sequential Importance Sampling (SIS),
-4. a non-asymptotic finite-sample Chatterjee–Diaconis KL sample-size barrier for importance sampling,
-5. the sharp $D_2 \le V\Delta^2$ tempering bridge bound proving $T$-step SMC annealing collapses exponential Rényi-2 cost to $O(V\beta^2/T)$ together with the Cauchy–Schwarz optimal schedule, and
-6. exact multinomial resampling variance, Law of Total Variance (Rao–Blackwellization), and exact $N$-sample importance-sampling relative variance $\chi^2(Q \| P)/N$.
+1. **Feynman–Kac telescoping identity** (Del Moral 2004, Ch. 2 for the general recursion; the finite
+   statement here is elementary). For all `t`: `Σ_x γ_t(x) > 0` and `Σ_x γ_t(x) = Π_{k<t} Z_k`; and
+   `Σ η_t = 1`, `η_{t+1}(y) = Σ_x (η_t(x) G_t(x)/Z_t) M_t(x,y)`. Lean: `fk_telescoping_normalizer`.
+2. **Kish ESS** (Kish 1965). `1 ≤ ESS(w) ≤ N`; `ESS(w) = N/(1 + CV²(w))`; `ESS(w) = N` iff all `w_i = S/N`;
+   `ESS(w) = 1` iff all but one `w_j` vanish. Lean: `empirical_ess_bounds`.
+3. **Chi-square and Rényi-2 tensorization for product laws** (standard; e.g. the multiplicativity of
+   `1 + χ²` under products). For `P_t > 0`, `Q_t` distributions and product laws `P^⊗T(x) = Π P_t(x_t)`:
+   `1 + χ²(Q^⊗T‖P^⊗T) = Π_t (1 + χ²(Q_t‖P_t))`, `D_2(Q^⊗T‖P^⊗T) = Σ_t D_2(Q_t‖P_t)`,
+   `relESS(Q^⊗T‖P^⊗T) = exp(−Σ_t D_2(Q_t‖P_t))`; and if every `D_2(Q_t‖P_t) ≥ δ` then
+   `relESS ≤ exp(−δT)`. Lean: `product_law_chi2_tensorization`. This is the case of importance sampling
+   with an independent per-coordinate proposal; it is not a statement about general SIS with Markov-kernel
+   proposals.
+4. **Finite-sample `L¹` lower bound for importance sampling** (a Chebyshev/union-bound argument in the spirit of
+   Chatterjee–Diaconis 2018, §1 and Thm 1.1 (converse part); *not* their theorem). For `p > 0`, `q` distributions
+   on `α`, `N ≥ 1` (Lean also allows `N = 0` with the convention `1/0 = 0`), `t > 0`; `L = e^{KL(q‖p) − t}`, `A_L = {x : q(x)/p(x) ≥ L}`, `V_q = Var_q(ln(q/p))`,
+   `Ẑ_N(x_1..x_N) = (1/N) Σ_i (q/p)(x_i) 1_{A_L}(x_i)` with `x_i` i.i.d. `p`:
+   (a) `q(A_L) ≥ 1 − V_q/t²`; (b) `P^⊗N(no x_i ∈ A_L) ≥ 1 − N e^{t − KL(q‖p)}`;
+   (c) `E|Ẑ_N − q(A_L)| ≥ max(0, 1 − V_q/t²) · max(0, 1 − N e^{t−KL(q‖p)})`.
+   Lean: `finite_sample_is_l1_lower_bound`.
+5. **Rényi-2 cost along a Gibbs tempering curve.** If `Var_{P_γ}(U) ≤ V` for all `γ`: (a) `D_2(P_{γ+Δ}‖P_γ) ≤ VΔ²`
+   for `Δ ≥ 0`; (b) for `T ≥ 1`, `β ≥ 0` and uniform spacing `β/T`, `Σ_{k<T} D_2(P_{(k+1)β/T}‖P_{kβ/T}) ≤ Vβ²/T`.
+   (The identity `D_2(P_{γ+Δ}‖P_γ) = Λ(γ+2Δ) + Λ(γ) − 2Λ(γ+Δ)` with `Λ` the cumulant function of `U`,
+   and the bound `Λ'' = Var ≤ V`, are standard exponential-family facts; cf. Sivak–Crooks
+   2012 for the thermodynamic-length context.) Lean: `tempering_renyi2_variance_bound`.
+6. **Schedule lower bound, attainment and uniqueness** (Cauchy–Schwarz). For `v_t > 0` (`t < T`, `T ≥ 1`) and
+   `Δ_t` with `Σ Δ_t = β`: `Σ v_t Δ_t² ≥ β²/Σ v_t⁻¹`, with equality iff `Δ_t = β v_t⁻¹/Σ_j v_j⁻¹` for all `t`;
+   that schedule sums to `β`. Lean: the third conjunct of `tempering_renyi2_variance_bound` (bound) and
+   `inverse_variance_schedule_unique_optimum` (attainment, uniqueness).
+7. **i.i.d. sample average** (the variance of a multinomial resample mean). For `w` a distribution on `Fin N`,
+   `M ≥ 1` i.i.d. draws, `f̂ = (1/M) Σ f(X_i)`: `E[f̂] = E_w f` and `Var(f̂) = Var_w(f)/M`. Lean:
+   `multinomial_resampling_variance`.
+8. **Law of total variance / Rao–Blackwell** (Rao 1945; Blackwell 1947). For `p ≥ 0` a distribution, `T : α → γ`,
+   `f̂ = E_p[f | T]`: `E_p f̂ = E_p f`, `Var_p f = Var_p f̂ + E_p[(f − f̂)²]`, `Var_p f̂ ≤ Var_p f`. Lean:
+   `rao_blackwell_variance_drop`.
+9. **Importance-sampling normalizer.** For `p > 0` a distribution, `g` with `Z = E_p g > 0`, `q = pg/Z`, `N ≥ 1`
+   and `Ẑ_N = (1/N) Σ g(X_i)`: `E[Ẑ_N] = Z`, `Var(Ẑ_N)/Z² = χ²(q‖p)/N`, and for `ε > 0`
+   `Var(Ẑ_N)/Z² ≤ ε² ⇔ χ²(q‖p)/ε² ≤ N`. Lean: `is_normalizer_variance_identity`.
 
----
+## Proofs
 
-## 2. Main Theorems
+1. `Σ_y γ_{t+1}(y) = Σ_x γ_t(x) G_t(x) Σ_y M_t(x,y) = Σ_x γ_t(x) G_t(x) = (Σ γ_t) · Σ_x η_t(x) G_t(x) = (Σγ_t) Z_t`.
+   Induct from `Σγ_0 = 1` (positivity: `G_t > 0` and the mass is positive). The recursion for `η` follows by dividing
+   `γ_{t+1}(y) = Σ_x γ_t(x)G_t(x)M_t(x,y)` by `Σγ_{t+1} = (Σγ_t) Z_t`.
+2. Cauchy–Schwarz gives `S² ≤ N Σ w_i²` (`ESS ≤ N`, equality iff `w` constant); `Σ w_i² ≤ S²` for `w ≥ 0`
+   (`ESS ≥ 1`, equality iff one nonzero entry). Expanding `CV²` gives `Σ w_i² = (S²/N)(1 + CV²)`.
+3. `Σ_x Q^⊗T(x)²/P^⊗T(x) = Π_t Σ_{x_t} Q_t(x_t)²/P_t(x_t)` (sum of a product over a product space); take
+   logarithms for `D_2` and invert for `relESS`. If each `D_2 ≥ δ`, then `Σ D_2 ≥ δT` and `exp` is monotone.
+4. (a) Chebyshev under `q` for `X = ln(q/p)`, whose `q`-mean is `KL(q‖p)` and `q`-variance `V_q`: the complement
+   of `A_L` is `{X < KL − t}`, with `q`-mass `≤ V_q/t²`. (b) Each `x_i ∈ A_L` has probability
+   `p(A_L) = Σ_{A_L} p ≤ Σ_{A_L} q/L ≤ 1/L = e^{t−KL}`,
+   hence `P(some x_i ∈ A_L) ≤ N e^{t−KL}` by a union bound. (c) On the event that no `x_i` lands in `A_L`,
+   `Ẑ_N = 0`, so `|Ẑ_N − q(A_L)| = q(A_L)`. Taking expectations, `E|Ẑ_N − q(A_L)| ≥ q(A_L) · P(no x_i ∈ A_L)`, and
+   (a), (b) give the product of the two `max(0, ·)` terms.
+5. For `Λ(γ) = ln Σ p₀ e^{−γU}`: `D_2(P_{γ+Δ}‖P_γ) = Λ(γ+2Δ) + Λ(γ) − 2Λ(γ+Δ)` (direct computation of
+   `Σ P_{γ+Δ}²/P_γ`). Since `Λ'' = Var_{P_γ}(U) ≤ V`, the second difference is `≤ VΔ²` (apply the mean-value
+   theorem twice). Summing `T` steps of size `β/T` gives `T · V(β/T)² = Vβ²/T`.
+6. `Σ v_t (Δ_t − c/v_t)² = Σ v_t Δ_t² − 2cβ + c² Σ v_t⁻¹ = Σ v_t Δ_t² − β²/Σ v_t⁻¹` for `c = β/Σ v_j⁻¹`;
+   the left side is a sum of non-negative terms, zero iff each `Δ_t = c/v_t`.
+7–9. Linearity of expectation over the product law and independence: `Var(Σ f(X_i)/M) = Var_w(f)/M`;
+   for 9 apply 7 to `g` under `p` and note `Var_p(g)/Z² = χ²(q‖p)`. For 8, partition `α` by the fibres of `T`.
 
-### Theorem 1 (`fk_telescoping_normalizer` — Exact Feynman–Kac Recursion & Telescoping Normalizer)
-Given a finite initial distribution $\mu_0$ ($\sum \mu_0 = 1$), positive potentials $G_t > 0$, and Markov transition kernels $M_t \ge 0$ ($\sum_y M_t(x, y) = 1$), define $\gamma_0 = \mu_0$, $\gamma_{t+1}(y) = \sum_x \gamma_t(x) G_t(x) M_t(x, y)$, normalized predictive law $\eta_t(x) = \gamma_t(x) / \sum_z \gamma_t(z)$, and step normalizer $Z_t = \sum_x \eta_t(x) G_t(x)$. Then for every $t \ge 0$:
-1. $\sum_x \gamma_t(x) > 0$ and $\sum_x \gamma_t(x) = \prod_{k=0}^{t-1} Z_k$,
-2. $\sum_x \eta_t(x) = 1$ and $\eta_{t+1}(y) = \sum_x \frac{\eta_t(x) G_t(x)}{Z_t} M_t(x, y)$.
+## Novelty and prior work
 
-### Theorem 2 (`empirical_ess_bounds` — Kish Empirical ESS Sandwich & Rigidity)
-For any $N \ge 1$ nonnegative weights $w_1, \dots, w_N \ge 0$ with $S = \sum_i w_i > 0$, define $\mathrm{ESS}(w) = S^2 / \sum_i w_i^2$ and $\mathrm{CV}^2(w) = \frac{1}{N}\sum_i (w_i / (S/N) - 1)^2$. Then:
-1. $1 \le \mathrm{ESS}(w) \le N$,
-2. $\mathrm{ESS}(w) = \frac{N}{1 + \mathrm{CV}^2(w)}$,
-3. $\mathrm{ESS}(w) = N \iff \forall i,\, w_i = S/N$ (uniform weights),
-4. $\mathrm{ESS}(w) = 1 \iff \exists i_0,\, \forall j \neq i_0,\, w_j = 0$ (complete single-particle collapse).
+Status: **known**. Every result is a finite-space restatement or elementary consequence of standard material:
 
-### Theorem 3 (`sis_exponential_ess_collapse` — Exponential ESS Collapse of Unresampled SIS)
-For product trajectory laws $P^{\otimes T}(x) = \prod_{t=1}^T P_t(x_t)$ ($P_t > 0$) and $Q^{\otimes T}(x) = \prod_{t=1}^T Q_t(x_t)$:
-1. $1 + \chi^2(Q^{\otimes T} \| P^{\otimes T}) = \prod_{t=1}^T (1 + \chi^2(Q_t \| P_t))$,
-2. $D_2(Q^{\otimes T} \| P^{\otimes T}) = \sum_{t=1}^T D_2(Q_t \| P_t)$,
-3. $\mathrm{relESS}(Q^{\otimes T} \| P^{\otimes T}) = \exp\bigl(-\sum_{t=1}^T D_2(Q_t \| P_t)\bigr)$,
-4. If every step satisfies $D_2(Q_t \| P_t) \ge \delta$, then $\mathrm{relESS}(Q^{\otimes T} \| P^{\otimes T}) \le e^{-\delta T}$.
+- Feynman–Kac particle models: Del Moral, *Feynman–Kac Formulae* (Springer 2004, doi:10.1007/978-1-4684-9393-1);
+  Del Moral, Doucet, Jasra, *On adaptive resampling strategies for sequential Monte Carlo methods*, Bernoulli 18
+  (2012) 252–278 (doi:10.3150/10-BEJ335).
+- Annealed importance sampling: Neal, *Stat. Comput.* 11 (2001) 125–139 (doi:10.1023/A:1008923215028).
+- Sample size for importance sampling via KL: Chatterjee, Diaconis, *Ann. Appl. Probab.* 28 (2018) 1099–1135
+  (doi:10.1214/17-AAP1326; arXiv:1511.01437). Their Theorem 1.1 has the form: if `n = e^{L+t}` then
+  `E|I_n(f) − I(f)| ≤ ‖f‖_{L²(ν)} (e^{−t/4} + 2√P(log ρ(Y) > L + t/2))`; and if `n = e^{L−t}` then
+  `P(I_n(1) ≥ 1−δ) ≤ e^{−t/2} + P(log ρ ≤ L − t/2)/(1−δ)`. Result 4 here is a different, weaker-looking
+  statement (an `L¹` bound for the estimand `q(A_L)` via Chebyshev) and must not be cited as their theorem.
+- Thermodynamic length and optimal schedules: Sivak, Crooks, *Phys. Rev. Lett.* 108 (2012) 190602
+  (doi:10.1103/PhysRevLett.108.190602).
+- ESS and Rao–Blackwell: Kish, *Survey Sampling* (Wiley 1965); Rao (1945, Bull. Calcutta Math. Soc. 37, 81–91; reprint doi:10.1007/978-1-4612-0919-5_16), Blackwell (1947, doi:10.1214/aoms/1177730497).
 
-### Theorem 4 (`chatterjee_diaconis_kl_barrier` — Non-Asymptotic Chatterjee–Diaconis KL Barrier)
-For finite $P > 0$, $Q \ge 0$, any sample count $N \ge 0$, and deviation $t > 0$, set $L := e^{\mathrm{KL}(Q \| P) - t}$, typical set $A_L := \{x : Q(x)/P(x) \ge L\}$, varentropy $V_Q := \mathrm{Var}_Q(\ln(Q/P))$, and $N$-sample importance estimator $\hat{Z}_N(\mathbf{1}_{A_L}) = \frac{1}{N}\sum_{i=1}^N \frac{Q(X_i)}{P(X_i)}\mathbf{1}_{A_L}(X_i)$. Then:
-1. $Q(A_L) \ge 1 - V_Q / t^2$,
-2. $P^{\otimes N}(\forall i,\, X_i \notin A_L) \ge 1 - N\,e^{t - \mathrm{KL}(Q \| P)}$,
-3. $\mathbb{E}_{P^{\otimes N}}\bigl[|\hat{Z}_N(\mathbf{1}_{A_L}) - Q(A_L)|\bigr] \ge \max(0, 1 - V_Q / t^2)\cdot\max(0, 1 - N\,e^{t - \mathrm{KL}(Q \| P)})$.
+Search record (2026-12-06): arXiv full text of Chatterjee–Diaconis (arXiv:1511.01437) read for Theorem 1.1;
+Crossref lookups for the DOIs above. No systematic search was made for a prior statement of the exact
+combination in Results 4–6; nothing is claimed to be new. Earlier text calling Result 5 "Gaussian-tight" or
+"exact on Gaussians" is withdrawn: the Lean theorem is an inequality on finite spaces and there is no Lean
+statement about Gaussians. (As an informal remark, not formalized: tilting `N(0, σ²)` by `e^{−γx}` gives
+`N(−γσ², σ²)` and then `D_2(P_{γ+Δ}‖P_γ) = σ²Δ² = VΔ²` on a continuous state space, so inequality 5(a) holds with
+equality there; no claim is made about optimality of the constant over finite state spaces. A symbolic check of
+this remark is in the Python tests.)
 
-In particular, setting $t = \sqrt{2 V_Q}$ proves that $N \le \frac{1}{2}\exp(\mathrm{KL}(Q \| P) - \sqrt{2 V_Q})$ forces $L^1$ estimation error $\ge 1/4$: **importance sampling strictly requires $N = \Omega(\exp(\mathrm{KL}(Q \| P) - \sqrt{2 V_Q}))$ samples**.
+## Verification
 
-### Theorem 5 (`smc_annealing_bridge_collapse` — Sharp Tempering Rényi-2 Collapse & Optimal Schedule)
-Let $P_\gamma(x) \propto P_0(x) e^{-\gamma U(x)}$ be the Gibbs tempering curve ($P_0 > 0$) with $\sup_\gamma \mathrm{Var}_{P_\gamma}(U) \le V$:
-1. **Sharp per-step Rényi-2 bound (exact on Gaussians):** For all $\gamma \in \mathbb{R}$ and $\Delta \ge 0$,
-$$
-D_2(P_{\gamma + \Delta} \| P_\gamma) = \Lambda(\gamma + 2\Delta) + \Lambda(\gamma) - 2\Lambda(\gamma + \Delta) \le V\,\Delta^2.
-$$
-2. **$T$-step SMC annealing collapse:** Along uniform spacing $\beta_k = k \beta / T$ ($\beta \ge 0$, $T \ge 1$), cumulative Rényi-2 cost collapses as $1/T$:
-$$
-\sum_{k=0}^{T-1} D_2(P_{\beta_{k+1}} \| P_{\beta_k}) \le \frac{V \beta^2}{T}.
-$$
-3. **Cauchy–Schwarz optimal schedule:** For positive local variance weights $v_1, \dots, v_T > 0$ and $\sum_{t=1}^T \Delta_t = \beta$,
-$$
-\sum_{t=1}^T v_t\,\Delta_t^2 \ge \frac{\beta^2}{\sum_{t=1}^T v_t^{-1}},
-$$
-attained uniquely by $\Delta_t^* = \beta\, v_t^{-1} / \sum_j v_j^{-1}$.
+Lean module `formal/Formal/Physics/FeynmanKacSMC.lean` (namespace `Solved.Physics.SMC`; imports
+`Formal.Stats.Divergence` and `Formal.Stats.GoodhartBounds` for `finKL`, `finChi2`, `finRenyi2`, `finRelESS`,
+`finMean`, `finVar`, `iidLaw`, `gibbsTilt`) proves Results 1–9. The Python tests
+(`tests/test_feynman_kac_smc.py`) use independent oracles:
 
-### Theorem 6 (`multinomial_resampling_variance` — Exact Multinomial Resampling Penalty)
-Drawing $M \ge 1$ i.i.d. indices from normalized particle weights $w \in \Delta(\mathrm{Fin}\,N)$ preserves expectation $\mathbb{E}_{w^{\otimes M}}[\hat{f}_{\mathrm{res}}] = \mathbb{E}_w[f]$ and adds exact conditional variance $\mathrm{Var}_{w^{\otimes M}}(\hat{f}_{\mathrm{res}}) = \mathrm{Var}_w(f)/M \ge 0$.
+- Feynman–Kac mass versus the explicit sum over all paths;
+- `1 + χ²` of product laws by enumerating the product space `X^T`;
+- the `L¹` lower bound against exhaustive enumeration of all `N`-sample outcomes (floating point sanity, not a
+  certificate);
+- the IS normalizer variance by enumerating all `N`-sample outcomes with exact fractions;
+- the schedule optimum versus random feasible and perturbed schedules, exactly;
+- tempering costs for a Bernoulli family against `VΔ²` with Popoviciu's `V = 1/4`;
+- a sympy computation of the Gaussian remark above (informal).
 
-### Theorem 7 (`rao_blackwell_variance_drop` — Exact Law of Total Variance / Rao–Blackwellization)
-For any nonnegative weights $p$ on $\alpha$, statistic $T : \alpha \to \gamma$, and function $f : \alpha \to \mathbb{R}$ with conditional expectation $\hat{f}(x) = \mathbb{E}_p[f \mid T = T(x)]$:
-$$
-\mathbb{E}_p[\hat{f}] = \mathbb{E}_p[f], \qquad \mathrm{Var}_p(f) = \mathrm{Var}_p(\hat{f}) + \mathbb{E}_p\bigl[(f - \hat{f})^2\bigr], \qquad \mathrm{Var}_p(\hat{f}) \le \mathrm{Var}_p(f).
-$$
+## Scope and limitations
 
-### Theorem 8 (`is_normalizer_variance_identity` — Exact IS Normalizer Relative Variance = $\chi^2 / N$)
-For $N \ge 1$ i.i.d. draws from $P > 0$, weights $g$ with $Z = \mathbb{E}_P[g] > 0$, target $Q(x) = P(x) g(x)/Z$, and estimator $\hat{Z}_N = \frac{1}{N}\sum_{i=1}^N g(X_i)$:
-$$
-\mathbb{E}_{P^{\otimes N}}[\hat{Z}_N] = Z, \qquad \frac{\mathrm{Var}_{P^{\otimes N}}(\hat{Z}_N)}{Z^2} = \frac{\chi^2(Q \| P)}{N},
-$$
-so relative variance $\le \varepsilon^2 \iff N \ge \chi^2(Q \| P)/\varepsilon^2$.
-
----
-
-## 3. Exact Worked Examples (`solved/feynman_kac_smc.py`)
-
-### 3.1 Exponential SIS Collapse vs. Polynomial SMC Annealing Bridge
-
-**Unresampled SIS** with per-step $P_t = (1/2, 1/2)$, $Q_t = (3/4, 1/4)$ ($\chi^2 = 1/4$, $D_2 = \ln(5/4) \approx 0.2231$):
-
-| Horizon $T$ | $1 + \chi^2(Q^{\otimes T} \| P^{\otimes T})$ | $D_2(Q^{\otimes T} \| P^{\otimes T})$ | $\mathrm{relESS}$ |
-|---:|---:|---:|---:|
-| $1$ | $1.2500$ | $0.2231$ | $8.000 \times 10^{-1}$ |
-| $4$ | $2.4414$ | $0.8926$ | $4.096 \times 10^{-1}$ |
-| $8$ | $5.9605$ | $1.7851$ | $1.678 \times 10^{-1}$ |
-| $16$ | $35.5271$ | $3.5703$ | $2.815 \times 10^{-2}$ |
-| $32$ | $1262.1774$ | $7.1406$ | $7.923 \times 10^{-4}$ |
-
-**$T$-step SMC annealing bridge** on $P_0 = (\tfrac{1}{4}, \tfrac{1}{4}, \tfrac{1}{4}, \tfrac{1}{4})$, $U = (0, 1, 2, 4)$, $\beta = 4.0$ (Popoviciu variance ceiling $V = 4.0$):
-
-| Steps $T$ | $\max_k D_2(\text{step } k)$ | $\min_k \mathrm{relESS}(\text{step } k)$ | $\sum_k D_2$ | Ceiling $V\beta^2 / T$ |
-|---:|---:|---:|---:|---:|
-| $1$ | $1.34967$ | $0.25933$ | $1.34967$ | $64.00000$ |
-| $2$ | $1.11833$ | $0.32683$ | $1.22707$ | $32.00000$ |
-| $4$ | $0.69008$ | $0.50153$ | $0.95486$ | $16.00000$ |
-| $8$ | $0.31288$ | $0.73134$ | $0.63242$ | $8.00000$ |
-| $16$ | $0.10733$ | $0.89823$ | $0.36941$ | $4.00000$ |
-| $32$ | $0.03081$ | $0.96966$ | $0.19998$ | $2.00000$ |
-
-### 3.2 Non-Asymptotic Chatterjee–Diaconis Oracle
-
-On $P = (0.99, 0.01)$ vs. $Q = (0.05, 0.95)$ ($\mathrm{KL} = 4.1769$, $V_Q = 2.7001$, $t = 2.0$, $L = 8.82$, $Q(A_L) = 0.950 \ge 0.325$):
-- $N = 1$: lower bound $0.2881 \le \text{exact } L^1\text{ error } 1.8810$,
-- $N = 2$: lower bound $0.2513 \le \text{exact } L^1\text{ error } 1.8622$,
-- $N = 4$: lower bound $0.1776 \le \text{exact } L^1\text{ error } 1.8251$,
-- $N = 8$: lower bound $0.0302 \le \text{exact } L^1\text{ error } 1.7532$.
-
----
-
-## 4. Primary Literature & Attribution
-
-- **Del Moral (2004)**, *Feynman–Kac Formulae: Genealogical and Interacting Particle Systems with Applications* (Springer); **Del Moral, Doucet & Jasra (2012)**, *Bernoulli* 18(1), 252–278: Feynman–Kac particle models and adaptive ESS resampling (Theorems 1, 2, 6).
-- **Neal (2001)**, *Statistics and Computing* 11, 125–139: Annealed Importance Sampling (Theorems 3, 5).
-- **Chatterjee & Diaconis (2018)**, *Annals of Applied Probability* 28(2), 1099–1135: sample size required in importance sampling via KL divergence and varentropy (Theorem 4).
-- **Sivak & Crooks (2012)**, *Physical Review Letters* 108, 190602; **Syed, Bouchard-Côté, Deligiannidis & Doucet (2022)**, *JRSS-B* 84(2): thermodynamic length and optimal annealing schedules (Theorem 5).
-- **Kish (1965)**, *Survey Sampling* (Wiley); **Rao (1945)** / **Blackwell (1947)**: effective sample size and Rao–Blackwell conditioning (Theorems 2, 7, 8).
-
-**Novelty label:** Certified unifying formalization. The finite-sample closed-form Chatterjee–Diaconis Chebyshev/Markov $L^1$ barrier (Theorem 4), the exact symmetric second-difference tempering proof $D_2(P_{\gamma+\Delta}\|P_\gamma) \le V\Delta^2$ with Gaussian-sharp constant $1$ (Theorem 5), and the complete Feynman–Kac / ESS / resampling / Rao–Blackwell suite are consolidated here in one axiom-audited Lean 4 / Mathlib kernel development.
+- No sequential Monte Carlo algorithm, resampling scheme (other than i.i.d. draws), unbiasedness of the SMC
+  normalizer estimate, or convergence/CLT result is formalized. No statement about SIS with Markov proposals.
+- Result 4 is not the Chatterjee–Diaconis theorem; their results are cited as context.
+- The Gaussian remark is not formalized.
+- Result 5 requires the variance bound `sup_γ Var_{P_γ}(U) ≤ V` as a hypothesis; Popoviciu's inequality gives
+  `V = (max U − min U)²/4` as a valid choice but is not used inside Lean.

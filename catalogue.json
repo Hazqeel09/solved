@@ -1785,11 +1785,11 @@
     },
     {
       "id": "spherical-epitope-separation",
-      "title": "Spherical separation obstructions and bipartite reconciliation duality",
+      "title": "Dispersion obstructions to spherical separation, a simplex pairwise-span bound, minimum enclosing ball uniqueness, and bipartite cover weak duality",
       "subject": "Discrete geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "In any real inner-product space E, weighted barycenter x_w and dispersion V_w(S, r) obey the Huygens-Steiner identity sum_i w_i ||r_i - p||^2 = ||x_w - p||^2 + V_w and pairwise identity V_w = (1/2) sum_{i,j} w_i w_j ||r_i - r_j||^2. Consequently: (1) if convex combinations on required R and forbidden F share x_R = x_F with V_F <= V_R, no sphere of any radius separates R from F; (2) any ball B(p, rho) covering R while clearing F by rho_excl obeys sqrt(max(0, rho_excl^2 - V_F)) <= ||x_F - x_R|| + sqrt(rho^2 - V_R); (3) m + 1 points at pairwise distance >= D inside B(p, rho) satisfy D^2 <= (2(m+1)/m) rho^2, attained simultaneously with a zero-clearance forbidden trap by the regular m-simplex in R^{m+1}; (4) minimum enclosing ball centers are unique; and (5) weighted bipartite conflict reconciliation obeys weak duality with an exact k-to-1 suboptimality gap for one-sided dropping on K_{1,k}.",
+      "statement": "In any real inner-product space E, for affine weights w on a finite set, barycenter x_w and dispersion V_w: sum_i w_i ||r_i - p||^2 = ||x_w - p||^2 + V_w and V_w = (1/2) sum_{i,j} w_i w_j ||r_i - r_j||^2 (Huygens-Steiner). Consequently: (1) if probability weights on required R and forbidden F satisfy x_R = x_F and V_F <= V_R, no ball B(p, rho) has R inside and F strictly outside; (2) for probability weights on R and F, any ball covering R with radius rho and clearing F by rho_excl obeys sqrt(rho_excl^2 - V_F) <= ||x_F - x_R|| + sqrt(rho^2 - V_R); (3) m + 1 points (m >= 1) at pairwise distance >= D >= 0 inside B(p, rho) satisfy D^2 <= (2(m+1)/m) rho^2, with equality attained by the regular m-simplex in R^{m+1}, whose only covering center of radius rho is the point f at distance rho from every vertex (this is a simplex pairwise-span bound, not Jung theorem, which is not proved); (4) the minimiser of the covering radius over centers is unique, and exists in finite dimension; (5) for a finite bipartite conflict graph, any non-negative edge packing within vertex capacities has total value at most the weight of any vertex cover (weak duality only; strong duality is not proved), and on the star K_{1,k} with unit weights the two-sided cover costs 1 while every cover dropping only forbidden vertices costs at least k.",
       "proof": "results/spherical-epitope-separation/PROOF.md",
       "tests": [
         "test_spherical_separation.py"
@@ -1802,7 +1802,7 @@
         "files": [
           "formal/Formal/Geometry/SphericalSeparation.lean"
         ],
-        "statement_correspondence": "results/spherical-epitope-separation/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs in arbitrary real inner-product spaces of the Huygens-Steiner and pairwise dispersion identities, the barycenter/dispersion obstruction to separation by a sphere of any radius, the two-sided and single-point clearance bounds, the simplex pairwise-span bound D^2 <= (2(m+1)/m) rho^2 with its attaining regular-simplex witness in R^{m+1}, midpoint shrinkage, uniqueness of the minimiser of the covering radius and (in finite dimension) its existence, weak duality between weighted bipartite vertex covers and non-negative edge packings, and the cost gap on the star K_{1,k}. Not formalized: Jung's theorem, strong (Konig-Egervary / LP) duality, any converse of the separation obstruction.",
         "theorems": [
           "Solved.Geometry.Spherical.huygens_steiner",
           "Solved.Geometry.Spherical.dispersion_eq_half_pairwise",
@@ -1814,30 +1814,41 @@
           "Solved.Geometry.Spherical.regular_simplex_sharp_witness",
           "Solved.Geometry.Spherical.enclosing_ball_midpoint_shrink",
           "Solved.Geometry.Spherical.meb_center_unique",
-          "Solved.Geometry.Spherical.bipartite_reconciliation_duality",
+          "Solved.Geometry.Spherical.meb_exists_unique",
+          "Solved.Geometry.Spherical.bipartite_cover_weak_duality",
           "Solved.Geometry.Spherical.one_sided_drop_gap"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization in arbitrary real inner-product spaces of the Huygens-Steiner and pairwise dispersion identities, arbitrary-radius and two-sided fixed-radius spherical separation obstructions, Jung-type simplex pairwise-span ceiling with simultaneous regular-simplex sharp witness in R^{m+1}, minimum enclosing ball center uniqueness, and weighted bipartite reconciliation weak duality with the exact k-to-1 star suboptimality gap."
+        "statement_correspondence": "results/spherical-epitope-separation/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1515/crll.1901.123.241",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Ueber die kleinste Kugel, die eine räumliche Figur einschliesst."
         },
         {
           "url": "https://doi.org/10.1007/BF01445182",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Über Tchebychefsche Annäherungsmethoden"
         },
         {
-          "url": "https://doi.org/10.1080/00029890.1971.11992954",
-          "recorded": "2026-11-29"
+          "url": "https://doi.org/10.1080/00029890.1971.11992956",
+          "recorded": "2026-12-06",
+          "title": "On Separation by Spherical Surfaces"
         },
         {
           "url": "https://doi.org/10.1007/978-3-642-61568-9",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Algorithms in Combinatorial Geometry"
+        },
+        {
+          "url": "https://doi.org/10.1007/BFb0038202",
+          "recorded": "2026-12-06",
+          "title": "Smallest enclosing disks (balls and ellipsoids)"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "equilibrium-hopfield-barrier",
@@ -2186,11 +2197,11 @@
     },
     {
       "id": "active-design-optimality",
-      "title": "Information-geometric active experimental design, Kiefer-Wolfowitz duality, and batch correlation loss",
+      "title": "Rank-one precision updates, submodularity of Gaussian information gain, Kiefer-Wolfowitz equivalence, and greedy selection",
       "subject": "Statistical certification",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For positive definite precision A > 0 in R^n and candidate designs v, w, u: (1) (A + v v^T)^(-1) = A^(-1) - (1 + v^T A^(-1) v)^(-1)(A^(-1)v)(A^(-1)v)^T and predictive variance drops by exactly (u^T A^(-1) v)^2 / (1 + v^T A^(-1) v) >= 0; (2) det(I + u v^T) = 1 + v^T u, det(A + v v^T) = det(A)(1 + v^T A^(-1) v), and Gaussian mutual-information gain Delta I(A -> A + v v^T) = (1/2) ln(1 + v^T A^(-1) v); (3) Gaussian MI is monotone and diminishing-returns submodular under rank-1 updates, with equality iff v^T A^(-1) w = 0; (4) det(A + v_1 v_1^T + v_2 v_2^T)/det(A) = (1 + s_1)(1 + s_2) - c^2 and any k-batch obeys subadditivity Delta I(A -> A + sum v_i v_i^T) <= (1/2) sum ln(1 + v_i^T A^(-1) v_i); (5) for an equicorrelated k-batch K(s, rho), det(I_k + K(s, rho)) = (1 + (1 - rho) s)^(k-1)(1 + (1 + (k - 1) rho) s), strictly decreasing in rho on [0, 1] for k >= 2; (6) on any finite design space with M(w) = sum_x w(x) phi(x) phi(x)^T > 0, sum_x w(x) phi(x)^T M^(-1) phi(x) = d, (d/dt) ln det((1 - t) M + t phi(x) phi(x)^T)|_0 = phi(x)^T M^(-1) phi(x) - d, and D-optimality is equivalent to G-optimality max_x phi(x)^T M^(-1) phi(x) = d (Kiefer-Wolfowitz); (7) every Lambda > 0 satisfies ((1/d) tr Lambda)^(-1) <= (det Lambda)^(-1/d) <= (1/d) tr(Lambda^(-1)); and (8) greedy selection on any monotone submodular set function with f(empty) = 0 achieves f(S_m) >= (1 - (1 - 1/k)^m) f(O) and f(S_k) >= (1 - e^(-1)) f(O).",
+      "statement": "For positive definite A in R^{n x n} and vectors v, w, u: (1) (A + v v^T)^(-1) = A^(-1) - (1 + v^T A^(-1) v)^(-1) (A^(-1)v)(A^(-1)v)^T and the predictive variance u^T A^(-1) u drops by (u^T A^(-1) v)^2 / (1 + v^T A^(-1) v) >= 0; (2) det(I + u v^T) = 1 + v^T u and det(A + v v^T) = det(A)(1 + v^T A^(-1) v), so (1/2) ln(det(A + v v^T)/det A) = (1/2) ln(1 + v^T A^(-1) v); (3) the one-step gain of v is non-negative and does not increase after adding w, with equality iff v^T A^(-1) w = 0; (3') for any finite family v_i, S -> (1/2) ln(det(A + sum_{i in S} v_i v_i^T)/det A) is normalized (value 0 at the empty set), monotone and submodular on finite subsets; (4) det(A + v_1 v_1^T + v_2 v_2^T)/det(A) = (1 + s_1)(1 + s_2) - c^2 and any k-batch obeys (1/2) ln(det(A + sum v_i v_i^T)/det A) <= (1/2) sum ln(1 + v_i^T A^(-1) v_i); (5) for the equicorrelated k-batch matrix K(s, rho), det(I_k + K(s, rho)) = (1 + (1 - rho) s)^(k-1) (1 + (1 + (k - 1) rho) s), strictly decreasing in rho on [0, 1] for k >= 2; (6) on a finite design space with M(w) = sum_x w(x) phi(x) phi(x)^T positive definite, sum_x w(x) phi(x)^T M^(-1) phi(x) = d, (d/dt) ln det((1 - t) M + t phi(x) phi(x)^T) at t = 0 equals phi(x)^T M^(-1) phi(x) - d, and D-optimality is equivalent to max_x phi(x)^T M^(-1) phi(x) <= d (Kiefer-Wolfowitz); (6') if some design has positive definite M, a design maximizing det M(w) over all designs exists and has positive definite M; (7) for positive definite Lambda, ((1/d) tr Lambda)^(-1) <= (det Lambda)^(-1/d) <= (1/d) tr(Lambda^(-1)); (8) greedy selection on a normalized monotone submodular set function achieves f(S_m) >= (1 - (1 - 1/k)^m) f(O) and f(S_k) >= (1 - e^(-1)) f(O) for |O| = k, in particular for the Gaussian information gain of (3').",
       "proof": "results/active-design-optimality/PROOF.md",
       "tests": [
         "test_experimental_design.py"
@@ -2203,41 +2214,59 @@
         "files": [
           "formal/Formal/Stats/ExperimentalDesign.lean"
         ],
-        "statement_correspondence": "results/active-design-optimality/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of the Sherman-Morrison rank-1 update and predictive variance drop, the matrix determinant lemma, the one-step marginal-gain comparison, monotonicity and submodularity of S -> (1/2) ln(det(A + sum_{i in S} v_i v_i^T)/det A) as a set function on finite sets, the two-candidate determinant and k-batch subadditivity, the equicorrelated batch determinant and its strict monotonicity in the correlation, the finite-design-space Kiefer-Wolfowitz equivalence of D- and G-optimality, existence of a D-optimal design by compactness of the simplex, the A-opt / D-opt / trace chain, and the Nemhauser-Wolsey-Fisher greedy ratio for abstract monotone submodular functions and for the Gaussian information gain. The Gaussian interpretation is motivation only; no statement about Gaussian measures is proved. Continuous design spaces are not covered.",
         "theorems": [
           "Solved.Stats.Design.sherman_morrison_update",
           "Solved.Stats.Design.matrix_det_lemma",
           "Solved.Stats.Design.mi_monotone_submodular",
+          "Solved.Stats.Design.gaussian_mi_set_function_monotone_submodular",
           "Solved.Stats.Design.two_candidate_corr_loss",
           "Solved.Stats.Design.batch_mi_subadditive",
           "Solved.Stats.Design.equicorrelated_batch_mi",
           "Solved.Stats.Design.kiefer_wolfowitz_equiv",
+          "Solved.Stats.Design.exists_d_optimal_design",
           "Solved.Stats.Design.a_opt_d_opt_trace_chain",
-          "Solved.Stats.Design.greedy_submodular_ratio"
+          "Solved.Stats.Design.greedy_submodular_ratio",
+          "Solved.Stats.Design.greedy_gaussian_mi_ratio"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of exact Sherman-Morrison rank-1 precision updates and predictive variance drop, Schur-complement Matrix Determinant Lemma, Gaussian mutual-information monotonicity and diminishing-returns submodularity (with orthogonality equality characterization), exact 2-candidate correlation loss and k-batch subadditivity, exact equicorrelated batch determinant and strict correlation monotonicity, the full finite-space Kiefer-Wolfowitz D/G-optimality Equivalence Theorem, the spectral A-opt / D-opt / Fisher-trace chain, and the Nemhauser-Wolsey-Fisher finite-k and (1 - 1/e) greedy submodular optimality theorem."
+        "statement_correspondence": "results/active-design-optimality/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1214/aoms/1177729893",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "Adjustment of an Inverse Matrix Corresponding to a Change in One Element of a Given Matrix"
+        },
+        {
+          "url": "https://doi.org/10.1214/aoms/1177729698",
+          "recorded": "2026-12-06",
+          "title": "An Inverse Matrix Adjustment Arising in Discriminant Analysis"
         },
         {
           "url": "https://doi.org/10.4153/CJM-1960-030-4",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "The Equivalence of Two Extremum Problems"
+        },
+        {
+          "url": "https://doi.org/10.1137/1.9780898719109",
+          "recorded": "2026-12-06",
+          "title": "Optimal Design of Experiments"
         },
         {
           "url": "https://doi.org/10.1007/BF01588971",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "An analysis of approximations for maximizing submodular set functions—I"
         },
         {
           "url": "https://doi.org/10.1109/TIT.2011.2182033",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "Information-Theoretic Regret Bounds for Gaussian Process Optimization in the Bandit Setting"
         }
       ],
       "dependencies": [
         "correlated-portfolio-bounds"
-      ]
+      ],
+      "novelty": "known"
     },
     {
       "id": "distribution-shift-barriers",
@@ -2325,11 +2354,11 @@
     },
     {
       "id": "feynman-kac-smc-barriers",
-      "title": "Feynman-Kac and Sequential Monte Carlo steering, importance-sampling collapse, and optimal annealing barriers",
+      "title": "Feynman-Kac normalizer identity and finite-space importance-sampling, effective-sample-size and tempering bounds",
       "subject": "Statistical physics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "On finite state spaces: (1) for any discrete-time Feynman-Kac model with initial distribution mu_0, positive potentials G_t > 0, and Markov kernels M_t, total unnormalized mass satisfies sum_x gamma_T(x) = prod_{k < T} Z_k > 0 and normalized predictive measures satisfy the Boltzmann-Markov recursion; (2) Kish empirical ESS(w) = (sum w_i)^2 / (sum w_i^2) satisfies 1 <= ESS(w) <= N, ESS(w) = N / (1 + CV^2(w)), ESS = N iff uniform, and ESS = 1 iff single-survivor collapse; (3) for product trajectory laws P^T, Q^T, 1 + chi^2(Q^T || P^T) = prod_t (1 + chi^2(Q_t || P_t)), D_2(Q^T || P^T) = sum_t D_2(Q_t || P_t), and relESS = exp(-sum_t D_2(Q_t || P_t)) <= exp(-delta T); (4) for N i.i.d. importance-sampling draws and L = exp(KL(Q || P) - t), Q(A_L) >= 1 - V_Q / t^2, miss probability >= 1 - N exp(t - KL(Q || P)), and E_{P^N}[|Z_hat_N(1_{A_L}) - Q(A_L)|] >= max(0, 1 - V_Q / t^2) max(0, 1 - N exp(t - KL(Q || P))) (non-asymptotic Chatterjee-Diaconis barrier); (5) along Gibbs tempering P_gamma propto P_0 exp(-gamma U) with sup_gamma Var_{P_gamma}(U) <= V, D_2(P_{gamma + Delta} || P_gamma) <= V Delta^2, T-step uniform SMC annealing collapses cumulative Rényi-2 cost to <= V beta^2 / T, and sum_t v_t Delta_t^2 >= beta^2 / sum_t v_t^(-1); (6) M multinomial resamples satisfy E[f_hat_res] = E_w[f] and Var(f_hat_res) = Var_w(f) / M; (7) conditional expectation obeys Var_p(f) = Var_p(E[f | T]) + E_p[(f - E[f | T])^2]; and (8) N-sample unnormalized IS satisfies E[Z_hat_N] = Z and Var(Z_hat_N) / Z^2 = chi^2(Q || P) / N.",
+      "statement": "On finite state spaces: (1) for a discrete-time Feynman-Kac model with initial distribution mu_0, positive potentials G_t and Markov kernels M_t, total unnormalized mass satisfies sum_x gamma_T(x) = prod_{k < T} Z_k > 0 and the normalized measures satisfy the Boltzmann-Markov recursion; (2) Kish ESS(w) = (sum w_i)^2 / (sum w_i^2) satisfies 1 <= ESS <= N, ESS = N/(1 + CV^2), ESS = N iff w is uniform, and ESS = 1 iff a single weight is nonzero; (3) for product laws P^T, Q^T (P_t > 0), 1 + chi^2(Q^T || P^T) = prod_t (1 + chi^2(Q_t || P_t)), D_2(Q^T || P^T) = sum_t D_2(Q_t || P_t), and relESS = exp(-sum_t D_2(Q_t || P_t)) <= exp(-delta T) if every D_2 >= delta (a statement about independent per-coordinate proposals, not general sequential importance sampling); (4) for N i.i.d. importance-sampling draws and L = exp(KL(Q || P) - t), Q(A_L) >= 1 - V_Q / t^2, the miss probability is >= 1 - N exp(t - KL(Q || P)), and E|Z_hat_N(1_{A_L}) - Q(A_L)| >= max(0, 1 - V_Q/t^2) max(0, 1 - N exp(t - KL(Q || P))) (a Chebyshev/union-bound lower bound in the spirit of, but different from, Chatterjee-Diaconis Theorem 1.1); (5) along a Gibbs tempering curve P_gamma proportional to P_0 exp(-gamma U) with P_0 > 0 and sup_gamma Var_{P_gamma}(U) <= V, D_2(P_{gamma + Delta} || P_gamma) <= V Delta^2 for Delta >= 0, and the uniform T-step sum of D_2 is <= V beta^2 / T; (6) for v_t > 0 and sum_t Delta_t = beta, sum_t v_t Delta_t^2 >= beta^2 / sum_t v_t^(-1), with equality iff Delta_t = beta v_t^(-1) / sum_j v_j^(-1); (7) the mean of M i.i.d. draws from weights w has expectation E_w[f] and variance Var_w(f) / M; (8) Var_p(f) = Var_p(E[f | T]) + E_p[(f - E[f | T])^2]; and (9) the N-sample importance-sampling estimate of Z satisfies E[Z_hat_N] = Z and Var(Z_hat_N) / Z^2 = chi^2(Q || P) / N.",
       "proof": "results/feynman-kac-smc-barriers/PROOF.md",
       "tests": [
         "test_feynman_kac_smc.py"
@@ -2344,46 +2373,73 @@
           "formal/Formal/Stats/GoodhartBounds.lean",
           "formal/Formal/Physics/FeynmanKacSMC.lean"
         ],
-        "statement_correspondence": "results/feynman-kac-smc-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs on finite state spaces of the Feynman-Kac telescoping normalizer identity, Kish ESS bounds and rigidity, chi-square and Renyi-2 tensorization for product laws, a Chebyshev/union-bound L1 lower bound for importance sampling in terms of KL and varentropy, the Renyi-2 bound D_2 <= V Delta^2 along a Gibbs tempering curve under a variance-bound hypothesis, the Cauchy-Schwarz schedule bound with its unique attaining schedule, the mean and variance of i.i.d. sample averages, the law of total variance, and the importance-sampling normalizer relative variance chi^2/N. Not formalized: any sequential Monte Carlo algorithm, general SIS with Markov proposals, SMC normalizer unbiasedness, the Chatterjee-Diaconis theorem itself, and the Gaussian equality case.",
         "theorems": [
           "Solved.Physics.SMC.fk_telescoping_normalizer",
           "Solved.Physics.SMC.empirical_ess_bounds",
-          "Solved.Physics.SMC.sis_exponential_ess_collapse",
-          "Solved.Physics.SMC.chatterjee_diaconis_kl_barrier",
-          "Solved.Physics.SMC.smc_annealing_bridge_collapse",
+          "Solved.Physics.SMC.product_law_chi2_tensorization",
+          "Solved.Physics.SMC.finite_sample_is_l1_lower_bound",
+          "Solved.Physics.SMC.tempering_renyi2_variance_bound",
+          "Solved.Physics.SMC.inverse_variance_schedule_unique_optimum",
           "Solved.Physics.SMC.multinomial_resampling_variance",
           "Solved.Physics.SMC.rao_blackwell_variance_drop",
           "Solved.Physics.SMC.is_normalizer_variance_identity"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the discrete-time Feynman-Kac telescoping partition-function identity, Kish empirical ESS bounds and rigidity, unresampled SIS exponential ESS collapse and Rényi-2 tensorization, non-asymptotic finite-sample Chatterjee-Diaconis KL + varentropy L^1 sample-size barrier, sharp Gaussian-tight SMC annealing bridge Rényi-2 collapse D_2 <= V Delta^2 with Cauchy-Schwarz optimal schedule, exact multinomial resampling variance penalty, finite-space Law of Total Variance / Rao-Blackwellization, and exact N-sample importance-sampling normalizer relative variance chi^2 / N."
+        "statement_correspondence": "results/feynman-kac-smc-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1007/978-1-4684-9393-1",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "Feynman-Kac Formulae"
         },
         {
           "url": "https://doi.org/10.1023/A:1008923215028",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "Annealed importance sampling"
         },
         {
           "url": "https://doi.org/10.1214/17-AAP1326",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "The sample size required in importance sampling"
+        },
+        {
+          "url": "https://arxiv.org/abs/1511.01437",
+          "recorded": "2026-12-06",
+          "title": "The sample size required in importance sampling"
         },
         {
           "url": "https://doi.org/10.3150/10-BEJ335",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "On adaptive resampling strategies for sequential Monte Carlo methods"
         },
         {
           "url": "https://doi.org/10.1103/PhysRevLett.108.190602",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "Thermodynamic Metrics and Optimal Paths"
+        },
+        {
+          "url": "https://doi.org/10.1214/aoms/1177730497",
+          "recorded": "2026-12-06",
+          "title": "Conditional Expectation and Unbiased Sequential Estimation"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-1-4612-0919-5_16",
+          "recorded": "2026-12-06",
+          "title": "Information and the Accuracy Attainable in the Estimation of Statistical Parameters"
+        },
+        {
+          "url": "https://openlibrary.org/works/OL2512606W",
+          "recorded": "2026-12-06",
+          "title": "Survey sampling"
         }
       ],
       "dependencies": [
         "certification-samples",
         "variational-goodhart-bounds",
         "jarzynski-fep-barriers"
-      ]
+      ],
+      "novelty": "known"
     },
     {
       "id": "wyman-ph-switch-barriers",

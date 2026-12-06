@@ -1,110 +1,143 @@
-# Spherical Separation Obstructions and Bipartite Reconciliation Duality
+# Dispersion obstructions to spherical separation, a simplex pairwise-span bound, minimum enclosing ball uniqueness, and bipartite cover weak duality
 
-**Status.** Complete Lean 4 / Mathlib formalization in [`formal/Formal/Geometry/SphericalSeparation.lean`](../../formal/Formal/Geometry/SphericalSeparation.lean); exact rational arithmetic implementation in [`solved/spherical_separation.py`](../../solved/spherical_separation.py) and tests in [`tests/test_spherical_separation.py`](../../tests/test_spherical_separation.py).
+The catalogue id contains the word "epitope". That is a historical label only: nothing in this entry
+is specific to biology, and no application claim is made.
 
-## Problem and scope
+## Setting
 
-Let $E$ be a real inner-product space (in particular Euclidean space $\mathbb{R}^3$). Given a finite set of **required** points $\{r_i\}_{i \in R} \subset E$ and a finite set of **forbidden** points $\{f_j\}_{j \in F} \subset E$, a **spherical placement** $(p, \rho)$ covers $R$ within radius $\rho \ge 0$ while clearing $F$ by exclusion radius $\rho_{\mathrm{excl}} \ge 0$ when
-$$\|r_i - p\| \le \rho \quad (\forall i \in R), \qquad \|f_j - p\| \ge \rho_{\mathrm{excl}} \quad (\forall j \in F)$$
-(or strictly $\|f_j - p\| > \rho$ for arbitrary-radius spherical separation).
+- `E` is a real inner-product space (Lean: `[NormedAddCommGroup E] [InnerProductSpace ℝ E]`). Points
+  `r : ι → E`, `f : κ → E`; `R ⊆ ι` (required) and `F ⊆ κ` (forbidden) are finite index sets.
+- For a finite set `S`, weights `w : ι → ℝ` with `Σ_{i∈S} w_i = 1` ("affine weights"; probability weights
+  additionally have `w_i ≥ 0`), define the barycenter `x_w = Σ w_i r_i` and the dispersion
+  `V_w(S, r) = Σ w_i ‖r_i − x_w‖²`.
+- A ball `B̄(p, ρ)` *covers* `R` if `‖r_i − p‖ ≤ ρ` for all `i ∈ R`. It *clears* `F` by `ρ_excl ≥ 0` if
+  `‖f_j − p‖ ≥ ρ_excl` for all `j ∈ F`. A sphere *separates* `R` from `F` if `R` is covered and
+  `‖f_j − p‖ > ρ` for all `j ∈ F`.
+- Part 4 (existence of a minimum enclosing ball) additionally assumes `E` is finite-dimensional.
+- Part 5 uses a finite bipartite conflict graph `Econf ⊆ α × β` with real vertex weights
+  `wR : α → ℝ`, `wF : β → ℝ`. A *cover* is a pair `(A, B)` with every edge `(a, b)` having `a ∈ A` or
+  `b ∈ B`. A *packing* is `y : Econf → ℝ_{≥0}` with vertex loads `Σ_{e ∋ a} y_e ≤ wR(a)` (for `a ∈ A`)
+  and `Σ_{e ∋ b} y_e ≤ wF(b)` (for `b ∈ B`). There are no modelling assumptions beyond these definitions.
 
-Naive pairwise distance checks — testing only $\|r_i - r_{i'}\| \le 2\rho$ and $\|r_i - f_j\| \ge \rho_{\mathrm{excl}} - \rho$ — are necessary but **far from sufficient** in $\mathbb{R}^d$ ($d \ge 2$). This entry establishes exact multi-point geometric obstructions and combinatorial reconciliation bounds:
+## Results
 
-1. **Exact weighted dispersion identities** (Huygens–Steiner parallel-axis and pairwise squared-distance identities) valid in every real inner-product space $E$.
-2. **Exact arbitrary-radius and fixed-radius spherical separation obstructions** certifying when no center $p \in E$ can simultaneously enclose $R$ and clear $F$, even when every pairwise distance check passes.
-3. **Sharp Jung-type simplex pairwise-span obstruction and simultaneous regular-simplex witness** refuting the $2\rho$ pairwise-span heuristic and demonstrating zero forbidden-point clearance despite full pairwise clearance.
-4. **Strict convexity and uniqueness of the minimum enclosing ball (MEB) center.**
-5. **Weighted bipartite conflict reconciliation weak duality and exact $k$-to-$1$ suboptimality of one-sided constraint dropping.**
+1. **Huygens–Steiner and pairwise identities** (classical; e.g. Huygens–Steiner parallel-axis theorem).
+   For affine weights and any `p ∈ E`:
+   `Σ w_i ‖r_i − p‖² = ‖x_w − p‖² + V_w` and `V_w = ½ Σ_{i,j} w_i w_j ‖r_i − r_j‖²`.
+   Lean: `huygens_steiner`, `dispersion_eq_half_pairwise`.
+2. **Dispersion bound for covering balls** (elementary corollary of 1). For probability weights on `R` and a
+   ball covering `R` with radius `ρ`: `‖x_w − p‖² + V_w(R) ≤ ρ²`. Lean: `enclosing_ball_dispersion_bound`.
+3. **Obstruction to separation by a sphere of any radius** (barycentre form of the lifting argument behind
+   Kirchberger 1903 and Lay 1971; the statement and proof here are direct, not quoted from those papers).
+   If probability weights `w_R` on `R` and `w_F` on `F` satisfy `x_{w_R} = x_{w_F}` and
+   `V_{w_F}(F) ≤ V_{w_R}(R)`, there are no `p ∈ E`, `ρ ≥ 0` with `‖r_i − p‖ ≤ ρ` (all `i ∈ R`) and
+   `‖f_j − p‖ > ρ` (all `j ∈ F`). Lean: `barycenter_dispersion_obstruction`.
+4. **Two-sided and single-point clearance bounds** (elementary corollaries of 1, 2 and the triangle
+   inequality). For **probability** weights `w_R` on `R` and `w_F` on `F` (nonnegative, summing to 1; the bounds are false for general affine weights, e.g. `R={0,1}`, `w_R=(−1,2)`), if `B̄(p, ρ)` covers `R` and clears `F` by `ρ_excl ≥ 0`, then
+   `√max(0, ρ_excl² − V_{w_F}) ≤ ‖x_{w_F} − x_{w_R}‖ + √(ρ² − V_{w_R})`; and for any single `f ∈ E`,
+   `‖f − p‖ ≤ ‖f − x_{w_R}‖ + √(ρ² − V_{w_R}(R))` (probability weights on `R`). Lean: `two_sided_dispersion_obstruction`,
+   `forbidden_trap_clearance_bound`.
+5. **Simplex pairwise-span bound** (not Jung's theorem; the regular simplex being extremal is classical, but no
+   citation for this exact statement was verified). If `m ≥ 1`, points `r_0, …, r_m` lie in `B̄(p, ρ)` and `‖r_i − r_j‖ ≥ D ≥ 0` for `i ≠ j`,
+   then `D² ≤ (2(m+1)/m) ρ²`. Lean: `simplex_pairwise_span_bound`.
+6. **Attainment** (regular simplex). For every `m ≥ 1`, `ρ > 0` there are `r_0, …, r_m, f ∈ ℝ^{m+1}` with
+   `‖r_i − f‖ = ρ`, `‖r_i − r_j‖² = (2(m+1)/m) ρ²` for `i ≠ j`, and the only `p` with all
+   `‖r_i − p‖ ≤ ρ` is `p = f`. So the constant in 5 is attained, and the forbidden point `f` has
+   pairwise clearance `ρ` from every required point but clearance `0` from the only covering centre.
+   Lean: `regular_simplex_sharp_witness`.
+7. **Midpoint shrinkage** (parallelogram law). If `B̄(p₁, ρ)` and `B̄(p₂, ρ)` both cover `R`, then
+   `‖r_i − (p₁+p₂)/2‖² ≤ ρ² − ¼‖p₁ − p₂‖²` for all `i ∈ R`. Lean: `enclosing_ball_midpoint_shrink`.
+8. **Uniqueness of the minimum enclosing ball centre.** For nonempty finite `R`: if `p₁, p₂` cover `R`
+   with radius `ρ*`, and `ρ* ≤ ρ` for every covering radius `ρ` of every centre (that is, `ρ*` is the
+   minimum), then `p₁ = p₂`. Lean: `meb_center_unique`.
+9. **Existence and uniqueness of the minimum enclosing ball centre in finite dimension.** If `E` is
+   finite-dimensional and `R` is a nonempty finite family, there is exactly one `p` minimising
+   `q ↦ max_{i∈R} ‖r_i − q‖`. Lean: `meb_exists_unique`. (Existence and uniqueness of the MEB are
+   classical, e.g. Welzl 1991.)
+10. **Weak duality for weighted bipartite vertex cover versus fractional packing** (elementary LP weak
+    duality; for the full LP duality see Schrijver 2003, Ch. 16 / König–Egerváry). For a cover `(A, B)`
+    and a packing `y` as in Setting: `Σ_e y_e ≤ Σ_{a∈A} wR(a) + Σ_{b∈B} wF(b)`.
+    Lean: `bipartite_cover_weak_duality`. **Strong duality is not claimed or formalized.**
+11. **Star gap.** On `K_{1,k}` with unit weights, the cover `A = {0}, B = ∅` costs `1`, and every cover
+    with `A = ∅` has cost `≥ k` (it must contain all `k` forbidden vertices). Lean: `one_sided_drop_gap`.
 
-## Primary literature and novelty
+## Proofs
 
-- **Theorem 1 (Weighted Huygens–Steiner and pairwise dispersion identities)** is classical Euclidean / Hilbert-space geometry.
-- **Theorem 2a (Barycenter–dispersion obstruction for arbitrary-radius spherical separation)** is the exact variance-form dual certificate of paraboloid-lifted hyperplane separation (Kirchberger 1903; Lay 1971; Edelsbrunner 1987). Writing the lifted quadratic comparison $\sum \lambda_i \|r_i\|^2 \ge \sum \mu_j \|f_j\|^2$ at coinciding barycenters $x_\lambda = x_\mu$ as $V_\lambda(R) \ge V_\mu(F)$ makes the geometric obstruction directly auditable without lifting. **Theorem 2b–2c** extends this into an explicit two-sided clearance-deficit inequality for arbitrary asymmetric radii $(\rho, \rho_{\mathrm{excl}})$.
-- **Theorem 3 (Jung-type simplex pairwise-span obstruction and regular-simplex witness)** specializes Jung's theorem (1901) to exact $m$-simplex point configurations via Theorem 1b, with a single regular-simplex construction in $\mathbb{R}^{m+1}$ simultaneously attaining the pairwise-span ceiling and exhibiting an exact zero-clearance forbidden trap.
-- **Theorem 4 (MEB center uniqueness)** and **Theorem 5 (Weighted bipartite vertex-cover / fractional-matching weak duality and star suboptimality)** formalize classical convex geometry and König–Egerváry / linear-programming duality applied to two-sided vs. one-sided constraint reconciliation. We classify this entry as a **formalized geometric and combinatorial certification framework**.
+1. Write `r_i − p = (r_i − x_w) + (x_w − p)` and expand; the cross term is
+   `⟨Σ w_i (r_i − x_w), x_w − p⟩ = ⟨x_w − (Σ w_i) x_w, x_w − p⟩ = 0`. For the pairwise formula put
+   `p = r_j` in the first identity, multiply by `w_j`, and sum over `j`:
+   `Σ_{i,j} w_i w_j ‖r_i − r_j‖² = Σ_j w_j ‖x_w − r_j‖² + V_w = 2 V_w`.
+2. By 1, `‖x_w − p‖² + V_w = Σ w_i ‖r_i − p‖² ≤ Σ w_i ρ² = ρ²` since `w_i ≥ 0` and `Σ w_i = 1`.
+3. Suppose `(p, ρ)` separates. By 2 for `R`, `‖x_R − p‖² + V_R ≤ ρ²`. For `F`, strict exclusion and some
+   `w_{F,j₀} > 0` (the weights sum to 1) give `ρ² < Σ w_{F,j} ‖f_j − p‖² = ‖x_F − p‖² + V_F` by 1. With
+   `x_R = x_F` and `V_F ≤ V_R`: `ρ² < ‖x_R − p‖² + V_F ≤ ‖x_R − p‖² + V_R ≤ ρ²`, a contradiction.
+4. By 1 for `F`, `ρ_excl² ≤ ‖x_F − p‖² + V_F`, so `√max(0, ρ_excl² − V_F) ≤ ‖x_F − p‖`; by 2,
+   `‖x_R − p‖ ≤ √(ρ² − V_R)`; the triangle inequality `‖x_F − p‖ ≤ ‖x_F − x_R‖ + ‖x_R − p‖` finishes.
+   The single-point form is the same with `f` in place of `x_F`.
+5. Take uniform weights `1/(m+1)` on the `m+1` points. By 1 (pairwise form) `V = (1/(2(m+1)²)) Σ_{i≠j}
+   ‖r_i − r_j‖² ≥ (m/(2(m+1))) D²` since there are `(m+1)m` ordered pairs; by 2, `V ≤ ρ²`.
+6. Put `s = ρ √((m+1)/m)` and `r_i = s (e_i − (1/(m+1)) 𝟙) ∈ ℝ^{m+1}`, `f = 0`. Then `‖r_i‖² = s² m/(m+1) = ρ²`,
+   `‖r_i − r_j‖² = 2s² = (2(m+1)/m) ρ²`, `x_w = 0` and `V = ρ²` for uniform weights. If all `‖r_i − p‖ ≤ ρ`,
+   2 gives `‖p‖² + ρ² ≤ ρ²`, so `p = 0 = f`.
+7. With `u = r_i − p₁`, `v = r_i − p₂`: `‖u+v‖² + ‖u−v‖² = 2(‖u‖² + ‖v‖²) ≤ 4ρ²`, `‖u − v‖ = ‖p₁ − p₂‖`
+   and `r_i − (p₁+p₂)/2 = (u+v)/2`.
+8. If `p₁ ≠ p₂`, then `0 < ‖p₁ − p₂‖ ≤ 2ρ*` (triangle inequality through some `r_{i₀}`), so `ρ* > 0` and
+   by 7 the midpoint covers `R` with radius `√(ρ*² − ¼‖p₁ − p₂‖²) < ρ*`, contradicting minimality of `ρ*`.
+9. The function `g(q) = max_{i∈R} ‖r_i − q‖` is continuous and satisfies `g(q) ≥ ‖q‖ − ‖r_{i₀}‖`, so it
+   tends to `+∞` along the cocompact filter; in a finite-dimensional (hence proper) space a continuous
+   coercive function attains its minimum. Any two minimisers satisfy the hypotheses of 8 with
+   `ρ* = min g`.
+10. For an edge `e = (a, b)` covered by `A` or `B` and `y_e ≥ 0`: `y_e ≤ 1[a∈A] y_e + 1[b∈B] y_e`. Summing
+    over edges and regrouping by endpoint, `Σ_e y_e ≤ Σ_{a∈A} Σ_{e∋a} y_e + Σ_{b∈B} Σ_{e∋b} y_e ≤
+    Σ_{a∈A} wR(a) + Σ_{b∈B} wF(b)` by the capacity bounds.
+11. `A = {0}, B = ∅` covers every edge of `K_{1,k}` at cost 1. If `A = ∅`, the edge `(0, j)` forces `j ∈ B`
+    for every `j`, so `B` is everything and the cost is `k`.
 
-## Main statements
+## Novelty and prior work
 
-For any finite index set $S$, weights $w : \iota \to \mathbb{R}$ with $\sum_{i \in S} w_i = 1$, and points $r : \iota \to E$, define the **weighted barycenter** and **weighted squared dispersion**
-$$x_w := \sum_{i \in S} w_i r_i, \qquad V_w(S, r) := \sum_{i \in S} w_i \|r_i - x_w\|^2.$$
+Status: **known**. Every result above is classical or an elementary corollary of classical identities:
 
-### Theorem 1 (Huygens–Steiner and pairwise squared-distance identities)
+- Parallel-axis / Huygens–Steiner identity, parallelogram law: textbook Hilbert-space geometry.
+- Separation by spheres via the paraboloid lifting: Kirchberger, *Math. Ann.* 57 (1903) 509–540
+  (doi:10.1007/BF01445182); Lay, "On separation by spherical surfaces", *Amer. Math. Monthly* 78 (1971)
+  1112–1113 (doi:10.1080/00029890.1971.11992956); Edelsbrunner, *Algorithms in Combinatorial Geometry*
+  (Springer 1987, doi:10.1007/978-3-642-61568-9).
+- Jung's theorem (**not proved here**): Jung, *J. reine angew. Math.* 123 (1901) 241–257
+  (doi:10.1515/crll.1901.123.241): a set of diameter `d` in `ℝⁿ` lies in a ball of radius
+  `d √(n/(2(n+1)))`. Result 5 is a different statement (minimum separation versus enclosing radius for
+  `m+1` points); the regular simplex is extremal in both. Result 5 is proved directly above; no
+  published source for this exact statement was verified.
+- Minimum enclosing ball existence and uniqueness: Welzl, *Smallest enclosing disks (balls and
+  ellipsoids)*, LNCS 555 (1991) 359–370 (doi:10.1007/BFb0038202).
+- Bipartite vertex cover / matching duality: König (1931), Egerváry (1931); Schrijver, *Combinatorial
+  Optimization* (Springer 2003), Ch. 16.
 
-For any affine weights $\sum_{i \in S} w_i = 1$ and any $p \in E$,
-$$\sum_{i \in S} w_i \|r_i - p\|^2 = \|x_w - p\|^2 + V_w(S, r),$$
-and
-$$V_w(S, r) = \frac{1}{2} \sum_{i \in S} \sum_{j \in S} w_i w_j \|r_i - r_j\|^2.$$
+Search record (2026-12-06): Crossref title/DOI lookups for Lay 1971 (the DOI previously recorded in the
+catalogue, `…11992954`, resolves to a different paper; the correct DOI is `…11992956`), Jung 1901,
+Kirchberger 1903, Welzl 1991; no search for a prior treatment of the specific *weighted
+dispersion* phrasing of result 3 was exhaustive. No claim of novelty is made.
 
-### Theorem 2 (Spherical separation and forbidden-trap clearance obstructions)
+## Verification
 
-Let $w_R$ be any probability distribution on $R$ ($w_{R,i} \ge 0$, $\sum_{i \in R} w_{R,i} = 1$) and $w_F$ any probability distribution on $F$ ($w_{F,j} \ge 0$, $\sum_{j \in F} w_{F,j} = 1$).
+Lean module `formal/Formal/Geometry/SphericalSeparation.lean` (namespace `Solved.Geometry.Spherical`)
+proves results 1–11. Python tests (`tests/test_spherical_separation.py`) use exact `Fraction` arithmetic and
+independent oracles:
 
-1. (**Arbitrary-radius spherical separation obstruction.**) If $x_{w_R} = x_{w_F}$ and $V_{w_F}(F, f) \le V_{w_R}(R, r)$, then **no** center $p \in E$ and **no** radius $\rho \ge 0$ satisfies $\|r_i - p\| \le \rho$ ($\forall i \in R$) and $\|f_j - p\| > \rho$ ($\forall j \in F$).
-2. (**Two-sided fixed-radius / asymmetric clearance obstruction.**) If $\|r_i - p\| \le \rho$ ($\forall i \in R$) and $\|f_j - p\| \ge \rho_{\mathrm{excl}} \ge 0$ ($\forall j \in F$), then $V_{w_R}(R, r) \le \rho^2$ and
-   $$\sqrt{\max\!\bigl(0,\, \rho_{\mathrm{excl}}^2 - V_{w_F}(F, f)\bigr)} \;\le\; \|x_{w_F} - x_{w_R}\| + \sqrt{\rho^2 - V_{w_R}(R, r)}.$$
-3. (**Single forbidden-point clearance trap bound.**) For any ball $\bar{B}(p, \rho)$ covering $R$ and any forbidden point $f \in E$,
-   $$\|f - p\| \;\le\; \|f - x_{w_R}\| + \sqrt{\rho^2 - V_{w_R}(R, r)}.$$
-   In particular, whenever $f$ lies in the convex hull of $R$ ($f = x_{w_R}$) and $V_{w_R}(R, r) > 0$, every enclosing ball traps $f$ strictly inside its interior at distance at most $\sqrt{\rho^2 - V_{w_R}(R, r)} < \rho$.
+- an exact brute-force 2-D minimum enclosing disk (all candidate supports) to test the pairwise-span bound
+  and centre uniqueness;
+- direct evaluation of distances for random centres to test the separation obstruction;
+- the regular simplex for `m = 1..7` with exact coordinates;
+- exhaustive minimum-weight vertex cover versus an Edmonds–Karp max-flow packing on random small bipartite
+  graphs (weak duality; equality of the two values is observed on these instances as finite evidence, and
+  is not a theorem of this entry);
+- the star gap by enumeration.
 
-### Theorem 3 (Jung-type simplex pairwise-span obstruction and sharp regular-simplex witness)
+## Scope and limitations
 
-1. (**Pairwise-span ceiling.**) If $m + 1$ points ($m \ge 1$) in $E$ satisfy $\|r_i - p\| \le \rho$ for all $i$ and $\|r_i - r_j\| \ge D \ge 0$ for all $i \neq j$, then
-   $$D^2 \;\le\; \frac{2(m + 1)}{m}\,\rho^2.$$
-2. (**Simultaneous sharp regular-simplex witness.**) For every $m \ge 1$ and $\rho > 0$, there exist $m + 1$ required points $r_0, \dots, r_m \in \mathbb{R}^{m+1}$ and a forbidden point $f \in \mathbb{R}^{m+1}$ such that:
-   - every required point satisfies $\|r_i - f\| = \rho$ (passing every pairwise clearance check $\|r_i - f\| \ge \rho$),
-   - every distinct pair satisfies $\|r_i - r_j\|^2 = \frac{2(m+1)}{m}\rho^2$ (attaining Part 1 with equality), and
-   - every center $p \in \mathbb{R}^{m+1}$ covering $r_0, \dots, r_m$ within radius $\rho$ must satisfy $p = f$ (so $\|f - p\| = 0$, zero clearance).
-
-### Theorem 4 (Minimum enclosing ball strict convexity and center uniqueness)
-
-1. (**Parallelogram midpoint shrinkage.**) If both $\bar{B}(p_1, \rho)$ and $\bar{B}(p_2, \rho)$ cover $R$, then their midpoint $q = \frac{1}{2}(p_1 + p_2)$ satisfies
-   $$\|r_i - q\|^2 \;\le\; \rho^2 - \frac{1}{4}\|p_1 - p_2\|^2 \qquad (\forall i \in R).$$
-2. (**Center uniqueness.**) For every nonempty finite set $R$, any two centers $p_1, p_2 \in E$ achieving the minimum enclosing radius $\rho^\ast$ satisfy $p_1 = p_2$.
-
-### Theorem 5 (Weighted bipartite conflict reconciliation duality and one-sided drop gap)
-
-Let $E_{\mathrm{conf}} \subseteq \alpha \times \beta$ be a finite bipartite conflict graph between required and forbidden constraints with drop costs $w_R : \alpha \to \mathbb{R}$ and $w_F : \beta \to \mathbb{R}$.
-
-1. (**Weighted weak duality.**) For every non-negative dual edge packing $y : \alpha \times \beta \to \mathbb{R}_{\ge 0}$ obeying $\sum_{(a,b) \in E_{\mathrm{conf}}} y(a, b) \le w_R(a)$ for $a \in A$ and $\sum_{(a,b) \in E_{\mathrm{conf}}} y(a, b) \le w_F(b)$ for $b \in B$, and every reconciliation cover $(A, B)$ covering every conflict edge ($a \in A \lor b \in B$),
-   $$\sum_{e \in E_{\mathrm{conf}}} y(e) \;\le\; \sum_{a \in A} w_R(a) + \sum_{b \in B} w_F(b).$$
-2. (**Exact $k$-to-$1$ one-sided drop gap.**) On the unit-weighted star conflict graph $K_{1, k}$ (one required constraint conflicting with $k$ forbidden constraints), two-sided reconciliation achieves cost $1$, whereas every forbidden-only reconciliation ($A = \emptyset$) has cost at least $k$.
-
-## Proof outline
-
-- **Theorem 1:** Expand $\|r_i - p\|^2 = \|(r_i - x_w) + (x_w - p)\|^2$ via the real inner-product expansion; the cross term $\sum w_i \langle r_i - x_w, x_w - p \rangle = \langle x_w - (\sum w_i) x_w, x_w - p \rangle = 0$. Applying Theorem 1a with $p = r_j$ and averaging over $j$ with weights $w_j$ immediately yields $\sum_{i, j} w_i w_j \|r_i - r_j\|^2 = 2 V_w(S, r)$.
-- **Theorem 2:** Any covering ball satisfies $\|x_{w_R} - p\|^2 + V_{w_R} = \sum w_{R,i}\|r_i - p\|^2 \le \rho^2$, while any excluding ball satisfies $\|x_{w_F} - p\|^2 + V_{w_F} \ge \rho_{\mathrm{excl}}^2$ (strictly $> \rho^2$ under strict exclusion since $\sum w_{F,j} = 1$ implies some $w_{F,j_0} > 0$). Comparing the two at $x_{w_R} = x_{w_F}$ gives Theorem 2a; taking square roots and applying the triangle inequality $\|x_{w_F} - p\| \le \|x_{w_F} - x_{w_R}\| + \|x_{w_R} - p\|$ yields Theorems 2b–2c.
-- **Theorem 3:** Apply Theorem 1b with uniform weights $w_i = \frac{1}{m+1}$ on $m + 1$ points: the $(m+1)m$ off-diagonal pairs each contribute at least $D^2$, giving $\frac{m}{2(m+1)} D^2 \le V_w \le \rho^2$. For the witness, define $r_i \in \mathbb{R}^{m+1}$ with coordinates $s(\delta_{k i} - \frac{1}{m+1})$ where $s = \rho\sqrt{\frac{m+1}{m}}$ and $f = 0$; direct coordinate summation verifies $\|r_i\|^2 = \rho^2$, $\|r_i - r_j\|^2 = 2 s^2 = \frac{2(m+1)}{m}\rho^2$, $x_w = 0$, and $V_w = \rho^2$, forcing $\|0 - p\|^2 + \rho^2 \le \rho^2 \implies p = 0 = f$.
-- **Theorem 4:** Apply the parallelogram identity $\|u + v\|^2 + \|u - v\|^2 = 2(\|u\|^2 + \|v\|^2)$ to $u = r_i - p_1$ and $v = r_i - p_2$; if $R$ is nonempty ($i_0 \in R$) and $p_1 \neq p_2$, then $0 < \|p_1 - p_2\| \le 2\rho^\ast$, so the midpoint strictly improves $\rho^\ast$.
-- **Theorem 5:** For each conflict edge $e = (a, b)$, covering plus $y(e) \ge 0$ gives $y(e) \le \mathbf{1}_{a \in A}\,y(e) + \mathbf{1}_{b \in B}\,y(e)$; partitioning by left and right endpoints and applying the capacity bounds yields weak duality. On $K_{1, k}$, $A = \{0\}, B = \emptyset$ has cost $1$, while $A = \emptyset$ forces $B = \mathrm{Fin}\,k$ of cost $k$.
-
-## Worked numerical tables
-
-### 1. Sharp Jung-type pairwise-span ceiling vs. naive $2\rho$ check (Theorem 3a)
-
-| $m$ | Points $m + 1$ | Exact $D^2 / \rho^2$ ceiling | $D / \rho$ ceiling | Naive pairwise check $2\rho$ |
-|---:|---:|---:|---:|---:|
-| $1$ | $2$ | $4$ | $2.0000$ | $2.0000$ |
-| $2$ | $3$ | $3$ | $1.7321$ | $2.0000$ |
-| $3$ | $4$ (3D tetrahedron) | $8/3$ | $1.6330$ | $2.0000$ |
-| $4$ | $5$ | $5/2$ | $1.5811$ | $2.0000$ |
-| $5$ | $6$ | $12/5$ | $1.5492$ | $2.0000$ |
-| $10$ | $11$ | $11/5$ | $1.4832$ | $2.0000$ |
-
-### 2. Exact rational 3D regular-tetrahedron forbidden trap (Theorem 2c)
-
-For $r_i \in \{(s, s, s), (s, -s, -s), (-s, s, -s), (-s, -s, s)\} \subset \mathbb{Q}^3$, forbidden point $f = (0, 0, 0)$, and covering radius $\rho = 2$ (verified by [`solved/spherical_separation.py`](../../solved/spherical_separation.py)):
-
-| Scale $s$ | Pairwise distance $\|r_i - f\| = \sqrt{3}\,s$ | Dispersion $V = 3 s^2$ | Max clearance $\|f - p\| \le \sqrt{4 - 3 s^2}$ |
-|---:|---:|---:|---:|
-| $1/4$ | $0.4330$ | $3/16$ | $1.9526$ |
-| $1/2$ | $0.8660$ | $3/4$ | $1.8028$ |
-| $1$ | $1.7321$ | $3$ | $1.0000$ |
-
-## Primary references
-
-- H. W. E. Jung, *Über die kleinste Kugel, die eine räumliche Figur einschließt*, J. Reine Angew. Math. **123** (1901), 241–257. [doi:10.1515/crll.1901.123.241](https://doi.org/10.1515/crll.1901.123.241)
-- P. Kirchberger, *Über Tchebychefsche Annäherungsmethoden*, Math. Ann. **57** (1903), 509–540. [doi:10.1007/BF01445182](https://doi.org/10.1007/BF01445182)
-- S. R. Lay, *On separation by spherical surfaces*, Amer. Math. Monthly **78** (1971), 1112–1113. [doi:10.1080/00029890.1971.11992954](https://doi.org/10.1080/00029890.1971.11992954)
-- H. Edelsbrunner, *Algorithms in Combinatorial Geometry*, EATCS Monographs on Theoretical Computer Science **10**, Springer, 1987. [doi:10.1007/978-3-642-61568-9](https://doi.org/10.1007/978-3-642-61568-9)
-- D. König, *Gráfok és mátrixok*, Matematikai és Fizikai Lapok **38** (1931), 116–119.
-- A. Schrijver, *Combinatorial Optimization: Polyhedra and Efficiency*, Algorithms and Combinatorics **24**, Springer, 2003.
+- Jung's theorem is not proved. Strong duality for weighted bipartite vertex cover (König–Egerváry,
+  total unimodularity, or max-flow min-cut) is not proved.
+- Results 9 uses finite dimension. Results 3–4 are obstructions (necessary conditions); no converse
+  (sufficiency of a separating sphere) is claimed.
+- Result 10 is elementary LP weak duality and result 11 is a one-line count; they are included for
+  completeness, not as research content.
+- No application (including biology) is claimed.

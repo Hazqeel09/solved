@@ -125,7 +125,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Spherical separation obstructions and bipartite reconciliation duality](results/spherical-epitope-separation/PROOF.md) | proof-draft | complete |
+| [Dispersion obstructions to spherical separation, a simplex pairwise-span bound, minimum enclosing ball uniqueness, and bipartite cover weak duality](results/spherical-epitope-separation/PROOF.md) | proof-draft | complete |
 
 ## Discrete inverse problems
 
@@ -385,7 +385,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Measurement cost of adaptive threshold screening: transportation lower bounds and a product-separable cohort bound](results/cohort-classification-cost/PROOF.md) | proof-draft | complete |
 | [Correlated portfolio hit-probability bounds: submodular certificates, pairwise union bounds and an exchangeable moment envelope](results/correlated-portfolio-bounds/PROOF.md) | proof-draft | complete |
 | [Finite-space KL, chi-squared and Gibbs bounds for proxy over-optimization (Goodhart)](results/variational-goodhart-bounds/PROOF.md) | proof-draft | complete |
-| [Information-geometric active experimental design, Kiefer-Wolfowitz duality, and batch correlation loss](results/active-design-optimality/PROOF.md) | proof-draft | complete |
+| [Rank-one precision updates, submodularity of Gaussian information gain, Kiefer-Wolfowitz equivalence, and greedy selection](results/active-design-optimality/PROOF.md) | proof-draft | complete |
 | [Finite-space distribution-shift bounds: TV, importance weights, anchoring, and a Ben-David d_HΔH bound](results/distribution-shift-barriers/PROOF.md) | proof-draft | complete |
 
 ## Statistical physics
@@ -393,7 +393,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Exact non-asymptotic free-energy perturbation, Bennett acceptance ratio, and Jarzynski bias barriers](results/jarzynski-fep-barriers/PROOF.md) | proof-draft | complete |
-| [Feynman-Kac and Sequential Monte Carlo steering, importance-sampling collapse, and optimal annealing barriers](results/feynman-kac-smc-barriers/PROOF.md) | proof-draft | complete |
+| [Feynman-Kac normalizer identity and finite-space importance-sampling, effective-sample-size and tempering bounds](results/feynman-kac-smc-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete-time thermodynamic uncertainty relations: counterexamples, sharp hierarchy, and multi-current saturation](results/discrete-tur-barriers/PROOF.md) | proof-draft | complete |
 | [Enthalpy-entropy compensation, heat-capacity stability windows, and Gibbs-Bogoliubov reorganization](results/thermo-compensation-barriers/PROOF.md) | proof-draft | complete |
 | [Potts sequence-model zero-sum gauge optimality, Chow-Liu tree KL, and multi-information barriers](results/potts-gauge-barriers/PROOF.md) | proof-draft | complete |
