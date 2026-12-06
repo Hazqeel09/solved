@@ -126,7 +126,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Rigid marker-constellation identifiability, altitude orientation walls, and epipolar ghost bounds](results/marker-constellation-epipolar-barriers/PROOF.md) | proof-draft | complete |
+| [Epipolar ghost statistics derived on a finite uniform model, with elementary marker-constellation identifiability bounds](results/marker-constellation-epipolar-barriers/PROOF.md) | proof-draft | complete |
 
 ## Discrete geometry
 
@@ -345,7 +345,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Shared-frame stereo triangulation, common-mode cancellation, and sub-pixel log-contrast floors](results/shared-frame-stereo-bounds/PROOF.md) | proof-draft | complete |
+| [Rectified-stereo triangulation error: exact depth-error envelope with attainment, first-order sensitivities, and exact baseline threshold](results/shared-frame-stereo-bounds/PROOF.md) | proof-draft | complete |
 
 ## Quantum information
 
@@ -407,7 +407,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Multi-target Hungarian assignment margins, spectral disambiguation, and safe occlusion horizons](results/assignment-occlusion-barriers/PROOF.md) | proof-draft | complete |
+| [Assignment margins, LP integrality via Birkhoff-von Neumann, Kuhn dual certificates, and an occlusion horizon derived from a variance recursion](results/assignment-occlusion-barriers/PROOF.md) | proof-draft | complete |
 
 ## Thermodynamics
 

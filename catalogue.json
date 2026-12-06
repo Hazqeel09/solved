@@ -4854,11 +4854,11 @@
     },
     {
       "id": "shared-frame-stereo-bounds",
-      "title": "Shared-frame stereo triangulation, common-mode cancellation, and sub-pixel log-contrast floors",
+      "title": "Rectified-stereo triangulation error: exact depth-error envelope with attainment, first-order sensitivities, and exact baseline threshold",
       "subject": "Projective geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact projective-geometry and photometric-detection theorems: (1) rectified stereo worst-case depth error envelope |f b / (d + delta_d) - z| <= z^2 sigma_d / (f b - z sigma_d) and depth-to-lateral anisotropy ratio z / b; (2) shared-frame common-mode cancellation proving shared translation bias delta_t vanishes identically in p_hat_1 - p_hat_2 and calibration error scales as O(||p_1 - p_2||); (3) exact sub-pixel log-contrast bright/dark detection thresholds and dark-target impossibility wall eta < 1 - exp(-Theta); (4) necessary and sufficient minimum baseline b >= z_max^2 sigma_d / (f eps_z) over [z_min, z_max]; and (5) exact maximum baseline b <= d_max^2 eps_z / (f sigma_d) for a nonempty certified depth box.",
+      "statement": "For rectified stereo with disparity error |dd| <= sigma_d < d, the depth-error envelope z^2 sigma_d/(f b - z sigma_d) is proved, the signed error identity f b/(d+dd) - z = -z^2 dd/(f b + z dd) is proved, and the envelope is attained by an admissible dd (the proof uses dd = -sigma_d; the opposite extreme is strictly smaller). First-order sensitivities are the derivatives (depth -z^2/(f b), lateral z/f, ratio z/b). The exact guaranteed-accuracy baseline over [z_min, z_max] is b >= z_max sigma_d (z_max + eps_z)/(f eps_z) (iff, necessity via attainment), strictly above the first-order threshold. Elementary supporting results: shared-frame common-mode cancellation, sub-pixel log-contrast thresholds, and the sweet-spot baseline iff. Known error propagation; formalization only.",
       "proof": "results/shared-frame-stereo-bounds/PROOF.md",
       "tests": [
         "test_stereo_bounds.py"
@@ -4871,23 +4871,28 @@
         "files": [
           "formal/Formal/Geometry/StereoBounds.lean"
         ],
-        "statement_correspondence": "results/shared-frame-stereo-bounds/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib. Real scalars, rectified pinhole model, worst-case bounded disparity noise. Proves the envelope, exact error identity, envelope attainment, derivative sensitivities, and the exact baseline threshold; elementary common-mode, log-contrast and sweet-spot statements. No statistical error model.",
         "theorems": [
           "Formal.Geometry.StereoBounds.stereo_triang_envelope",
+          "Formal.Geometry.StereoBounds.stereo_depth_error_exact",
+          "Formal.Geometry.StereoBounds.stereo_sensitivities",
+          "Formal.Geometry.StereoBounds.exact_baseline_box",
+          "Formal.Geometry.StereoBounds.disparity_depth_box",
           "Formal.Geometry.StereoBounds.common_mode_cancel",
           "Formal.Geometry.StereoBounds.subpixel_log_contrast",
-          "Formal.Geometry.StereoBounds.disparity_depth_box",
           "Formal.Geometry.StereoBounds.baseline_sweet_spot"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of rectified stereo anisotropic triangulation envelopes, shared-frame common-mode calibration cancellation, sub-pixel log-contrast bright/dark thresholds with dark-target impossibility wall, and certified baseline sweet-spot bounds."
+        "statement_correspondence": "results/shared-frame-stereo-bounds/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1017/CBO9780511811685",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Multiple View Geometry in Computer Vision"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "delayed-intercept-miss-barriers",
@@ -5699,11 +5704,11 @@
     },
     {
       "id": "marker-constellation-epipolar-barriers",
-      "title": "Rigid marker-constellation identifiability, altitude orientation walls, and epipolar ghost bounds",
+      "title": "Epipolar ghost statistics derived on a finite uniform model, with elementary marker-constellation identifiability bounds",
       "subject": "Discrete and projective geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact discrete- and projective-geometry theorems for noisy rigid constellations and rectified stereo matching: (1) bounded per-point localization noise <= eps obeys pairwise edge perturbation | ||q_i - q_j|| - ||p_i - p_j|| | <= 2 eps; (2) distinct edge-length gap Delta_min > 4 eps uniquely preserves edge ordering (zero permutation/yaw-flip ambiguity), whereas Delta_min <= 4 eps admits an exact swap witness; (3) triangle altitude h > 0 strictly preserves signed normal orientation under vertex noise iff 2 eps < h; (4) K targets over image height H with epipolar band delta_y yield <= 2(K - 1) delta_y / H expected ghosts per target and <= 2 K(K - 1) delta_y / H total; and (5) a depth-offset ghost at z + dz > 0 creates third-view parallax f b_3 |dz| / (z(z + dz)) >= f b_3 |dz| / (z(z + |dz|)), strictly exceeding 2 sigma_u whenever 2 sigma_u z(z + |dz|) < f b_3 |dz|.",
+      "statement": "On the finite model of m independent uniform rows on an H-row image, the expected number of targets in an epipolar band is derived by linearity of expectation: m|B|/H, with |band| <= 2 delta + 1 and equality for interior reference rows; the exact no-ghost probability is (1 - |B|/H)^m and P(some ghost) <= m|B|/H; averaged over a uniform reference row the expectation is m N/H^2 with N <= (2 delta + 1)H. Elementary supporting results: edge-length perturbation, 4 eps order preservation of two scalar edge lengths (scalar swap existence only), a scalar normal-only altitude model (perturbations normal to the base only; in-plane vertex noise can flip orientation with 2 eps < h) and third-view parallax lower bound. Known (a-contrario false-alarm counting); formalization only.",
       "proof": "results/marker-constellation-epipolar-barriers/PROOF.md",
       "tests": [
         "test_marker_epipolar.py"
@@ -5716,26 +5721,43 @@
         "files": [
           "formal/Formal/Geometry/MarkerEpipolar.lean"
         ],
-        "statement_correspondence": "results/marker-constellation-epipolar-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib. Finite uniform model Fin m -> Fin H with integer band half-width; expectation, exact no-ghost count and union bound derived; band size bound and interior attainment; elementary deterministic bounds with existence statements. No continuous model, no real-image claim.",
         "theorems": [
           "Formal.Geometry.MarkerEpipolar.edge_length_perturb",
           "Formal.Geometry.MarkerEpipolar.constellation_ident",
           "Formal.Geometry.MarkerEpipolar.altitude_orient_wall",
-          "Formal.Geometry.MarkerEpipolar.epipolar_ghost_ceil",
+          "Formal.Geometry.MarkerEpipolar.card_coord_mem",
+          "Formal.Geometry.MarkerEpipolar.expected_ghosts_eq",
+          "Formal.Geometry.MarkerEpipolar.no_ghost_count",
+          "Formal.Geometry.MarkerEpipolar.some_ghost_le",
+          "Formal.Geometry.MarkerEpipolar.epipolar_expected_ghosts",
+          "Formal.Geometry.MarkerEpipolar.epipolar_expected_ghosts_avg",
           "Formal.Geometry.MarkerEpipolar.third_view_reproj_lb"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of pairwise edge-length perturbation sandwiches, 4 eps permutation-free constellation identifiability, triangle altitude orientation preservation, quadratic stereo epipolar ghost ceilings, and third-view parallax ghost separation."
+        "statement_correspondence": "results/marker-constellation-epipolar-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1017/CBO9780511811685",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Multiple View Geometry in Computer Vision"
+        },
+        {
+          "url": "https://doi.org/10.1023/B:VISI.0000013094.38752.54",
+          "recorded": "2026-12-06",
+          "title": "A Probabilistic Criterion to Detect Rigid Point Matches Between Two Images and Estimate the Fundamental Matrix"
+        },
+        {
+          "url": "https://arxiv.org/abs/1112.1187",
+          "recorded": "2026-12-06",
+          "title": "Meaningful Matches in Stereovision"
         }
       ],
       "dependencies": [
         "shared-frame-stereo-bounds",
         "kabsch-procrustes-rigidity"
-      ]
+      ],
+      "novelty": "known"
     },
     {
       "id": "underactuated-thrust-intercept-barriers",
@@ -5796,11 +5818,11 @@
     },
     {
       "id": "assignment-occlusion-barriers",
-      "title": "Multi-target Hungarian assignment margins, spectral disambiguation, and safe occlusion horizons",
+      "title": "Assignment margins, LP integrality via Birkhoff-von Neumann, Kuhn dual certificates, and an occlusion horizon derived from a variance recursion",
       "subject": "Stochastic tracking and combinatorial assignment",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact multi-target tracking and assignment theorems: (1) 2x2 minimum-squared-distance Hungarian assignment uniquely recovers true identities whenever ||x_1 - x_2|| > 2 r (under measurement noise <= r), with exact tie witness at 2 r; (2) Gaussian Chernoff swap bound (1/2) exp(-Delta^2 / (8 sigma^2)) <= delta holds iff Delta / sigma >= sqrt(8 ln(1 / (2 delta))); (3) augmenting spatial state with an orthogonal spectral feature preserves positive joint Mahalanobis separation >= Delta_f / sigma_f > 0 even at collision Delta = 0; (4) under linear occlusion variance P_0 + k Q, kappa sqrt(P_0 + k Q) <= R_cap holds iff k <= ((R_cap / kappa)^2 - P_0) / Q; and (5) when k_go > k_max, blind continuation incurs strictly positive wasted energy plus violation penalty compared to immediate abort.",
+      "statement": "Proved: n-target noise-margin uniqueness of the identity assignment (sharp tie witness for n = 2); for every real cost matrix the doubly-stochastic LP relaxation of the assignment problem attains its optimum at a permutation matrix (from Mathlib's Birkhoff theorem); Kuhn weak duality and complementary slackness (tight dual-feasible potentials certify an optimal assignment); the occlusion variance recursion P(k+1) = P(k) + Q has closed form P0 + kQ, the maximal safe horizon is floor(((R/kappa)^2 - P0)/Q) with K safe and K+1 unsafe, and, as an elementary corollary, blind continuation beyond K costs more than any abort cost a <= C. Elementary supporting results: Chernoff-form threshold inversion (Gaussian tail not derived), spectral collision margin. Known results; formalization only.",
       "proof": "results/assignment-occlusion-barriers/PROOF.md",
       "tests": [
         "test_assign_occlusion.py"
@@ -5813,25 +5835,52 @@
         "files": [
           "formal/Formal/Stats/AssignOcclusion.lean"
         ],
-        "statement_correspondence": "results/assignment-occlusion-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib. Finite index sets, real costs; LP integrality and Kuhn dual certificate proved; strong duality and Hungarian-algorithm correctness not formalized; occlusion horizon derived from the scalar variance recursion with attainment; Gaussian tail not derived.",
         "theorems": [
           "Formal.Stats.AssignOcclusion.hungarian_zero_swap",
+          "Formal.Stats.AssignOcclusion.hungarian_n_target_unique",
+          "Formal.Stats.AssignOcclusion.assignment_lp_integrality",
+          "Formal.Stats.AssignOcclusion.assignment_dual_certificate",
           "Formal.Stats.AssignOcclusion.gaussian_swap_bound",
           "Formal.Stats.AssignOcclusion.spectral_collision_sep",
           "Formal.Stats.AssignOcclusion.safe_occlusion_kmax",
-          "Formal.Stats.AssignOcclusion.occlusion_abort_opt"
+          "Formal.Stats.AssignOcclusion.occludedVar_closed",
+          "Formal.Stats.AssignOcclusion.safe_horizon_floor",
+          "Formal.Stats.AssignOcclusion.blind_vs_abort"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of 2x2 Hungarian zero-swap margins, Gaussian swap Chernoff thresholds, orthogonal spectral collision disambiguation, exact safe occlusion horizons, and abort decision optimality."
+        "statement_correspondence": "results/assignment-occlusion-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1002/nav.3800020109",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "The Hungarian method for the assignment problem"
+        },
+        {
+          "url": "https://doi.org/10.1137/0105003",
+          "recorded": "2026-12-06",
+          "title": "Algorithms for the Assignment and Transportation Problems"
+        },
+        {
+          "url": "https://doi.org/10.1515/9781400881970-002",
+          "recorded": "2026-12-06",
+          "title": "1. A Certain Zero-sum Two-person Game Equivalent to the Optimal Assignment Problem"
+        },
+        {
+          "url": "https://doi.org/10.1115/1.3662552",
+          "recorded": "2026-12-06",
+          "title": "A New Approach to Linear Filtering and Prediction Problems"
+        },
+        {
+          "url": "https://doi.org/10.1109/TAC.1979.1102177",
+          "recorded": "2026-12-06",
+          "title": "An algorithm for tracking multiple targets"
         }
       ],
       "dependencies": [
         "kalman-fusion-barriers"
-      ]
+      ],
+      "novelty": "known"
     },
     {
       "id": "funnel-docking-capture-barriers",

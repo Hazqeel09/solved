@@ -359,7 +359,12 @@
         "Formal.Geometry.MarkerEpipolar.edge_length_perturb",
         "Formal.Geometry.MarkerEpipolar.constellation_ident",
         "Formal.Geometry.MarkerEpipolar.altitude_orient_wall",
-        "Formal.Geometry.MarkerEpipolar.epipolar_ghost_ceil",
+        "Formal.Geometry.MarkerEpipolar.card_coord_mem",
+        "Formal.Geometry.MarkerEpipolar.expected_ghosts_eq",
+        "Formal.Geometry.MarkerEpipolar.no_ghost_count",
+        "Formal.Geometry.MarkerEpipolar.some_ghost_le",
+        "Formal.Geometry.MarkerEpipolar.epipolar_expected_ghosts",
+        "Formal.Geometry.MarkerEpipolar.epipolar_expected_ghosts_avg",
         "Formal.Geometry.MarkerEpipolar.third_view_reproj_lb"
       ]
     },
@@ -459,7 +464,10 @@
         "Formal.Geometry.StereoBounds.common_mode_cancel",
         "Formal.Geometry.StereoBounds.subpixel_log_contrast",
         "Formal.Geometry.StereoBounds.disparity_depth_box",
-        "Formal.Geometry.StereoBounds.baseline_sweet_spot"
+        "Formal.Geometry.StereoBounds.baseline_sweet_spot",
+        "Formal.Geometry.StereoBounds.stereo_depth_error_exact",
+        "Formal.Geometry.StereoBounds.stereo_sensitivities",
+        "Formal.Geometry.StereoBounds.exact_baseline_box"
       ]
     },
     {
@@ -1097,7 +1105,12 @@
         "Formal.Stats.AssignOcclusion.gaussian_swap_bound",
         "Formal.Stats.AssignOcclusion.spectral_collision_sep",
         "Formal.Stats.AssignOcclusion.safe_occlusion_kmax",
-        "Formal.Stats.AssignOcclusion.occlusion_abort_opt"
+        "Formal.Stats.AssignOcclusion.hungarian_n_target_unique",
+        "Formal.Stats.AssignOcclusion.assignment_lp_integrality",
+        "Formal.Stats.AssignOcclusion.assignment_dual_certificate",
+        "Formal.Stats.AssignOcclusion.occludedVar_closed",
+        "Formal.Stats.AssignOcclusion.safe_horizon_floor",
+        "Formal.Stats.AssignOcclusion.blind_vs_abort"
       ]
     },
     {

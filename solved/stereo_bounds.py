@@ -65,3 +65,33 @@ def max_baseline_for_sweet_spot(
     if d_max <= 0 or eps_z <= 0 or focal <= 0 or sigma_d <= 0:
         raise ValueError("d_max, eps_z, focal, and sigma_d must be positive")
     return (d_max * d_max * eps_z) / (focal * sigma_d)
+
+
+def signed_depth_error(
+    focal: Fraction, baseline: Fraction, disparity: Fraction, delta_d: Fraction
+) -> Fraction:
+    """Exact signed depth error f b / (d + delta_d) - f b / d (requires d + delta_d > 0)."""
+    if focal <= 0 or baseline <= 0 or disparity <= 0 or disparity + delta_d <= 0:
+        raise ValueError("require f, b, d > 0 and d + delta_d > 0")
+    return focal * baseline / (disparity + delta_d) - focal * baseline / disparity
+
+
+def worst_case_depth_error(
+    focal: Fraction, baseline: Fraction, disparity: Fraction, sigma_d: Fraction
+) -> Fraction:
+    """Maximum of |signed_depth_error| over |delta_d| <= sigma_d; attained at delta_d = -sigma_d."""
+    if sigma_d < 0 or sigma_d >= disparity:
+        raise ValueError("require 0 <= sigma_d < d")
+    return abs(signed_depth_error(focal, baseline, disparity, -sigma_d))
+
+
+def exact_min_baseline(
+    z_max: Fraction, sigma_d: Fraction, focal: Fraction, eps_z: Fraction
+) -> Fraction:
+    """Smallest b with worst-case |depth error| <= eps_z on every depth in (0, z_max].
+
+    b = z_max sigma_d (z_max + eps_z) / (f eps_z) (exact, not first order).
+    """
+    if z_max <= 0 or sigma_d <= 0 or focal <= 0 or eps_z <= 0:
+        raise ValueError("z_max, sigma_d, focal, and eps_z must be positive")
+    return z_max * sigma_d * (z_max + eps_z) / (focal * eps_z)

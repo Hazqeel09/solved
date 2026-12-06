@@ -2,26 +2,21 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Tactic
 
 /-!
-# Shared-Frame Stereo Triangulation, Common-Mode Cancellation, and Sub-Pixel Log-Contrast Floors
+# Rectified-stereo triangulation error, common-mode cancellation, and baseline bounds
 
-Five exact projective-geometry and photometric-detection theorems:
-1. `stereo_triang_envelope`: Exact worst-case depth error envelope for rectified stereo
-   `z = f b / d` under bounded disparity error `|δd| ≤ σ_d < d`, and exact anisotropy ratio
-   `(z^2 / (f b)) / (z / f) = z / b`.
-2. `common_mode_cancel`: Under shared-frame affine/rigid calibration perturbations
-   `p̂_k = (1 + ε_s) (δR p_k) + δt + η_k`, the shared translation `δt` cancels identically in
-   `p̂₁ - p̂₂` and calibration error scales as `O(‖p₁ - p₂‖)` (vanishing as `p₂ → p₁`).
-3. `subpixel_log_contrast`: Exact necessary and sufficient condition for a sub-pixel target of
-   area fraction `η ∈ (0, 1]` and radiance ratio `ρ > 0` to exceed log-contrast threshold `Θ > 0`,
-   proving a hard dark-target impossibility wall `η < 1 - exp(-Θ)` vs. universal bright-target
-   feasibility `ρ ≥ 1 + (exp Θ - 1) / η`.
-4. `disparity_depth_box`: Minimum stereo baseline `b ≥ z_max^2 σ_d / (f ε_z)` for worst-case
-   first-order depth accuracy `≤ ε_z` across `[z_min, z_max]`.
-5. `baseline_sweet_spot`: Exact feasibility condition `b ≤ d_max^2 ε_z / (f σ_d)` for a nonempty
-   certified depth box `[f b / d_max, √(f b ε_z / σ_d)]`.
+Contents (see `results/shared-frame-stereo-bounds/PROOF.md`):
+* `stereo_triang_envelope`, `stereo_depth_error_exact`: the worst-case depth-error envelope, an exact
+  signed-error identity, and attainment of the envelope.
+* `stereo_sensitivities`: first-order sensitivities as derivatives (`HasDerivAt`).
+* `exact_baseline_box`: exact-baseline iff for guaranteed depth accuracy (necessity via attainment).
+* `common_mode_cancel`, `subpixel_log_contrast`, `disparity_depth_box`, `baseline_sweet_spot`:
+  elementary algebra/analysis (no sharpness beyond the stated iff).
 -/
 
 namespace Formal.Geometry.StereoBounds
@@ -119,7 +114,7 @@ log-contrast threshold `Θ > 0`, the mixed pixel ratio is `M = 1 - η + η * ρ 
 (a) Bright-target exact threshold: `Θ ≤ Real.log M ↔ 1 + (Real.exp Θ - 1) / η ≤ ρ`.
 (b) Dark-target exact threshold: `Θ ≤ -Real.log M ↔ (1 - Real.exp (-Θ)) / η ≤ 1 - ρ`.
 (c) Dark-target impossibility wall: if `η < 1 - Real.exp (-Θ)`, then `-Real.log M < Θ` for EVERY
-    nonnegative radiance ratio `ρ > 0` (even perfectly black targets fail to trigger!). -/
+    nonnegative radiance ratio `ρ > 0` (every radiance ratio `ρ > 0`, however small, fails to trigger). -/
 theorem subpixel_log_contrast {η ρ Θ : ℝ} (hη0 : 0 < η) (hη1 : η ≤ 1) (hρ : 0 < ρ) :
     let M : ℝ := 1 - η + η * ρ
     0 < M ∧
@@ -197,7 +192,7 @@ theorem disparity_depth_box {f b σd εz zmin zmax : ℝ}
     have hnum : z ^ 2 * σd ≤ zmax ^ 2 * σd := mul_le_mul_of_nonneg_right hz_sq (le_of_lt hσ)
     exact (div_le_iff₀ hfb).mpr (by linarith)
 
-/-- **Theorem 5 (Certified Stereo Sweet-Spot Box Existence Criterion).**
+/-- **Theorem 5 (Stereo Sweet-Spot Box Existence Criterion).**
 Given maximum searchable disparity `d_max > 0`, focal length `f > 0`, disparity noise `σ_d > 0`,
 and depth-error budget `ε_z > 0`, the near overlap limit `z_min = f * b / d_max` and far accuracy
 limit `z_max = √(f * b * ε_z / σ_d)` form a nonempty depth box `z_min ≤ z_max` if and only if
@@ -232,5 +227,132 @@ theorem baseline_sweet_spot {f b dmax σd εz : ℝ}
     have h2 : (f * b) * (f * b * σd) ≤ (f * b) * (dmax ^ 2 * εz) :=
       mul_le_mul_of_nonneg_left (by linarith) (le_of_lt hfb)
     linarith
+
+
+/-- **Theorem 1a (exact depth error identity and attainment of the worst case).**
+For `f, b, d > 0`, `z = f b / d`, `0 ≤ σ_d < d`:
+(a) for every `δd` with `d + δd > 0`, the signed depth error satisfies the identity
+    `f b / (d + δd) - z = -(z^2 δd) / (f b + z δd)`;
+(b) the envelope `z^2 σ_d / (f b - z σ_d)` of `stereo_triang_envelope` is attained by some
+    admissible disparity error (the proof uses `δd = -σ_d`);
+(c) for `σ_d > 0` the opposite-sign extreme `δd = +σ_d` gives the strictly smaller magnitude
+    `z^2 σ_d / (f b + z σ_d)`. -/
+theorem stereo_depth_error_exact {f b d σd : ℝ} (hf : 0 < f) (hb : 0 < b) (hd : 0 < d)
+    (hσ0 : 0 ≤ σd) (hσ : σd < d) :
+    let z : ℝ := f * b / d
+    (∀ δd : ℝ, 0 < d + δd → f * b / (d + δd) - z = -(z ^ 2 * δd) / (f * b + z * δd)) ∧
+    (∃ δd : ℝ, |δd| ≤ σd ∧ |f * b / (d + δd) - z| = z ^ 2 * σd / (f * b - z * σd)) ∧
+    (0 < σd → |f * b / (d + σd) - z| = z ^ 2 * σd / (f * b + z * σd) ∧
+      z ^ 2 * σd / (f * b + z * σd) < z ^ 2 * σd / (f * b - z * σd)) := by
+  intro z
+  have hfb : 0 < f * b := mul_pos hf hb
+  have hz : 0 < z := div_pos hfb hd
+  have hd_sub : 0 < d - σd := sub_pos.mpr hσ
+  have hzd : z * d = f * b := by dsimp [z]; field_simp
+  have hden : f * b - z * σd = z * (d - σd) := by rw [← hzd]; ring
+  have hden_pos : 0 < f * b - z * σd := by rw [hden]; exact mul_pos hz hd_sub
+  have gen : ∀ δd : ℝ, 0 < d + δd →
+      f * b / (d + δd) - z = -(z ^ 2 * δd) / (f * b + z * δd) := by
+    intro δd hpos
+    have hden2 : f * b + z * δd = z * (d + δd) := by rw [← hzd]; ring
+    have hne : f * b + z * δd ≠ 0 := by rw [hden2]; exact (mul_pos hz hpos).ne'
+    rw [eq_div_iff hne]
+    have h3 : f * b / (d + δd) * (z * (d + δd)) = f * b * z := by
+      field_simp
+    have h4 : z * z * d = z * (f * b) := by rw [← hzd]; ring
+    calc (f * b / (d + δd) - z) * (f * b + z * δd)
+        = (f * b / (d + δd) - z) * (z * (d + δd)) := by rw [hden2]
+      _ = f * b * z - z * z * (d + δd) := by rw [sub_mul, h3]; ring
+      _ = -(z ^ 2 * δd) := by nlinarith [h4]
+  refine ⟨gen, ?_, ?_⟩
+  · refine ⟨-σd, ?_, ?_⟩
+    · rw [abs_neg, abs_of_nonneg hσ0]
+    · have hpos : 0 < d + -σd := by linarith
+      rw [gen (-σd) hpos, abs_of_nonneg]
+      · congr 1
+        · ring
+        · ring
+      · apply div_nonneg
+        · nlinarith [sq_nonneg z]
+        · linarith
+  · intro hσp
+    have hpos : 0 < d + σd := by linarith
+    have hden3 : 0 < f * b + z * σd := by nlinarith [mul_pos hz hσp]
+    refine ⟨?_, ?_⟩
+    · rw [gen σd hpos, abs_div, abs_neg, abs_of_nonneg (by positivity : 0 ≤ z ^ 2 * σd),
+        abs_of_pos hden3]
+    · apply div_lt_div_of_pos_left (by positivity) hden_pos
+      have : 0 < z * σd := mul_pos hz hσp
+      linarith
+
+/-- **Theorem 1b (first-order sensitivities are the derivatives).**
+For `f, b, d > 0` and `z = f b / d`: the depth map `d ↦ f b / d` has derivative
+`-(z^2 / (f b))` at `d`, and the lateral coordinate map `u ↦ b (u - c) / d` has derivative `z / f`;
+the ratio of their magnitudes is `z / b`. -/
+theorem stereo_sensitivities {f b d c u : ℝ} (hf : 0 < f) (hb : 0 < b) (hd : 0 < d) :
+    let z : ℝ := f * b / d
+    HasDerivAt (fun d' : ℝ => f * b / d') (-(z ^ 2 / (f * b))) d ∧
+    HasDerivAt (fun u' : ℝ => b * (u' - c) / d) (z / f) u ∧
+    (z ^ 2 / (f * b)) / (z / f) = z / b := by
+  intro z
+  have hfb : 0 < f * b := mul_pos hf hb
+  refine ⟨?_, ?_, ?_⟩
+  · have h := (hasDerivAt_inv hd.ne').const_mul (f * b)
+    have e : (fun d' : ℝ => f * b / d') = fun d' => f * b * d'⁻¹ := by
+      funext x; rw [div_eq_mul_inv]
+    rw [e]
+    convert h using 1
+    dsimp [z]; field_simp
+  · have h : HasDerivAt (fun u' : ℝ => b * (u' - c) / d) (b * 1 / d) u :=
+      HasDerivAt.div_const (HasDerivAt.const_mul b (HasDerivAt.sub_const c (hasDerivAt_id u))) d
+    convert h using 1
+    dsimp [z]; field_simp
+  · have hz : 0 < z := div_pos hfb hd
+    field_simp
+
+/-- **Theorem 4a (exact baseline for guaranteed depth accuracy, with attainment).**
+Let `f, σ_d, ε_z > 0`, `0 < z_min ≤ z_max`, and assume the disparity stays positive
+(`z_max σ_d < f b`). Then guaranteed accuracy `|f b / (d_z + δd) - z| ≤ ε_z` for every depth
+`z ∈ [z_min, z_max]` (with `d_z = f b / z`) and every disparity error `|δd| ≤ σ_d` holds if and
+only if `b ≥ z_max σ_d (z_max + ε_z) / (f ε_z)`. This is the exact (not first-order) baseline
+threshold; necessity uses attainment of the envelope at `δd = -σ_d`. -/
+theorem exact_baseline_box {f b σd εz zmin zmax : ℝ} (hf : 0 < f) (hb : 0 < b)
+    (hσ : 0 < σd) (hε : 0 < εz) (hzmin : 0 < zmin) (hzle : zmin ≤ zmax)
+    (hpos : zmax * σd < f * b) :
+    (∀ z : ℝ, zmin ≤ z → z ≤ zmax → ∀ δd : ℝ, |δd| ≤ σd →
+        |f * b / (f * b / z + δd) - z| ≤ εz) ↔
+      zmax * σd * (zmax + εz) / (f * εz) ≤ b := by
+  have hfb : 0 < f * b := mul_pos hf hb
+  have hzmax : 0 < zmax := lt_of_lt_of_le hzmin hzle
+  have hfε : 0 < f * εz := mul_pos hf hε
+  have key : ∀ z : ℝ, 0 < z → z * σd < f * b →
+      (z ^ 2 * σd / (f * b - z * σd) ≤ εz ↔ z * σd * (z + εz) / (f * εz) ≤ b) := by
+    intro z hz hzs
+    have hden : 0 < f * b - z * σd := by linarith
+    rw [div_le_iff₀ hden, div_le_iff₀ hfε]
+    constructor <;> intro h <;> nlinarith [h]
+  constructor
+  · intro hall
+    have hd : 0 < f * b / zmax := div_pos hfb hzmax
+    have hσd : σd < f * b / zmax := by rw [lt_div_iff₀ hzmax]; linarith
+    obtain ⟨_, ⟨δ, hδ, heq⟩, _⟩ := stereo_depth_error_exact hf hb hd hσ.le hσd
+    have hz : f * b / (f * b / zmax) = zmax := by field_simp
+    have h1 := hall zmax hzle le_rfl δ hδ
+    simp only [hz] at heq h1 ⊢
+    rw [heq] at h1
+    exact (key zmax hzmax hpos).mp h1
+  · intro hb' z hz1 hz2 δ hδ
+    have hz0 : 0 < z := lt_of_lt_of_le hzmin hz1
+    have hzs : z * σd < f * b := by nlinarith
+    have hd : 0 < f * b / z := div_pos hfb hz0
+    have hσd : σd < f * b / z := by rw [lt_div_iff₀ hz0]; linarith
+    have h1 := (stereo_triang_envelope hf hb hd hδ hσd).1
+    have hzz : f * b / (f * b / z) = z := by field_simp
+    simp only [hzz] at h1
+    refine le_trans h1 ((key z hz0 hzs).mpr ?_)
+    have hmono : z * σd * (z + εz) ≤ zmax * σd * (zmax + εz) := by
+      have : z * (z + εz) ≤ zmax * (zmax + εz) := by nlinarith
+      nlinarith [this]
+    exact le_trans (div_le_div_of_nonneg_right hmono hfε.le) hb'
 
 end Formal.Geometry.StereoBounds

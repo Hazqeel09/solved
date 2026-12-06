@@ -44,16 +44,45 @@ def altitude_orientation_safe(altitude: Fraction, eps: Fraction) -> bool:
     return 2 * eps < altitude
 
 
-def epipolar_ghost_expectation(
-    num_targets: int, image_height: Fraction, delta_y: Fraction
-) -> tuple[Fraction, Fraction]:
-    """Return (per-target expected ghosts, total expected ghost pairs) in rectified stereo."""
-    if num_targets < 1 or image_height <= 0 or delta_y <= 0:
-        raise ValueError("require num_targets >= 1, image_height > 0, delta_y > 0")
-    prob = min(Fraction(1), 2 * delta_y / image_height)
-    per_target = Fraction(num_targets - 1) * prob
-    total = Fraction(num_targets) * per_target
-    return per_target, total
+def band_size(num_rows: int, delta: int, row: int) -> int:
+    """Number of rows y in [0, num_rows) with |y - row| <= delta (the epipolar band)."""
+    if num_rows <= 0 or delta < 0 or not (0 <= row < num_rows):
+        raise ValueError("require num_rows > 0, delta >= 0, 0 <= row < num_rows")
+    return min(num_rows - 1, row + delta) - max(0, row - delta) + 1
+
+
+def expected_ghosts(num_others: int, num_rows: int, delta: int, row: int) -> Fraction:
+    """Expected number of ghost candidates: m independent uniform rows, band around `row`.
+
+    Closed form m * |band| / H (linearity of expectation); see the enumeration oracle in the tests.
+    """
+    if num_others < 0:
+        raise ValueError("num_others must be nonnegative")
+    return Fraction(num_others * band_size(num_rows, delta, row), num_rows)
+
+
+def no_ghost_probability(num_others: int, num_rows: int, delta: int, row: int) -> Fraction:
+    """Exact probability that none of m independent uniform rows falls in the band."""
+    if num_others < 0:
+        raise ValueError("num_others must be nonnegative")
+    size = band_size(num_rows, delta, row)
+    return Fraction(num_rows - size, num_rows) ** num_others
+
+
+def near_pair_count(num_rows: int, delta: int) -> int:
+    """Number of ordered row pairs (a, b) in [0, H)^2 with |a - b| <= delta (closed form)."""
+    if num_rows <= 0 or delta < 0:
+        raise ValueError("require num_rows > 0 and delta >= 0")
+    if delta >= num_rows:
+        return num_rows * num_rows
+    return (2 * delta + 1) * num_rows - delta * (delta + 1)
+
+
+def expected_ghosts_averaged(num_others: int, num_rows: int, delta: int) -> Fraction:
+    """Expected ghosts of a target whose own row is also uniform: m * N / H^2."""
+    if num_others < 0:
+        raise ValueError("num_others must be nonnegative")
+    return Fraction(num_others * near_pair_count(num_rows, delta), num_rows * num_rows)
 
 
 def third_view_reprojection_residual(
@@ -65,3 +94,12 @@ def third_view_reprojection_residual(
     exact = abs(focal * baseline3 / depth - focal * baseline3 / (depth + depth_offset))
     lb = focal * baseline3 * abs(depth_offset) / (depth * (depth + abs(depth_offset)))
     return exact, lb
+
+
+def signed_orientation(
+    p1: Sequence[Fraction], p2: Sequence[Fraction], p3: Sequence[Fraction]
+) -> Fraction:
+    """2D orientation cross product (p2 - p1) x (p3 - p1); positive for counter-clockwise."""
+    if not (len(p1) == len(p2) == len(p3) == 2):
+        raise ValueError("points must be 2D")
+    return (p2[0] - p1[0]) * (p3[1] - p1[1]) - (p2[1] - p1[1]) * (p3[0] - p1[0])

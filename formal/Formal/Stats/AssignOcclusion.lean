@@ -2,25 +2,23 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.Convex.Birkhoff
+import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Tactic
 
 /-!
-# Multi-Target Assignment Identity Margins, Spectral Disambiguation, and Occlusion Horizons
+# Assignment margins, LP integrality, dual certificates, and occlusion horizons
 
-Five exact stochastic-tracking and combinatorial-assignment theorems:
-1. `hungarian_zero_swap`: For two targets `x₁, x₂` in any real inner product space with bounded
-   measurement noise `‖zᵢ - xᵢ‖ ≤ r`, the 2×2 minimum-squared-distance (Hungarian) assignment
-   uniquely recovers true identities whenever `2 r < ‖x₁ - x₂‖`, and ties sharply at `2 r`.
-2. `gaussian_swap_bound`: Under isotropic Gaussian noise `σ > 0` and separation `Δ > 0`, the
-   Chernoff-Mill swap ceiling `(1/2) exp(-Δ^2 / (8 σ^2)) ≤ δ` holds iff
-   `√(8 ln(1 / (2 δ))) ≤ Δ / σ`.
-3. `spectral_collision_sep`: Augmenting spatial state with an orthogonal spectral feature
-   separated by `Δ_f > 0` (noise `σ_f > 0`) preserves strictly positive joint Mahalanobis
-   distance `Δ_f / σ_f ≤ √((Δ / σ)^2 + (Δ_f / σ_f)^2)` even at terminal collision `Δ = 0`.
-4. `safe_occlusion_kmax`: Under linear occlusion variance inflation `P(k) = P₀ + k Q`, the
-   uncertainty envelope `κ √(P₀ + k Q) ≤ R_cap` holds iff `k ≤ ((R_cap / κ)^2 - P₀) / Q`.
-5. `occlusion_abort_opt`: Continuing blind interception is certified feasible iff `k_go ≤ k_max`;
-   when infeasible, immediate abort (`cost = 0`) strictly beats blind continuation.
+Contents (see `results/assignment-occlusion-barriers/PROOF.md`):
+* `hungarian_zero_swap`, `hungarian_n_target_unique`: noise-margin uniqueness of the identity
+  assignment (2 targets with a tie witness at `2r`; `n` targets, strict).
+* `assignment_lp_integrality`: Birkhoff–von Neumann consequence: the doubly-stochastic LP relaxation
+  of the assignment problem has an optimum at a permutation matrix (uses Mathlib's Birkhoff theorem).
+* `assignment_dual_certificate`: Kuhn weak duality and complementary slackness.
+* `gaussian_swap_bound`, `spectral_collision_sep`, `safe_occlusion_kmax`: elementary algebra
+  (threshold inversions); the Gaussian tail itself is NOT derived here.
+* `occludedVar_closed`, `safe_horizon_floor`, `blind_vs_abort`: the occlusion horizon derived from
+  the variance recursion `P(k+1) = P(k) + Q`, with attainment of the floor horizon.
 -/
 
 namespace Formal.Stats.AssignOcclusion
@@ -28,8 +26,8 @@ namespace Formal.Stats.AssignOcclusion
 /-- **Theorem 1 (Zero-Swap 2×2 Hungarian Assignment Margin & Sharpness Witness).**
 (a) In any real inner product space `E`, if `‖z₁ - x₁‖ ≤ r`, `‖z₂ - x₂‖ ≤ r` (`r ≥ 0`), and
     `2 * r < ‖x₁ - x₂‖`, then `‖z₁ - x₁‖^2 + ‖z₂ - x₂‖^2 < ‖z₁ - x₂‖^2 + ‖z₂ - x₁‖^2`.
-(b) Sharpness on `ℝ`: at `‖x₁ - x₂‖ = 2 * r`, `x₁ = 0, x₂ = 2 r, z₁ = z₂ = r` obeys
-    `|z₁ - x₁| = r`, `|z₂ - x₂| = r`, and exact cost tie `(z₁ - x₁)^2 + (z₂ - x₂)^2 = (z₁ - x₂)^2 + (z₂ - x₁)^2`. -/
+(b) Tie on `ℝ`: there exist `a₁ a₂ b₁ b₂` with `|a₁ - a₂| = 2 r` (the proof uses `a₁ = 0, a₂ = 2 r, b₁ = b₂ = r`) obeying
+    `|b₁ - a₁| ≤ r`, `|b₂ - a₂| ≤ r`, and the cost tie `(b₁ - a₁)^2 + (b₂ - a₂)^2 = (b₁ - a₂)^2 + (b₂ - a₁)^2`. -/
 theorem hungarian_zero_swap {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (x₁ x₂ z₁ z₂ : E) {r : ℝ} (hr : 0 ≤ r)
     (h1 : ‖z₁ - x₁‖ ≤ r) (h2 : ‖z₂ - x₂‖ ≤ r) :
@@ -58,8 +56,8 @@ theorem hungarian_zero_swap {E : Type*} [NormedAddCommGroup E] [InnerProductSpac
       rw [this, abs_neg, abs_of_nonneg hr]
     · ring
 
-/-- **Theorem 2 (Gaussian / Mahalanobis Pairwise Swap Chernoff Threshold).**
-For separation `Δ > 0`, noise scale `σ > 0`, and target swap probability `δ ∈ (0, 1 / 2]`:
+/-- **Theorem 2 (Inversion of a Chernoff-form expression; no Gaussian tail is derived).**
+For separation `Δ > 0`, noise scale `σ > 0`, and target level `δ ∈ (0, 1 / 2]`:
 `(1 / 2) * exp(-Δ^2 / (8 * σ^2)) ≤ δ ↔ √(8 * ln(1 / (2 * δ))) ≤ Δ / σ`. -/
 theorem gaussian_swap_bound {Δ σ δ : ℝ}
     (hΔ : 0 < Δ) (hσ : 0 < σ) (hδ0 : 0 < δ) (hδ1 : δ ≤ 1 / 2) :
@@ -151,14 +149,191 @@ theorem safe_occlusion_kmax {P₀ Q Rcap κ : ℝ} (hP : 0 ≤ P₀) (hQ : 0 < Q
     have hrhs : κ * (Rcap / κ) = Rcap := mul_div_cancel₀ Rcap (ne_of_gt hκ)
     linarith
 
-/-- **Theorem 5 (Continue-vs.-Abort Occlusion Decision Optimality).**
-Given remaining steps `k_go : ℕ`, certified budget `k_max : ℕ`, step energy `c_step > 0`, and
-violation penalty `C_viol > 0`: when `k_max < k_go`, blind continuation incurs strictly positive
-cost `0 < (k_go : ℝ) * c_step + C_viol`, strictly dominated by immediate abort (`cost = 0`). -/
-theorem occlusion_abort_opt {kgo kmax : ℕ} {cstep Cviol : ℝ}
-    (hc : 0 < cstep) (hC : 0 < Cviol) (hinfeas : kmax < kgo) :
-    0 < (kgo : ℝ) * cstep + Cviol := by
-  have hkpos : (0 : ℝ) < (kgo : ℝ) := by exact_mod_cast (by omega : 0 < kgo)
-  positivity
+/-- **Theorem 1b (n-target uniqueness of the identity assignment).**
+Let `x z : ι → E` (`ι` finite) with `‖z i - x i‖ ≤ r` for all `i` and pairwise separation
+`2 r < ‖x i - x j‖` for `i ≠ j`. Then every permutation `σ ≠ 1` has strictly larger total squared
+cost than the identity: `Σ ‖z i - x i‖² < Σ ‖z i - x (σ i)‖²`.
+(For `|ι| = 2` the margin `2r` is sharp; see `hungarian_zero_swap`.) -/
+theorem hungarian_n_target_unique {ι E : Type*} [Fintype ι] [DecidableEq ι]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] (x z : ι → E) {r : ℝ}
+    (hr : 0 ≤ r) (hz : ∀ i, ‖z i - x i‖ ≤ r)
+    (hsep : ∀ i j, i ≠ j → 2 * r < ‖x i - x j‖) (σ : Equiv.Perm ι) (hσ : σ ≠ 1) :
+    ∑ i, ‖z i - x i‖ ^ 2 < ∑ i, ‖z i - x (σ i)‖ ^ 2 := by
+  have hmoved : ∀ i, σ i ≠ i → ‖z i - x i‖ ^ 2 < ‖z i - x (σ i)‖ ^ 2 := by
+    intro i hi
+    have htri : ‖x i - x (σ i)‖ ≤ ‖x i - z i‖ + ‖z i - x (σ i)‖ :=
+      norm_sub_le_norm_sub_add_norm_sub (x i) (z i) (x (σ i))
+    rw [norm_sub_rev (x i) (z i)] at htri
+    have hs := hsep i (σ i) (Ne.symm hi)
+    have h1 : r < ‖z i - x (σ i)‖ := by linarith [hz i]
+    nlinarith [norm_nonneg (z i - x i), hz i]
+  obtain ⟨i₀, hi₀⟩ : ∃ i, σ i ≠ i := by
+    by_contra h
+    push Not at h
+    exact hσ (Equiv.ext h)
+  apply Finset.sum_lt_sum
+  · intro i _
+    by_cases hi : σ i = i
+    · rw [hi]
+    · exact (hmoved i hi).le
+  · exact ⟨i₀, Finset.mem_univ _, hmoved i₀ hi₀⟩
+
+open Matrix Finset in
+/-- **Theorem 6 (LP integrality for the assignment problem, via Birkhoff–von Neumann).**
+For every real cost matrix `C : Matrix n n ℝ` (`n` a finite type) there is a permutation `σ` such
+that (a) its permutation matrix is doubly stochastic and its linear cost `⟨C, P_σ⟩` equals the
+assignment cost `Σ C i (σ i)`, and (b) `Σ C i (σ i) ≤ ⟨C, M⟩` for EVERY doubly stochastic `M`.
+Hence the optimum of the doubly-stochastic LP relaxation is attained at a permutation matrix, and
+equals the minimum assignment cost. Uses Mathlib's `exists_eq_sum_perm_of_mem_doublyStochastic`
+(Birkhoff 1946; von Neumann 1953). -/
+theorem assignment_lp_integrality {n : Type*} [Fintype n] [DecidableEq n] (C : Matrix n n ℝ) :
+    ∃ σ : Equiv.Perm n,
+      σ.permMatrix ℝ ∈ doublyStochastic ℝ n ∧
+      (∑ i, ∑ j, C i j * σ.permMatrix ℝ i j = ∑ i, C i (σ i)) ∧
+      ∀ M ∈ doublyStochastic ℝ n, ∑ i, C i (σ i) ≤ ∑ i, ∑ j, C i j * M i j := by
+  classical
+  have hpm : ∀ τ : Equiv.Perm n,
+      ∑ i, ∑ j, C i j * τ.permMatrix ℝ i j = ∑ i, C i (τ i) := by
+    intro τ
+    refine sum_congr rfl fun i _ => ?_
+    simp [PEquiv.toMatrix_apply, Equiv.toPEquiv_apply]
+  obtain ⟨σ, -, hσ⟩ := Finset.exists_min_image Finset.univ
+    (fun τ : Equiv.Perm n => ∑ i, C i (τ i)) Finset.univ_nonempty
+  refine ⟨σ, permMatrix_mem_doublyStochastic, hpm σ, fun M hM => ?_⟩
+  obtain ⟨w, hw0, hw1, hwM⟩ := exists_eq_sum_perm_of_mem_doublyStochastic hM
+  have hMij : ∀ i j, M i j = ∑ τ : Equiv.Perm n, w τ * τ.permMatrix ℝ i j := by
+    intro i j
+    rw [← hwM]
+    simp [Matrix.sum_apply]
+  have hlin : ∑ i, ∑ j, C i j * M i j =
+      ∑ τ : Equiv.Perm n, w τ * ∑ i, C i (τ i) := by
+    have hCM : ∀ i j, C i j * M i j = ∑ τ : Equiv.Perm n, w τ * (C i j * τ.permMatrix ℝ i j) := by
+      intro i j
+      rw [hMij i j, Finset.mul_sum]
+      exact sum_congr rfl fun τ _ => by ring
+    calc ∑ i, ∑ j, C i j * M i j
+        = ∑ i, ∑ j, ∑ τ : Equiv.Perm n, w τ * (C i j * τ.permMatrix ℝ i j) := by simp_rw [hCM]
+      _ = ∑ i, ∑ τ : Equiv.Perm n, ∑ j, w τ * (C i j * τ.permMatrix ℝ i j) :=
+          sum_congr rfl fun i _ => Finset.sum_comm
+      _ = ∑ τ : Equiv.Perm n, ∑ i, ∑ j, w τ * (C i j * τ.permMatrix ℝ i j) := Finset.sum_comm
+      _ = ∑ τ : Equiv.Perm n, w τ * ∑ i, C i (τ i) := by
+          refine sum_congr rfl fun τ _ => ?_
+          rw [← hpm τ, Finset.mul_sum]
+          exact sum_congr rfl fun i _ => by rw [Finset.mul_sum]
+  rw [hlin]
+  calc ∑ i, C i (σ i) = (∑ τ : Equiv.Perm n, w τ) * ∑ i, C i (σ i) := by rw [hw1, one_mul]
+    _ = ∑ τ : Equiv.Perm n, w τ * ∑ i, C i (σ i) := by rw [Finset.sum_mul]
+    _ ≤ ∑ τ : Equiv.Perm n, w τ * ∑ i, C i (τ i) :=
+        Finset.sum_le_sum fun τ _ => mul_le_mul_of_nonneg_left (hσ τ (Finset.mem_univ _)) (hw0 τ)
+
+open Finset in
+/-- **Theorem 7 (Kuhn dual certificate / weak duality and complementary slackness).**
+Let `C : ι → ι → ℝ` and potentials `u v : ι → ℝ` be dual feasible: `u i + v j ≤ C i j` for all
+`i, j`. Then (a) every permutation has cost `≥ Σ u + Σ v`; (b) a permutation `σ` has cost exactly
+`Σ u + Σ v` iff all its edges are tight, `C i (σ i) = u i + v (σ i)`; (c) any such tight `σ` is
+an optimal assignment: `Σ C i (σ i) ≤ Σ C i (τ i)` for every permutation `τ`.
+(Kuhn 1955, the optimality criterion of the Hungarian method.) -/
+theorem assignment_dual_certificate {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (C : ι → ι → ℝ) (u v : ι → ℝ) (h : ∀ i j, u i + v j ≤ C i j) :
+    (∀ σ : Equiv.Perm ι, ∑ i, u i + ∑ j, v j ≤ ∑ i, C i (σ i)) ∧
+    (∀ σ : Equiv.Perm ι, ∑ i, C i (σ i) = ∑ i, u i + ∑ j, v j ↔
+      ∀ i, C i (σ i) = u i + v (σ i)) ∧
+    (∀ σ : Equiv.Perm ι, (∀ i, C i (σ i) = u i + v (σ i)) →
+      ∀ τ : Equiv.Perm ι, ∑ i, C i (σ i) ≤ ∑ i, C i (τ i)) := by
+  have hv : ∀ σ : Equiv.Perm ι, ∑ i, v (σ i) = ∑ j, v j := fun σ => Equiv.sum_comp σ v
+  have hgap : ∀ σ : Equiv.Perm ι,
+      ∑ i, C i (σ i) - (∑ i, u i + ∑ j, v j) = ∑ i, (C i (σ i) - (u i + v (σ i))) := by
+    intro σ
+    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, hv σ]
+  have hnn : ∀ σ : Equiv.Perm ι, ∀ i, 0 ≤ C i (σ i) - (u i + v (σ i)) :=
+    fun σ i => sub_nonneg.mpr (h i (σ i))
+  have ha : ∀ σ : Equiv.Perm ι, ∑ i, u i + ∑ j, v j ≤ ∑ i, C i (σ i) := by
+    intro σ
+    have := Finset.sum_nonneg (fun i (_ : i ∈ Finset.univ) => hnn σ i)
+    linarith [hgap σ]
+  refine ⟨ha, fun σ => ?_, fun σ hσ τ => ?_⟩
+  · constructor
+    · intro heq i
+      have h0 : ∑ i, (C i (σ i) - (u i + v (σ i))) = 0 := by rw [← hgap σ]; linarith
+      have := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => hnn σ i)).mp h0 i (Finset.mem_univ _)
+      linarith
+    · intro htight
+      have h0 : ∑ i, (C i (σ i) - (u i + v (σ i))) = 0 :=
+        Finset.sum_eq_zero fun i _ => by rw [htight i]; ring
+      linarith [hgap σ]
+  · have hs : ∑ i, C i (σ i) = ∑ i, u i + ∑ j, v j := by
+      have h0 : ∑ i, (C i (σ i) - (u i + v (σ i))) = 0 :=
+        Finset.sum_eq_zero fun i _ => by rw [hσ i]; ring
+      linarith [hgap σ]
+    rw [hs]
+    exact ha τ
+
+/-- **Theorem 5a (occlusion variance recursion).** Model: during an occlusion no measurement
+update occurs and the scalar state is a random walk, so the predicted variance obeys
+`P(k+1) = P(k) + Q` (Kalman prediction step with `F = 1`). -/
+def occludedVar (P₀ Q : ℝ) : ℕ → ℝ
+  | 0 => P₀
+  | k + 1 => occludedVar P₀ Q k + Q
+
+/-- The recursion has the closed form `P(k) = P₀ + k Q`. -/
+theorem occludedVar_closed (P₀ Q : ℝ) (k : ℕ) : occludedVar P₀ Q k = P₀ + (k : ℝ) * Q := by
+  induction k with
+  | zero => simp [occludedVar]
+  | succ k ih => simp [occludedVar, ih]; ring
+
+/-- **Theorem 4a (exact maximal safe occlusion horizon, with attainment).**
+Under the recursion `occludedVar`, with `0 ≤ P₀ ≤ (R_cap/κ)²`, `Q > 0`, `κ, R_cap > 0`, put
+`K = ⌊((R_cap/κ)² - P₀)/Q⌋₊`. Then for every `k : ℕ`, `κ √P(k) ≤ R_cap ↔ k ≤ K`; in particular
+`K` is safe and `K + 1` is NOT safe (`R_cap < κ √P(K+1)`). -/
+theorem safe_horizon_floor {P₀ Q Rcap κ : ℝ} (hP : 0 ≤ P₀) (hQ : 0 < Q) (hR : 0 < Rcap)
+    (hκ : 0 < κ) (h0 : P₀ ≤ (Rcap / κ) ^ 2) :
+    let K : ℕ := ⌊((Rcap / κ) ^ 2 - P₀) / Q⌋₊
+    (∀ k : ℕ, κ * Real.sqrt (occludedVar P₀ Q k) ≤ Rcap ↔ k ≤ K) ∧
+    κ * Real.sqrt (occludedVar P₀ Q K) ≤ Rcap ∧
+    Rcap < κ * Real.sqrt (occludedVar P₀ Q (K + 1)) := by
+  intro K
+  have hx : 0 ≤ ((Rcap / κ) ^ 2 - P₀) / Q := div_nonneg (by linarith) hQ.le
+  have hiff : ∀ k : ℕ, κ * Real.sqrt (occludedVar P₀ Q k) ≤ Rcap ↔ k ≤ K := by
+    intro k
+    rw [occludedVar_closed, safe_occlusion_kmax hP hQ hR hκ k]
+    exact (Nat.le_floor_iff hx).symm
+  refine ⟨hiff, (hiff K).mpr le_rfl, ?_⟩
+  have := (hiff (K + 1))
+  by_contra hcon
+  push Not at hcon
+  have := this.mp hcon
+  omega
+
+/-- **Theorem 5 (elementary corollary of `safe_horizon_floor`: penalty trigger and cost of blind continuation).**
+Let `blindCost` be the cost of continuing blind for `k_go` steps: step energy `c` per step plus a
+violation penalty `C` exactly when the occluded uncertainty envelope exceeds `R_cap` at step
+`k_go` (a consequence of `occludedVar`, not an assumed flag). With `K` as in `safe_horizon_floor`:
+(a) if `k_go ≤ K` there is no penalty: cost `= k_go c`;
+(b) if `K < k_go` the penalty is incurred: cost `= k_go c + C`, which is strictly larger than any
+    abort cost `a ≤ C`. -/
+noncomputable def blindCost (P₀ Q Rcap κ c C : ℝ) (kgo : ℕ) : ℝ :=
+  (kgo : ℝ) * c + if Rcap < κ * Real.sqrt (occludedVar P₀ Q kgo) then C else 0
+
+theorem blind_vs_abort {P₀ Q Rcap κ c C a : ℝ} (hP : 0 ≤ P₀) (hQ : 0 < Q) (hR : 0 < Rcap)
+    (hκ : 0 < κ) (h0 : P₀ ≤ (Rcap / κ) ^ 2) (hc : 0 < c) (ha : a ≤ C)
+    (kgo : ℕ) :
+    let K : ℕ := ⌊((Rcap / κ) ^ 2 - P₀) / Q⌋₊
+    (kgo ≤ K → blindCost P₀ Q Rcap κ c C kgo = (kgo : ℝ) * c) ∧
+    (K < kgo → blindCost P₀ Q Rcap κ c C kgo = (kgo : ℝ) * c + C ∧
+      a < blindCost P₀ Q Rcap κ c C kgo) := by
+  intro K
+  obtain ⟨hiff, -, -⟩ := safe_horizon_floor hP hQ hR hκ h0
+  refine ⟨fun hk => ?_, fun hk => ?_⟩
+  · have hsafe := (hiff kgo).mpr hk
+    simp [blindCost, not_lt.mpr hsafe]
+  · have hunsafe : ¬ κ * Real.sqrt (occludedVar P₀ Q kgo) ≤ Rcap := fun h =>
+      absurd ((hiff kgo).mp h) (not_le.mpr hk)
+    have hviol : Rcap < κ * Real.sqrt (occludedVar P₀ Q kgo) := not_le.mp hunsafe
+    have hcost : blindCost P₀ Q Rcap κ c C kgo = (kgo : ℝ) * c + C := by
+      simp [blindCost, hviol]
+    refine ⟨hcost, ?_⟩
+    have hk1 : (0 : ℝ) < (kgo : ℝ) := by exact_mod_cast (by omega : 0 < kgo)
+    rw [hcost]
+    nlinarith [mul_pos hk1 hc]
 
 end Formal.Stats.AssignOcclusion
