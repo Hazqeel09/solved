@@ -1523,7 +1523,7 @@
       "subject": "Matroid theory",
       "status": "finite-verification",
       "review": "independent-review-pending",
-      "statement": "For the 9,371 matroids T_k(PG(n-1,q)) plus m free points listed in the entry (q in {1,2,3,4,5,7,8,9,11,13,16}), the Z-polynomial, Chow polynomial and augmented Chow polynomial are real-rooted and the inverse Z-polynomial is unimodal and log-concave. For every modular geometric lattice the inverse Z-polynomial is sum_F |mu(0,F)||mu(F,1)| t^{crk F}, and for PG(r-1,q) with q >= 2 it is strictly log-concave with an explicit ratio tending to 1.",
+      "statement": "In the finite range listed in PROOF.md (q in {1,2,3,4,5,7,8,9,11,13,16}; 9,371 matroids T_k(PG(n-1,q)) plus m free points, with m>0 only for n<=6), exact computation finds that the Z-polynomial, Chow polynomial and augmented Chow polynomial are real-rooted and the inverse Z-polynomial is unimodal and log-concave; no counterexample occurs there. This is finite evidence about four open conjectures, not a proof of any of them. Proved separately: for every modular geometric lattice the inverse Z-polynomial is sum_F |mu(0,F)||mu(F,1)| t^{crk F}, and for PG(r-1,q) with q >= 2 it is strictly log-concave with an explicit ratio tending to 1.",
       "proof": "results/q-uniform-matroid-checks/PROOF.md",
       "tests": [
         "test_q_uniform.py",
@@ -1546,46 +1546,57 @@
       "sources": [
         {
           "url": "https://arxiv.org/abs/1706.05575",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "The Z-polynomial of a matroid"
         },
         {
           "url": "https://arxiv.org/abs/2507.01332",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "The inverse $Z$-polynomial of a matroid"
         },
         {
           "url": "https://arxiv.org/abs/2212.03190",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Hilbert-Poincaré series of matroid Chow rings and intersection cohomology"
         },
         {
           "url": "https://arxiv.org/abs/2007.15349",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "The inverse Kazhdan-Lusztig polynomial of a matroid"
         },
         {
           "url": "https://arxiv.org/abs/1412.7408",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "The Kazhdan-Lusztig polynomial of a matroid"
         },
         {
           "url": "https://arxiv.org/abs/2208.04893",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Valuative invariants for large classes of matroids"
         },
         {
           "url": "https://arxiv.org/abs/2604.04550",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Matroid analogues of Gal's conjecture"
         },
         {
           "url": "https://arxiv.org/abs/2609.07636",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Real-rootedness of the $Z$-polynomials of sparse paving matroids and strict interlacing for uniform matroids"
         },
         {
           "url": "https://arxiv.org/abs/2607.24186",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Kazhdan-Lusztig polynomials of matroids need not be unimodal"
         },
         {
           "url": "https://arxiv.org/abs/2609.13417",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Prescribed Turán sign patterns for inverse Kazhdan-Lusztig polynomials of matroids"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "mixed"
     },
     {
       "id": "icg-energy-p2q3",
@@ -1593,14 +1604,16 @@
       "subject": "Spectral graph theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For distinct odd primes p, q, the set D* = {1, p^2, pq, q^2, p^2q^2, pq^3} uniquely maximises the energy of ICG(p^2q^3, D) (Roldan's Conjecture 1.3). The result is known (Park; Schreib; Jiang-Yang for q >= 5; Dong, Lean-formalized). This entry is an independent exact certificate on all real p, q >= 3, awaiting Lean verification.",
+      "statement": "For distinct odd primes p, q, the set D* = {1, p^2, pq, q^2, p^2q^2, pq^3} uniquely maximises the energy of ICG(p^2q^3, D) (Roldan's Conjecture 1.3). The result is known (Park and Schreib, unreviewed repository manuscripts; Jiang-Yang for q >= 5; Dong, Lean-formalized). This entry is an independent exact Python certificate for all real p, q >= 3, which is a draft proof awaiting Lean verification; spectrum-based computations at (p,q) = (5,3) and (3,5) agree.",
       "proof": "results/icg-energy-p2q3/PROOF.md",
       "tests": [
-        "test_icg_energy.py"
+        "test_icg_energy.py",
+        "test_icg_spectrum.py"
       ],
       "implementation": [
         "solved/icg_energy.py",
-        "checks/verify_icg_energy.py"
+        "checks/verify_icg_energy.py",
+        "solved/icg_spectrum.py"
       ],
       "formalization": {
         "status": "none",
@@ -1610,34 +1623,57 @@
       "sources": [
         {
           "url": "https://arxiv.org/abs/2604.09491",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Graph Energy Maximisation for Integral Circulant Graphs of Order $n = p^2q^3$"
         },
         {
           "url": "https://arxiv.org/abs/2608.29523",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Ramanujan Transforms and Maximum Energy of Odd-Total-Exponent Integral Circulants"
         },
         {
           "url": "https://arxiv.org/abs/2610.36883",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Maximum Energy of Integral Circulant Graphs with Same-Parity Exponents"
         },
         {
           "url": "https://github.com/the-omega-institute/trureturing/issues/19144",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Open problem (preregistration): prove Roldan Conjecture 1.3 (arXiv:2604.09491) that D* = {1, p^2, pq, q^2, p^2q^2, pq^3} uniquely maximises the integral circulant energy for n = p^2q^3, including the open case q = 3 · Issue #19144 · the-omega-institute/trureturing"
         },
         {
           "url": "https://github.com/Horace-Maxwell/ai4math-results/tree/8e81669b092b3620034c95d8690dbeb99da07ef1/papers/icg-q3-general",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "ai4math-results/papers/icg-q3-general at 8e81669b092b3620034c95d8690dbeb99da07ef1 · Horace-Maxwell/ai4math-results"
         },
         {
           "url": "https://github.com/coshaman/papers/tree/2f730393e3d5bed4d9641d7d79b1bdc57fbff05d",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "coshaman/papers at 2f730393e3d5bed4d9641d7d79b1bdc57fbff05d"
         },
         {
           "url": "https://github.com/jamesschreib/roldan-universality-conjecture/tree/95bb002688c65948a15cc9380e8e1f08f8bd6801",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "jamesschreib/roldan-universality-conjecture at 95bb002688c65948a15cc9380e8e1f08f8bd6801"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.laa.2012.04.012",
+          "recorded": "2026-12-06",
+          "title": "Extremal energies of integral circulant graphs via multiplicativity"
+        },
+        {
+          "url": "https://arxiv.org/abs/1809.09829",
+          "recorded": "2026-12-06",
+          "title": "Eigenvalues of Cayley graphs"
+        },
+        {
+          "url": "https://doi.org/10.1142/S1793042112501023",
+          "recorded": "2026-12-06",
+          "title": "Convolutions of Ramanujan sums and integral circulant graphs"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "icg-energy-exceptional-orders",
@@ -1645,17 +1681,19 @@
       "subject": "Spectral graph theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Exact Python certificates determine every maximal-energy divisor set of ICG(n, D), for all admissible primes, for 49 order families: 2^a p^b and 3^a p^b with at most 15 divisor cells, and 2pq, 3pq, 2^2pq, 2p^2q, 3^2pq, 3p^2q, 2p^3q, 6pq, 3*5*7*p, 15pq, 35pq with symbolic primes. The 3^a p^b rows reproduce theorems of Jiang-Yang and Dong; for the other 30 families no earlier treatment was found. For n = 2p^2q the maximiser depends on the sign of 5p^2 - 6pq + 9q - 8. The 19 families 2^a p^b are Lean-verified in the entry icg-energy-even-orders, and the two-symbolic-prime orders, including the sign rules for 2p^2q and 2p^3q, in icg-energy-two-symbolic-primes; the 3^a p^b rows reproduce known theorems.",
+      "statement": "Exact Python certificates (draft proofs, not formally verified) claim to determine every maximal-energy divisor set of ICG(n, D), for all admissible primes, for 49 order families: 2^a p^b and 3^a p^b with at most 15 divisor cells, and 2pq, 3pq, 2^2pq, 2p^2q, 3^2pq, 3p^2q, 2p^3q, 6pq, 3*5*7*p, 15pq, 35pq with symbolic primes. The 3^a p^b rows reproduce theorems of Jiang-Yang and Dong; for the other 30 families no earlier treatment was found. For n = 2p^2q the maximiser depends on the sign of 5p^2 - 6pq + 9q - 8. The 19 families 2^a p^b are Lean-verified in the entry icg-energy-even-orders, and the two-symbolic-prime orders, including the sign rules for 2p^2q and 2p^3q, in icg-energy-two-symbolic-primes; the 3^a p^b rows reproduce known theorems. Le and Sander (Linear Algebra Appl. 2012; Int. J. Number Theory 2012) were assessed through the survey arXiv:1809.09829 Section 6.2, not read directly; per the survey they determine the maximum over multiplicative sets, and its account contains no determination of E_max for a non-prime-power order. For 3pq, W. Garcia (Zenodo, 2 December 2026, doi:10.5281/zenodo.24763575, a preprint) independently proves that {1,pq,pr,qr} is the unique maximiser for odd primes p<q<r, which gives this entry's 3pq maximiser; the certificate here was recorded earlier (27 November 2026).",
       "proof": "results/icg-energy-exceptional-orders/PROOF.md",
       "tests": [
         "test_icg_families.py",
-        "test_icg_energy.py"
+        "test_icg_energy.py",
+        "test_icg_spectrum.py"
       ],
       "implementation": [
         "solved/icg_families.py",
         "solved/icg_energy.py",
         "checks/verify_icg_families.py",
-        "checks/expected/icg-families.json"
+        "checks/expected/icg-families.json",
+        "solved/icg_spectrum.py"
       ],
       "formalization": {
         "status": "none",
@@ -1665,32 +1703,59 @@
       "sources": [
         {
           "url": "https://arxiv.org/abs/1109.3616",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "The exact maximal energy of integral circulant graphs with prime power order"
         },
         {
           "url": "https://arxiv.org/abs/2608.29523",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Ramanujan Transforms and Maximum Energy of Odd-Total-Exponent Integral Circulants"
         },
         {
           "url": "https://arxiv.org/abs/2610.36883",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Maximum Energy of Integral Circulant Graphs with Same-Parity Exponents"
         },
         {
           "url": "https://arxiv.org/abs/2604.09491",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Graph Energy Maximisation for Integral Circulant Graphs of Order $n = p^2q^3$"
         },
         {
           "url": "https://arxiv.org/abs/1104.4261",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "New results on the energy of integral circulant graphs"
         },
         {
           "url": "https://github.com/Horace-Maxwell/ai4math-results/blob/8e81669b092b3620034c95d8690dbeb99da07ef1/papers/icg-q3-general/note.tex",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "ai4math-results/papers/icg-q3-general/note.tex at 8e81669b092b3620034c95d8690dbeb99da07ef1 · Horace-Maxwell/ai4math-results"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.laa.2012.04.012",
+          "recorded": "2026-12-06",
+          "title": "Extremal energies of integral circulant graphs via multiplicativity"
+        },
+        {
+          "url": "https://arxiv.org/abs/1809.09829",
+          "recorded": "2026-12-06",
+          "title": "Eigenvalues of Cayley graphs"
+        },
+        {
+          "url": "https://doi.org/10.1142/S1793042112501023",
+          "recorded": "2026-12-06",
+          "title": "Convolutions of Ramanujan sums and integral circulant graphs"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.24763575",
+          "recorded": "2026-12-06",
+          "title": "Energy Maximization for Integral Circulant Graphs of Square-Free Order n = pqr"
         }
       ],
       "dependencies": [
         "icg-energy-p2q3"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "icg-energy-even-orders",
@@ -1698,15 +1763,17 @@
       "subject": "Spectral graph theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For every odd prime p and n = 2^a p^b with a, b >= 1 and (a+1)(b+1) <= 16, every set S of proper divisors of n satisfies E(ICG(n, S)) <= E_max(p), with equality exactly for the listed divisor sets (19 families; 2^3 p is stated for p >= 5 and n = 24 separately). For every a >= 2 and odd prime p, max_S E(ICG(2^a p, S)) = c_a p - d_a with c_a = (2^a(3a+4) + 2(-1)^a)/3 and d_a = (2^a(12a+10) + 8(-1)^a)/9, attained, for p >= 5 exactly by the sets containing 2^a, 2^(a-1)p and 1 but not 2^(a-1) or p, with exactly one of 2^k, 2^k p for 1 <= k <= a-2, alternating in k (two maximisers for a >= 3). Kernel-checked in Lean from Mathlib's eigenvalues through H. Dong's spectral bridge. No earlier treatment was found beyond n = 2p, which is a hand computation; the search may be incomplete.",
+      "statement": "For every odd prime p and n = 2^a p^b with a, b >= 1 and (a+1)(b+1) <= 16, every set S of proper divisors of n satisfies E(ICG(n, S)) <= E_max(p), with equality exactly for the listed divisor sets (19 families; 2^3 p is stated for p >= 5 and n = 24 separately). For every a >= 2 and odd prime p, max_S E(ICG(2^a p, S)) = c_a p - d_a with c_a = (2^a(3a+4) + 2(-1)^a)/3 and d_a = (2^a(12a+10) + 8(-1)^a)/9, attained, for p >= 5 exactly by the sets containing 2^a, 2^(a-1)p and 1 but not 2^(a-1) or p, with exactly one of 2^k, 2^k p for 1 <= k <= a-2, alternating in k (two maximisers for a >= 3). Kernel-checked in Lean from Mathlib's eigenvalues through H. Dong's spectral bridge. No earlier treatment was found beyond n = 2p, which is a hand computation. Le and Sander (Linear Algebra Appl. 2012; Int. J. Number Theory 2012) were assessed through the survey arXiv:1809.09829 Section 6.2, not read directly; per the survey they determine the maximum over multiplicative sets, and its account contains no determination of E_max for a non-prime-power order.",
       "proof": "results/icg-energy-even-orders/PROOF.md",
       "tests": [
-        "test_lean_icg.py"
+        "test_lean_icg.py",
+        "test_icg_spectrum.py"
       ],
       "implementation": [
         "solved/lean_icg.py",
         "scripts/lean_icg_families.py",
-        "checks/expected/icg-families.json"
+        "checks/expected/icg-families.json",
+        "solved/icg_spectrum.py"
       ],
       "formalization": {
         "status": "complete",
@@ -1726,7 +1793,7 @@
           "formal/Formal/ICG/TwoPowThree.lean",
           "formal/Formal/ICG/TwoPowChain.lean"
         ],
-        "statement_correspondence": "results/icg-energy-even-orders/FORMALIZATION.md",
+        "scope": "Every row of the table, and the maximal energy and the maximisers of 2^a p for every a >= 2 and prime p >= 5 (energy_max, energy_max_odd, energy_eq_max_iff), is a theorem about graph energy in the Lean 4.34.1 / Mathlib project formal/, proved end to end from Mathlib's eigenvalues through Dong's bridge; certificates are checked with decide +kernel, without native_decide. Odd orders, three or more primes, more than 16 exponent cells outside 2^a p, the maximisers of 2^a * 3 for a >= 8, closed forms in b (for a = 1 see icg-energy-2pb), and novelty are outside this formalization.",
         "theorems": [
           "Solved.ICG.Families.energy_1_1",
           "Solved.ICG.Families.energy_1_2",
@@ -1759,29 +1826,49 @@
           "Solved.ICG.TwoPow.energy_max_three",
           "Solved.ICG.TwoPow.energy_max_odd"
         ],
-        "scope": "Every row of the table, and the maximal energy and the maximisers of 2^a p for every a >= 2 and prime p >= 5 (energy_max, energy_max_odd, energy_eq_max_iff), is a theorem about graph energy in the Lean 4.34.1 / Mathlib project formal/, proved end to end from Mathlib's eigenvalues through Dong's bridge; certificates are checked with decide +kernel, without native_decide. Odd orders, three or more primes, more than 16 exponent cells outside 2^a p, the maximisers of 2^a * 3 for a >= 8, closed forms in b (for a = 1 see icg-energy-2pb), and novelty are outside this formalization."
+        "statement_correspondence": "results/icg-energy-even-orders/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/1109.3616",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "The exact maximal energy of integral circulant graphs with prime power order"
         },
         {
           "url": "https://arxiv.org/abs/2608.29523",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Ramanujan Transforms and Maximum Energy of Odd-Total-Exponent Integral Circulants"
         },
         {
           "url": "https://arxiv.org/abs/2610.36883",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Maximum Energy of Integral Circulant Graphs with Same-Parity Exponents"
         },
         {
           "url": "https://github.com/Horace-Maxwell/ai4math-results/tree/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/lean",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "ai4math-results/lean at 6334a95f2e0c2396f492f3476c1d4ce80e4106ab · Horace-Maxwell/ai4math-results"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.laa.2012.04.012",
+          "recorded": "2026-12-06",
+          "title": "Extremal energies of integral circulant graphs via multiplicativity"
+        },
+        {
+          "url": "https://arxiv.org/abs/1809.09829",
+          "recorded": "2026-12-06",
+          "title": "Eigenvalues of Cayley graphs"
+        },
+        {
+          "url": "https://doi.org/10.1142/S1793042112501023",
+          "recorded": "2026-12-06",
+          "title": "Convolutions of Ramanujan sums and integral circulant graphs"
         }
       ],
       "dependencies": [
         "icg-energy-exceptional-orders"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "icg-energy-two-symbolic-primes",
@@ -1789,15 +1876,17 @@
       "subject": "Spectral graph theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For 2pq, 3pq, 4pq, 9pq, 3p^2q, 6pq, 15pq and 35pq with distinct primes p, q in the stated ranges, and for 2p^2q and 2p^3q with p < q, every set S of proper divisors satisfies E(ICG(n, S)) <= E_max(p, q), with equality exactly for the listed divisor sets. For 2p^2q and 2p^3q with p > q the maximisers lie among listed candidates with explicit energies; for 2p^2q with 3 <= q < p the unique maximiser is A or B according to the sign of 5p^2 - 6pq + 9q - 8, which never vanishes; for 2p^3q the maximisers are three sets sharing one energy or a fourth set, according to the sign of 7p^3 - 9p^2q + 18pq - 16p - 9q + 8. Kernel-checked in Lean through a spectral bridge for k distinct primes. No earlier determination of these maximisers was found; the search may be incomplete.",
+      "statement": "For 2pq, 3pq, 4pq, 9pq, 3p^2q, 6pq, 15pq and 35pq with distinct primes p, q in the stated ranges, and for 2p^2q and 2p^3q with p < q, every set S of proper divisors satisfies E(ICG(n, S)) <= E_max(p, q), with equality exactly for the listed divisor sets. For primes 3 <= q < p, 5p^2 - 6pq + 9q - 8 is never zero, and every set S of proper divisors of 2p^2q has E(S) <= E(A) with equality iff S = A if that number is positive, and E(S) <= E(B) with equality iff S = B if it is negative (sign_rule_2_p2_q). For 3 <= q < p, 7p^3 - 9p^2q + 18pq - 16p - 9q + 8 is never zero, and for 2p^3q the maximisers are exactly three listed sets sharing one energy if it is positive, and exactly one fourth set if it is negative (sign_rule_2_p3_q). Kernel-checked in Lean through a spectral bridge for k distinct primes. The 3pq rows overlap with W. Garcia's independent Zenodo preprint (2 December 2026, doi:10.5281/zenodo.24763575; this entry's certificate was recorded on 27 November 2026); no earlier determination of the other maximisers was found; Le and Sander (Linear Algebra Appl. 2012; Int. J. Number Theory 2012) were assessed through the survey arXiv:1809.09829 Section 6.2, not read directly; per the survey they determine the maximum over multiplicative sets, and its account contains no determination of E_max for a non-prime-power order.",
       "proof": "results/icg-energy-two-symbolic-primes/PROOF.md",
       "tests": [
-        "test_lean_icg.py"
+        "test_lean_icg.py",
+        "test_icg_spectrum.py"
       ],
       "implementation": [
         "solved/lean_icg.py",
         "scripts/lean_icg_families.py",
-        "checks/expected/icg-families.json"
+        "checks/expected/icg-families.json",
+        "solved/icg_spectrum.py"
       ],
       "formalization": {
         "status": "complete",
@@ -1815,7 +1904,7 @@
           "formal/Formal/ICG/MultiMax.lean",
           "formal/Formal/ICG/MultiRatio.lean"
         ],
-        "statement_correspondence": "results/icg-energy-two-symbolic-primes/FORMALIZATION.md",
+        "scope": "Every row of the table is a theorem about graph energy in the Lean 4.34.1 / Mathlib project formal/, proved from Mathlib's eigenvalues through a k-prime spectral bridge and checked with decide +kernel, without native_decide. The packaged sign rules sign_rule_2_p2_q and sign_rule_2_p3_q state, for all primes 3 <= q < p, the nonzero discriminant, the maximal energy and the maximisers with no sign hypothesis. Other orders and novelty are outside this formalization.",
         "theorems": [
           "Solved.ICG.Multi.Families.energy_2_p_q_lt",
           "Solved.ICG.Multi.Families.energy_2_p_q_gt",
@@ -1846,27 +1935,53 @@
           "Solved.ICG.Multi.Families.energy_2_p2_q_gt_B",
           "Solved.ICG.Multi.Families.ratio3_ne_zero",
           "Solved.ICG.Multi.Families.energy_2_p3_q_gt_A",
-          "Solved.ICG.Multi.Families.energy_2_p3_q_gt_B"
+          "Solved.ICG.Multi.Families.energy_2_p3_q_gt_B",
+          "Solved.ICG.Multi.Families.sign_rule_2_p2_q",
+          "Solved.ICG.Multi.Families.sign_rule_2_p3_q"
         ],
-        "scope": "Every row of the table is a theorem about graph energy in the Lean 4.34.1 / Mathlib project formal/, proved from Mathlib's eigenvalues through a k-prime spectral bridge and checked with decide +kernel, without native_decide. Other orders and novelty are outside this formalization."
+        "statement_correspondence": "results/icg-energy-two-symbolic-primes/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/2608.29523",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Ramanujan Transforms and Maximum Energy of Odd-Total-Exponent Integral Circulants"
         },
         {
           "url": "https://arxiv.org/abs/2610.36883",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Maximum Energy of Integral Circulant Graphs with Same-Parity Exponents"
         },
         {
           "url": "https://github.com/Horace-Maxwell/ai4math-results/tree/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/lean",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "ai4math-results/lean at 6334a95f2e0c2396f492f3476c1d4ce80e4106ab · Horace-Maxwell/ai4math-results"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.laa.2012.04.012",
+          "recorded": "2026-12-06",
+          "title": "Extremal energies of integral circulant graphs via multiplicativity"
+        },
+        {
+          "url": "https://arxiv.org/abs/1809.09829",
+          "recorded": "2026-12-06",
+          "title": "Eigenvalues of Cayley graphs"
+        },
+        {
+          "url": "https://doi.org/10.1142/S1793042112501023",
+          "recorded": "2026-12-06",
+          "title": "Convolutions of Ramanujan sums and integral circulant graphs"
+        },
+        {
+          "url": "https://doi.org/10.5281/zenodo.24763575",
+          "recorded": "2026-12-06",
+          "title": "Energy Maximization for Integral Circulant Graphs of Square-Free Order n = pqr"
         }
       ],
       "dependencies": [
         "icg-energy-exceptional-orders"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "icg-energy-2pb",
@@ -1874,15 +1989,17 @@
       "subject": "Spectral graph theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For every odd prime p and every b >= 1, max_S E(ICG(2p^b, S)) = 2 sum_{j=0}^{b} eps_j (b+1-j) p^(b-j) with eps = (1, -1, -1, 1) repeating, over all sets S of proper divisors, attained by p^b together with the cells of a walk around the corner 4-cycle of the unit square. Kernel-checked in Lean from Mathlib's eigenvalues through H. Dong's spectral bridge. No earlier determination for general b was found in three searches; Le-Sander (LAA 2012) could not be read, and the search may be incomplete.",
+      "statement": "For every odd prime p and every b >= 1, max_S E(ICG(2p^b, S)) = 2 sum_{j=0}^{b} eps_j (b+1-j) p^(b-j) with eps = (1, -1, -1, 1) repeating, over all sets S of proper divisors, attained by p^b together with the cells of a walk around the corner 4-cycle of the unit square. Kernel-checked in Lean from Mathlib's eigenvalues through H. Dong's spectral bridge. No earlier determination for general b was found in three searches. The search may be incomplete. Le and Sander (Linear Algebra Appl. 2012; Int. J. Number Theory 2012) were assessed through the survey arXiv:1809.09829 Section 6.2, not read directly; per the survey they determine the maximum over multiplicative sets, and its account contains no determination of E_max for a non-prime-power order.",
       "proof": "results/icg-energy-2pb/PROOF.md",
       "tests": [
-        "test_lean_two_pb.py"
+        "test_lean_two_pb.py",
+        "test_icg_spectrum.py"
       ],
       "implementation": [
         "solved/lean_two_pb.py",
         "scripts/lean_icg_families.py",
-        "checks/expected/two-pb-certificates.json"
+        "checks/expected/two-pb-certificates.json",
+        "solved/icg_spectrum.py"
       ],
       "formalization": {
         "status": "complete",
@@ -1896,7 +2013,7 @@
           "formal/Formal/ICG/TwoPb/Cert.lean",
           "formal/FormalTests/Axioms.lean"
         ],
-        "statement_correspondence": "results/icg-energy-2pb/FORMALIZATION.md",
+        "scope": "The maximal energy and one maximiser of ICG(2p^b, S) for every odd prime p and every b >= 1, as theorems about graph energy in the Lean 4.34.1 / Mathlib project formal/, with the generated step certificates checked by linear_combination and positivity, without native_decide. The complete list of maximisers and novelty are outside this formalization.",
         "theorems": [
           "Solved.ICG.TwoPb.energy_max_all",
           "Solved.ICG.TwoPb.energy_max",
@@ -1908,41 +2025,59 @@
           "Solved.ICG.TwoPb.chain_le",
           "Solved.ICG.TwoPb.lower_chain"
         ],
-        "scope": "The maximal energy and one maximiser of ICG(2p^b, S) for every odd prime p and every b >= 1, as theorems about graph energy in the Lean 4.34.1 / Mathlib project formal/, with the generated step certificates checked by linear_combination and positivity, without native_decide. The complete list of maximisers and novelty are outside this formalization."
+        "statement_correspondence": "results/icg-energy-2pb/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/1109.3616",
-          "recorded": "2026-11-28"
+          "recorded": "2026-12-06",
+          "title": "The exact maximal energy of integral circulant graphs with prime power order"
         },
         {
           "url": "https://arxiv.org/abs/1205.4603",
-          "recorded": "2026-11-28"
+          "recorded": "2026-12-06",
+          "title": "The maximal energy of classes of integral circulant graphs"
         },
         {
           "url": "https://arxiv.org/abs/2608.29523",
-          "recorded": "2026-11-28"
+          "recorded": "2026-12-06",
+          "title": "Ramanujan Transforms and Maximum Energy of Odd-Total-Exponent Integral Circulants"
         },
         {
           "url": "https://arxiv.org/abs/2610.36883",
-          "recorded": "2026-11-28"
+          "recorded": "2026-12-06",
+          "title": "Maximum Energy of Integral Circulant Graphs with Same-Parity Exponents"
         },
         {
           "url": "https://arxiv.org/abs/1104.4261",
-          "recorded": "2026-11-28"
+          "recorded": "2026-12-06",
+          "title": "New results on the energy of integral circulant graphs"
         },
         {
           "url": "https://doi.org/10.1016/j.laa.2012.04.012",
-          "recorded": "2026-11-28"
+          "recorded": "2026-12-06",
+          "title": "Extremal energies of integral circulant graphs via multiplicativity"
         },
         {
           "url": "https://github.com/Horace-Maxwell/ai4math-results/tree/6334a95f2e0c2396f492f3476c1d4ce80e4106ab/lean",
-          "recorded": "2026-11-28"
+          "recorded": "2026-12-06",
+          "title": "ai4math-results/lean at 6334a95f2e0c2396f492f3476c1d4ce80e4106ab · Horace-Maxwell/ai4math-results"
+        },
+        {
+          "url": "https://arxiv.org/abs/1809.09829",
+          "recorded": "2026-12-06",
+          "title": "Eigenvalues of Cayley graphs"
+        },
+        {
+          "url": "https://doi.org/10.1142/S1793042112501023",
+          "recorded": "2026-12-06",
+          "title": "Convolutions of Ramanujan sums and integral circulant graphs"
         }
       ],
       "dependencies": [
         "icg-energy-even-orders"
-      ]
+      ],
+      "novelty": "new"
     },
     {
       "id": "certification-samples",

@@ -181,4 +181,83 @@ theorem energy_2_p3_q_gt_B {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hq0 : 3 �
     · exact (key hSB).le
   · by_contra hne; exact absurd he (key hne).ne
 
+/-! ### Packaged sign rules
+
+`energy_2_p2_q_gt_A/B` and `energy_2_p3_q_gt_A/B` each carry a sign hypothesis. The two theorems
+below remove it: for every pair of primes `3 ≤ q < p` the discriminant is nonzero (`ratio_ne_zero`,
+`ratio3_ne_zero`), so exactly one of the two cases applies, and the maximal energy and the set of
+maximisers are given by one statement. -/
+
+/-- The maximal energy `max {E(A), E(B)}` for `n = 2p²q`, `3 ≤ q < p`: the energy of `A` if
+`5p² + 9q > 6pq + 8`, else that of `B`. -/
+noncomputable def maxEnergy2p2q (p q : ℕ) : ℝ :=
+  if 6 * p * q + 8 < 5 * p ^ 2 + 9 * q then
+    -8 + 12 * (q : ℝ) + 16 * (p : ℝ) - 24 * (p : ℝ) * (q : ℝ) - 10 * (p : ℝ) ^ 2 +
+      16 * (p : ℝ) ^ 2 * (q : ℝ)
+  else
+    8 - 6 * (q : ℝ) + 16 * (p : ℝ) - 12 * (p : ℝ) * (q : ℝ) - 20 * (p : ℝ) ^ 2 +
+      16 * (p : ℝ) ^ 2 * (q : ℝ)
+
+/-- The maximising set for `n = 2p²q`, `3 ≤ q < p`: `A` if `5p² + 9q > 6pq + 8`, else `B`. -/
+def maxSet2p2q (p q : ℕ) : Finset ℕ :=
+  if 6 * p * q + 8 < 5 * p ^ 2 + 9 * q then {1, 2, p ^ 2, 2 * p ^ 2, q, 2 * p * q, p ^ 2 * q}
+  else {1, p, 2 * p, 2 * p ^ 2, 2 * q, p ^ 2 * q}
+
+/-- **Sign rule for `n = 2p²q`, primes `3 ≤ q < p`.** `5p² + 9q ≠ 6pq + 8`; every set `S` of proper
+divisors has energy at most `maxEnergy2p2q p q`, with equality exactly for `S = maxSet2p2q p q`.
+So the unique maximiser is `A` when `5p² - 6pq + 9q - 8 > 0` and `B` when it is `< 0`. -/
+theorem sign_rule_2_p2_q {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hq0 : 3 ≤ q) (hqp : q < p)
+    {S : Finset ℕ} (hS : S ⊆ (2 * p ^ 2 * q).properDivisors) :
+    5 * p ^ 2 + 9 * q ≠ 6 * p * q + 8 ∧
+      ICGBridge.energy (ICGBridge.icgAdj (2 * p ^ 2 * q) S) (ICGBridge.icgAdj_isHermitian _ _) ≤
+        maxEnergy2p2q p q ∧
+      (ICGBridge.energy (ICGBridge.icgAdj (2 * p ^ 2 * q) S) (ICGBridge.icgAdj_isHermitian _ _) =
+          maxEnergy2p2q p q ↔ S = maxSet2p2q p q) := by
+  have hne := ratio_ne_zero hp hq0 hqp
+  refine ⟨hne, ?_⟩
+  by_cases hD : 6 * p * q + 8 < 5 * p ^ 2 + 9 * q
+  · have := energy_2_p2_q_gt_A hp hq hq0 hqp hD hS
+    simpa only [maxEnergy2p2q, maxSet2p2q, hD, ↓reduceIte] using this
+  · have hD' : 5 * p ^ 2 + 9 * q < 6 * p * q + 8 := by omega
+    have := energy_2_p2_q_gt_B hp hq hq0 hqp hD' hS
+    simpa only [maxEnergy2p2q, maxSet2p2q, hD, ↓reduceIte] using this
+
+/-- The maximal energy for `n = 2p³q`, primes `3 ≤ q < p`: `E₁` if
+`7p³ + 18pq + 8 > 9p²q + 16p + 9q` (three maximisers), else `E₂` (one maximiser). -/
+noncomputable def maxEnergy2p3q (p q : ℕ) : ℝ :=
+  if 9 * p ^ 2 * q + 16 * p + 9 * q < 7 * p ^ 3 + 18 * p * q + 8 then
+    8 - 12 * (q : ℝ) - 16 * (p : ℝ) + 24 * (p : ℝ) * (q : ℝ) + 24 * (p : ℝ) ^ 2 -
+      36 * (p : ℝ) ^ 2 * (q : ℝ) - 14 * (p : ℝ) ^ 3 + 22 * (p : ℝ) ^ 3 * (q : ℝ)
+  else
+    -8 + 6 * (q : ℝ) + 16 * (p : ℝ) - 12 * (p : ℝ) * (q : ℝ) + 24 * (p : ℝ) ^ 2 -
+      18 * (p : ℝ) ^ 2 * (q : ℝ) - 28 * (p : ℝ) ^ 3 + 22 * (p : ℝ) ^ 3 * (q : ℝ)
+
+/-- `S` is a maximising set for `n = 2p³q`, primes `3 ≤ q < p`: one of three sets when
+`7p³ + 18pq + 8 > 9p²q + 16p + 9q`, else the fourth. -/
+def IsMaxSet2p3q (p q : ℕ) (S : Finset ℕ) : Prop :=
+  if 9 * p ^ 2 * q + 16 * p + 9 * q < 7 * p ^ 3 + 18 * p * q + 8 then
+    S = {1, 2 * p, p ^ 2, 2 * p ^ 3, q, 2 * q, p ^ 2 * q, 2 * p ^ 2 * q} ∨
+      S = {1, 2, p ^ 2, 2 * p ^ 2, 2 * q, p * q, 2 * p ^ 2 * q, p ^ 3 * q} ∨
+      S = {2, p, 2 * p ^ 2, p ^ 3, q, 2 * q, p ^ 2 * q, 2 * p ^ 2 * q}
+  else S = {1, 2, p, 2 * p ^ 3, 2 * p * q, p ^ 2 * q, 2 * p ^ 2 * q, p ^ 3 * q}
+
+/-- **Sign rule for `n = 2p³q`, primes `3 ≤ q < p`.** `7p³ + 18pq + 8 ≠ 9p²q + 16p + 9q`; every
+set `S` of proper divisors has energy at most `maxEnergy2p3q p q`, with equality exactly when
+`IsMaxSet2p3q p q S`. -/
+theorem sign_rule_2_p3_q {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hq0 : 3 ≤ q) (hqp : q < p)
+    {S : Finset ℕ} (hS : S ⊆ (2 * p ^ 3 * q).properDivisors) :
+    7 * p ^ 3 + 18 * p * q + 8 ≠ 9 * p ^ 2 * q + 16 * p + 9 * q ∧
+      ICGBridge.energy (ICGBridge.icgAdj (2 * p ^ 3 * q) S) (ICGBridge.icgAdj_isHermitian _ _) ≤
+        maxEnergy2p3q p q ∧
+      (ICGBridge.energy (ICGBridge.icgAdj (2 * p ^ 3 * q) S) (ICGBridge.icgAdj_isHermitian _ _) =
+          maxEnergy2p3q p q ↔ IsMaxSet2p3q p q S) := by
+  have hne := ratio3_ne_zero hq0 hqp
+  refine ⟨hne, ?_⟩
+  by_cases hD : 9 * p ^ 2 * q + 16 * p + 9 * q < 7 * p ^ 3 + 18 * p * q + 8
+  · have := energy_2_p3_q_gt_A hp hq hq0 hqp hD hS
+    simpa only [maxEnergy2p3q, IsMaxSet2p3q, hD, ↓reduceIte] using this
+  · have hD' : 7 * p ^ 3 + 18 * p * q + 8 < 9 * p ^ 2 * q + 16 * p + 9 * q := by omega
+    have := energy_2_p3_q_gt_B hp hq hq0 hqp hD' hS
+    simpa only [maxEnergy2p3q, IsMaxSet2p3q, hD, ↓reduceIte] using this
+
 end Solved.ICG.Multi.Families

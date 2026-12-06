@@ -35,7 +35,7 @@ Its proper flats are the sets $X\cup A$ with $X$ a subspace of dimension $x$, $A
 | 7, 8, 9 | 10 | $0,\dots,40$ |
 | 11, 13, 16 | 9 | $0,\dots,40$ |
 
-That is 9,371 matroids. Run `python -m checks.verify_q_uniform`. Each decision uses exact integer arithmetic. Real-rootedness is decided by Yun square-free factorization and Sturm sequences over $\mathbb Q$.
+That is 9,371 matroids (the count is asserted by `VerificationRangeTests` in [`tests/test_q_uniform.py`](../../tests/test_q_uniform.py)). For each matroid the check evaluates five properties and records a failure if any is false: real-rootedness of $Z_M$, unimodality of $Y_M$, log-concavity of $Y_M$ (no internal zeros), real-rootedness of $\underline H_M$ and of $H_M$. The result is that no failure occurs in this finite range (`python -m checks.verify_q_uniform` prints `checked 9371 matroids F(n,k,m); failures: none`; reproduced on 6 December 2026 in about 27 seconds). This is finite evidence that no counterexample exists in the range. It is not a proof of any of the four conjectures, and says nothing outside the range or for other families. Each decision uses exact integer arithmetic. Real-rootedness is decided by Yun square-free factorization and Sturm sequences over $\mathbb Q$.
 
 The recursion is trusted only through comparison with the independent lattice-of-flats engine. That engine enumerates flats, computes Möbius functions of every interval, and re-verifies each defining identity. It also checks $P_M$ two independent ways, by PXY Lemma 2.2 and by Gao–Xie Theorem 1.3 (4). The comparison, in [`tests/test_q_uniform.py`](../../tests/test_q_uniform.py), covers uniform matroids $U_{k,n+m}$ for $n\le 8$ and $m\le 2$, every truncation of $\mathrm{PG}(n-1,q)$ for $(q,n)\in\{(2,\le6),(3,\le4),(5,\le3)\}$, and explicit free extensions with up to four points. The lattice engine is itself tested against:
 
@@ -69,6 +69,10 @@ So $Y_{\mathrm{PG}(r-1,q)}$ is strictly log-concave, and the ratio tends to $1$ 
 The margin is about $\tfrac{q-1}{q}(q^{-j}+q^{j-r})$. So the inverse-$Z$ log-concavity of projective geometries is exponentially thin in the rank. A perturbation of relative size $q^{-r/2}$ in the right shape could break it.
 
 The computations found that deleting points and subspaces from $\mathrm{PG}(r-1,q)$ and truncating it widen this margin. Free points shrink it in rank 4 but widen it in rank 5. None of these crosses it in the ranges checked. These are recorded observations, not claims about all perturbations.
+
+## Novelty and prior work
+
+The computations are new data as far as we found: we know of no earlier computation of these four properties on the family $F_q(n,k,m)$. The proposition on modular lattices is derived from relations in [EPW], [GX] and [GRX]; we did not find it stated in those papers, nor in the web searches of 6 December 2026 (arXiv, Google-style web search for the inverse Z-polynomial of modular lattices and projective geometries; arXiv:2103.08580 on modularity and the inverse Kazhdan-Lusztig polynomial was checked by abstract only). For the computational claim, a further web search on 6 December 2026 (GitHub and arXiv terms: matroid Kazhdan-Lusztig and Z-polynomial real-rootedness, truncation of projective geometries, free extensions, q-uniform matroids, Chow polynomial) found papers on other families (uniform, fan, wheel, whirl, thagomizer, sparse paving matroids) and no repository or paper computing these properties on $F_q(n,k,m)$; no Mathlib search was made because Mathlib has no matroid polynomials. A statement of this kind may exist in work we did not read, so the proposition may be known. The search may be incomplete.
 
 ## Limitations
 

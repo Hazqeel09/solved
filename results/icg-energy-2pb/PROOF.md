@@ -21,12 +21,11 @@ exhaustive searches with $b\le8$ at $p=3,5,7,11$) is not.
 The maximal energy is known for prime powers (Sander–Sander, arXiv 1109.3616, 1205.4603), for odd orders
 $p^aq^b$ in several regimes (Jiang–Yang, arXiv 2608.29523, 2610.36883; Dong, ai4math-results; Roldán,
 arXiv 2604.09491 for $p^2q^3$), and for $2^ap$ (companion entry [icg-energy-even-orders](../icg-energy-even-orders/PROOF.md),
-whose certified families include $2p^b$ for $b\le7$). Sander–Sander state that exact maxima beyond prime powers were
-open and that the energy is not multiplicative; indeed $E_{\max}(2p)=4p-2>2E_{\max}(p)=4p-4$. Ilić–Bašić
+whose certified families include $2p^b$ for $b\le7$). Sander–Sander (arXiv 1109.3616, §1) state that the energy shows practically no multiplicativity and that no conjectures on the
+maximising sets existed beyond prime powers; indeed $E_{\max}(2p)=4p-2>2E_{\max}(p)=4p-4$. Ilić–Bašić
 (arXiv 1104.4261) treat even orders for the minimal energy only. Three searches (arXiv, zbMATH, Dong's repository to
 v1.26.0, the Omega Institute tracker, 28 November 2026) found no determination of $E_{\max}(2p^b)$ for general
-$b$. Le–Sander (Linear Algebra Appl. 437 (2012) 1408–1421) could not be read; citing papers describe it as giving
-bounds via multiplicative divisor sets. The search may be incomplete.
+$b$. T. A. Le and J. W. Sander, *Extremal energies of integral circulant graphs via multiplicativity*, Linear Algebra Appl. 437 (2012) 1408-1421 (DOI 10.1016/j.laa.2012.04.012), with its companion *Convolutions of Ramanujan sums and integral circulant graphs*, Int. J. Number Theory 8 (2012) 1777-1788 (DOI 10.1142/S1793042112501023), were not read directly (the publisher refused automated access on 6 December 2026); they were assessed through the survey X. Liu, S. Zhou, *Eigenvalues of Cayley graphs*, arXiv:1809.09829, Section 6.2 (Theorems 137-140), which reports them theorem by theorem. According to the survey, Le and Sander determine the maximum $\widetilde E_{\max}(n)=\prod_i\theta(p_i^{\alpha_i})$ over multiplicative loop-free divisor sets (a set is multiplicative if it is the product of its projections onto the prime-power parts) together with its maximisers, the corresponding minimum $2n(1-1/p_1)$, and bounds $\widetilde E_{\max}\le E_{\max}\le\tau(n)\widetilde E_{\max}$; the survey's account of these results contains no determination of $E_{\max}$ for a non-prime-power order, so they do not appear to anticipate the maximisers here. This is a second-hand reading. The search may be incomplete.
 
 ## Proof
 
@@ -65,6 +64,7 @@ chain value of $S^*$ is at least the top piece, $S(b)$. The case $b=1$ is the ce
 - `tests/test_lean_two_pb.py`: the pieces against the exact chain recursion ($p=3,5,7$, $n\le6$, grid and random
   points); the start value for $b\le20$; exhaustive maxima over all divisor sets by Ramanujan sums
   ($p=3$, $b\le4$; $p=5$, $b\le3$; $p=7,11$) and by adjacency eigenvalues; data shape and registration.
+- `tests/test_icg_spectrum.py`: the maximal energy $E_{\max}(2p^b)$ from the actual spectrum (interval arithmetic) for $(p,b)\in\{(3,1),(3,2),(5,2),(3,3),(7,2)\}$, over all divisor sets.
 - The closed form agrees with the branch-and-bound families $2p^b$, $b\le7$ (`closed_form_eq_family`).
 
 Not claimed: the complete list of maximisers, orders $2^ap^b$ with $a,b\ge2$ beyond the certified families, and

@@ -14,13 +14,14 @@ Earlier work covers the following:
 - **Odd total exponent, any number of distinct odd primes, each odd-exponent prime at least 5.** The even-Ω set is the unique maximiser [JY26a, Thm A].
 - **Two distinct odd primes, same parity, $p,q\ge5$.** Exactly the odd-Ω set and the even-Ω set without $n$ [JY26b, Thm A].
 - **Two distinct odd primes with the prime 3.** Dong [D26] gives Lean-formalized theorems for all opposite-parity orders $p^{2r}3^{2s+1}$ and for all same-parity orders in which one prime is 3 or one exponent is at most 2. With [JY26a, JY26b], every order $p^aq^b$ with $p,q$ distinct odd primes is settled.
+- **Le and Sander.** T. A. Le and J. W. Sander, *Extremal energies of integral circulant graphs via multiplicativity*, Linear Algebra Appl. 437 (2012) 1408-1421 (DOI 10.1016/j.laa.2012.04.012), with its companion *Convolutions of Ramanujan sums and integral circulant graphs*, Int. J. Number Theory 8 (2012) 1777-1788 (DOI 10.1142/S1793042112501023), were not read directly (the publisher refused automated access on 6 December 2026); they were assessed through the survey X. Liu, S. Zhou, *Eigenvalues of Cayley graphs*, arXiv:1809.09829, Section 6.2 (Theorems 137-140), which reports them theorem by theorem. According to the survey, Le and Sander determine the maximum $\widetilde E_{\max}(n)=\prod_i\theta(p_i^{\alpha_i})$ over multiplicative loop-free divisor sets (a set is multiplicative if it is the product of its projections onto the prime-power parts) together with its maximisers, the corresponding minimum $2n(1-1/p_1)$, and bounds $\widetilde E_{\max}\le E_{\max}\le\tau(n)\widetilde E_{\max}$; the survey's account of these results contains no determination of $E_{\max}$ for a non-prime-power order, so they do not appear to anticipate the maximisers here. This is a second-hand reading. No registered maximiser other than the trivial ones for $2p$ and $3p$ is a multiplicative set (`tests/test_icg_spectrum.py`).
 - **The value for $pq$** with $p,q$ distinct odd primes: [SS11, §1] records $E_{\max}(pq)=E_{\max}(p)E_{\max}(q)$, a comparison of four divisor sets. It does not cover $2p$.
 - **Roldán's $p^2q^3$ case**, by Park, Schreib, the Omega Institute and Dong (see the companion entry).
 
 **Novelty of the rows below (literature checked 27 November 2026).** Rows for $3^ap^b$ reproduce theorems of [JY26a] and [D26]; they serve here only as independent consistency checks. For the remaining 30 order families, we found no earlier treatment in the papers and public repositories above, or by web search:
 
 - every even order: $2^ap^b$, $2pq$, $2^2pq$, $2p^2q$, $2p^3q$, $6pq$;
-- odd orders with at least three distinct primes in which 3 has an odd exponent: $3pq$;
+- odd orders with at least three distinct primes in which 3 has an odd exponent: $3pq$; W. Garcia, *Energy Maximization for Integral Circulant Graphs of Square-Free Order n = pqr*, Zenodo, 2 December 2026, doi:10.5281/zenodo.24763575 (DataCite record verified 6 December 2026; a preprint, not reviewed), proves that for odd primes $p<q<r$ the unique maximiser of $\mathrm{ICG}(pqr,\cdot)$ is $\{1,pq,pr,qr\}$. For $p=3$ and $5\le q<r$ this is our $3pq$ row (maximiser $\{1,3p,3q,pq\}$). Our certificate was recorded earlier (27 November 2026), but Garcia's note is an independent treatment of the same case and was found only on 6 December 2026, after the searches above;
 - odd orders with at least three distinct primes and even total exponent: $3^2pq$, $3p^2q$, $3\cdot5\cdot7\cdot p$, $15pq$, $35pq$.
 
 This search may be incomplete.
@@ -152,9 +153,9 @@ These are not covered by any published theorem. The certificate also proves, wit
 $$A=\{1,q,p^2,p^2q,2,2pq,2p^2\},\qquad B=\{1,p,p^2q,2q,2p,2p^2\}.$$
 If $p<q$, $B$ is the unique maximiser. If $p>q$, then $E(A)-E(B)=2(5p^2-6pq+9q-8)$. The unique maximiser is $A$ when $5p^2-6pq+9q-8>0$, roughly $p>\tfrac65q$, and $B$ otherwise. Equality never occurs.
 
-*Proof.* The cases $p<q$ and $p>q$ are the two $2\cdot p^2\cdot q$ rows above (exact and convex certificates). The energy difference is a polynomial identity on the region. A tie would need $(6p-9)\mid(5p^2-8)$. Since $5p^2-8\equiv 13/4\pmod{2p-3}$, this forces $2p-3\mid 13$, so $p\in\{1,2,8\}$, which is impossible. $\square$ This theorem is Lean-verified as `energy_2_p2_q_gt_A`, `energy_2_p2_q_gt_B` and `ratio_ne_zero` (the case $p<q$ is `energy_2_p2_q_lt`).
+*Proof.* The cases $p<q$ and $p>q$ are the two $2\cdot p^2\cdot q$ rows above (exact and convex certificates). The energy difference is a polynomial identity on the region. A tie would need $(6p-9)\mid(5p^2-8)$. Since $5p^2-8\equiv 13/4\pmod{2p-3}$, this forces $2p-3\mid 13$, so $p\in\{1,2,8\}$, which is impossible. $\square$ This theorem is Lean-verified as `sign_rule_2_p2_q` (from `energy_2_p2_q_gt_A`, `energy_2_p2_q_gt_B` and `ratio_ne_zero`) (the case $p<q$ is `energy_2_p2_q_lt`).
 
-For example, $B$ wins at $(p,q)=(103,101)$ and $(127,109)$, and $A$ wins at $(131,107)$ and $(151,127)$, as the direct definition confirms. Order $2p^3q$ shows the same phenomenon with four candidates. In every proved case before this work, the maximiser was independent of the primes in its range. These examples show that even orders lose that universality.
+For example, $B$ wins at $(p,q)=(103,101)$ and $(127,109)$, and $A$ wins at $(131,107)$ and $(151,127)$, as the direct definition confirms. Order $2p^3q$ shows the same phenomenon with four candidates. In the earlier results listed above, which we have read only in part (Le and Sander not at all), the maximiser did not depend on the primes in its range. These examples show that even orders lose that universality.
 
 ## Conjectures
 
@@ -173,6 +174,10 @@ Conjectural generalizations of these tables are being checked for novelty. They 
 - [JY26b] J. Jiang, C. Yang, Maximum energy of integral circulant graphs with same-parity exponents, arXiv:2610.36883, <https://arxiv.org/abs/2610.36883>.
 - [R26] D. G. Roldán, Graph energy maximisation for integral circulant graphs of order $p^2q^3$, arXiv:2604.09491, <https://arxiv.org/abs/2604.09491>.
 - [D26] H. Dong, The maximal energy of integral circulant graphs of order $p^aq^b$ when one prime is 3 or one exponent is at most 2, version 3, 9 November 2026, <https://github.com/Horace-Maxwell/ai4math-results/blob/8e81669b092b3620034c95d8690dbeb99da07ef1/papers/icg-q3-general/note.tex>.
+- [LS12] T. A. Le, J. W. Sander, Extremal energies of integral circulant graphs via multiplicativity, Linear Algebra Appl. 437 (2012) 1408-1421, <https://doi.org/10.1016/j.laa.2012.04.012> (assessed through the survey arXiv:1809.09829, not read directly).
+- [LS12b] T. A. Le, J. W. Sander, Convolutions of Ramanujan sums and integral circulant graphs, Int. J. Number Theory 8 (2012) 1777-1788, <https://doi.org/10.1142/S1793042112501023>.
+- [LZ18] X. Liu, S. Zhou, Eigenvalues of Cayley graphs, <https://arxiv.org/abs/1809.09829>.
+- [G26] W. Garcia, Energy Maximization for Integral Circulant Graphs of Square-Free Order n = pqr, Zenodo, 2 December 2026, <https://doi.org/10.5281/zenodo.24763575>.
 - [IB11] A. Ilić, M. Bašić, New results on the energy of integral circulant graphs, <https://arxiv.org/abs/1104.4261> (minimal energy for even $n$).
 
 AI assistance: the certificates, code and this write-up were produced with Anthropic Claude. The literature status was checked on 27 November 2026. The novelty of individual rows is subject to the limits of that search.
