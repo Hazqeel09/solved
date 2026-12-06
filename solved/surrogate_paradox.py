@@ -1,11 +1,13 @@
-"""Exact certificates and evaluators for surrogate-paradox geometry and partial identification.
+"""Exact evaluators for the correlation transitivity cone, Simpson reversal and Manski bounds.
 
-Matches the Lean 4 formalization in ``Formal.Stats.SurrogateParadox``:
-- Exact 3x3 correlation-cone surrogate-paradox threshold rho_TS^2 + rho_SY^2 > 1 and 4-point witness
-- Exact linear mediation / Prentice total-effect decomposition
-- Exact two-stratum Simpson's paradox aggregation identity and minimum stratum-imbalance floor
-- Exact Manski nonparametric partial-identification sandwiches and 50%-missingness impossibility wall
-- Exact omitted-variable confounding sensitivity floor
+Matches the Lean 4 module ``Formal.Stats.SurrogateParadox``:
+- the correlation transitivity cone for three standardized variables (Olkin 1981; Langford,
+  Schwertman and Owens 2001) with its 4-point witness. This is a statement about correlations
+  only, not the causal surrogate paradox of Chen, Geng and Jia (2007)
+- a linear mediation identity that holds under the OLS normal equation
+- two-stratum Simpson aggregation and a necessary condition for reversal
+- Manski worst-case mean and ATE bounds for bounded outcomes, with attaining missing means
+- an elementary omitted-variable bound
 """
 
 from __future__ import annotations
@@ -114,3 +116,28 @@ def manski_ate_exact(
         sign_identified_positive=ate_lo > 0,
         missingness_wall_hit=(q1 + q0) >= 1,
     )
+
+
+def correlation_triple_feasible(rho_ts: Fraction, rho_sy: Fraction, rho_ty: Fraction) -> bool:
+    """Exact test of the correlation transitivity cone (Olkin 1981).
+
+    A triple of correlations is the correlation triple of some random vector iff its 3x3
+    matrix is positive semidefinite, i.e. each |rho| <= 1 and
+    ``(rho_ty - rho_ts * rho_sy)**2 <= (1 - rho_ts**2) * (1 - rho_sy**2)``.
+    """
+    if any(abs(r) > 1 for r in (rho_ts, rho_sy, rho_ty)):
+        return False
+    return (rho_ty - rho_ts * rho_sy) ** 2 <= (1 - rho_ts**2) * (1 - rho_sy**2)
+
+
+def manski_attaining_means(
+    a: Fraction, b: Fraction
+) -> tuple[tuple[Fraction, Fraction], tuple[Fraction, Fraction]]:
+    """Missing-part means ``(m1, m0)`` attaining the ATE lower and upper endpoints.
+
+    Returns ``((a, b), (b, a))``: the lower endpoint is attained with the treated missing mean at
+    ``a`` and the control missing mean at ``b``; the upper endpoint the other way round.
+    """
+    if a >= b:
+        raise ValueError("require a < b")
+    return (a, b), (b, a)

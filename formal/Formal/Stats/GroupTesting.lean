@@ -5,43 +5,39 @@ import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic
 
 /-!
-# Combinatorial Group Testing, Dorfman & Ungar Phase Transitions, and Disjunct Decoding
+# Group Testing: Counting Bound, Dorfman Cutoff, Pair-Testing Threshold, Disjunct Decoding
 
-Complete Lean 4 / Mathlib formalization of:
-1. `info_counting_lower_bound`: Exact information-theoretic counting barrier for zero-error
-   identification of `d` defectives among `n` items using `T` binary tests:
-   `(n.choose d : ℝ) ≤ 2^T` and `ln(n.choose d) / ln 2 ≤ T`.
-2. `dorfman_cutoff_threshold`: Exact Dorfman (1943) two-stage pooling cost
-   `E(k, p) = 1/k + 1 - (1 - p)^k`, exact integer maximization `k^3 ≤ 3^k` for all `k ≥ 2`,
-   and the exact universal Dorfman impossibility wall `(1 - p)^3 ≤ 1/3` (`p ≥ 1 - 3^(-1/3)`),
-   above which NO two-stage pool size `k ≥ 2` beats individual testing, while `k = 3` strictly
-   wins below the wall.
-3. `ungar_golden_ratio_wall`: Exact Ungar (1960) adaptive group-testing golden-ratio cutoff
-   `p_U = (3 - √5) / 2`, proving exact 2-item adaptive optimality `1 + 3p - p² < 2 ↔ p < p_U`,
-   and exact strict separation `1 - 3^(-1/3) < (3 - √5)/2` via `((√5 - 1)/2)^3 = √5 - 2 < 1/3`,
-   identifying the strict regime where ALL Dorfman pooling fails yet adaptive pooling succeeds.
-4. `disjunct_exact_decoding`: Formal `d`-disjunct binary pooling matrices, exact one-round
-   zero-error Boolean OR-decoding `decode M (poolOutcome M S) = S` for every `|S| ≤ d`,
-   injectivity on all `d`-subsets, and the induced information-theoretic test-count floor
-   `ln(n.choose d) / ln 2 ≤ T`.
-5. `dilution_constrained_pooling`: Exact assay-dilution pool-size cap `k ≤ S_min / θ` and
-   dilution-constrained Dorfman cost lower floor `E(k, p) ≥ 1 / k_max + p` and speedup ceiling.
+Lean 4 / Mathlib formalization of textbook group-testing facts (Du & Hwang, *Combinatorial Group
+Testing and Its Applications*, 2nd ed., 2000). Attributions and honest scope:
+
+1. `info_counting_lower_bound`: an injective map from `d`-subsets of `Fin n` to `T`-bit outcome vectors
+   forces `C(n, d) ≤ 2^T` (counting / information bound).
+2. `dorfman_cutoff_threshold`: Dorfman (1943) two-stage cost `E(k, p) = 1/k + 1 - (1-p)^k`; from
+   `k^3 ≤ 3^k` (k ≥ 2): if `(1-p)^3 ≤ 1/3` then `E(k, p) ≥ 1` for every `k ≥ 2`, and `k = 3` beats individual testing exactly when `(1-p)^3 > 1/3`.
+3. `adaptive_pair_threshold_and_dorfman_separation`: the cost `1 + 3p - p²` per pair of the specific
+   adaptive pair procedure beats `2` iff `p < (3 - √5)/2`, which strictly exceeds the Dorfman cutoff.
+   Ungar's (1960) theorem, that individual testing is optimal among *all* procedures for
+   `p ≥ (3 - √5)/2`, is NOT proved here.
+4. `disjunct_exact_decoding`: a `d`-disjunct matrix has a one-round decoder that is correct for every
+   defective set of size `≤ d` (Kautz & Singleton 1964), hence the counting bound.
+5. `dilution_constrained_pooling`: an elementary lower bound on the Dorfman cost when pool size is
+   capped (`kmax` assumed to satisfy the dilution cap as a hypothesis).
 -/
 
 namespace Formal.Stats.GroupTesting
 
 open Real
 
-/-! ## Section 1: Exact Information-Theoretic Counting Lower Bound -/
+/-! ## Section 1: Information-Theoretic Counting Lower Bound -/
 
-/-- Exact information-theoretic counting and Shannon bit lower bound for any deterministic
-zero-error group-testing scheme identifying `d`-element defective subsets of `Fin n` in `T` tests. -/
+/-- Counting bound: if the vector of `T` binary test outcomes determines the `d`-subset injectively then
+`C(n, d) ≤ 2^T` and `log₂ C(n, d) ≤ T`. (The outcome vector of an adaptive scheme is such a map.) -/
 theorem info_counting_lower_bound (n d T : ℕ) (hd : d ≤ n)
     (encode : {S : Finset (Fin n) // S ∈ Finset.powersetCard d Finset.univ} → (Fin T → Bool))
     (hinj : Function.Injective encode) :
-    -- (1) Exact cardinality lower bound: C(n, d) ≤ 2^T
+    -- (1) cardinality lower bound: C(n, d) ≤ 2^T
     ((n.choose d : ℝ) ≤ (2 : ℝ) ^ T) ∧
-    -- (2) Exact Shannon bit lower bound: log₂ C(n, d) ≤ T
+    -- (2) Shannon bit lower bound: log₂ C(n, d) ≤ T
     (Real.log (n.choose d : ℝ) / Real.log 2 ≤ (T : ℝ)) := by
   have hcard_le : (Finset.powersetCard d (Finset.univ : Finset (Fin n))).card ≤
       (Finset.univ : Finset (Fin T → Bool)).card := by
@@ -67,7 +63,7 @@ theorem info_counting_lower_bound (n d T : ℕ) (hd : d ≤ n)
   rw [Real.log_pow] at hlog_le
   exact hlog_le
 
-/-! ## Section 2: Exact Dorfman Two-Stage Pooling Cutoff (k = 3 Universal Wall) -/
+/-! ## Section 2: Dorfman Two-Stage Pooling Cutoff -/
 
 /-- Expected tests per item in Dorfman two-stage pooling of pool size `k` at defect rate `p`. -/
 noncomputable def dorfmanCost (k : ℕ) (p : ℝ) : ℝ :=
@@ -95,17 +91,16 @@ lemma nat_cube_le_three_pow : ∀ k : ℕ, 2 ≤ k → k ^ 3 ≤ 3 ^ k := by
             _ ≤ 3 * 3 ^ m := Nat.mul_le_mul_left 3 hih
             _ = 3 ^ (m + 1) := by rw [pow_succ']
 
-/-- Exact Dorfman two-stage pooling cutoff: `k = 3` achieves the universal prevalence ceiling
-`p* = 1 - 3^(-1/3)` (characterized algebraically by `(1 - p)^3 = 1/3`); above it NO pool size
-`k ≥ 2` beats individual testing, while below it `k = 3` strictly wins. -/
+/-- Dorfman (1943) cutoff: if `(1 - p)^3 ≤ 1/3` (`p ≥ 1 - 3^(-1/3)`) no pool size `k ≥ 2` beats individual
+testing; if `(1 - p)^3 > 1/3` pool size `k = 3` does. -/
 theorem dorfman_cutoff_threshold (p : ℝ) (_hp0 : 0 < p) (hp1 : p < 1) :
-    -- (1) Exact beat-individual equivalence for every pool size k ≥ 2
+    -- (1) beat-individual equivalence for every pool size k ≥ 2
     (∀ k : ℕ, 2 ≤ k → (dorfmanCost k p < 1 ↔ (k : ℝ)⁻¹ < (1 - p) ^ k)) ∧
-    -- (2) Universal integer power law: k^3 ≤ 3^k for all k ≥ 2
+    -- (2) Integer power law: k^3 ≤ 3^k for all k ≥ 2
     (∀ k : ℕ, 2 ≤ k → (k : ℝ) ^ 3 ≤ (3 : ℝ) ^ k) ∧
-    -- (3) Exact universal Dorfman impossibility wall: (1 - p)^3 ≤ 1/3 ⇒ ∀ k ≥ 2, E(k, p) ≥ 1
+    -- (3) Dorfman cutoff: (1 - p)^3 ≤ 1/3 ⇒ ∀ k ≥ 2, E(k, p) ≥ 1
     ((1 - p) ^ 3 ≤ (1 / 3 : ℝ) → ∀ k : ℕ, 2 ≤ k → 1 ≤ dorfmanCost k p) ∧
-    -- (4) Exact sharpness: (1 - p)^3 > 1/3 ⇒ k = 3 strictly beats individual testing
+    -- (4) (1 - p)^3 > 1/3 ⇒ k = 3 strictly beats individual testing
     ((1 / 3 : ℝ) < (1 - p) ^ 3 → dorfmanCost 3 p < 1) := by
   have h1p_pos : 0 < 1 - p := by linarith
   refine ⟨?_, ?_, ?_, ?_⟩
@@ -138,25 +133,28 @@ theorem dorfman_cutoff_threshold (p : ℝ) (_hp0 : 0 < p) (hp1 : p < 1) :
     norm_num at hlt ⊢
     linarith
 
-/-! ## Section 3: Ungar Golden-Ratio Adaptive Cutoff & Separation from Dorfman -/
+/-! ## Section 3: Adaptive Pair Procedure Threshold & Separation from Dorfman -/
 
-/-- Exact 2-item adaptive group-testing expected cost `(1 - p)² + 2 p(1 - p) + 3 p = 1 + 3p - p²`. -/
+/-- 2-item adaptive group-testing expected cost `(1 - p)² + 2 p(1 - p) + 3 p = 1 + 3p - p²`. -/
 def adaptiveTwoCost (p : ℝ) : ℝ :=
   (1 - p) ^ 2 + 2 * p * (1 - p) + 3 * p
 
-/-- Exact Ungar (1960) golden-ratio cutoff `p_U = (3 - √5) / 2`, 2-item adaptive optimality
-phase transition, and strict separation from Dorfman's non-adaptive cutoff `1 - 3^(-1/3)`. -/
-theorem ungar_golden_ratio_wall (p : ℝ) (hp0 : 0 < p) (hp1 : p < 1) :
+/-- Cost of the adaptive pair procedure (test the pair; if positive test the first item, then the
+second only if needed) is `1 + 3p - p²` per pair; it beats individual testing (cost `2`) iff
+`p < p_U = (3 - √5)/2`, and `p_U` is strictly above the Dorfman cutoff `1 - 3^(-1/3)`, since
+`(1 - p_U)^3 = √5 - 2 < 1/3`. This is only the achievability half of Ungar (1960); optimality of
+individual testing above `p_U` over all procedures is not formalized. -/
+theorem adaptive_pair_threshold_and_dorfman_separation (p : ℝ) (hp0 : 0 < p) (hp1 : p < 1) :
     let pU := (3 - √5) / 2
-    -- (1) Exact 2-item adaptive cost simplification and golden-ratio bounds
+    -- (1) 2-item adaptive cost simplification and golden-ratio bounds
     (adaptiveTwoCost p = 1 + 3 * p - p ^ 2 ∧ 0 < pU ∧ pU < 1 ∧ pU ^ 2 - 3 * pU + 1 = 0) ∧
-    -- (2) Exact 2-item adaptive phase transition: beats individual testing (2) iff p < (3 - √5) / 2
+    -- (2) 2-item adaptive threshold: beats individual testing (2) iff p < (3 - √5) / 2
     (adaptiveTwoCost p < 2 ↔ p < pU) ∧
-    -- (3) Exact strict separation: Dorfman fails completely at p = p_U since (1 - p_U)^3 = √5 - 2 < 1/3
+    -- (3) strict separation: Dorfman fails completely at p = p_U since (1 - p_U)^3 = √5 - 2 < 1/3
     ((1 - pU) ^ 3 = √5 - 2 ∧ (1 - pU) ^ 3 < (1 / 3 : ℝ) ∧
       ∀ k : ℕ, 2 ≤ k → 1 ≤ dorfmanCost k pU) ∧
     -- (4) Concrete witness p = 1/3 ∈ (1 - 3^(-1/3), (3 - √5)/2):
-    --     ALL Dorfman pools fail (E(k, 1/3) ≥ 1), while adaptive pooling strictly beats individual!
+    --     ALL Dorfman pools fail (E(k, 1/3) ≥ 1), while adaptive pooling strictly beats individual testing
     ((∀ k : ℕ, 2 ≤ k → 1 ≤ dorfmanCost k (1 / 3)) ∧ adaptiveTwoCost (1 / 3) < 2) := by
   intro pU
   have h5_sq : (√5 : ℝ) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
@@ -200,7 +198,7 @@ theorem ungar_golden_ratio_wall (p : ℝ) (hp0 : 0 < p) (hp1 : p < 1) :
     · unfold adaptiveTwoCost
       norm_num
 
-/-! ## Section 4: d-Disjunct Matrices & Exact One-Round Zero-Error Decoding -/
+/-! ## Section 4: d-Disjunct Matrices & One-Round Zero-Error Decoding -/
 
 /-- A binary pooling matrix `M` (`T` tests × `n` items) is `d`-disjunct if every item `j`
 not in a `≤ d`-set `S` participates in at least one test containing no member of `S`. -/
@@ -216,10 +214,11 @@ def poolOutcome {T n : ℕ} (M : Fin T → Fin n → Bool) (S : Finset (Fin n)) 
 def orDecode {T n : ℕ} (M : Fin T → Fin n → Bool) (y : Fin T → Bool) : Finset (Fin n) :=
   Finset.univ.filter (fun j => ∀ t : Fin T, M t j = true → y t = true)
 
-/-- Exact soundness of one-round `d`-disjunct decoding and induced Shannon test-count lower bound. -/
+/-- One-round `d`-disjunct decoding is correct for every defective set of size `≤ d` (Kautz–Singleton
+1964), and therefore the counting bound applies. -/
 theorem disjunct_exact_decoding {T n d : ℕ} (hd : d ≤ n)
     (M : Fin T → Fin n → Bool) (hdisj : IsDisjunct M d) :
-    -- (1) Exact one-round zero-error decoding for EVERY subset S with |S| ≤ d
+    -- (1) one-round zero-error decoding for EVERY subset S with |S| ≤ d
     (∀ S : Finset (Fin n), S.card ≤ d → orDecode M (poolOutcome M S) = S) ∧
     -- (2) Induced information-theoretic test-count floor: C(n, d) ≤ 2^T and log₂ C(n, d) ≤ T
     ((n.choose d : ℝ) ≤ (2 : ℝ) ^ T ∧ Real.log (n.choose d : ℝ) / Real.log 2 ≤ (T : ℝ)) := by
@@ -254,14 +253,15 @@ theorem disjunct_exact_decoding {T n d : ℕ} (hd : d ≤ n)
 
 /-! ## Section 5: Dilution-Constrained Pooling Floor -/
 
-/-- Under assay dilution `S_min / k ≥ θ`, pool size is capped at `k ≤ k_max ≤ S_min / θ`,
-bounding Dorfman cost below by `1 / k_max + p` and speedup above by `1 / (1 / k_max + p)`. -/
+/-- *Modelling assumption* (hypothesis `hkmax_feas`): dilution caps the pool size at `kmax ≤ Smin / θ`.
+Then for `2 ≤ k ≤ kmax`: `θ ≤ Smin / k`, `E(k, p) ≥ 1/kmax + p`, and the speedup `1/E` is below
+`1/(1/kmax + p) < min(kmax, 1/p)`. Elementary. -/
 theorem dilution_constrained_pooling (Smin θ p : ℝ) (k kmax : ℕ)
     (_hS : 0 < Smin) (hθ : 0 < θ) (hp0 : 0 < p) (hp1 : p < 1)
     (hk_ge : 2 ≤ k) (hk_le : k ≤ kmax) (hkmax_feas : (kmax : ℝ) ≤ Smin / θ) :
     -- (1) Dilution feasibility preserved: S_min / k ≥ θ
     (θ ≤ Smin / (k : ℝ)) ∧
-    -- (2) Sharp dilution-constrained Dorfman cost lower floor: E(k, p) ≥ 1 / k_max + p
+    -- (2) Dilution-constrained Dorfman cost lower floor: E(k, p) ≥ 1 / k_max + p
     ((kmax : ℝ)⁻¹ + p ≤ dorfmanCost k p) ∧
     -- (3) Strict speedup ceiling: 1 / E(k, p) ≤ 1 / (1 / k_max + p) < min(k_max, 1 / p)
     ((dorfmanCost k p)⁻¹ ≤ ((kmax : ℝ)⁻¹ + p)⁻¹ ∧

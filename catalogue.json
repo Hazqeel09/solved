@@ -3455,11 +3455,11 @@
     },
     {
       "id": "surrogate-paradox-barriers",
-      "title": "Surrogate-paradox correlation geometry, Simpson reversal cones, and partial-identification bounds",
+      "title": "Correlation transitivity cone, mediation identity, Simpson reversal, and Manski partial-identification bounds",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five quantitative theorems governing causal surrogacy, confounding reversal, and partial identification: (1) standardized variables (T, S, Y) obey (rho_TY - rho_TS rho_SY)^2 <= (1 - rho_TS^2)(1 - rho_SY^2), proving rho_TS, rho_SY > 0 guarantee rho_TY > 0 iff rho_TS^2 + rho_SY^2 > 1, with an explicit 4-point uniform witness attaining rho_TY <= 0 whenever rho_TS^2 + rho_SY^2 <= 1; (2) orthogonal linear projection obeys beta_YT = beta_{YS.T} beta_ST + beta_{YT.S}, yielding Prentice sign preservation and the exact direct-effect reversal threshold; (3) two-stratum aggregation satisfies Delta_agg = p delta_1 + (1 - p) delta_2 + (p - q)(b_1 - b_2), ruling out Simpson reversal under balance p = q and forcing |p - q| > min(delta_1, delta_2)/|b_1 - b_2| for any reversal; (4) Manski worst-case bounds on bounded outcomes [a, b] have ATE width (b - a)(q_1 + q_0), identify positive ATE iff (1 - q_1)(mu_1 - a) + (1 - q_0)(b - mu_0) > b - a, and hit a universal impossibility wall whenever q_1 + q_0 >= 1; and (5) explaining away an observed positive effect tau_naive > 0 via unmeasured confounding tau_naive = tau + gamma rho_TU requires |gamma| >= tau_naive.",
+      "statement": "Elementary results around the surrogate-paradox literature, stated for finite weighted spaces. (1) Correlation transitivity cone (Olkin 1981; Langford, Schwertman and Owens 2001): for standardized T, S, Y, (rho_TY - rho_TS rho_SY)^2 <= (1 - rho_TS^2)(1 - rho_SY^2); rho_TS, rho_SY > 0 force rho_TY > 0 when rho_TS^2 + rho_SY^2 > 1, and for rho_TS, rho_SY in (0,1) with rho_TS^2 + rho_SY^2 <= 1 a 4-point space attains rho_TY = rho_TS rho_SY - sqrt((1 - rho_TS^2)(1 - rho_SY^2)) <= 0. This is not the causal surrogate paradox of Chen, Geng and Jia (2007), which is not formalized. (2) Under the normal-equation hypothesis for T, beta_YT = beta_YS.T beta_ST + beta_YT.S. (3) Two-stratum aggregation Delta_agg = p delta_1 + (1-p) delta_2 + (p-q)(b_1-b_2), no reversal at p = q, and the necessary condition min(delta)/|b_1-b_2| < |p-q| for a reversal. (4) Manski worst-case mean and ATE bounds on [a,b] with explicit attaining missing means, width (b-a)(q_1+q_0), positivity iff (1-q_1)(mu_obs_1-a)+(1-q_0)(b-mu_obs_0) > b-a, and no positive identification when q_1+q_0 >= 1. (5) Elementary consequence of the modelled identity tau_naive = tau + gamma rho_TU: explaining away tau_naive > 0 needs |gamma| >= tau_naive.",
       "proof": "results/surrogate-paradox-barriers/PROOF.md",
       "tests": [
         "test_surrogate_paradox.py"
@@ -3472,35 +3472,63 @@
         "files": [
           "formal/Formal/Stats/SurrogateParadox.lean"
         ],
-        "statement_correspondence": "results/surrogate-paradox-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib proofs of the correlation transitivity cone with its attaining 4-point witness, a mediation identity conditional on the normal-equation hypothesis, two-stratum Simpson aggregation with a necessary reversal condition, Manski bounds with fixed attaining witnesses, and an elementary bias inequality. The causal surrogate paradox is not formalized.",
         "theorems": [
-          "Formal.Stats.SurrogateParadox.surrogate_paradox_cone",
+          "Formal.Stats.SurrogateParadox.correlation_transitivity_cone",
           "Formal.Stats.SurrogateParadox.mediation_prentice_decomp",
           "Formal.Stats.SurrogateParadox.simpson_reversal_cone",
           "Formal.Stats.SurrogateParadox.manski_partial_id_bounds",
           "Formal.Stats.SurrogateParadox.confounding_bias_threshold"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the 3x3 correlation-cone surrogate-paradox threshold with 4-point witness, linear mediation/Prentice decomposition, two-stratum Simpson reversal cone, Manski nonparametric partial-identification bounds with 50%-missingness impossibility wall, and unmeasured-confounding bias floor."
+        "statement_correspondence": "results/surrogate-paradox-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1111/j.1467-9868.2007.00617.x",
-          "recorded": "2026-11-30"
+          "url": "https://doi.org/10.1007/BF02293804",
+          "recorded": "2026-12-06",
+          "title": "Range Restrictions for Product-Moment Correlation Matrices"
         },
         {
-          "url": "https://www.jstor.org/stable/2006592",
-          "recorded": "2026-11-30"
+          "url": "https://doi.org/10.1198/000313001753272286",
+          "recorded": "2026-12-06",
+          "title": "Is the Property of Being Positively Correlated Transitive?"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.1467-9868.2007.00617.x",
+          "recorded": "2026-12-06",
+          "title": "Criteria for Surrogate End Points"
+        },
+        {
+          "url": "https://econbiz.de/Record/nonparametric-bounds-on-treatment-effects-manski-charles/10005758844",
+          "recorded": "2026-12-06",
+          "title": "Nonparametric Bounds on Treatment Effects"
+        },
+        {
+          "url": "https://doi.org/10.1002/sim.4780080407",
+          "recorded": "2026-12-06",
+          "title": "Surrogate endpoints in clinical trials: Definition and operational criteria"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.2517-6161.1951.tb00088.x",
+          "recorded": "2026-12-06",
+          "title": "The Interpretation of Interaction in Contingency Tables"
+        },
+        {
+          "url": "https://econpapers.repec.org/RePEc:uwp:jhriss:v:24:y:1989:i:3:p:343-360",
+          "recorded": "2026-12-06",
+          "title": "Anatomy of the Selection Problem"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "multifidelity-funnel-barriers",
-      "title": "Optimal screening cascades, multi-fidelity control variates, right-censoring, and VoI stopping",
+      "title": "Screening cascades, two-model control variates, right-censoring, and the Scarf/Lo expected-improvement bound",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five quantitative theorems governing multi-stage screening funnels, multi-fidelity estimation, and Bayesian stopping: (1) for K independent sequential filters with costs c_k > 0 and pass rates r_k in (0, 1), sorting by increasing c_k / (1 - r_k) globally minimizes expected total screening cost across all K! permutations with exact adjacent-swap gap P_prefix (c_b(1 - r_a) - c_a(1 - r_b)); (2) multi-fidelity control-variate estimation achieves minimum variance (sigma_X^2/B)(sqrt(c_X(1 - rho^2)) + sqrt(c_Y rho^2))^2 and strictly beats pure high-fidelity Monte Carlo iff c_Y/c_X < (1 - sqrt(1 - rho^2))/(1 + sqrt(1 - rho^2)); (3) right-censoring at cutoff c incurs exact mean bias E[max(Y - c, 0)] and contracts variance Var(min(Y, c)) <= Var(Y) (strictly when supported points straddle c); (4) Gaussian posterior variance reduction sigma_tilde^2 = sigma^4/(sigma^2 + tau^2) yields the sharp distribution-free VoI ceiling E[max(Z - Delta, 0)] <= (sqrt(Delta^2 + sigma_tilde^2) - Delta)/2 <= sigma_tilde / 2; and (5) multi-stage cascade yield obeys 1 - sum(1 - p_k) <= prod p_k <= min(min_k p_k, exp(-sum(1 - p_k))).",
+      "statement": "(1) Cost-ratio rule (Mitten 1960): for valid independent sequential filters a list sorted by increasing c/(1-r) costs no more than any permutation, with adjacent-swap gap P_prefix (c_b(1-r_a) - c_a(1-r_b)). (2) Two-model control variate (Peherstorfer, Willcox and Gunzburger 2016), with the variance sigma^2((1-rho^2)/n_1 + rho^2/n_2) taken as the model: minimum over positive allocations on the budget, attained, and below high-fidelity Monte Carlo iff c_Y/c_X < (1-s)/(1+s), s = sqrt(1-rho^2); the same threshold holds with the estimator constraint n_2 >= n_1. (3) Right-censoring bias E[(Y-c)^+] and variance contraction. (4) Scarf/Lo bound E[(Z-Delta)^+] <= (sqrt(Delta^2+v)-Delta)/2 for mean-zero finite laws of variance v, attained by a two-point law, with v = sigma^4/(sigma^2+tau^2) the Normal-Normal variance reduction (conjugacy cited). (5) Cascade yield: Bernoulli and exponential bounds.",
       "proof": "results/multifidelity-funnel-barriers/PROOF.md",
       "tests": [
         "test_multifidelity_funnel.py"
@@ -3513,35 +3541,51 @@
         "files": [
           "formal/Formal/Stats/MultiFidelity.lean"
         ],
-        "statement_correspondence": "results/multifidelity-funnel-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib proofs of the cost-ratio ordering, the two-model MFMC allocation with and without n_2 >= n_1, censoring, the Scarf/Lo bound with attainment, the precision-additivity algebra, and yield bounds. The control-variate variance formula is a model; Normal-Normal conjugacy is cited.",
         "theorems": [
-          "Formal.Stats.MultiFidelity.smith_cascade_optimality",
+          "Formal.Stats.MultiFidelity.mitten_cascade_ordering",
           "Formal.Stats.MultiFidelity.multifidelity_cv_threshold",
+          "Formal.Stats.MultiFidelity.multifidelity_cv_constrained",
           "Formal.Stats.MultiFidelity.right_censoring_distortion",
-          "Formal.Stats.MultiFidelity.bayesian_voi_stopping",
+          "Formal.Stats.MultiFidelity.scarf_lo_expected_improvement_bound",
+          "Formal.Stats.MultiFidelity.gaussian_preposterior_variance",
+          "Formal.Stats.MultiFidelity.scarf_bound_attained",
           "Formal.Stats.MultiFidelity.cascade_yield_compounding"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Smith's rule global K!-permutation cascade optimality, Peherstorfer-Willcox-Gunzburger multi-fidelity control-variate minimax variance and cost-ratio phase transition, right-censoring bias and 1-Lipschitz variance contraction, Bayesian posterior variance reduction and distribution-free VoI stopping ceiling, and multi-stage cascade yield compounding."
+        "statement_correspondence": "results/multifidelity-funnel-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1137/15M1046472",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Optimal Model Management for Multifidelity Monte Carlo Estimation"
         },
         {
           "url": "https://doi.org/10.1016/0012-365X(73)90113-1",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Optimal task sequencing with precedence constraints"
+        },
+        {
+          "url": "https://doi.org/10.1016/0004-3702(75)90002-8",
+          "recorded": "2026-12-06",
+          "title": "Optimal problem-solving search: All-or-none solutions"
+        },
+        {
+          "url": "https://doi.org/10.1016/0304-405x(87)90010-9",
+          "recorded": "2026-12-06",
+          "title": "Semi-parametric upper bounds for option prices and expected payoffs"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "combinatorial-pooling-barriers",
-      "title": "Combinatorial group testing, Dorfman and Ungar phase transitions, and disjunct decoding",
+      "title": "Group testing: counting bound, Dorfman cutoff, adaptive pair threshold, and disjunct decoding",
       "subject": "Combinatorics and information theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five quantitative theorems governing combinatorial group testing and pooled screening: (1) any injective zero-error binary encoding of d-element subsets of Fin n using T tests obeys C(n, d) <= 2^T and log_2 C(n, d) <= T; (2) the integer power law k^3 <= 3^k for all k >= 2 proves Dorfman's universal two-stage cutoff wall (1 - p)^3 <= 1/3 (p >= 1 - 3^(-1/3)), above which no pool size k >= 2 beats individual testing while k = 3 strictly wins below it; (3) exact 2-item adaptive pooling cost 1 + 3p - p^2 beats individual testing iff p < p_U = (3 - sqrt(5))/2, and (1 - p_U)^3 = sqrt(5) - 2 < 1/3 strictly separates the Dorfman and Ungar cutoffs (witnessed at p = 1/3); (4) every d-disjunct binary pooling matrix supports exact one-round zero-error Boolean OR-decoding for all |S| <= d and satisfies log_2 C(n, d) <= T; and (5) assay dilution k <= k_max <= S_min / theta bounds Dorfman cost below by 1/k_max + p and caps speedup strictly below min(k_max, 1/p).",
+      "statement": "Textbook group-testing facts. (1) Counting bound: an injective outcome map on d-subsets of Fin n with T binary tests forces C(n,d) <= 2^T. (2) Dorfman (1943): with E(k,p) = 1/k + 1 - (1-p)^k, if (1-p)^3 <= 1/3 then E(k,p) >= 1 for every k >= 2, and k = 3 beats individual testing iff (1-p)^3 > 1/3 (using k^3 <= 3^k). (3) The adaptive pair procedure costs 1 + 3p - p^2 per pair and beats individual testing iff p < (3 - sqrt 5)/2, which exceeds the Dorfman cutoff; this is only the achievability half of Ungar (1960), whose optimality half is not proved. (4) A d-disjunct matrix decodes every defective set of size <= d in one round (Kautz and Singleton 1964). (5) Under a pool-size cap kmax, E(k,p) >= 1/kmax + p.",
       "proof": "results/combinatorial-pooling-barriers/PROOF.md",
       "tests": [
         "test_combinatorial_pooling.py"
@@ -3554,31 +3598,45 @@
         "files": [
           "formal/Formal/Stats/GroupTesting.lean"
         ],
-        "statement_correspondence": "results/combinatorial-pooling-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib proofs of the counting bound, the Dorfman cutoff, the pair-procedure threshold and its separation from Dorfman, d-disjunct decoding, and an elementary dilution-capped bound. Ungar's optimality theorem and probabilistic derivations of the costs are not formalized.",
         "theorems": [
           "Formal.Stats.GroupTesting.info_counting_lower_bound",
           "Formal.Stats.GroupTesting.dorfman_cutoff_threshold",
-          "Formal.Stats.GroupTesting.ungar_golden_ratio_wall",
+          "Formal.Stats.GroupTesting.adaptive_pair_threshold_and_dorfman_separation",
           "Formal.Stats.GroupTesting.disjunct_exact_decoding",
           "Formal.Stats.GroupTesting.dilution_constrained_pooling"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the information-theoretic counting and Shannon bit lower bound, Dorfman's k = 3 universal two-stage cutoff via k^3 <= 3^k, Ungar's golden-ratio adaptive cutoff and strict separation from Dorfman, one-round d-disjunct Boolean OR-decoding soundness, and dilution-constrained pooling floors."
+        "statement_correspondence": "results/combinatorial-pooling-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1214/aoms/1177731363",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "The Detection of Defective Members of Large Populations"
         },
         {
           "url": "https://doi.org/10.1002/cpa.3160130105",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "The cutoff point for group testing"
         },
         {
           "url": "https://doi.org/10.1109/TIT.1964.1053689",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Nonrandom binary superimposed codes"
+        },
+        {
+          "url": "https://doi.org/10.1142/4252",
+          "recorded": "2026-12-06",
+          "title": "Combinatorial Group Testing and Its Applications"
+        },
+        {
+          "url": "https://doi.org/10.1093/biomet/63.3.671",
+          "recorded": "2026-12-06",
+          "title": "Group testing with a dilution effect"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "potts-gauge-barriers",
@@ -3623,11 +3681,11 @@
     },
     {
       "id": "split-leakage-barriers",
-      "title": "Scaffold-split leakage, Y-randomization projection floors, and applicability-domain minimax envelopes",
+      "title": "Split leakage, Kish design effect, isotropic projection nulls, McShane-Whitney envelopes, and ridge leave-one-out",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five quantitative theorems governing clustered dataset evaluation and applicability-domain uncertainty: (1) on integer scaffold sizes m_g >= 1 with train fraction f in (0, 1), a scaffold-memorizer achieves spurious random-split risk reduction p_coll (R_ood - R_in), where cluster-uniform collision rate p_unif obeys p_unif <= min(p_coll, 1 - (1 - f)^(m_bar - 1)) by Chebyshev size-biased dominance and Jensen concavity, and p_coll >= f (1 - 1/m_bar); (2) Kish intra-cluster design effect 1 + (m - 1) rho in [1, m] bounds effective sample size G <= N_eff <= G m, collapsing to G at rho = 1; (3) for any symmetric idempotent projection P and zero-mean isotropic random label ensemble, E[||P y||^2] = sigma^2 tr(P) and E[||P y||^2]/E[||y||^2] = tr(P)/n; (4) on any pseudometric space with L-Lipschitz-consistent training data, the McShane-Whitney envelopes f_-(z) = max_i (y_i - L d(z, x_i)) and f_+(z) = min_i (y_i + L d(z, x_i)) are L-Lipschitz interpolants bracketing every L-Lipschitz interpolant and the midpoint uniquely achieves minimax error (f_+ - f_-)/2 <= L min_i d(z, x_i); and (5) self-consistent linear smoothers with H_ii < 1 obey exact LOO residuals y_i - y_loo_i = (y_i - y_hat_i)/(1 - H_ii) and training MSE <= LOO-CV MSE whenever 0 <= H_ii < 1.",
+      "statement": "(1) Under a scaffold-collision model (each molecule trained independently w.p. f; R_rand defined by the model), p_unif <= p_coll (Chebyshev), p_unif <= 1-(1-f)^(mbar-1) (Jensen) and p_coll >= f(1-1/mbar). (2) Kish design effect 1+(m-1)rho, derived from the equicorrelated covariance of the mean, gives N_eff = Gm/(1+(m-1)rho) in [G, Gm]. (3) For symmetric idempotent P and an isotropic label ensemble, E||Py||^2 = sigma^2 tr P and E||Py||^2/E||y||^2 = tr P/n (a ratio of expectations, not E[R^2]; permutation ensembles are not covered). (4) McShane-Whitney envelopes of L-consistent data on a pseudometric space bracket every L-Lipschitz interpolant, are themselves L-Lipschitz interpolants, and the midpoint is the unique minimax prediction. (5) For ridge (lambda > 0) and for OLS fits with X^T X invertible, the leave-one-out residual satisfies (1-h_i)(y_i - ytilde_i) = y_i - yhat_i, derived from the normal equations; for lambda > 0, 0 <= h_i < 1 and training SSE <= LOO SSE.",
       "proof": "results/split-leakage-barriers/PROOF.md",
       "tests": [
         "test_split_leakage.py"
@@ -3640,31 +3698,64 @@
         "files": [
           "formal/Formal/Stats/SplitLeakage.lean"
         ],
-        "statement_correspondence": "results/split-leakage-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib proofs of the scaffold comparisons under the stated model, the Kish design effect from a covariance matrix, the isotropic projection null, McShane-Whitney envelopes with uniqueness, and the ridge/OLS leave-one-out identity derived from normal equations (plus the older conditional smoother statement). The collision model is a definition.",
         "theorems": [
           "Formal.Stats.SplitLeakage.scaffold_leakage_floor",
           "Formal.Stats.SplitLeakage.kish_cluster_design_effect",
-          "Formal.Stats.SplitLeakage.y_randomization_null_r2",
+          "Formal.Stats.SplitLeakage.kish_design_effect_from_covariance",
+          "Formal.Stats.SplitLeakage.isotropic_projection_energy",
           "Formal.Stats.SplitLeakage.mcshane_whitney_minimax",
-          "Formal.Stats.SplitLeakage.loo_leverage_identity"
+          "Formal.Stats.SplitLeakage.ridge_loo_identity",
+          "Formal.Stats.SplitLeakage.ridge_leverage_bounds",
+          "Formal.Stats.SplitLeakage.ridge_training_mse_le_loo_mse",
+          "Formal.Stats.SplitLeakage.loo_residual_of_self_consistent_smoother"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of scaffold-split memorization leakage with Chebyshev dominance, Jensen concavity ceiling, and redundancy floor, Kish cluster design effect, Y-randomization linear-projection null R^2, McShane-Whitney minimax Lipschitz applicability-domain envelopes on pseudometric spaces, and the Leave-One-Out leverage identity."
+        "statement_correspondence": "results/split-leakage-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1021/jm9602928",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "The Properties of Known Drugs. 1. Molecular Frameworks"
         },
         {
           "url": "https://doi.org/10.1021/ci700157b",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "y-Randomization and Its Variants in QSPR/QSAR"
         },
         {
           "url": "https://doi.org/10.1090/S0002-9904-1934-05978-0",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Extension of range of functions"
+        },
+        {
+          "url": "https://doi.org/10.1090/S0002-9947-1934-1501735-3",
+          "recorded": "2026-12-06",
+          "title": "Analytic extensions of differentiable functions defined in closed sets"
+        },
+        {
+          "url": "https://doi.org/10.1214/aoms/1177729893",
+          "recorded": "2026-12-06",
+          "title": "Adjustment of an Inverse Matrix Corresponding to a Change in One Element of a Given Matrix"
+        },
+        {
+          "url": "https://doi.org/10.1080/00401706.1974.10489157",
+          "recorded": "2026-12-06",
+          "title": "The Relationship Between Variable Selection and Data Agumentation and a Method for Prediction"
+        },
+        {
+          "url": "https://doi.org/10.1002/9780471722199",
+          "recorded": "2026-12-06",
+          "title": "Linear Regression Analysis"
+        },
+        {
+          "url": "https://wiley-vch.de/de/fachgebiete/mathematik-und-statistik/survey-sampling-978-0-471-10949-5",
+          "recorded": "2026-12-06",
+          "title": "Survey Sampling"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "structural-metric-barriers",

@@ -77,7 +77,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Combinatorial group testing, Dorfman and Ungar phase transitions, and disjunct decoding](results/combinatorial-pooling-barriers/PROOF.md) | proof-draft | complete |
+| [Group testing: counting bound, Dorfman cutoff, adaptive pair threshold, and disjunct decoding](results/combinatorial-pooling-barriers/PROOF.md) | proof-draft | complete |
 
 ## Constraint satisfaction
 
@@ -241,9 +241,9 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Weighted conformal prediction under covariate shift: pooled coverage sandwich, triviality, and effective-sample-size floors](results/conformal-shift-barriers/PROOF.md) | proof-draft | complete |
 | [Opinion pools over finite outcomes: Brier ambiguity, logarithmic and linear pool KL identities, prior-shift recalibration](results/consensus-scoring-barriers/PROOF.md) | proof-draft | complete |
 | [Reliability attenuation, optional stopping for finite filtrations, and e-value inequalities](results/reliability-attenuation-barriers/PROOF.md) | proof-draft | complete |
-| [Surrogate-paradox correlation geometry, Simpson reversal cones, and partial-identification bounds](results/surrogate-paradox-barriers/PROOF.md) | proof-draft | complete |
-| [Optimal screening cascades, multi-fidelity control variates, right-censoring, and VoI stopping](results/multifidelity-funnel-barriers/PROOF.md) | proof-draft | complete |
-| [Scaffold-split leakage, Y-randomization projection floors, and applicability-domain minimax envelopes](results/split-leakage-barriers/PROOF.md) | proof-draft | complete |
+| [Correlation transitivity cone, mediation identity, Simpson reversal, and Manski partial-identification bounds](results/surrogate-paradox-barriers/PROOF.md) | proof-draft | complete |
+| [Screening cascades, two-model control variates, right-censoring, and the Scarf/Lo expected-improvement bound](results/multifidelity-funnel-barriers/PROOF.md) | proof-draft | complete |
+| [Split leakage, Kish design effect, isotropic projection nulls, McShane-Whitney envelopes, and ridge leave-one-out](results/split-leakage-barriers/PROOF.md) | proof-draft | complete |
 | [e-value validity, self-consistent e-BH FDR control, test-supermartingale anytime validity, and selection ceilings](results/anytime-evalue-barriers/PROOF.md) | proof-draft | complete |
 | [Ridge optimality, Sherman-Morrison inversion, OBS pruning, and rank-capacity floors](results/ridge-loo-capacity-barriers/PROOF.md) | proof-draft | complete |
 | [RMSNorm orthogonal gauge invariance, scaled Procrustes transport, GLU morphs, and CKA decoupling](results/orthogonal-gauge-transfer/PROOF.md) | proof-draft | complete |

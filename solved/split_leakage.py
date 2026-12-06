@@ -1,11 +1,10 @@
-"""Exact certificates and evaluators for scaffold-split leakage, Y-randomization, and AD minimax.
+"""Evaluators for split leakage, design effect, projection nulls, Lipschitz envelopes and ridge LOO.
 
-Matches the Lean 4 formalization in ``Formal.Stats.SplitLeakage``:
-- Exact scaffold-split collision rate, Chebyshev size-biased dominance, and Jensen multiplicity floor
-- Exact Kish intra-cluster design effect and effective sample size collapse
-- Exact Y-randomization null linear-projection R^2 = tr(P) / n
-- Exact McShane-Whitney applicability-domain minimax Lipschitz envelope
-- Exact Leave-One-Out (LOO) leverage identity y_i - y_loo_i = (y_i - y_hat_i) / (1 - H_ii)
+Matches the Lean 4 module ``Formal.Stats.SplitLeakage``:
+- the scaffold collision model and its size-weighted comparisons (Chebyshev, Jensen, floor)
+- Kish design effect, derived from an equicorrelated covariance matrix
+- McShane-Whitney envelopes for Lipschitz-consistent data
+- the leave-one-out residual identity, checked against exact ridge/OLS refits
 """
 
 from __future__ import annotations
@@ -115,3 +114,121 @@ def loo_leverage_residuals_exact(
     train_sse = sum((yi - yhi) ** 2 for yi, yhi in zip(y, y_hat, strict=True))
     loo_sse = sum(r**2 for r in loo_res)
     return loo_res, train_sse, loo_sse
+
+
+def collision_rate_by_enumeration(scaffold_sizes: list[int], train_fraction: Fraction) -> Fraction:
+    """Probability that a random molecule has a training mate, by enumerating all assignments.
+
+    Each molecule is placed in the training set independently with probability
+    ``train_fraction``. Returns the average over molecules ``i`` of
+    ``P(some other member of i's scaffold is in training | i is in the test set)``, computed by
+    exhaustive enumeration of the 2^N assignments (independent of the closed form
+    ``1 - (1 - f)^(m - 1)``).
+    """
+    if not scaffold_sizes or any(m < 1 for m in scaffold_sizes):
+        raise ValueError("scaffold_sizes must be nonempty positive integers")
+    if not (0 < train_fraction < 1):
+        raise ValueError("train_fraction must lie strictly in (0, 1)")
+    n_tot = sum(scaffold_sizes)
+    if n_tot > 14:
+        raise ValueError("enumeration limited to at most 14 molecules")
+    scaffold_of = [g for g, m in enumerate(scaffold_sizes) for _ in range(m)]
+    f = train_fraction
+    hit = [Fraction(0)] * n_tot  # P(i in test and has a training mate)
+    test = [Fraction(0)] * n_tot  # P(i in test)
+    for mask in range(1 << n_tot):
+        in_train = [(mask >> i) & 1 for i in range(n_tot)]
+        weight = Fraction(1)
+        for bit in in_train:
+            weight *= f if bit else 1 - f
+        for i in range(n_tot):
+            if in_train[i]:
+                continue
+            test[i] += weight
+            if any(
+                in_train[j] and scaffold_of[j] == scaffold_of[i] for j in range(n_tot) if j != i
+            ):
+                hit[i] += weight
+    return sum(h / t for h, t in zip(hit, test, strict=True)) / n_tot
+
+
+def cluster_mean_variance_exact(
+    n_clusters: int, cluster_size: int, sigma_sq: Fraction, rho: Fraction
+) -> Fraction:
+    """Variance of the mean of ``G m`` observations with equicorrelated clusters.
+
+    Builds the full covariance matrix (``sigma_sq`` on the diagonal, ``rho * sigma_sq`` inside a
+    cluster, 0 across clusters) and sums all entries divided by ``(G m)^2``.
+    """
+    if n_clusters < 1 or cluster_size < 1 or sigma_sq <= 0:
+        raise ValueError("require positive sizes and variance")
+    if not (-1 < rho <= 1):
+        raise ValueError("rho must lie in (-1, 1]")
+    n = n_clusters * cluster_size
+    total = Fraction(0)
+    for a in range(n):
+        for b in range(n):
+            if a == b:
+                total += sigma_sq
+            elif a // cluster_size == b // cluster_size:
+                total += rho * sigma_sq
+    return total / (n * n)
+
+
+def _solve_exact(a: list[list[Fraction]], b: list[Fraction]) -> list[Fraction]:
+    """Solve ``A x = b`` exactly by Gauss-Jordan elimination; raises ValueError if singular."""
+    n = len(a)
+    m = [row[:] + [bi] for row, bi in zip(a, b, strict=True)]
+    for col in range(n):
+        piv = next((r for r in range(col, n) if m[r][col] != 0), None)
+        if piv is None:
+            raise ValueError("singular system")
+        m[col], m[piv] = m[piv], m[col]
+        pv = m[col][col]
+        m[col] = [v / pv for v in m[col]]
+        for r in range(n):
+            if r != col and m[r][col] != 0:
+                factor = m[r][col]
+                m[r] = [v - factor * w for v, w in zip(m[r], m[col], strict=True)]
+    return [m[r][n] for r in range(n)]
+
+
+def ridge_fit_exact(
+    x: list[list[Fraction]], y: list[Fraction], lam: Fraction, drop: int | None = None
+) -> list[Fraction]:
+    """Exact ridge (``lam > 0``) or OLS (``lam = 0``) coefficients, optionally leaving out row ``drop``.
+
+    Solves ``(lam I + sum_j x_j x_j^T) beta = sum_j y_j x_j`` over the retained rows.
+    """
+    if not x or len(x) != len(y) or lam < 0:
+        raise ValueError("require nonempty data of equal length and lam >= 0")
+    p = len(x[0])
+    rows = [j for j in range(len(x)) if j != drop]
+    gram = [
+        [(lam if a == b else Fraction(0)) + sum(x[j][a] * x[j][b] for j in rows) for b in range(p)]
+        for a in range(p)
+    ]
+    rhs = [sum(y[j] * x[j][a] for j in rows) for a in range(p)]
+    return _solve_exact(gram, rhs)
+
+
+def ridge_leverages_exact(x: list[list[Fraction]], lam: Fraction) -> list[Fraction]:
+    """Diagonal of the ridge hat matrix, ``h_i = x_i^T (lam I + X^T X)^{-1} x_i``."""
+    if not x or lam < 0:
+        raise ValueError("require nonempty data and lam >= 0")
+    p = len(x[0])
+    gram = [
+        [(lam if a == b else Fraction(0)) + sum(row[a] * row[b] for row in x) for b in range(p)]
+        for a in range(p)
+    ]
+    return [sum(xi[a] * s for a, s in enumerate(_solve_exact(gram, xi))) for xi in x]
+
+
+def hat_matrix_exact(x: list[list[Fraction]]) -> list[list[Fraction]]:
+    """Orthogonal projection ``X (X^T X)^{-1} X^T`` onto the column space of ``X`` (exact)."""
+    if not x:
+        raise ValueError("x must be nonempty")
+    p = len(x[0])
+    gram = [[sum(row[a] * row[b] for row in x) for b in range(p)] for a in range(p)]
+    sols = [_solve_exact(gram, xi) for xi in x]  # (X^T X)^{-1} x_i
+    return [[sum(xi[a] * sj[a] for a in range(p)) for sj in sols] for xi in x]
