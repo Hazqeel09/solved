@@ -4965,11 +4965,11 @@
     },
     {
       "id": "dynamic-geofence-safety-barriers",
-      "title": "Dynamic geofence standoff radius, discrete-time CBF forward invariance, and safety QP filter",
+      "title": "Discrete-time control barrier functions: forward invariance with sharp rate and threshold, standoff kinematics, sampling margin, and the CBF-QP half-space filter",
       "subject": "Control theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact safety-critical control and computational-geometry theorems: (1) sharp closed-form minimum standoff radius R_safe = v_p^2 / (2 gamma a_b) + v_p tau_h + v_h (tau_h + v_p / (gamma a_b)) + eps_h with adversarial sharpness and strict braking-degradation monotonicity; (2) discrete-time Zeroing CBF forward invariance h(k) >= (1 - alpha)^k h(0) >= 0 for alpha in [0, 1] and sharp single-step counterexample for alpha > 1; (3) continuous inter-sample safety guarantee under sample margin M dt / 2; (4) closed-form CBF-QP minimum-norm safety filter with exact Pythagorean global optimality; and (5) exact Minkowski localization-error hull inflation guarantee.",
+      "statement": "In the stated models: (1) discrete-time CBF invariance h(x_k) >= (1-alpha)^k h(x_0) >= 0 for an arbitrary system and alpha in [0,1], with the rate attained and, for the scalar integrator, one-step safety under every admissible input iff alpha <= 1; (2) the standoff radius v_p^2/(2 gamma a_b) + v_p tau + v_h(tau + v_p/(gamma a_b)) + eps is necessary and sufficient for nonnegative clearance on the whole braking horizon against every obstacle motion with advance <= v_h t + eps; (3) the inter-sample margin M dt/2 is sufficient for safety between samples and cannot be lowered, and a discrete CBF on the barrier tightened by M dt/2 gives safety for all real times; (4) the single-constraint CBF-QP filter is the unique minimiser, has squared optimal value (max(0,-g))^2/||a||^2, is nonexpansive in the nominal input, and keeps the closed loop safe when the next barrier value is affine in the input. Application vocabulary is motivation only; the standard facts are known (see sources), the entry is a formalization.",
       "proof": "results/dynamic-geofence-safety-barriers/PROOF.md",
       "tests": [
         "test_geofence_cbf.py"
@@ -4982,23 +4982,54 @@
         "files": [
           "formal/Formal/Geometry/GeofenceCBF.lean"
         ],
-        "statement_correspondence": "results/dynamic-geofence-safety-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: every result in PROOF.md has a Lean theorem with the stated hypotheses. The standoff, sampling and closed-loop statements are for the explicit models of PROOF.md (1-D constant braking; globally M-Lipschitz barrier; next barrier value affine in the input). Continuous-time CBFs, input bounds and multiple constraints are not covered. Elementary algebraic lemmas (standoff arithmetic, triangle-inequality hull) are labelled as such.",
         "theorems": [
           "Formal.Geometry.GeofenceCBF.min_standoff_radius_exact",
           "Formal.Geometry.GeofenceCBF.discrete_cbf_invariance",
           "Formal.Geometry.GeofenceCBF.intersample_safety_gap",
           "Formal.Geometry.GeofenceCBF.cbf_qp_min_norm_filter",
-          "Formal.Geometry.GeofenceCBF.minkowski_hull_margin"
+          "Formal.Geometry.GeofenceCBF.minkowski_hull_margin",
+          "Formal.Geometry.GeofenceCBF.dcbf_system_invariance",
+          "Formal.Geometry.GeofenceCBF.dcbf_bound_attained",
+          "Formal.Geometry.GeofenceCBF.integrator_cbf_threshold",
+          "Formal.Geometry.GeofenceCBF.agentPos_stop",
+          "Formal.Geometry.GeofenceCBF.agentPos_le_stop",
+          "Formal.Geometry.GeofenceCBF.standoff_horizon_safe_iff",
+          "Formal.Geometry.GeofenceCBF.lipschitz_comp_traj",
+          "Formal.Geometry.GeofenceCBF.intersample_margin_sharp",
+          "Formal.Geometry.GeofenceCBF.sampled_data_safe",
+          "Formal.Geometry.GeofenceCBF.qp_filter_unique_minimizer",
+          "Formal.Geometry.GeofenceCBF.qp_zero_normal_infeasible",
+          "Formal.Geometry.GeofenceCBF.qp_filter_value",
+          "Formal.Geometry.GeofenceCBF.qp_filter_nonexpansive",
+          "Formal.Geometry.GeofenceCBF.filtered_closed_loop_safe"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of minimum inflated standoff radius, discrete-time Zeroing CBF forward invariance and alpha <= 1 sharpness, inter-sample Lipschitz safety margin, closed-form CBF-QP Pythagorean projection optimality, and Minkowski localization hull inflation."
+        "statement_correspondence": "results/dynamic-geofence-safety-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1109/TAC.2016.2638961",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-02",
+          "title": "Control Barrier Function Based Quadratic Programs for Safety Critical Systems"
+        },
+        {
+          "url": "https://doi.org/10.15607/RSS.2017.XIII.073",
+          "recorded": "2026-12-06",
+          "title": "Discrete Control Barrier Functions for Safety-Critical Control of Discrete Systems with Application to Bipedal Robot Navigation"
+        },
+        {
+          "url": "https://arxiv.org/abs/1903.11199",
+          "recorded": "2026-12-06",
+          "title": "Control Barrier Functions: Theory and Applications"
+        },
+        {
+          "url": "https://arxiv.org/abs/2103.03677",
+          "recorded": "2026-12-06",
+          "title": "Control Barrier Functions in Sampled-Data Systems"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "perch-ambush-queueing-bounds",
@@ -5746,11 +5777,11 @@
     },
     {
       "id": "funnel-docking-capture-barriers",
-      "title": "Conical funnel docking capture, friction self-jamming, restitution, and magnetic centering basins",
-      "subject": "Contact mechanics and rigid-body geometry",
+      "title": "Capture region of a conical funnel wall under Coulomb friction, with elementary supporting lemmas",
+      "subject": "Contact mechanics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact contact-mechanics theorems for conical passive docking funnels: (1) on a wall tilted by half-angle beta in (0, pi/2) from vertical with Coulomb friction mu > 0, gravity overcomes static friction iff tan(beta) < 1/mu, and permanently jams iff tan(beta) >= 1/mu; (2) ballistic free-fall time t_fall = (-v_z + sqrt(v_z^2 + 2 g h_d))/g solves (1/2) g t^2 + v_z t = h_d exactly and gives monotone radial aperture offset e_r + v_r t_fall; (3) normal rebound height e^2(h_d + v_0^2/(2 g)) stays strictly below funnel depth H_f iff e^2(2 g h_d + v_0^2) < 2 g H_f; (4) inverse-square magnetic centering force C_m/(r^2 + d_0^2) beats static friction F_fric iff r^2 < C_m/F_fric - d_0^2; and (5) combining anti-jamming tan(beta) < 1/mu with H_f = R_eff/tan(beta) forces minimum depth H_f > mu R_eff.",
+      "statement": "For a point mass sliding on a straight conical funnel wall (half-angle beta from vertical, Coulomb friction mu, constant down-slope acceleration a = g(cos beta - mu sin beta), rest when speed reaches zero and a <= 0): the throat at down-slope distance L is reached from entry speed v0 >= 0 iff (v0 > 0 or a > 0) and v0^2 + 2aL >= 0; hence the set of (entry radial coordinate r, entry speed v0) from which the throat is reached is (0 < v0 or tan beta < 1/mu) and v0^2 + 2g(cot beta - mu)(r - r_t) >= 0, with maximal reached offset r - r_t = v0^2/(2g(mu - cot beta)) for v0 > 0 when tan beta > 1/mu (boundary included; arrival speed is not part of the statement). Elementary supporting lemmas: friction threshold tan beta < 1/mu, free-fall time, a rebound-height inequality and a magnetic-pull inequality for assumed formulas, and mu R_eff < R_eff/tan beta. Contact-model assumptions are stated; no engineering claim.",
       "proof": "results/funnel-docking-capture-barriers/PROOF.md",
       "tests": [
         "test_funnel_docking.py"
@@ -5763,23 +5794,33 @@
         "files": [
           "formal/Formal/Geometry/FunnelDocking.lean"
         ],
-        "statement_correspondence": "results/funnel-docking-capture-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: each PROOF.md result has a Lean theorem. The wall result is for the stated point-mass contact model (modelling assumption, not derived from rigid-body mechanics); the bounce and magnetic results are algebra for assumed formulas. No impact, rotation, compliance or 3D geometry; Whitney's wedging analysis is not formalized.",
         "theorems": [
           "Formal.Geometry.FunnelDocking.friction_jamming_wall",
           "Formal.Geometry.FunnelDocking.ballistic_rim_capture",
           "Formal.Geometry.FunnelDocking.inelastic_bounce_ceil",
           "Formal.Geometry.FunnelDocking.magnetic_pull_in_rad",
-          "Formal.Geometry.FunnelDocking.funnel_depth_tradeoff"
+          "Formal.Geometry.FunnelDocking.funnel_depth_tradeoff",
+          "Formal.Geometry.FunnelDocking.reaches_throat_iff",
+          "Formal.Geometry.FunnelDocking.funnel_capture_region",
+          "Formal.Geometry.FunnelDocking.funnel_capture_radius"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Coulomb friction self-jamming obstructions, ballistic funnel aperture capture kinematics, inelastic rebound ceilings, magnetic pull-in centering basins, and anti-jamming funnel depth trade-offs."
+        "statement_correspondence": "results/funnel-docking-capture-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1115/1.3149634",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-02",
+          "title": "Quasi-Static Assembly of Compliantly Supported Rigid Parts"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9780511794780",
+          "recorded": "2026-12-06",
+          "title": "An Introduction to Mechanics"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "bradley-terry-elo-barriers",

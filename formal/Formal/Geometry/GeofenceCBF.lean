@@ -3,37 +3,41 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic
 
 /-!
-# Dynamic Geofence Standoff Radius, Discrete-Time CBF Forward Invariance, and Safety QP Filter
+# Discrete-time control barrier functions, standoff kinematics, sampling margin, and the QP filter
 
-Five exact safety-critical control and computational-geometry theorems:
-1. `min_standoff_radius_exact`: Sharp closed-form inflated standoff radius
-   `R_safe = v_p^2 / (2 γ a_b) + v_p τ_h + v_h (τ_h + v_p / (γ a_b)) + ε_h`, proving
-   zero-contact sufficiency, sharpness against adversarial motion, and strict inflation as `γ` drops.
-2. `discrete_cbf_invariance`: Discrete-time Zeroing CBF forward invariance
-   `h(k + 1) ≥ (1 - α) h(k) → h(k) ≥ (1 - α)^k h(0) ≥ 0` for `α ∈ (0, 1]`, and sharp
-   single-step counterexample when `α > 1`.
-3. `intersample_safety_gap`: Under Lipschitz rate `M ≥ 0` on a discrete step `[t₀, t₀ + Δt]`,
-   endpoint margin `min(h(t₀), h(t₀ + Δt)) ≥ M Δt / 2` guarantees `h(t) ≥ 0` for EVERY
-   inter-sample time `t ∈ [t₀, t₀ + Δt]`.
-4. `cbf_qp_min_norm_filter`: Closed-form safety-critical CBF-QP projection in any real inner
-   product space, proving exact feasibility and Pythagorean global optimality `‖u - u_nom‖^2 ≥ ‖u* - u_nom‖^2 + ‖u - u*‖^2`.
-5. `minkowski_hull_margin`: Exact Minkowski inflation guarantee under bounded obstacle
-   localization error `‖ĉ - c‖ ≤ ε_h`.
+Part I (algebraic lemmas, kept under their original names):
+1. `min_standoff_radius_exact`: the closed form `standoffRadius` splits as stopping distance plus
+   obstacle advance (arithmetic), and is strictly decreasing in the braking factor `γ`.
+   The kinematic content is Theorem 9 of Part II.
+2. `discrete_cbf_invariance`: `h(k+1) ≥ (1-α) h(k)` with `α ∈ [0,1]` gives `h(k) ≥ (1-α)^k h(0) ≥ 0`;
+   for `α > 1` the equality sequence has `h 1 < 0`.
+3. `intersample_safety_gap`: `M`-Lipschitz `h` with endpoint values `≥ M Δt / 2` is nonnegative
+   between the samples.
+4. `cbf_qp_min_norm_filter`: the half-space projection is feasible and satisfies the Pythagorean
+   inequality.
+5. `minkowski_hull_margin`: triangle inequality for localization-error inflation.
+
+Part II (system-level statements, Theorems 6-16): invariance for an arbitrary system, attainment
+of the rate, the threshold `α ≤ 1` for the integrator, standoff radius derived from
+reaction-plus-braking kinematics (both directions), Lipschitz constant of a barrier along a
+trajectory, sharpness of `M Δt / 2`, sampled-data safety for all real times, uniqueness and optimal
+value of the QP filter, its nonexpansiveness, and closed-loop safety under the filter.
+All are proved from the stated hypotheses; none is a modelling hypothesis in disguise.
 -/
 
 namespace Formal.Geometry.GeofenceCBF
 
-/-- Sharp closed-form minimum standoff radius under degraded braking `γ a_b` and moving obstacle. -/
+/-- Closed-form standoff radius under degraded braking `γ a_b` and a moving obstacle. -/
 noncomputable def standoffRadius (vp vh ab γ τh εh : ℝ) : ℝ :=
   vp ^ 2 / (2 * γ * ab) + vp * τh + vh * (τh + vp / (γ * ab)) + εh
 
-/-- **Theorem 1 (Sharp Minimum Inflated Standoff Radius & Degradation Monotonicity).**
-For agent speed `v_p ≥ 0`, obstacle speed `v_h ≥ 0`, nominal braking `a_b > 0`, braking degradation
-`γ ∈ (0, 1]`, sensing delay `τ_h ≥ 0`, and localization error `ε_h ≥ 0`:
+/-- **Theorem 1 (Standoff radius arithmetic and degradation monotonicity; algebraic).**
+For `v_h ≥ 0`, `a_b > 0` (other parameters arbitrary reals in (a), (b)); in (c) `0 < γ₁ < γ₂`:
 (a) If initial distance `d ≥ standoffRadius vp vh ab γ τh εh`, then after reaction + braking
     distance `d_p = v_p τ_h + v_p^2 / (2 γ a_b)` and any adversarial obstacle advance
     `d_h ≤ v_h (τ_h + v_p / (γ a_b)) + ε_h`, final clearance satisfies `0 ≤ d - d_p - d_h`;
-(b) Sharpness: if `d < standoffRadius`, the worst-case obstacle advance violates clearance (`< 0`);
+(b) if `d < standoffRadius`, clearance against the maximal advance `dhMax` is negative (this is
+    arithmetic given the definition; see `standoff_horizon_safe_iff` for the kinematic statement);
 (c) Monotonicity: if `0 < v_p` and `0 < γ₁ < γ₂`, then `standoffRadius ... γ₂ < standoffRadius ... γ₁`. -/
 theorem min_standoff_radius_exact {vp vh ab γ γ₁ γ₂ τh εh d dh : ℝ}
     (hvh : 0 ≤ vh) (hab : 0 < ab)
@@ -60,10 +64,10 @@ theorem min_standoff_radius_exact {vp vh ab γ γ₁ γ₂ τh εh d dh : ℝ}
   rw [hexp1, hexp2]
   linarith
 
-/-- **Theorem 2 (Discrete-Time Zeroing CBF Forward Invariance & Sharp `α ≤ 1` Ceiling).**
-(a) If `α ∈ (0, 1]`, `h 0 ≥ 0`, and `h (k + 1) - h k ≥ -α * h k` for all `k`, then
+/-- **Theorem 2 (Discrete-time CBF forward invariance for a real sequence).**
+(a) If `α ∈ [0, 1]`, `h 0 ≥ 0`, and `h (k + 1) - h k ≥ -α * h k` for all `k`, then
     `(1 - α)^k * h 0 ≤ h k` and `0 ≤ h k` for EVERY `k : ℕ`.
-(b) Sharpness: if `1 < α` and `0 < h0`, there exists a sequence satisfying `h (k + 1) - h k = -α * h k`
+(b) if `1 < α` and `0 < h0`, there exists a sequence satisfying `h (k + 1) - h k = -α * h k`
     with `h 0 = h0 > 0` and `h 1 < 0` (violating safety in one step). -/
 theorem discrete_cbf_invariance :
     (∀ (h : ℕ → ℝ) (α : ℝ), 0 ≤ α → α ≤ 1 → 0 ≤ h 0 →
@@ -88,8 +92,8 @@ theorem discrete_cbf_invariance :
     · intro k; dsimp only; rw [pow_succ']; ring
     · dsimp only; simp only [pow_one]; nlinarith
 
-/-- **Theorem 3 (Inter-Sample Continuous Safety Margin under Discrete Sampling).**
-If `h : ℝ → ℝ` is `M`-Lipschitz on `[t₀, t₀ + Δt]` (`0 ≤ M`, `0 < Δt`) and both sample endpoints
+/-- **Theorem 3 (Inter-sample margin; cf. Breeden, Garg, Panagou 2021, arXiv:2103.03677).**
+If `h : ℝ → ℝ` is globally `M`-Lipschitz (`0 ≤ M`) and both sample endpoints
 satisfy `M * Δt / 2 ≤ h t₀` and `M * Δt / 2 ≤ h (t₀ + Δt)`, then `0 ≤ h t` for EVERY
 inter-sample instant `t ∈ [t₀, t₀ + Δt]`. -/
 theorem intersample_safety_gap (h : ℝ → ℝ) {t₀ Δt M : ℝ} (hM : 0 ≤ M)
@@ -110,14 +114,14 @@ theorem intersample_safety_gap (h : ℝ → ℝ) {t₀ Δt M : ℝ} (hM : 0 ≤ 
     have hmul : M * |(t₀ + Δt) - t| ≤ M * (Δt / 2) := mul_le_mul_of_nonneg_left hd hM
     linarith
 
-/-- **Theorem 4 (Closed-Form CBF-QP Minimum-Norm Safety Filter & Pythagorean Optimality).**
+/-- **Theorem 4 (Closed-form half-space projection: feasibility and Pythagorean inequality).**
 In any real inner product space, consider minimizing `‖u - u_nom‖^2` subject to the linear
 safety constraint `⟨a, u⟩ + b ≥ 0` (`a ≠ 0`). Let `g = ⟨a, u_nom⟩ + b` and define the closed-form
 filter `uStar = if 0 ≤ g then u_nom else u_nom - (g / ‖a‖^2) • a`.
 Then:
 (a) `uStar` is always feasible: `0 ≤ ⟨a, uStar⟩ + b`;
 (b) For EVERY feasible `u` (`0 ≤ ⟨a, u⟩ + b`), `‖uStar - u_nom‖^2 + ‖u - uStar‖^2 ≤ ‖u - u_nom‖^2`,
-    proving `uStar` is the unique global minimizer of the CBF-QP. -/
+    giving global optimality; uniqueness is `qp_filter_unique_minimizer`. -/
 theorem cbf_qp_min_norm_filter {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (a uNom : E) (ha : 0 < ‖a‖ ^ 2) (b : ℝ) :
     let g : ℝ := @inner ℝ E _ a uNom + b
@@ -152,10 +156,10 @@ theorem cbf_qp_min_norm_filter {E : Type*} [NormedAddCommGroup E] [InnerProductS
       exact mul_nonneg (le_of_lt hc) hau
     linarith
 
-/-- **Theorem 5 (Minkowski Localization-Error Hull Inflation Guarantee).**
+/-- **Theorem 5 (Localization-error inflation; triangle inequality).**
 In any real inner product space, if an obstacle center `c` is localized within `‖cHat - c‖ ≤ ε_h`,
 then any agent position `p` respecting the inflated hull `r_obs + r_agent + ε_h ≤ ‖p - cHat‖`
-strictly satisfies true physical clearance `r_obs + r_agent ≤ ‖p - c‖`. -/
+satisfies true physical clearance `r_obs + r_agent ≤ ‖p - c‖`. -/
 theorem minkowski_hull_margin {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (p c cHat : E) {rObs rAgent εh : ℝ}
     (hloc : ‖cHat - c‖ ≤ εh) (hinfl : rObs + rAgent + εh ≤ ‖p - cHat‖) :
@@ -164,6 +168,305 @@ theorem minkowski_hull_margin {E : Type*} [NormedAddCommGroup E] [InnerProductSp
     have h1 : p - cHat = (p - c) - (cHat - c) := by abel
     calc ‖p - cHat‖ = ‖(p - c) - (cHat - c)‖ := by rw [h1]
       _ ≤ ‖p - c‖ + ‖cHat - c‖ := norm_sub_le _ _
+  linarith
+
+
+/-! ## Part II: system-level discrete-time CBF, derived standoff kinematics, derived sampling margin,
+and QP filter properties.  Everything below is proved from the stated hypotheses. -/
+
+/-- **Theorem 6 (Discrete-time CBF forward invariance for an arbitrary system).**
+For any dynamics `x (k+1) = f (x k) (u k)`, barrier `h`, and `α ∈ [0, 1]`: if every applied input
+satisfies the CBF condition `(1 - α) * h (x k) ≤ h (f (x k) (u k))` and `0 ≤ h (x 0)`, then
+`(1 - α)^k * h (x 0) ≤ h (x k)` and `0 ≤ h (x k)` for all `k`.
+(Agrawal and Sreenath 2017 for the condition; the proof is the one-line induction of Theorem 2.) -/
+theorem dcbf_system_invariance {X U : Type*} (f : X → U → X) (h : X → ℝ) {α : ℝ}
+    (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (x : ℕ → X) (u : ℕ → U)
+    (hdyn : ∀ k, x (k + 1) = f (x k) (u k))
+    (hcbf : ∀ k, (1 - α) * h (x k) ≤ h (f (x k) (u k))) (h0 : 0 ≤ h (x 0)) :
+    ∀ k : ℕ, (1 - α) ^ k * h (x 0) ≤ h (x k) ∧ 0 ≤ h (x k) := by
+  refine discrete_cbf_invariance.1 (fun k => h (x k)) α hα0 hα1 h0 (fun k => ?_)
+  have := hcbf k
+  rw [← hdyn k] at this
+  linarith
+
+/-- **Theorem 7 (The rate `(1 - α)^k` is attained).** For every real `α` and `h0`, the scalar
+system `x ↦ (1 - α) x` satisfies the CBF condition with equality at every step and its barrier
+value is exactly `(1 - α)^k * h0`. -/
+theorem dcbf_bound_attained (α h0 : ℝ) :
+    ∃ x : ℕ → ℝ, x 0 = h0 ∧ (∀ k, x (k + 1) = (1 - α) * x k) ∧
+      ∀ k, x k = (1 - α) ^ k * h0 := by
+  refine ⟨fun k => (1 - α) ^ k * h0, by simp, fun k => ?_, fun k => rfl⟩
+  dsimp only
+  rw [pow_succ']; ring
+
+/-- **Theorem 8 (Threshold `α ≤ 1` for the scalar integrator `x⁺ = x + u`, `h x = x`).**
+The safe set `{x ≥ 0}` is preserved in one step by every input satisfying the CBF condition
+`(1 - α) x ≤ x + u` iff `α ≤ 1`.  For `α > 1` the admissible input `u = -α x` leaves the safe set
+from any `x > 0`. -/
+theorem integrator_cbf_threshold (α : ℝ) :
+    (∀ x u : ℝ, 0 ≤ x → (1 - α) * x ≤ x + u → 0 ≤ x + u) ↔ α ≤ 1 := by
+  constructor
+  · intro H
+    by_contra hα
+    push Not at hα
+    have := H 1 (-α) (by norm_num) (by linarith)
+    linarith
+  · intro hα x u hx hu
+    nlinarith [mul_nonneg (sub_nonneg.mpr hα) hx]
+
+/-- Position of an agent that travels at speed `vp` for the reaction time `τ`, then brakes with
+constant deceleration `a`. -/
+noncomputable def agentPos (vp a τ t : ℝ) : ℝ :=
+  if t ≤ τ then vp * t else vp * τ + vp * (t - τ) - a / 2 * (t - τ) ^ 2
+
+/-- Total stopping distance `vp τ + vp² / (2 a)` equals the position at the stopping time
+`τ + vp / a`. -/
+theorem agentPos_stop {vp a τ : ℝ} (hvp : 0 ≤ vp) (ha : 0 < a) :
+    agentPos vp a τ (τ + vp / a) = vp * τ + vp ^ 2 / (2 * a) := by
+  unfold agentPos
+  split_ifs with h
+  · have h1 : vp / a ≤ 0 := by linarith
+    have h2 : 0 ≤ vp / a := div_nonneg hvp ha.le
+    have h3 : vp / a = 0 := le_antisymm h1 h2
+    have hv : vp = 0 := by
+      rcases div_eq_zero_iff.mp h3 with h | h
+      · exact h
+      · linarith
+    subst hv; simp
+  · field_simp
+    ring
+
+/-- At no time does the agent pass its stopping distance `vp τ + vp² / (2 a)`. -/
+theorem agentPos_le_stop {vp a τ t : ℝ} (hvp : 0 ≤ vp) (ha : 0 < a) :
+    agentPos vp a τ t ≤ vp * τ + vp ^ 2 / (2 * a) := by
+  have hq : 0 ≤ vp ^ 2 / (2 * a) := by positivity
+  unfold agentPos
+  split_ifs with h
+  · nlinarith
+  · have hkey : vp ^ 2 / (2 * a) - vp * (t - τ) + a / 2 * (t - τ) ^ 2
+        = a / 2 * (vp / a - (t - τ)) ^ 2 := by
+      field_simp; ring
+    have : 0 ≤ a / 2 * (vp / a - (t - τ)) ^ 2 := by positivity
+    linarith
+
+/-- **Theorem 9 (Standoff radius from kinematics; both directions).**
+Agent: speed `vp ≥ 0`, reaction time `τ ≥ 0`, then constant deceleration `γ * ab` (`ab, γ > 0`)
+until rest at time `T = τ + vp / (γ ab)`.  Obstacle: its advance toward the agent satisfies
+`xh t ≤ vh t + ε` on `[0, T]` (`vh ≥ 0`; `ε` models localization error and may have either sign).  Then
+the clearance `d - agentPos t - xh t` is nonnegative on all of `[0, T]` for EVERY such obstacle
+motion if and only if `standoffRadius vp vh ab γ τ ε ≤ d`.  (The "only if" direction uses the
+explicit worst case `xh t = vh t + ε` at time `T`.) -/
+theorem standoff_horizon_safe_iff {vp vh ab γ τ ε d : ℝ} (hvp : 0 ≤ vp) (hvh : 0 ≤ vh)
+    (hab : 0 < ab) (hγ : 0 < γ) (hτ : 0 ≤ τ) :
+    (∀ xh : ℝ → ℝ, (∀ t, 0 ≤ t → t ≤ τ + vp / (γ * ab) → xh t ≤ vh * t + ε) →
+        ∀ t, 0 ≤ t → t ≤ τ + vp / (γ * ab) → 0 ≤ d - agentPos vp (γ * ab) τ t - xh t) ↔
+      standoffRadius vp vh ab γ τ ε ≤ d := by
+  have ha : 0 < γ * ab := mul_pos hγ hab
+  have hT : 0 ≤ τ + vp / (γ * ab) := by
+    have := div_nonneg hvp ha.le; linarith
+  have hR : standoffRadius vp vh ab γ τ ε
+      = (vp * τ + vp ^ 2 / (2 * (γ * ab))) + (vh * (τ + vp / (γ * ab)) + ε) := by
+    unfold standoffRadius; field_simp; ring
+  constructor
+  · intro H
+    have := H (fun t => vh * t + ε) (fun _ _ _ => le_rfl) _ hT le_rfl
+    rw [agentPos_stop hvp ha] at this
+    rw [hR]; linarith
+  · intro H xh hxh t ht0 htT
+    have h1 := agentPos_le_stop (τ := τ) (t := t) hvp ha
+    have h2 := hxh t ht0 htT
+    have h3 : vh * t ≤ vh * (τ + vp / (γ * ab)) := mul_le_mul_of_nonneg_left htT hvh
+    rw [hR] at H
+    linarith
+
+/-- **Theorem 10 (Lipschitz constant of a barrier along a trajectory).**
+If `H` is `L`-Lipschitz and the trajectory has speed bound `V` (`‖x s - x t‖ ≤ V |s - t|`), then
+`H ∘ x` is `L * V`-Lipschitz.  This derives the constant `M` used in Theorem 3. -/
+theorem lipschitz_comp_traj {E : Type*} [NormedAddCommGroup E] (H : E → ℝ) (x : ℝ → E)
+    {L V : ℝ} (hL : 0 ≤ L) (hH : ∀ p q, |H p - H q| ≤ L * ‖p - q‖)
+    (hx : ∀ s t, ‖x s - x t‖ ≤ V * |s - t|) :
+    ∀ s t, |H (x s) - H (x t)| ≤ (L * V) * |s - t| := by
+  intro s t
+  calc |H (x s) - H (x t)| ≤ L * ‖x s - x t‖ := hH _ _
+    _ ≤ L * (V * |s - t|) := mul_le_mul_of_nonneg_left (hx s t) hL
+    _ = (L * V) * |s - t| := by ring
+
+/-- **Theorem 11 (The inter-sample margin `M Δt / 2` cannot be lowered).**
+For `M > 0`, `Δt > 0` and any margin `m < M Δt / 2` there is an `M`-Lipschitz `h` with
+`h t₀ ≥ m`, `h (t₀ + Δt) ≥ m` and `h t < 0` at some `t ∈ [t₀, t₀ + Δt]`. -/
+theorem intersample_margin_sharp {M Δt t₀ m : ℝ} (hM : 0 < M) (hΔ : 0 < Δt)
+    (hm : m < M * Δt / 2) :
+    ∃ h : ℝ → ℝ, (∀ a b : ℝ, |h a - h b| ≤ M * |a - b|) ∧ m ≤ h t₀ ∧ m ≤ h (t₀ + Δt) ∧
+      ∃ t, t₀ ≤ t ∧ t ≤ t₀ + Δt ∧ h t < 0 := by
+  refine ⟨fun t => M * |t - (t₀ + Δt / 2)| - (M * Δt / 2 - m), ?_, ?_, ?_,
+    t₀ + Δt / 2, by linarith, by linarith, ?_⟩
+  · intro a b
+    beta_reduce
+    have h1 : |M * |a - (t₀ + Δt / 2)| - (M * Δt / 2 - m)
+        - (M * |b - (t₀ + Δt / 2)| - (M * Δt / 2 - m))|
+        = M * abs (|a - (t₀ + Δt / 2)| - |b - (t₀ + Δt / 2)|) := by
+      rw [show M * |a - (t₀ + Δt / 2)| - (M * Δt / 2 - m)
+        - (M * |b - (t₀ + Δt / 2)| - (M * Δt / 2 - m))
+        = M * (|a - (t₀ + Δt / 2)| - |b - (t₀ + Δt / 2)|) by ring, abs_mul, abs_of_pos hM]
+    rw [h1]
+    refine mul_le_mul_of_nonneg_left ?_ hM.le
+    calc abs (|a - (t₀ + Δt / 2)| - |b - (t₀ + Δt / 2)|) ≤ |(a - (t₀ + Δt / 2)) - (b - (t₀ + Δt / 2))| :=
+          abs_abs_sub_abs_le_abs_sub _ _
+      _ = |a - b| := by ring_nf
+  · beta_reduce
+    rw [show t₀ - (t₀ + Δt / 2) = -(Δt / 2) by ring, abs_neg, abs_of_pos (by linarith)]
+    linarith
+  · beta_reduce
+    rw [show t₀ + Δt - (t₀ + Δt / 2) = Δt / 2 by ring, abs_of_pos (by linarith)]
+    linarith
+  · beta_reduce
+    simp
+    linarith
+
+/-- **Theorem 12 (Sampled-data safety from a discrete-time CBF on the tightened barrier; margin idea as in Breeden, Garg, Panagou 2021, arXiv:2103.03677).**
+Let `h : ℝ → ℝ` be `M`-Lipschitz (`M ≥ 0`), sample period `Δt > 0`, `α ∈ [0, 1]`, and let
+`g k = h (t₀ + k Δt) - M Δt / 2` satisfy `0 ≤ g 0` and `(1 - α) g k ≤ g (k + 1)`.  Then
+`0 ≤ h t` for every real `t ≥ t₀` (not only at sample instants). -/
+theorem sampled_data_safe (h : ℝ → ℝ) {t₀ Δt M α : ℝ} (hM : 0 ≤ M) (hΔ : 0 < Δt)
+    (hlip : ∀ a b : ℝ, |h a - h b| ≤ M * |a - b|) (hα0 : 0 ≤ α) (hα1 : α ≤ 1)
+    (hinit : M * Δt / 2 ≤ h t₀)
+    (hstep : ∀ k : ℕ, (1 - α) * (h (t₀ + k * Δt) - M * Δt / 2)
+        ≤ h (t₀ + (k + 1 : ℕ) * Δt) - M * Δt / 2) :
+    ∀ t : ℝ, t₀ ≤ t → 0 ≤ h t := by
+  have hg := dcbf_system_invariance (X := ℕ) (U := Unit) (fun k _ => k + 1)
+    (fun k => h (t₀ + k * Δt) - M * Δt / 2) hα0 hα1 (fun k => k) (fun _ => ())
+    (fun _ => rfl) (fun k => by simpa using hstep k) (by simpa using hinit)
+  intro t ht
+  set k : ℕ := ⌊(t - t₀) / Δt⌋₊ with hk
+  have hk1 : (k : ℝ) ≤ (t - t₀) / Δt := Nat.floor_le (div_nonneg (by linarith) hΔ.le)
+  have hk2 : (t - t₀) / Δt < k + 1 := Nat.lt_floor_add_one _
+  have hk1' : t₀ + k * Δt ≤ t := by
+    have := (le_div_iff₀ hΔ).mp hk1; linarith
+  have hk2' : t ≤ t₀ + k * Δt + Δt := by
+    have := (div_lt_iff₀ hΔ).mp hk2; linarith
+  have hL := (hg k).2
+  have hR := (hg (k + 1)).2
+  simp only [Nat.cast_add, Nat.cast_one] at hL hR
+  have e : t₀ + k * Δt + Δt = t₀ + ((k : ℝ) + 1) * Δt := by ring
+  exact intersample_safety_gap h hM hlip (t₀ := t₀ + k * Δt) (Δt := Δt)
+    (by linarith) (by rw [e]; linarith) t hk1' hk2'
+
+/-- The closed-form CBF-QP filter. -/
+noncomputable def qpFilter {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (a uNom : E) (b : ℝ) : E :=
+  if 0 ≤ @inner ℝ E _ a uNom + b then uNom
+  else uNom - ((@inner ℝ E _ a uNom + b) / ‖a‖ ^ 2) • a
+
+/-- **Theorem 13 (The filter is the unique minimizer).** For `a ≠ 0`: `qpFilter a uNom b` is
+feasible, every feasible `u` has `‖qpFilter - uNom‖² + ‖u - qpFilter‖² ≤ ‖u - uNom‖²`, and any
+feasible `u` that is at least as close to `uNom` equals `qpFilter a uNom b`. -/
+theorem qp_filter_unique_minimizer {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (a uNom : E) (ha : 0 < ‖a‖ ^ 2) (b : ℝ) :
+    0 ≤ @inner ℝ E _ a (qpFilter a uNom b) + b ∧
+    (∀ u : E, 0 ≤ @inner ℝ E _ a u + b →
+      ‖qpFilter a uNom b - uNom‖ ^ 2 + ‖u - qpFilter a uNom b‖ ^ 2 ≤ ‖u - uNom‖ ^ 2) ∧
+    (∀ u : E, 0 ≤ @inner ℝ E _ a u + b → ‖u - uNom‖ ≤ ‖qpFilter a uNom b - uNom‖ →
+      u = qpFilter a uNom b) := by
+  have H := cbf_qp_min_norm_filter a uNom ha b
+  have H1 : 0 ≤ @inner ℝ E _ a (qpFilter a uNom b) + b := H.1
+  have H2 : ∀ u : E, 0 ≤ @inner ℝ E _ a u + b →
+      ‖qpFilter a uNom b - uNom‖ ^ 2 + ‖u - qpFilter a uNom b‖ ^ 2 ≤ ‖u - uNom‖ ^ 2 := H.2
+  refine ⟨H1, H2, fun u hu hle => ?_⟩
+  have h1 := H2 u hu
+  have h2 : ‖u - uNom‖ ^ 2 ≤ ‖qpFilter a uNom b - uNom‖ ^ 2 :=
+    pow_le_pow_left₀ (norm_nonneg _) hle 2
+  have h3 : ‖u - qpFilter a uNom b‖ ^ 2 ≤ 0 := by linarith
+  have h4 : ‖u - qpFilter a uNom b‖ ^ 2 = 0 := le_antisymm h3 (sq_nonneg _)
+  exact sub_eq_zero.mp (norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp h4))
+
+/-- **Theorem 14 (Optimal value: distance to the half-space).**
+`‖qpFilter a uNom b - uNom‖² = (max 0 (-(⟨a, uNom⟩ + b)))² / ‖a‖²`. -/
+theorem qp_filter_value {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (a uNom : E) (b : ℝ) :
+    ‖qpFilter a uNom b - uNom‖ ^ 2
+      = (max 0 (-(@inner ℝ E _ a uNom + b))) ^ 2 / ‖a‖ ^ 2 := by
+  unfold qpFilter
+  by_cases hg : 0 ≤ @inner ℝ E _ a uNom + b
+  · simp only [hg, ↓reduceIte, max_eq_left (by linarith : -(@inner ℝ E _ a uNom + b) ≤ 0)]; simp
+  · simp only [hg, ↓reduceIte]
+    push Not at hg
+    rw [max_eq_right (by linarith), sub_sub_cancel_left, norm_neg, norm_smul, mul_pow,
+      Real.norm_eq_abs, sq_abs, neg_sq]
+    field_simp
+
+/-- If `a = 0` the constraint is `0 ≤ b`: infeasible for `b < 0`, so nonzero `a` is a genuine
+hypothesis of Theorems 4 and 13 (Theorem 14 holds without it). -/
+theorem qp_zero_normal_infeasible {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (u : E) {b : ℝ} (hb : b < 0) : ¬ (0 ≤ @inner ℝ E _ (0 : E) u + b) := by
+  simp; linarith
+
+private lemma relu_aux (s t : ℝ) :
+    (max 0 (-s) - max 0 (-t)) * (s - t) ≤ -(max 0 (-s) - max 0 (-t)) ^ 2 := by
+  rcases le_total 0 (-s) with h1 | h1 <;> rcases le_total 0 (-t) with h2 | h2
+  · rw [max_eq_right h1, max_eq_right h2]; nlinarith
+  · rw [max_eq_right h1, max_eq_left h2]; nlinarith
+  · rw [max_eq_left h1, max_eq_right h2]; nlinarith
+  · rw [max_eq_left h1, max_eq_left h2]; nlinarith
+
+private lemma qpFilter_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (a uNom : E) (b : ℝ) :
+    qpFilter a uNom b
+      = uNom + (max 0 (-(@inner ℝ E _ a uNom + b)) / ‖a‖ ^ 2) • a := by
+  unfold qpFilter
+  by_cases hg : 0 ≤ @inner ℝ E _ a uNom + b
+  · simp only [hg, ↓reduceIte, max_eq_left (by linarith : -(@inner ℝ E _ a uNom + b) ≤ 0)]; simp
+  · simp only [hg, ↓reduceIte]
+    push Not at hg
+    rw [max_eq_right (by linarith), sub_eq_add_neg, ← neg_smul, ← neg_div]
+
+/-- **Theorem 15 (The safety filter is nonexpansive in the nominal input).**
+For fixed `a ≠ 0`, `b`: `‖qpFilter a x b - qpFilter a y b‖ ≤ ‖x - y‖`.  It is the metric
+projection onto a half-space, so this is the nonexpansiveness of metric projections onto closed
+convex sets in Hilbert space (a convex-analysis textbook fact). It is a different property from
+the Lipschitz continuity of the state feedback proved in Ames et al. 2017. -/
+theorem qp_filter_nonexpansive {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (a : E) (ha : 0 < ‖a‖ ^ 2) (b : ℝ) (x y : E) :
+    ‖qpFilter a x b - qpFilter a y b‖ ≤ ‖x - y‖ := by
+  rw [qpFilter_eq, qpFilter_eq]
+  set n : ℝ := ‖a‖ ^ 2 with hn
+  set φx : ℝ := max 0 (-(@inner ℝ E _ a x + b))
+  set φy : ℝ := max 0 (-(@inner ℝ E _ a y + b))
+  set c : ℝ := (φx - φy) / n with hc
+  have hdiff : x + (φx / n) • a - (y + (φy / n) • a) = (x - y) + c • a := by
+    rw [hc, sub_div, sub_smul]; abel
+  have hcn : c * n = φx - φy := by rw [hc]; field_simp
+  have hkey := relu_aux (@inner ℝ E _ a x + b) (@inner ℝ E _ a y + b)
+  have hin : @inner ℝ E _ (x - y) a = (@inner ℝ E _ a x + b) - (@inner ℝ E _ a y + b) := by
+    rw [real_inner_comm, inner_sub_right]; ring
+  have hsq : ‖(x - y) + c • a‖ ^ 2 = ‖x - y‖ ^ 2 + 2 * (c * ((@inner ℝ E _ a x + b)
+      - (@inner ℝ E _ a y + b))) + c ^ 2 * n := by
+    rw [norm_add_sq_real, inner_smul_right, hin, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+  have hk2 : c * ((@inner ℝ E _ a x + b) - (@inner ℝ E _ a y + b)) ≤ -(c ^ 2 * n) := by
+    by_contra hcon
+    push Not at hcon
+    have h1 := mul_lt_mul_of_pos_left hcon ha
+    rw [← hcn] at hkey
+    nlinarith [h1, hkey]
+  rw [hdiff]
+  have hle : ‖(x - y) + c • a‖ ^ 2 ≤ ‖x - y‖ ^ 2 := by
+    rw [hsq]; nlinarith [mul_nonneg (sq_nonneg c) ha.le]
+  exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp hle
+
+/-- **Theorem 16 (Closed-loop safety with the QP filter).**
+Let `h (k + 1) = ⟨a k, u k⟩ + c k` (the next barrier value is affine in the input) with `a k ≠ 0`,
+`α ∈ [0, 1]`, `0 ≤ h 0`, and let `u k = qpFilter (a k) (unom k) (c k - (1 - α) * h k)` (the QP
+for the constraint `h (k+1) ≥ (1 - α) h k`).  Then `(1 - α)^k h 0 ≤ h k` and `0 ≤ h k` for all
+`k`, whatever the nominal inputs `unom k`. -/
+theorem filtered_closed_loop_safe {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (h : ℕ → ℝ) (a unom u : ℕ → E) (c : ℕ → ℝ)
+    (ha : ∀ k, 0 < ‖a k‖ ^ 2)
+    (hh : ∀ k, h (k + 1) = @inner ℝ E _ (a k) (u k) + c k)
+    (hu : ∀ k, u k = qpFilter (a k) (unom k) (c k - (1 - α) * h k)) (h0 : 0 ≤ h 0) :
+    ∀ k : ℕ, (1 - α) ^ k * h 0 ≤ h k ∧ 0 ≤ h k := by
+  refine discrete_cbf_invariance.1 h α hα0 hα1 h0 (fun k => ?_)
+  have hf := (qp_filter_unique_minimizer (a k) (unom k) (ha k) (c k - (1 - α) * h k)).1
+  rw [← hu k] at hf
+  rw [hh k]
   linarith
 
 end Formal.Geometry.GeofenceCBF

@@ -91,18 +91,18 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Product constraints over finite palettes: feasibility and costs](results/product-palettes/PROOF.md) | proof-draft | none |
 
-## Contact mechanics and rigid-body geometry
+## Contact mechanics
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Conical funnel docking capture, friction self-jamming, restitution, and magnetic centering basins](results/funnel-docking-capture-barriers/PROOF.md) | proof-draft | complete |
+| [Capture region of a conical funnel wall under Coulomb friction, with elementary supporting lemmas](results/funnel-docking-capture-barriers/PROOF.md) | proof-draft | complete |
 
 ## Control theory
 
 | Result | Status | Formalization |
 |---|---|---|
 | [Blind-window pursuit: reachable balls and the exact minimax miss value for bounded-acceleration double integrators](results/delayed-intercept-miss-barriers/PROOF.md) | proof-draft | complete |
-| [Dynamic geofence standoff radius, discrete-time CBF forward invariance, and safety QP filter](results/dynamic-geofence-safety-barriers/PROOF.md) | proof-draft | complete |
+| [Discrete-time control barrier functions: forward invariance with sharp rate and threshold, standoff kinematics, sampling margin, and the CBF-QP half-space filter](results/dynamic-geofence-safety-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete-time Lyapunov decay, ISS tubes, one-step scalar LQR, actuator-saturation escape, and deadzone steps](results/lyapunov-stability-control/PROOF.md) | proof-draft | complete |
 | [Rate-limited tilt: extremal endpoints and exact blind-window lateral miss floor, with elementary thrust-vectoring lemmas](results/underactuated-thrust-intercept-barriers/PROOF.md) | proof-draft | complete |
 | [Real-time lockstep grid lag, Zilberstein anytime stopping, and clamped score sensitivity](results/realtime-anytime-lockstep-barriers/PROOF.md) | proof-draft | complete |

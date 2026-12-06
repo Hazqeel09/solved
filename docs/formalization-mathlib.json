@@ -289,7 +289,10 @@
         "Formal.Geometry.FunnelDocking.ballistic_rim_capture",
         "Formal.Geometry.FunnelDocking.inelastic_bounce_ceil",
         "Formal.Geometry.FunnelDocking.magnetic_pull_in_rad",
-        "Formal.Geometry.FunnelDocking.funnel_depth_tradeoff"
+        "Formal.Geometry.FunnelDocking.funnel_depth_tradeoff",
+        "Formal.Geometry.FunnelDocking.reaches_throat_iff",
+        "Formal.Geometry.FunnelDocking.funnel_capture_region",
+        "Formal.Geometry.FunnelDocking.funnel_capture_radius"
       ]
     },
     {
@@ -299,7 +302,21 @@
         "Formal.Geometry.GeofenceCBF.discrete_cbf_invariance",
         "Formal.Geometry.GeofenceCBF.intersample_safety_gap",
         "Formal.Geometry.GeofenceCBF.cbf_qp_min_norm_filter",
-        "Formal.Geometry.GeofenceCBF.minkowski_hull_margin"
+        "Formal.Geometry.GeofenceCBF.minkowski_hull_margin",
+        "Formal.Geometry.GeofenceCBF.dcbf_system_invariance",
+        "Formal.Geometry.GeofenceCBF.dcbf_bound_attained",
+        "Formal.Geometry.GeofenceCBF.integrator_cbf_threshold",
+        "Formal.Geometry.GeofenceCBF.agentPos_stop",
+        "Formal.Geometry.GeofenceCBF.agentPos_le_stop",
+        "Formal.Geometry.GeofenceCBF.standoff_horizon_safe_iff",
+        "Formal.Geometry.GeofenceCBF.lipschitz_comp_traj",
+        "Formal.Geometry.GeofenceCBF.intersample_margin_sharp",
+        "Formal.Geometry.GeofenceCBF.sampled_data_safe",
+        "Formal.Geometry.GeofenceCBF.qp_filter_unique_minimizer",
+        "Formal.Geometry.GeofenceCBF.qp_filter_value",
+        "Formal.Geometry.GeofenceCBF.qp_zero_normal_infeasible",
+        "Formal.Geometry.GeofenceCBF.qp_filter_nonexpansive",
+        "Formal.Geometry.GeofenceCBF.filtered_closed_loop_safe"
       ]
     },
     {
