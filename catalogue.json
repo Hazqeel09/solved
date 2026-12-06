@@ -3152,11 +3152,11 @@
     },
     {
       "id": "pareto-procrustes-geometry",
-      "title": "Pareto scalarization completeness, hypervolume monotonicity, and sharp dRMSD-Procrustes geometry",
+      "title": "Pareto scalarization, 2D hypervolume arithmetic, and superposition-RMSD / dRMSD geometry",
       "subject": "Metric and convex geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five quantitative theorems governing multi-objective Pareto optimization and Euclidean rigid-body structural alignment: (1) on the 3-point bi-objective front {(0,1), (t,t), (1,0)}, the exact linear-scalarization gap identity w_1 t + w_2 t - min(w_2, w_1) = (2t - 1) min(w_1, w_2) + t |w_1 - w_2| proves strict linear-scalarization blindness over all positive weights for every t in (1/2, 1) with an exact phase transition at t = 1/2; (2) weighted Chebychev scalarization with inverse-margin weights w_i = (f*_i - z_i)^(-1) recovers every weakly Pareto-optimal point at value 1, every global minimizer of augmented weighted Chebychev (w > 0, eps > 0) is strictly Pareto-optimal, and every 0 < eps <= gamma / m strictly recovers any strictly Pareto point with Chebychev gap gamma > 0; (3) the 2D Pareto hypervolume obeys 0 < HV <= (r_1 - a_0)(r_2 - b_(k-1)), satisfies the unified boundary/interior single-point improvement identity Delta HV = (a_j - a_new)(prevB - b_j) + (nextX_j - a_new)(b_j - b_new) > 0, and yields exact non-dominated insertion gain (nextX_j - a*)(b_j - b*) > 0; (4) in any real inner product space, weighted coordinate RMSD satisfies exact centroid Pythagorean optimality and the Minkowski triangle inequality, and optimal rigid-body superposition RMSD over any subgroup G of linear isometries (including O(d) and SO(d)) is symmetric and satisfies the exact triangle inequality; and (5) weighted all-pairs dRMSD obeys the universal deterministic sharp ceiling dRMSD_w(X, Y)^2 <= sum_{i,j} w_i w_j ||(X_i - Y_i) - (X_j - Y_j)||^2 = 2 RMSD_w(X, Y)^2 - 2 ||X_bar - Y_bar||^2, giving dRMSD_w <= sqrt(2) d_G(X_cen, Y_cen), exact off-diagonal scaling sqrt(2N/(N-1)) attained for every even N = 2k, and 3D regular-tetrahedron chiral blindness (dRMSD = 0, d_{SO(3)} = 2r) proved via (R_11 + R_22)^2 + (R_12 - R_21)^2 = (1 + R_00)^2.",
+      "statement": "Minimization setting. (1) On the explicit front {(0,1),(t,t),(1,0)}: the gap identity w1 t + w2 t - min(w2,w1) = (2t-1) min(w1,w2) + t|w1-w2|; for 0<t<1 the point (t,t) is strictly Pareto-optimal; for t>1/2 every positive weight vector prefers another front point; for t<=1/2 the weights (1,1) make (t,t) a scalarization minimizer. (2) Weighted Chebychev scalarization with inverse-margin weights recovers every weakly Pareto point (Bowman 1976); minimizers of the augmented Chebychev objective with positive weights are strictly Pareto (Steuer-Choo 1983); eps <= gamma/m is a sufficient augmentation parameter under a Chebychev gap gamma. (3) Strip sum hv2D of a sorted 2D front: positivity and box ceiling; the single-point replacement change of the strip sum (equal to the true hypervolume gain only when the updated front stays sorted, not assumed); and the strip-splitting identity (nextX-a*)(b_j-b*). (4) In a real inner-product space: weighted centroid Pythagorean identity, triangle inequality for weighted RMSD, and nonnegativity, symmetry and triangle inequality of the optimal-superposition RMSD over any subgroup of linear isometries. (5) For probability weights (labelled point sets): dRMSD <= sqrt(2) RMSD (also against the optimal superposition of the centred clouds), the off-diagonal uniform constant 2N/(N-1), equality for the explicit 1D witness for every even N, and the regular tetrahedron versus its mirror image: dRMSD = 0 while every SO(3) superposition has squared RMSD >= 4r^2, attained.",
       "proof": "results/pareto-procrustes-geometry/PROOF.md",
       "tests": [
         "test_pareto_procrustes.py"
@@ -3169,7 +3169,7 @@
         "files": [
           "formal/Formal/Geometry/ParetoRMSD.lean"
         ],
-        "statement_correspondence": "results/pareto-procrustes-geometry/FORMALIZATION.md",
+        "scope": "Complete Lean 4 / Mathlib formalization of the results stated in PROOF.md: scalarization blindness on the explicit three-point front (strict Pareto optimality stated about the front, existence of a better point for every positive weight), Chebychev and augmented Chebychev scalarization, 2D hypervolume strip-sum arithmetic (the replacement identity is for the strip sum hv2D, equal to the true hypervolume only for sorted updated fronts; the insertion statement is the strip-splitting identity, not hv2D of a longer front), centroid identity and superposition-RMSD triangle inequality over subgroups of isometries, and the sqrt(2) dRMSD ceiling with even-N equality witness and the tetrahedron chirality example. Classical results are formalized, not discovered; see PROOF.md for attributions.",
         "theorems": [
           "Formal.Geometry.ParetoRMSD.linear_scalarization_blindness",
           "Formal.Geometry.ParetoRMSD.chebychev_pareto_completeness",
@@ -3177,23 +3177,57 @@
           "Formal.Geometry.ParetoRMSD.centroid_and_rmsd_triangle",
           "Formal.Geometry.ParetoRMSD.drmsd_sqrt2_and_chiral_gap"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of non-convex linear-scalarization blindness, weighted and augmented Chebychev Pareto completeness with quantitative augmentation threshold, exact 2D hypervolume monotonicity and insertion gain, inner-product centroid optimality and isometric-subgroup superposition RMSD triangle inequality, and the universal deterministic sharp sqrt(2) dRMSD-vs-RMSD ceiling with finite-N scaling, even-N attainment, and 3D SO(3) chiral blindness."
+        "statement_correspondence": "results/pareto-procrustes-geometry/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1007/BF02591870",
-          "recorded": "2026-11-29"
+          "url": "https://doi.org/10.1007/978-3-642-87563-2_5",
+          "recorded": "2026-12-06",
+          "title": "On the Relationship of the Tchebycheff Norm and the Efficient Frontier of Multiple-Criteria Objectives"
         },
         {
-          "url": "https://doi.org/10.1107/S0567739476001873",
-          "recorded": "2026-11-29"
+          "url": "https://doi.org/10.1007/BF02591870",
+          "recorded": "2026-12-06",
+          "title": "An interactive weighted Tchebycheff procedure for multiple objective programming"
         },
         {
           "url": "https://doi.org/10.1109/4235.797969",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Multiobjective evolutionary algorithms: a comparative case study and the strength Pareto approach"
+        },
+        {
+          "url": "https://doi.org/10.1007/3-540-36970-8_37",
+          "recorded": "2026-12-06",
+          "title": "The Measure of Pareto Optima Applications to Multi-objective Metaheuristics"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9780511804441",
+          "recorded": "2026-12-06",
+          "title": "Convex Optimization"
+        },
+        {
+          "url": "https://doi.org/10.1107/S0567739476001873",
+          "recorded": "2026-12-06",
+          "title": "A solution for the best rotation to relate two sets of vectors"
+        },
+        {
+          "url": "https://doi.org/10.1107/S0567739478001680",
+          "recorded": "2026-12-06",
+          "title": "A discussion of the solution for the best rotation to relate two sets of vectors"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF02289451",
+          "recorded": "2026-12-06",
+          "title": "A Generalized Solution of the Orthogonal Procrustes Problem"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF02291478",
+          "recorded": "2026-12-06",
+          "title": "Generalized Procrustes Analysis"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "mixed"
     },
     {
       "id": "avidity-hook-barriers",
@@ -3328,11 +3362,11 @@
     },
     {
       "id": "distance-geometry-barriers",
-      "title": "Euclidean distance matrix realizability, metric repair, and sharp TM-score-RMSD geometry",
+      "title": "Euclidean distance matrices (Schoenberg), a three-point triangle repair floor, and the TM-score of a fixed deviation profile",
       "subject": "Metric and convex geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five quantitative theorems governing Euclidean distance geometry and structural alignment metrics: (1) in any real inner product space, the squared distance matrix D_ij = ||x_i - x_j||^2 satisfies Schoenberg's negative-type condition sum v_i v_j D_ij = -2 ||sum v_i x_i||^2 <= 0 for zero-sum v, exact double-centered Gram reconstruction G_ij = -(1/2)(D_ij - D_i. - D_.j + D_..), Gram positive semidefiniteness, and trace identity sum D_ij = 2 n sum ||y_i||^2; (2) any 3-point triangle violation delta = d_13 - d_12 - d_23 > 0 imposes universal repair floors ||d_tilde - d||_2^2 >= delta^2 / 3 and ||d_tilde - d||_inf >= delta / 3 simultaneously attained by (d_12 + delta/3, d_23 + delta/3, d_13 - delta/3); (3) no d + 2 equidistant points with distance a > 0 exist in R^d, and n >= 2 points of radius <= R have average off-diagonal squared distance at most (2n/(n-1)) R^2; (4) for any L >= 1 and d_0 > 0, TM-score and RMSD obey the sharp two-sided envelope 1/(1 + RMSD^2/d_0^2) <= TM <= 1 - 1/L + 1/(L(1 + L RMSD^2/d_0^2)), with equality iff all d_i are equal (lower) and exact attainment by a single outlier (upper); and (5) every linear isometry R obeys the radius-of-gyration floor |R_g(X) - R_g(Y)| <= RMSD(X, R Y).",
+      "statement": "(1) For points in a real inner-product space, the squared-distance matrix has negative type, its double centring is the Gram matrix of the centred points (positive semidefinite), plus the trace identity. (2) Schoenberg's theorem (both directions): for a symmetric zero-diagonal D, D is the squared-distance matrix of n points of R^n iff D has negative type iff its double-centred matrix is positive semidefinite. (3) For one violated triangle d13 > d12 + d23 with deficit delta, every triple satisfying t13 <= t12 + t23 is at l2^2 distance >= delta^2/3 and l_inf distance >= delta/3 from d, attained at (d12+delta/3, d23+delta/3, d13-delta/3). (4) No d+2 equidistant points exist in R^d; n points in a ball of radius R have average off-diagonal squared distance <= 2nR^2/(n-1). (5) For a fixed deviation profile (one superposition, free d0; not the published TM-score): 1/(1+RMSD^2/d0^2) <= TM <= 1-1/L+1/(L(1+L RMSD^2/d0^2)), equality in the lower bound iff all deviations are equal, upper bound attained by single-outlier profiles. (6) |Rg(X)-Rg(Y)| <= weighted RMSD(X, R Y) for every linear isometry R.",
       "proof": "results/distance-geometry-barriers/PROOF.md",
       "tests": [
         "test_distance_geometry.py"
@@ -3345,27 +3379,46 @@
         "files": [
           "formal/Formal/Geometry/DistGeom.lean"
         ],
-        "statement_correspondence": "results/distance-geometry-barriers/FORMALIZATION.md",
+        "scope": "Complete Lean 4 / Mathlib formalization of the results stated in PROOF.md: both directions of Schoenberg's embedding theorem for finite point sets (embedding into R^n; rank not formalized), the single-triangle repair floor, the equidistant-point dimension wall and ball-average ceiling, the two-sided envelope for the TM-score of a fixed deviation profile (a simplified score: no maximisation over superpositions, free d0), and the radius-of-gyration floor. Classical results are formalized, not discovered; see PROOF.md.",
         "theorems": [
           "Formal.Geometry.DistGeom.schoenberg_gram_psd",
+          "Formal.Geometry.DistGeom.schoenberg_realizability",
           "Formal.Geometry.DistGeom.triangle_repair_floor",
           "Formal.Geometry.DistGeom.simplex_dimension_wall",
           "Formal.Geometry.DistGeom.tm_score_rmsd_envelope",
           "Formal.Geometry.DistGeom.rg_superposition_floor"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Schoenberg-Young-Householder centered-Gram reconstruction, 3-point triangle-violation l2/linf repair floors, regular-simplex dimension obstruction in R^d, sharp two-sided TM-score-vs-RMSD envelopes with uniform and single-outlier attainment, and the radius-of-gyration superposition floor."
+        "statement_correspondence": "results/distance-geometry-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.2307/1968654",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Remarks to Maurice Frechet's Article ``Sur La Definition Axiomatique D'Une Classe D'Espace Distances Vectoriellement Applicable Sur L'Espace De Hilbert"
+        },
+        {
+          "url": "https://doi.org/10.1090/S0002-9947-1938-1501980-0",
+          "recorded": "2026-12-06",
+          "title": "Metric spaces and positive definite functions"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF02287916",
+          "recorded": "2026-12-06",
+          "title": "Discussion of a Set of Points in Terms of their Mutual Distances"
+        },
+        {
+          "url": "https://doi.org/10.1093/biomet/53.3-4.325",
+          "recorded": "2026-12-06",
+          "title": "Some distance properties of latent root and vector methods used in multivariate analysis"
         },
         {
           "url": "https://doi.org/10.1002/prot.20264",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Scoring function for automated assessment of protein structure template quality"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "mixed"
     },
     {
       "id": "surrogate-paradox-barriers",
@@ -3582,11 +3635,11 @@
     },
     {
       "id": "structural-metric-barriers",
-      "title": "Multi-threshold structural metric envelopes and superposition objective conflict",
+      "title": "Elementary bounds relating TM-score, GDT-TS and mean-square deviation of a fixed deviation profile",
       "subject": "Metric geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact distribution-free barriers connecting Lorentzian TM-score, four-threshold Global Distance Test (GDT-TS), cutoff fractions, and RMSD: (1) sharp four-threshold layer-cake sandwich pinning TM(d, d_0) directly from the four GDT cutoff fractions (f_1, f_2, f_4, f_8); (2) single-threshold two-sided cutoff sandwich f_t / (1 + (t/d_0)^2) <= TM(d, d_0) <= f_t + (1 - f_t) / (1 + (t/d_0)^2); (3) multi-threshold Markov lower floor GDT_TS(d) >= 1 - (85/256) * RMSD^2; (4) single-outlier decoupling proving for every L >= 2 and M > 0 that one displaced entry can force RMSD >= M while keeping TM >= 1 - 1/L and GDT_TS >= 1 - 1/L; and (5) an explicit 4-point superposition conflict witness where the unique RMSD-minimizing alignment strictly loses on both TM-score and GDT-TS.",
+      "statement": "For a fixed non-negative per-residue deviation profile d on an aligned set of L residues (one superposition) and a free scale d0 > 0, with TM = mean of (1+(d_i/d0)^2)^-1, GDT-TS the single-superposition mean of the cutoff fractions at 1, 2, 4, 8: (1) a four-threshold layer-cake sandwich of TM from the cutoff fractions; (2) the single-cutoff sandwich f_t w(t) <= TM <= f_t + (1-f_t) w(t); (3) the Markov floor GDT-TS >= 1 - (85/256) MSD; (4) for every L >= 2 and M > 0 a profile with one displaced residue, MSD >= M^2, TM >= 1-1/L and GDT-TS >= 1-1/L; (5) for the fixed 1D structure (0,0,0,12) superposed by translations, MSD(t) - MSD(3) = (t-3)^2 so t = 3 is the unique MSD minimiser, while TM (d0 = 1) and single-superposition GDT-TS at t = 3 are strictly below their values at t = 0, hence strictly below the optimised values over all translations. These are not the published TM-score or GDT definitions (maximum over superpositions, target-length normalisation, d0(L); published GDT_TS takes a separate maximum per cutoff and is at least the single-superposition optimum).",
       "proof": "results/structural-metric-barriers/PROOF.md",
       "tests": [
         "test_structural_metrics.py"
@@ -3599,7 +3652,7 @@
         "files": [
           "formal/Formal/Geometry/StructMetric.lean"
         ],
-        "statement_correspondence": "results/structural-metric-barriers/FORMALIZATION.md",
+        "scope": "Complete Lean 4 / Mathlib formalization of the results stated in PROOF.md, which concern the scores of a given deviation profile with free d0 (definitions tmScore, cutoffFrac, gdtTS, msd) and, in the conflict example, the supremum over the family of 1D translations (tmOpt, gdtOpt). The published TM-score and GDT definitions, rotations, and uniqueness of the RMSD optimum in dimension >= 2 are not formalized.",
         "theorems": [
           "Formal.Geometry.StructMetric.gdt_ts_tm_bridge_bounds",
           "Formal.Geometry.StructMetric.tm_cutoff_upper_bound",
@@ -3607,27 +3660,35 @@
           "Formal.Geometry.StructMetric.outlier_rmsd_tm_decoupling",
           "Formal.Geometry.StructMetric.superposition_conflict"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the four-threshold GDT-to-TM layer-cake sandwich, single-threshold TM cutoff bounds, exact (85/256) GDT-TS vs. RMSD Markov floor, single-outlier decoupling, and 4-point RMSD vs. TM/GDT superposition objective conflict."
+        "statement_correspondence": "results/structural-metric-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1002/prot.20264",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Scoring function for automated assessment of protein structure template quality"
         },
         {
           "url": "https://doi.org/10.1093/nar/gkg571",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "LGA: a method for finding 3D similarities in protein structures"
+        },
+        {
+          "url": "https://doi.org/10.1107/S0567739476001873",
+          "recorded": "2026-12-06",
+          "title": "A solution for the best rotation to relate two sets of vectors"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "mixed"
     },
     {
       "id": "backbone-kinematics-barriers",
-      "title": "Discrete kinematic chain reachability, loop closure, and Fenchel curvature rigidity",
+      "title": "Fixed-bond-length chains: reachability bounds, two-link closure, three-bond span, and the discrete Fenchel theorem",
       "subject": "Metric geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact geometric barriers for discrete fixed-bond-length kinematic chains in arbitrary real inner-product spaces: (1) exact reachability annulus max_k(2 b_k - sum b_i) <= ||sum v_i|| <= sum b_i giving an exact loop-closure obstruction whenever one bond exceeds half the perimeter; (2) exact two-link cosine loop-closure equivalence |b_1 - b_2| <= R <= b_1 + b_2; (3) exact three-bond fixed-angle dihedral span R^2(phi) = A - B cos(phi) with cis minimum and trans maximum; (4) dimension-free discrete Fenchel total-turning-angle theorem sum_i arccos <u_i, u_{i+1}> >= 2 pi for any closed polygonal loop; and (5) exact Rodrigues chord displacement ||r' - r|| = 2 ||r_perp|| |sin(Delta phi / 2)| <= ||r_perp|| |Delta phi| under dihedral rotation.",
+      "statement": "(1) In a normed group, the end-to-end norm of a chain of bond vectors satisfies max_k(2 b_k - sum b_i) <= R <= sum b_i (necessary bounds; a closed chain needs every bond at most half the perimeter). (2) In an inner-product space with a unit vector, the upper bound sum b_i is always attained by a collinear chain, and the lower bound 2 b_k - sum b_i is attained when b_k >= sum of the other bonds (when no bond dominates, the true minimum 0 and all intermediate values are not formalized). (3) Two-link law-of-cosines closure: R^2 = b1^2 + b2^2 - 2 b1 b2 cos(theta) is solvable with theta in [0,pi] iff |b1-b2| <= R <= b1+b2. (4) For the explicit three-bond frame parametrization with fixed turning angles, R^2(phi) = A - B cos(phi) with B >= 0, so R^2(0) <= R^2(phi) <= R^2(pi). (5) Discrete Fenchel theorem in any real inner-product space: a closed polygon with positive lengths has total turning angle sum arccos<u_i,u_{i+1}> >= 2 pi. (6) Chord of a planar rotation: ||r'-r|| = 2||r_perp|| |sin(dphi/2)| <= ||r_perp|| |dphi| for r' = r_par + cos(dphi) r_perp + sin(dphi) e with e orthogonal to r_perp and ||e|| = ||r_perp||.",
       "proof": "results/backbone-kinematics-barriers/PROOF.md",
       "tests": [
         "test_backbone_kinematics.py"
@@ -3640,27 +3701,36 @@
         "files": [
           "formal/Formal/Geometry/BackboneKin.lean"
         ],
-        "statement_correspondence": "results/backbone-kinematics-barriers/FORMALIZATION.md",
+        "scope": "Complete Lean 4 / Mathlib formalization of the results stated in PROOF.md: necessary reachability bounds, with the upper endpoint always attained and the lower endpoint attained when one bond dominates, two-link cosine closure, the three-bond fixed-angle dihedral formula (explicit frame parametrization), the dimension-free discrete Fenchel theorem, and the planar-rotation chord bound. Classical results are formalized, not discovered.",
         "theorems": [
           "Formal.Geometry.BackboneKin.chain_reachability_bounds",
+          "Formal.Geometry.BackboneKin.chain_reachability_endpoints",
           "Formal.Geometry.BackboneKin.two_link_cosine_closure",
           "Formal.Geometry.BackboneKin.fixed_angle_torsion_span",
           "Formal.Geometry.BackboneKin.discrete_fenchel_closed",
           "Formal.Geometry.BackboneKin.torsion_lever_arm_bound"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of fixed-bond-length reachability annuli, two-link cosine loop closure, three-bond fixed-angle dihedral span, the dimension-free discrete Fenchel total-turning-angle theorem, and dihedral lever-arm displacement bounds."
+        "statement_correspondence": "results/backbone-kinematics-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1007/BF01454836",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Über Krümmung und Windung geschlossener Raumkurven"
+        },
+        {
+          "url": "https://doi.org/10.2307/1969467",
+          "recorded": "2026-12-06",
+          "title": "On the Total Curvature of Knots"
         },
         {
           "url": "https://doi.org/10.1002/jcc.10416",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "A kinematic view of loop closure"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "transition-path-barriers",

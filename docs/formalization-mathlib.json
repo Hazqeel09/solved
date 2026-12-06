@@ -226,6 +226,7 @@
       "file": "formal/Formal/Geometry/BackboneKin.lean",
       "theorems": [
         "Formal.Geometry.BackboneKin.chain_reachability_bounds",
+        "Formal.Geometry.BackboneKin.chain_reachability_endpoints",
         "Formal.Geometry.BackboneKin.two_link_cosine_closure",
         "Formal.Geometry.BackboneKin.fixed_angle_torsion_span",
         "Formal.Geometry.BackboneKin.discrete_fenchel_closed",
@@ -239,7 +240,8 @@
         "Formal.Geometry.DistGeom.triangle_repair_floor",
         "Formal.Geometry.DistGeom.simplex_dimension_wall",
         "Formal.Geometry.DistGeom.tm_score_rmsd_envelope",
-        "Formal.Geometry.DistGeom.rg_superposition_floor"
+        "Formal.Geometry.DistGeom.rg_superposition_floor",
+        "Formal.Geometry.DistGeom.schoenberg_realizability"
       ]
     },
     {

@@ -1,33 +1,102 @@
-# Discrete Kinematic Chain Reachability, Loop Closure, and Fenchel Curvature Rigidity
+# Fixed-bond-length chains: reachability bounds, two-link closure, three-bond span, discrete Fenchel theorem
 
-## 1. Statement of the Problem
+## Setting
 
-Piecewise-linear chains with constrained bond lengths and bond angles govern inverse kinematics in molecular backbones and articulated robotics. We prove five exact geometric barriers in arbitrary real inner-product spaces:
+`E` is a real inner-product space (normed group where stated). A chain is a family
+`v_1, ..., v_n ∈ E` of bond vectors with bond lengths `b_i = ‖v_i‖`; `R = ‖Σ v_i‖` is the
+end-to-end distance. Angles are in radians. Everything here is classical elementary geometry
+(triangle inequality, law of cosines, Fenchel's theorem, the chord of a circular arc); the entry
+is a formalization.
 
-1. **Chain Reachability Annulus:** For any $n$-link chain $v_1, \dots, v_n$ in a seminormed group with fixed bond lengths $b_i = \|v_i\|$, the end-to-end span $R = \|\sum_{i=1}^n v_i\|$ obeys
-   $$\max_{1 \le k \le n}\!\left(2 b_k - \sum_{i=1}^n b_i\right) \le R \le \sum_{i=1}^n b_i.$$
-   In particular, a closed loop ($R = 0$) is impossible whenever any link exceeds half the perimeter.
-2. **Two-Link Cosine Closure:** For $b_1, b_2 > 0$ and $R \ge 0$, there exists an interior angle $\theta \in [0, \pi]$ satisfying $R^2 = b_1^2 + b_2^2 - 2 b_1 b_2 \cos\theta$ if and only if $|b_1 - b_2| \le R \le b_1 + b_2$.
-3. **Three-Bond Fixed-Angle Dihedral Span:** For bond lengths $b_1, b_2, b_3 \ge 0$ and turning angles $\theta_1, \theta_2 \in [0, \pi]$, the squared end-to-end span under central dihedral rotation $\phi$ satisfies $R^2(\phi) = A - B \cos\phi$ with $B = 2 b_1 b_3 \sin\theta_1 \sin\theta_2 \ge 0$, attaining its global minimum at cis ($\phi = 0$) and global maximum at trans ($\phi = \pi$).
-4. **Discrete Fenchel Total-Turning-Angle Theorem (Dimension-Free):** For any closed polygonal loop of $n \ge 2$ segments in any real inner-product space with positive lengths $b_i > 0$, unit tangents $\|u_i\| = 1$, and closure $\sum_{i=0}^{n-1} b_i u_i = 0$, the total geodesic turning angle satisfies
-   $$\sum_{i=0}^{n-1} \arccos\langle u_i, u_{(i+1)\bmod n}\rangle \ge 2\pi.$$
-5. **Dihedral Torsion Lever-Arm Displacement Bound:** Rotating a downstream point $r = r_\parallel + r_\perp$ by angle $\Delta\phi$ about a unit bond axis yields exact chord displacement $\|r' - r\| = 2\|r_\perp\|\,|\sin(\Delta\phi/2)| \le \|r_\perp\|\,|\Delta\phi|$.
+## Results
 
-## 2. Proofs
+1. (Necessary bounds; triangle inequality.) In any normed group, for all `v : Fin n → E`:
+   `‖Σ v_i‖ ≤ Σ ‖v_i‖`, and for every `k`: `2‖v_k‖ − Σ ‖v_i‖ ≤ ‖Σ v_i‖`. In particular a closed
+   chain (`R = 0`) requires `max_k b_k ≤ (1/2) Σ b_i`.
+   `Formal.Geometry.BackboneKin.chain_reachability_bounds`.
+2. (Endpoints.) If `E` has a unit vector `e` and `b_i ≥ 0`, there is a chain with `‖v_i‖ = b_i`
+   and `R = Σ b_i`, so the upper bound is always attained; and if `b_k ≥ Σ_{i≠k} b_i`, a chain with
+   `‖v_i‖ = b_i` and `R = 2 b_k − Σ b_i`, so the lower bound of Result 1 is attained exactly when
+   some bond dominates (`b_k ≥ Σ_{i≠k} b_i`). When no bond dominates, `2 b_k − Σ b_i < 0` and is not
+   attained; the true minimum is then `0` (classical; not formalized), as is every intermediate
+   value in dimension at least 2.
+   `Formal.Geometry.BackboneKin.chain_reachability_endpoints`.
+3. (Law of cosines closure; Euclid, Prop. II.12-13.) For `b₁, b₂ > 0`, `R ≥ 0`:
+   `∃ θ ∈ [0, π], R² = b₁² + b₂² − 2 b₁ b₂ cos θ` iff `|b₁ − b₂| ≤ R ≤ b₁ + b₂`.
+   `Formal.Geometry.BackboneKin.two_link_cosine_closure`.
+4. (Three-bond chain with fixed turning angles.) For `b₁, b₃ ≥ 0`, `b₂` real, `θ₁, θ₂ ∈ [0, π]`,
+   with bond vectors in the central-bond frame
+   `v₁ = (−b₁ sin θ₁, 0, b₁ cos θ₁)`, `v₂ = (0, 0, b₂)`,
+   `v₃ = (b₃ sin θ₂ cos φ, b₃ sin θ₂ sin φ, b₃ cos θ₂)` (definition `threeBondSqDist`, `φ` the
+   dihedral): `R²(φ) = A − B cos φ` with `B = 2 b₁ b₃ sin θ₁ sin θ₂ ≥ 0`,
+   `A = (b₁ sin θ₁)² + (b₃ sin θ₂)² + (b₁ cos θ₁ + b₂ + b₃ cos θ₂)²`; hence
+   `R²(0) ≤ R²(φ) ≤ R²(π)` for all `φ`. The result is about this explicit parametrisation.
+   `Formal.Geometry.BackboneKin.fixed_angle_torsion_span`.
+5. (Discrete Fenchel theorem; Fenchel 1929 for smooth curves in R³, Milnor 1950 for polygons in
+   Euclidean space.) Let `n ≥ 2`, `b_i > 0`, `‖u_i‖ = 1`, `Σ b_i u_i = 0` in a real
+   inner-product space (any dimension). Then `Σ_{i mod n} arccos⟨u_i, u_{i+1}⟩ ≥ 2π`.
+   `Formal.Geometry.BackboneKin.discrete_fenchel_closed`.
+6. (Chord of a planar rotation.) If `⟨r_⊥, e⟩ = 0` and `‖e‖ = ‖r_⊥‖`, and
+   `r = r_∥ + r_⊥`, `r' = r_∥ + cos Δφ · r_⊥ + sin Δφ · e`, then
+   `‖r' − r‖ = 2‖r_⊥‖ |sin(Δφ/2)| ≤ ‖r_⊥‖ |Δφ|`. In `R³`, `e = a × r_⊥` with unit axis `a` gives
+   Rodrigues' rotation of `r` about `a` by `Δφ`; the Lean statement takes `e` as a hypothesis-defined
+   vector, not the cross product.
+   `Formal.Geometry.BackboneKin.torsion_lever_arm_bound`.
 
-### 2.1 Reachability, Two-Link Closure, and Three-Bond Span
-The reachability annulus follows directly from the forward and reverse triangle inequalities on $v_k = (\sum_i v_i) - \sum_{i \ne k} v_i$. Two-link closure equivalence follows from $\cos([0, \pi]) = [-1, 1]$ and $\cos\theta = (b_1^2 + b_2^2 - R^2)/(2 b_1 b_2) \in [-1, 1] \iff (b_1 - b_2)^2 \le R^2 \le (b_1 + b_2)^2$. Expanding the 3-bond Euclidean norm in the central-bond frame and applying $\cos^2\phi + \sin^2\phi = 1$ isolates the unique $\phi$-dependent term $-2 b_1 b_3 \sin\theta_1 \sin\theta_2 \cos\phi$.
+## Proofs
 
-### 2.2 Dimension-Free Proof of Discrete Fenchel's Theorem
-Let $\theta(a, b) = \arccos\langle a, b\rangle \in [0, \pi]$ on the unit sphere of an inner-product space $E$. Applying Cauchy–Schwarz to the orthogonal projections $a - \langle a, b\rangle b$ and $c - \langle c, b\rangle b$ establishes the spherical triangle inequality $\theta(a, c) \le \theta(a, b) + \theta(b, c)$. Suppose for contradiction that the total turning $L = \sum_{i=0}^{n-1} \theta(u_i, u_{i+1}) < 2\pi$. Let $S_k = \sum_{j < k} \theta(u_j, u_{j+1})$ and choose the largest $k < n$ with $S_k \le L/2 \le S_{k+1}$. Note that $\alpha = \theta(u_k, u_{k+1}) < \pi$, because $\alpha = \pi$ would force the complementary chain from $u_{k+1}$ to $u_k$ to have length $\ge \pi$, contradicting $L < 2\pi$.
+**1.** `‖Σ v_i‖ ≤ Σ ‖v_i‖` is the triangle inequality. For the second, `v_k = Σ v_i − Σ_{i≠k} v_i`,
+so `‖v_k‖ ≤ R + Σ_{i≠k} ‖v_i‖`, i.e. `2‖v_k‖ − Σ ‖v_i‖ ≤ R`.
 
-Hence the spherical geodesic interpolant $p = \frac{\sin(\alpha - \delta)}{\sin\alpha} u_k + \frac{\sin\delta}{\sin\alpha} u_{k+1}$ (with $\delta = L/2 - S_k \in [0, \alpha]$, or $p = u_k$ when $\alpha = 0$) is a unit vector satisfying $\theta(u_k, p) = \delta$ and $\theta(p, u_{k+1}) = \alpha - \delta$. By the spherical triangle inequality along whichever half-loop contains $u_i$, every vertex satisfies $\theta(u_0, u_i) + \theta(u_i, p) \le L/2 < \pi$. Therefore
-$$\langle u_i, u_0 + p\rangle = \cos\theta(u_0, u_i) + \cos\theta(u_i, p) = 2\cos\!\left(\frac{\theta_1 + \theta_2}{2}\right)\cos\!\left(\frac{\theta_1 - \theta_2}{2}\right) > 0$$
-for every $i$, contradicting $0 = \langle \sum_i b_i u_i, u_0 + p\rangle = \sum_i b_i \langle u_i, u_0 + p\rangle > 0$.
+**2.** Take `v_i = b_i e`; then `Σ v_i = (Σ b_i) e` has norm `Σ b_i`. For the second take
+`v_k = b_k e` and `v_i = −b_i e` for `i ≠ k`; then `Σ v_i = (b_k − Σ_{i≠k} b_i) e`, whose norm is
+`b_k − Σ_{i≠k} b_i = 2 b_k − Σ b_i` because that number is `≥ 0`.
 
-### 2.3 Torsion Lever-Arm Displacement
-With $e_\perp \perp r_\perp$ and $\|e_\perp\| = \|r_\perp\|$, expanding $\|(\cos\Delta\phi - 1) r_\perp + \sin\Delta\phi\, e_\perp\|^2$ via the half-angle identities gives $4\|r_\perp\|^2 \sin^2(\Delta\phi/2)$, whence $\|r' - r\| = 2\|r_\perp\||\sin(\Delta\phi/2)| \le \|r_\perp\||\Delta\phi|$.
+**3.** If `R² = b₁² + b₂² − 2b₁b₂ cos θ` then `cos θ ∈ [−1, 1]` gives `(b₁ − b₂)² ≤ R² ≤ (b₁ + b₂)²`,
+and `R ≥ 0` gives the displayed bounds. Conversely put `c = (b₁² + b₂² − R²)/(2 b₁ b₂)`; the bounds
+give `c ∈ [−1, 1]` and `θ = arccos c ∈ [0, π]` works.
 
-## 3. Literature Context
+**4.** Expand `|v₁ + v₂ + v₃|²` componentwise: the `x`- and `y`-components give
+`(b₃ s₂ cos φ − b₁ s₁)² + (b₃ s₂ sin φ)² = (b₁ s₁)² + (b₃ s₂)² − 2 b₁ b₃ s₁ s₂ cos φ`
+by `cos² + sin² = 1`; the `z`-component is `φ`-independent. Since `sin θ_k ≥ 0` on `[0, π]`,
+`B ≥ 0`, and `−1 ≤ cos φ ≤ 1` gives `A − B ≤ R² ≤ A + B`, with equality at `φ = 0, π`.
 
-The total-curvature theorem for closed space curves is due to Fenchel (1929, *Math. Ann.* 101:238–252, [doi:10.1007/BF01454836](https://doi.org/10.1007/BF01454836)), with polygonal/geodesic generalizations by Milnor (1950, *Ann. Math.* 52:248–257) and Horn (1971). Analytical kinematic loop closure for fixed-bond-length, fixed-bond-angle molecular chains is developed in Coutsias, Seok, Jacobson, and Dill (2004, *J. Comput. Chem.* 25:510–528, [doi:10.1002/jcc.10416](https://doi.org/10.1002/jcc.10416)).
+**5.** Write `θ(a, b) = arccos⟨a, b⟩` on the unit sphere. Cauchy-Schwarz on the components
+orthogonal to `b` gives the spherical triangle inequality `θ(a, c) ≤ θ(a, b) + θ(b, c)`. Suppose
+`L = Σ θ(u_i, u_{i+1}) < 2π`; choose `k` with partial sums `S_k ≤ L/2 ≤ S_{k+1}` and the step
+`α = θ(u_k, u_{k+1}) < π` (otherwise the complementary arc has length `≥ π`, contradicting
+`L < 2π`). The point `p = (sin(α − δ) u_k + sin δ · u_{k+1})/sin α`, `δ = L/2 − S_k`, is a unit
+vector with `θ(u_k, p) = δ`, `θ(p, u_{k+1}) = α − δ`. By the triangle inequality along the half
+loop containing `u_i`, `θ(u_0, u_i) + θ(u_i, p) ≤ L/2 < π`, hence
+`⟨u_i, u_0 + p⟩ = 2 cos((θ₁+θ₂)/2) cos((θ₁−θ₂)/2) > 0` for every `i`. But
+`0 = ⟨Σ b_i u_i, u_0 + p⟩ = Σ b_i ⟨u_i, u_0 + p⟩ > 0`, a contradiction. (This is the
+argument of the Lean proof; Fenchel's original uses the tangent indicatrix not lying in an open
+hemisphere, Milnor 1950 for polygons.)
+
+**6.** `r' − r = (cos Δφ − 1) r_⊥ + sin Δφ · e`; by orthogonality and `‖e‖ = ‖r_⊥‖`,
+`‖r' − r‖² = ‖r_⊥‖²((cos Δφ − 1)² + sin² Δφ) = 4 ‖r_⊥‖² sin²(Δφ/2)`. Then `|sin x| ≤ |x|`.
+
+## Novelty and prior work
+
+Known: the triangle-inequality bounds; the law of cosines; the torsion-angle parametrisation of
+chain closure (Coutsias, Seok, Jacobson and Dill 2004, doi:10.1002/jcc.10416); Fenchel 1929,
+doi:10.1007/BF01454836 for the total-curvature theorem, Milnor 1950, doi:10.2307/1969467 (total
+curvature of knots, includes the polygonal case); Rodrigues' rotation formula. Nothing here is
+claimed new. The dimension-free Fenchel proof for an arbitrary real inner-product space is a
+direct transcription of the standard hemisphere argument and is recorded as known.
+
+## Verification
+
+`formal/Formal/Geometry/BackboneKin.lean`, see `FORMALIZATION.md`. Python (`solved/backbone_kinematics.py`,
+`tests/test_backbone_kinematics.py`): exact `Fraction` checks of the interval and of the three-bond
+formula; independent oracles: a planar angle-grid enumeration of end-to-end distances from
+coordinates, collinear extremal chains, random integer 3D chains, three-bond distance from
+explicit coordinates at 24 dihedral angles, random closed polygons in dimensions 2 to 4 (fixed
+seeds, float sanity checks with tolerance, not certificates) including the equality case for
+regular planar polygons and the 2-gon, and the chord against an explicit rotation.
+
+## Scope and limitations
+
+Not claimed: that all intermediate end-to-end distances are attained, or that the true minimum is
+`0` when no bond dominates (Result 2 covers the upper bound and the dominant-bond lower bound only); any statement about proteins or robotics; hypotheses of Result 6 are those stated
+(no cross-product construction).

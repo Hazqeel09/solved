@@ -1,7 +1,8 @@
 """Exact rational and float certificates for structural metric barriers.
 
-Covers sharp two-sided envelopes connecting TM-score, GDT-TS, cutoff fractions,
-and RMSD, single-outlier decoupling, and RMSD vs. TM/GDT superposition conflict.
+Scores of a fixed per-residue deviation profile (one superposition, free d0), not the published
+TM-score / GDT definitions: sandwich bounds relating TM-score, GDT-TS, cutoff fractions and MSD,
+single-outlier decoupling, and an RMSD-vs-TM/GDT conflict example.
 """
 
 from __future__ import annotations

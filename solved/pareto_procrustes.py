@@ -3,14 +3,14 @@
 Exact rational arithmetic (``fractions.Fraction``) verifies:
 - Bi-objective linear scalarization gap identity and blindness phase transition at ``t = 1/2``;
 - Weighted Chebychev completeness, augmented Chebychev strict Pareto guarantee, and
-  explicit recovery threshold ``epsilon <= gamma / m``;
+  sufficient augmentation parameter ``epsilon <= gamma / m``;
 - 2D Pareto hypervolume indicator, bounding-box ceiling, single-point improvement identity,
-  and non-dominated insertion hypervolume contribution;
+  and the strip-splitting insertion identity;
 - Weighted centroid Pythagorean translation decomposition and coordinate/optimal RMSD
   triangle inequalities;
-- Universal sharp ``sqrt(2)`` dRMSD-vs-RMSD ceiling with exact translation defect, finite-``N``
-  off-diagonal scaling ``sqrt(2N/(N-1))``, exact even-``N`` attainment witnesses, and the
-  3D regular-tetrahedron chiral blindness theorem (``dRMSD = 0``, ``SO(3)-RMSD = 2r``).
+- ``sqrt(2)`` dRMSD-vs-RMSD ceiling with the translation-defect identity, finite-``N``
+  off-diagonal constant ``2N/(N-1)``, even-``N`` equality witnesses, and the
+  3D regular-tetrahedron chirality example (``dRMSD = 0``, ``SO(3)-RMSD = 2r``).
 """
 
 from __future__ import annotations
@@ -129,7 +129,11 @@ def hypervolume_2d_improvement_formula(
     a_new: Fraction | int,
     b_new: Fraction | int,
 ) -> Fraction:
-    """Closed-form 2D hypervolume gain when replacing ``front[index]`` with ``(a_new, b_new)``."""
+    """Strip-sum gain ``hv(updated) - hv(front)`` for replacing ``front[index]`` by ``(a_new, b_new)``.
+
+    This is an identity for the strip sum of ``hypervolume_2d``; it equals the true hypervolume
+    gain only when the updated front stays sorted (``a[index-1] < a_new``, ``b[index+1] < b_new``).
+    """
     k = len(front)
     if not (0 <= index < k):
         raise ValueError("index out of range")

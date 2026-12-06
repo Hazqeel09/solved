@@ -282,15 +282,15 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Pareto scalarization completeness, hypervolume monotonicity, and sharp dRMSD-Procrustes geometry](results/pareto-procrustes-geometry/PROOF.md) | proof-draft | complete |
-| [Euclidean distance matrix realizability, metric repair, and sharp TM-score-RMSD geometry](results/distance-geometry-barriers/PROOF.md) | proof-draft | complete |
+| [Pareto scalarization, 2D hypervolume arithmetic, and superposition-RMSD / dRMSD geometry](results/pareto-procrustes-geometry/PROOF.md) | proof-draft | complete |
+| [Euclidean distance matrices (Schoenberg), a three-point triangle repair floor, and the TM-score of a fixed deviation profile](results/distance-geometry-barriers/PROOF.md) | proof-draft | complete |
 
 ## Metric geometry
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Multi-threshold structural metric envelopes and superposition objective conflict](results/structural-metric-barriers/PROOF.md) | proof-draft | complete |
-| [Discrete kinematic chain reachability, loop closure, and Fenchel curvature rigidity](results/backbone-kinematics-barriers/PROOF.md) | proof-draft | complete |
+| [Elementary bounds relating TM-score, GDT-TS and mean-square deviation of a fixed deviation profile](results/structural-metric-barriers/PROOF.md) | proof-draft | complete |
+| [Fixed-bond-length chains: reachability bounds, two-link closure, three-bond span, and the discrete Fenchel theorem](results/backbone-kinematics-barriers/PROOF.md) | proof-draft | complete |
 | [SE(3) local-frame equivariance, FAPE invariance, chiral reflection sign flip, and 1D pair obstructions](results/se3-frame-equivariance/PROOF.md) | proof-draft | complete |
 | [Steric packing radius floors, Lennard-Jones global minimum, clash repair, and Rankin ceilings](results/steric-packing-barriers/PROOF.md) | proof-draft | complete |
 | [Spectral graph Laplacian, Easy and Hard Cheeger bounds, and edge-weight monotonicity](results/spectral-graph-barriers/PROOF.md) | proof-draft | complete |

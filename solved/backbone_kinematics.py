@@ -1,6 +1,6 @@
 """Exact rational and numerical certificates for discrete backbone kinematics.
 
-Covers fixed-bond-length chain reachability annuli, two-link cosine loop closure,
+Covers necessary reachability bounds for fixed-bond-length chains, two-link cosine loop closure,
 three-bond dihedral torsion reachability spans, discrete Fenchel total turning
 angles, and exact dihedral lever-arm displacement bounds.
 """
@@ -38,7 +38,14 @@ def _as_fraction(x: int | Fraction) -> Fraction:
 def chain_reachability_exact(
     bond_lengths: Sequence[int | Fraction],
 ) -> ReachabilityCertificate:
-    """Compute exact reachability annulus `[max(0, 2*max(b) - sum(b)), sum(b)]`."""
+    """Compute the reachability interval `[max(0, 2*max(b) - sum(b)), sum(b)]`.
+
+    The Lean theorems prove that every chain lies inside ``[2*max(b) - sum(b), sum(b)]`` and that
+    the upper end is always attained by a collinear chain; the lower end ``2*max(b) - sum(b)`` is
+    attained (collinear) exactly when ``max(b) >= sum of the other bonds``. When no bond dominates
+    the true minimum is 0 (classical) and, like every intermediate value in dimension >= 2, is
+    not formalized.
+    """
     if not bond_lengths:
         raise ValueError("bond_lengths must be non-empty")
     bs = tuple(_as_fraction(b) for b in bond_lengths)

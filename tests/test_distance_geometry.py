@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import itertools
 import math
+import random
 import unittest
 from fractions import Fraction
 
 from solved.distance_geometry import (
     double_center_gram_exact,
+    ldl_embedding_exact,
     rg_superposition_floor_float,
     tm_rmsd_envelope_exact,
     triangle_repair_exact,
@@ -88,6 +91,7 @@ class DistanceGeometryTests(unittest.TestCase):
         self.assertLess(mixed.tm_score, mixed.upper_bound)
 
     def test_rg_superposition_floor(self) -> None:
+        # Float sanity check (not a certificate): the Lean theorem is the proof.
         w = [0.25, 0.25, 0.25, 0.25]
         x = [(1.0, 0.0, 0.0), (-1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, -1.0, 0.0)]
         y = [(3.0, 0.0, 0.0), (-3.0, 0.0, 0.0), (0.0, 3.0, 0.0), (0.0, -3.0, 0.0)]
@@ -116,6 +120,104 @@ class DistanceGeometryTests(unittest.TestCase):
             tm_rmsd_envelope_exact([], Fraction(5))
         with self.assertRaises(ValueError):
             tm_rmsd_envelope_exact([Fraction(-1)], Fraction(5))
+
+
+def _sqdist(p: list[int], q: list[int]) -> Fraction:
+    return Fraction(sum((a - b) ** 2 for a, b in zip(p, q, strict=True)))
+
+
+class SchoenbergConverseTests(unittest.TestCase):
+    """Schoenberg 1935 / Young-Householder 1938: D is a squared Euclidean distance matrix
+    iff the double-centred Gram matrix is positive semidefinite (negative type)."""
+
+    def test_random_point_clouds_are_realised_exactly(self) -> None:
+        rng = random.Random(20261206)
+        for n, dim in [(1, 2), (2, 1), (3, 2), (4, 3), (5, 2), (6, 3), (5, 5)]:
+            pts = [[rng.randint(-6, 6) for _ in range(dim)] for _ in range(n)]
+            dmat = [[_sqdist(p, q) for q in pts] for p in pts]
+            piv, lm = ldl_embedding_exact(dmat)
+            self.assertTrue(all(d >= 0 for d in piv))
+            # independent oracle: rank of the cloud bounds the number of nonzero pivots
+            self.assertLessEqual(sum(1 for d in piv if d > 0), min(dim, max(n - 1, 0)))
+            for i in range(n):
+                for j in range(n):
+                    rec = sum(piv[k] * (lm[i][k] - lm[j][k]) ** 2 for k in range(n))
+                    self.assertEqual(rec, dmat[i][j])
+
+    def test_degenerate_collinear_and_coincident(self) -> None:
+        pts = [[0, 0], [1, 1], [2, 2], [2, 2]]
+        dmat = [[_sqdist(p, q) for q in pts] for p in pts]
+        piv, _ = ldl_embedding_exact(dmat)
+        self.assertEqual(sum(1 for d in piv if d > 0), 1)
+        piv0, _ = ldl_embedding_exact([[Fraction(0)] * 3 for _ in range(3)])
+        self.assertTrue(all(d == 0 for d in piv0))
+
+    def test_non_embeddable_matrices_rejected_and_have_negative_type_witness(self) -> None:
+        # triangle violation d13 = 3 > d12 + d23 = 2 (in squared form 9 vs 1,1)
+        bad = [[0, 1, 9], [1, 0, 1], [9, 1, 0]]
+        bad_f = [[Fraction(x) for x in row] for row in bad]
+        with self.assertRaises(ValueError):
+            ldl_embedding_exact(bad_f)
+        # brute-force negative-type witness: some zero-sum integer v with v^T D v > 0
+        found = False
+        for v in itertools.product(range(-2, 3), repeat=3):
+            if sum(v) == 0 and sum(v[i] * v[j] * bad[i][j] for i in range(3) for j in range(3)) > 0:
+                found = True
+        self.assertTrue(found)
+        # a metric that is not Euclidean: K_{1,3} star metric (leaves at distance 2)
+        star = [[0, 1, 1, 1], [1, 0, 2, 2], [1, 2, 0, 2], [1, 2, 2, 0]]
+        star_sq = [[Fraction(x * x) for x in row] for row in star]
+        with self.assertRaises(ValueError):
+            ldl_embedding_exact(star_sq)
+        # while the zero-sum quadratic form is strictly positive for v = (-3, 1, 1, 1)
+        v = (-3, 1, 1, 1)
+        self.assertGreater(sum(v[i] * v[j] * star_sq[i][j] for i in range(4) for j in range(4)), 0)
+
+    def test_negative_type_random_vectors_hold_for_embeddable(self) -> None:
+        rng = random.Random(7)
+        pts = [[rng.randint(-5, 5) for _ in range(3)] for _ in range(5)]
+        dmat = [[_sqdist(p, q) for q in pts] for p in pts]
+        for _ in range(200):
+            v = [rng.randint(-4, 4) for _ in range(5)]
+            v[-1] = -sum(v[:-1])
+            q = sum(v[i] * v[j] * dmat[i][j] for i in range(5) for j in range(5))
+            self.assertLessEqual(q, 0)
+
+    def test_input_validation(self) -> None:
+        with self.assertRaises(ValueError):
+            ldl_embedding_exact([])
+        with self.assertRaises(ValueError):
+            ldl_embedding_exact([[Fraction(1)]])  # nonzero diagonal
+        with self.assertRaises(ValueError):
+            ldl_embedding_exact([[Fraction(0), Fraction(1)], [Fraction(2), Fraction(0)]])
+
+
+class TmProfileBruteForceTests(unittest.TestCase):
+    """The envelope concerns the TM-score of one fixed deviation profile (free d0)."""
+
+    def test_random_profiles_within_envelope_with_float_free_check(self) -> None:
+        rng = random.Random(11)
+        for _ in range(60):
+            length = rng.randint(1, 9)
+            prof = [Fraction(rng.randint(0, 20), rng.randint(1, 4)) for _ in range(length)]
+            d0 = Fraction(rng.randint(1, 9), rng.randint(1, 3))
+            env = tm_rmsd_envelope_exact(prof, d0)
+            direct = sum(Fraction(1) / (1 + (d / d0) ** 2) for d in prof) / length
+            self.assertEqual(env.tm_score, direct)
+            self.assertLessEqual(env.lower_bound, direct)
+            self.assertLessEqual(direct, env.upper_bound)
+
+    def test_attainment_cases(self) -> None:
+        d0 = Fraction(3)
+        env = tm_rmsd_envelope_exact([Fraction(2)] * 5, d0)
+        self.assertEqual(env.tm_score, env.lower_bound)
+        # single outlier profile d = (sqrt(L) r, 0, ..., 0) with L = 4, r = 3 -> d_0 = 6
+        env = tm_rmsd_envelope_exact([Fraction(6), Fraction(0), Fraction(0), Fraction(0)], d0)
+        self.assertEqual(env.tm_score, env.upper_bound)
+        # slack: heterogeneous but not extremal
+        env = tm_rmsd_envelope_exact([Fraction(1), Fraction(5)], d0)
+        self.assertLess(env.lower_bound, env.tm_score)
+        self.assertLess(env.tm_score, env.upper_bound)
 
 
 if __name__ == "__main__":

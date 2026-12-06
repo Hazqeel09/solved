@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import random
 import unittest
 from fractions import Fraction
 
@@ -147,7 +148,7 @@ class ParetoProcrustesTests(unittest.TestCase):
             self.assertEqual(lhs, rhs)
             self.assertGreaterEqual(lhs, centered_rmsd2)
 
-        # Minkowski triangle inequality on coordinate RMSD
+        # Minkowski triangle inequality on coordinate RMSD (float sanity check, not a certificate)
         r_xz = math.sqrt(float(weighted_rmsd_sq(w, x, z)))
         r_xy = math.sqrt(float(weighted_rmsd_sq(w, x, y)))
         r_yz = math.sqrt(float(weighted_rmsd_sq(w, y, z)))
@@ -238,6 +239,194 @@ class ParetoProcrustesTests(unittest.TestCase):
             regular_tetrahedron(0)
         with self.assertRaises(TypeError):
             linear_scalarization_gap(0.75, 1, 1)  # type: ignore[arg-type]
+
+
+def _quat_rotation(a: int, b: int, c: int, d: int) -> list[list[Fraction]]:
+    """Exact rational SO(3) matrix of the (nonzero) quaternion a + bi + cj + dk."""
+    n = a * a + b * b + c * c + d * d
+    return [
+        [
+            Fraction(a * a + b * b - c * c - d * d, n),
+            Fraction(2 * (b * c - a * d), n),
+            Fraction(2 * (b * d + a * c), n),
+        ],
+        [
+            Fraction(2 * (b * c + a * d), n),
+            Fraction(a * a - b * b + c * c - d * d, n),
+            Fraction(2 * (c * d - a * b), n),
+        ],
+        [
+            Fraction(2 * (b * d - a * c), n),
+            Fraction(2 * (c * d + a * b), n),
+            Fraction(a * a - b * b - c * c + d * d, n),
+        ],
+    ]
+
+
+class IndependentOracleTests(unittest.TestCase):
+    def test_three_point_front_by_direct_scalarization(self) -> None:
+        # Direct evaluation of w.f(x) on the three points; no use of the gap formula.
+        weights = [Fraction(k, 8) for k in range(1, 41)]
+        for t in [Fraction(k, 20) for k in range(1, 20)]:
+            front = [(Fraction(0), Fraction(1)), (t, t), (Fraction(1), Fraction(0))]
+            self.assertTrue(is_strictly_pareto(front, 1))
+            reachable = False
+            for w1 in weights:
+                for w2 in weights:
+                    vals = [w1 * a + w2 * b for a, b in front]
+                    if vals[1] <= min(vals):
+                        reachable = True
+            if t > Fraction(1, 2):
+                self.assertFalse(reachable, t)
+            else:
+                self.assertTrue(reachable, t)
+                vals = [a + b for a, b in front]
+                self.assertLessEqual(vals[1], min(vals))
+
+    def test_phase_transition_boundary_is_a_tie(self) -> None:
+        t = Fraction(1, 2)
+        front = [(Fraction(0), Fraction(1)), (t, t), (Fraction(1), Fraction(0))]
+        vals = [a + b for a, b in front]
+        self.assertEqual(vals, [1, 1, 1])
+
+    def test_hypervolume_matches_unit_cell_count(self) -> None:
+        rng = random.Random(5)
+        for _ in range(25):
+            k = rng.randint(1, 5)
+            xs = sorted(rng.sample(range(0, 9), k))
+            ys = sorted(rng.sample(range(0, 9), k), reverse=True)
+            front = [(x, y) for x, y in zip(xs, ys, strict=True)]
+            ref = (10, 10)
+            cells = sum(
+                1
+                for cx in range(10)
+                for cy in range(10)
+                if any(a <= cx and b <= cy for a, b in front)
+            )
+            self.assertEqual(hypervolume_2d(front, ref), cells)
+
+    def test_tetrahedron_chirality_by_rotation_search(self) -> None:
+        r = Fraction(3, 2)
+        tet = regular_tetrahedron(r)
+        # dRMSD(X, -X) = 0 : all pairwise squared distances agree
+        for i in range(4):
+            for j in range(4):
+                self.assertEqual(
+                    sq_norm([a - b for a, b in zip(tet[i], tet[j], strict=True)]),
+                    sq_norm([-a + b for a, b in zip(tet[i], tet[j], strict=True)]),
+                )
+        floor = 4 * r * r
+        best = None
+        rng = random.Random(99)
+        quats = [(1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)]
+        quats += [tuple(rng.randint(-5, 5) for _ in range(4)) for _ in range(300)]
+        for q in quats:
+            if q == (0, 0, 0, 0):
+                continue
+            rot = _quat_rotation(*q)
+            val = tetrahedron_mirror_rmsd_sq(r, rot)
+            self.assertGreaterEqual(val, floor)
+            best = val if best is None else min(best, val)
+        # attained by the half-turn diag(1,-1,-1) (quaternion i)
+        self.assertEqual(tetrahedron_mirror_rmsd_sq(r, _quat_rotation(0, 1, 0, 0)), floor)
+        self.assertEqual(best, floor)
+        # an improper map would give 0: the mirror image is reachable only by reflection
+        refl = [[-1, 0, 0], [0, -1, 0], [0, 0, -1]]
+        self.assertEqual(tetrahedron_mirror_rmsd_sq(r, refl), 0)
+
+    def test_drmsd_ceiling_random_clouds_under_random_rotations(self) -> None:
+        # Float sanity check (not a certificate): dRMSD <= sqrt(2) * RMSD for every superposition.
+        rng = random.Random(314)
+        for _ in range(60):
+            n = rng.randint(2, 7)
+            x = [[Fraction(rng.randint(-9, 9)) for _ in range(3)] for _ in range(n)]
+            y = [[Fraction(rng.randint(-9, 9)) for _ in range(3)] for _ in range(n)]
+            quat = tuple(rng.randint(-4, 4) for _ in range(4))
+            if quat == (0, 0, 0, 0):
+                continue
+            rot = _quat_rotation(*quat)
+            ry = [[sum(rot[i][j] * p[j] for j in range(3)) for i in range(3)] for p in y]
+            w = [Fraction(1, n)] * n
+            rmsd_sq = float(weighted_rmsd_sq(w, x, ry))
+            dsq = 0.0
+            for i in range(n):
+                for j in range(n):
+                    dx = math.sqrt(float(sq_norm([a - b for a, b in zip(x[i], x[j], strict=True)])))
+                    dy = math.sqrt(float(sq_norm([a - b for a, b in zip(y[i], y[j], strict=True)])))
+                    dsq += (dx - dy) ** 2 / (n * n)
+            self.assertLessEqual(dsq, 2 * rmsd_sq + 1e-9)
+
+    def test_even_n_attainment_by_direct_pair_sum(self) -> None:
+        for k in range(1, 7):
+            n = 2 * k
+            x = [0] * k + [2] * k
+            y = [1] * n
+            rmsd_sq = Fraction(sum((a - b) ** 2 for a, b in zip(x, y, strict=True)), n)
+            dsq = Fraction(
+                sum((abs(x[i] - x[j]) - abs(y[i] - y[j])) ** 2 for i in range(n) for j in range(n)),
+                n * n,
+            )
+            self.assertEqual(dsq, 2 * rmsd_sq)
+
+    def test_odd_n_is_strictly_below_the_sqrt2_ceiling_for_this_witness(self) -> None:
+        # Honest boundary: the two-valued witness does not attain the ceiling for odd N.
+        for n in (3, 5, 7):
+            k = n // 2
+            x = [0] * k + [2] * (n - k)
+            y = [1] * n
+            rmsd_sq = Fraction(sum((a - b) ** 2 for a, b in zip(x, y, strict=True)), n)
+            dsq = Fraction(
+                sum((abs(x[i] - x[j]) - abs(y[i] - y[j])) ** 2 for i in range(n) for j in range(n)),
+                n * n,
+            )
+            self.assertLess(dsq, 2 * rmsd_sq)
+
+
+def _union_area(
+    points: list[tuple[Fraction, Fraction]], ref: tuple[Fraction, Fraction]
+) -> Fraction:
+    """True dominated area (minimization): union of rectangles [a, r1] x [b, r2]."""
+    xs = sorted({p[0] for p in points} | {ref[0]})
+    total = Fraction(0)
+    for left, right in zip(xs, xs[1:], strict=False):
+        active = [p[1] for p in points if p[0] <= left]
+        if active:
+            total += (right - left) * (ref[1] - min(active))
+    return total
+
+
+class OrderBreakingReplacementTests(unittest.TestCase):
+    def test_strip_sum_gain_differs_from_true_area_when_order_breaks(self) -> None:
+        front = [(Fraction(0), Fraction(1)), (Fraction(1, 2), Fraction(1, 2))]
+        ref = (Fraction(1), Fraction(2))
+        self.assertEqual(hypervolume_2d(front, ref), Fraction(5, 4))
+        self.assertEqual(_union_area(front, ref), Fraction(5, 4))
+        new = (Fraction(-1), Fraction(1, 2))
+        formula = hypervolume_2d_improvement_formula(front, ref, 1, *new)
+        self.assertEqual(formula, Fraction(3, 4))
+        true_gain = _union_area([front[0], new], ref) - _union_area(front, ref)
+        self.assertEqual(true_gain, Fraction(7, 4))
+        self.assertNotEqual(formula, true_gain)
+
+    def test_formula_matches_true_area_when_updated_front_stays_sorted(self) -> None:
+        rng = random.Random(77)
+        for _ in range(60):
+            k = rng.randint(1, 5)
+            xs = sorted(rng.sample(range(0, 20), k))
+            ys = sorted(rng.sample(range(0, 20), k), reverse=True)
+            front = [(Fraction(x), Fraction(y)) for x, y in zip(xs, ys, strict=True)]
+            ref = (Fraction(25), Fraction(25))
+            j = rng.randrange(k)
+            lo_a = front[j - 1][0] if j > 0 else Fraction(-5)
+            hi_b = front[j + 1][1] if j + 1 < k else Fraction(-5)
+            a_new = rng.choice([x for x in range(int(lo_a) + 1, xs[j] + 1)])
+            b_new = rng.choice([y for y in range(int(hi_b) + 1, ys[j] + 1)])
+            new = (Fraction(a_new), Fraction(b_new))
+            updated = list(front)
+            updated[j] = new
+            true_gain = _union_area(updated, ref) - _union_area(front, ref)
+            self.assertEqual(hypervolume_2d_improvement_formula(front, ref, j, *new), true_gain)
+            self.assertEqual(hypervolume_2d(front, ref), _union_area(front, ref))
 
 
 if __name__ == "__main__":

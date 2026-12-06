@@ -1,10 +1,10 @@
 """Exact certificates and evaluators for Euclidean distance geometry and TM-score–RMSD envelopes.
 
 Matches the Lean 4 formalization in ``Formal.Geometry.DistGeom``:
-- Exact Schoenberg–Young–Householder double-centered Gram reconstruction and trace identity
+- Double-centered Gram reconstruction and trace identity; exact LDL realization (Schoenberg converse)
 - Exact 3-point triangle-inequality violation minimum l2 and linf repair floors
 - Regular-simplex dimension obstruction and average pairwise squared-distance ceiling
-- Sharp two-sided TM-score vs. RMSD envelope with uniform and single-outlier attainment
+- Two-sided envelope between the TM-score of a fixed deviation profile and its RMSD
 - Radius-of-gyration superposition RMSD lower floor
 """
 
@@ -99,3 +99,50 @@ def rg_superposition_floor_float(
     rg_x = math.sqrt(sum(w * sum(c * c for c in p) for w, p in zip(weights, x_pts, strict=True)))
     rg_y = math.sqrt(sum(w * sum(c * c for c in p) for w, p in zip(weights, y_pts, strict=True)))
     return rg_x, rg_y, abs(rg_x - rg_y)
+
+
+def ldl_embedding_exact(
+    dist_sq: list[list[Fraction]],
+) -> tuple[list[Fraction], list[list[Fraction]]]:
+    """Exact Schoenberg realization of a squared-distance matrix, or ValueError.
+
+    ``dist_sq`` must be symmetric with zero diagonal. The double-centred matrix
+    ``G = -(1/2) J D J`` is factored exactly as ``G = L diag(d) L^T`` (LDL^T with
+    rational pivots). Returns ``(d, L)`` with every ``d_k >= 0``; the points
+    ``x_i = (sqrt(d_k) L[i][k])_k`` then satisfy ``|x_i - x_j|^2 = D_ij``, i.e.
+    ``D_ij = sum_k d_k (L[i][k] - L[j][k])^2``, which is checked exactly before returning.
+    Raises ``ValueError`` when ``G`` is not positive semidefinite, which (Schoenberg 1935,
+    Young-Householder 1938) is exactly when ``D`` is not a squared Euclidean distance matrix.
+    """
+    n = len(dist_sq)
+    if n == 0 or any(len(row) != n for row in dist_sq):
+        raise ValueError("dist_sq must be a nonempty square matrix")
+    for i in range(n):
+        if dist_sq[i][i] != 0:
+            raise ValueError("diagonal must be zero")
+        for j in range(n):
+            if dist_sq[i][j] != dist_sq[j][i]:
+                raise ValueError("matrix must be symmetric")
+    a = [row[:] for row in double_center_gram_exact(dist_sq)]
+    pivots: list[Fraction] = []
+    lmat = [[Fraction(0)] * n for _ in range(n)]
+    for k in range(n):
+        piv = a[k][k]
+        if piv < 0:
+            raise ValueError("double-centred Gram matrix is not positive semidefinite")
+        pivots.append(piv)
+        if piv == 0:
+            if any(a[i][k] != 0 for i in range(k, n)):
+                raise ValueError("double-centred Gram matrix is not positive semidefinite")
+            lmat[k][k] = Fraction(1)
+            continue
+        for i in range(k, n):
+            lmat[i][k] = a[i][k] / piv
+        for i in range(k + 1, n):
+            for j in range(k + 1, n):
+                a[i][j] -= lmat[i][k] * a[k][j]
+    for i in range(n):
+        for j in range(n):
+            if sum(pivots[k] * (lmat[i][k] - lmat[j][k]) ** 2 for k in range(n)) != dist_sq[i][j]:
+                raise AssertionError("exact reconstruction failed")  # pragma: no cover
+    return pivots, lmat
