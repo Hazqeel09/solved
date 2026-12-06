@@ -27,7 +27,7 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 
 <!-- BEGIN GENERATED LEAN STATUS -->
 
-**Catalogue:** 162 entries (156 proof drafts, 6 finite verification records). Lean: 125 complete, 13 supporting lemmas only, 24 not formalized. Novelty: 1 new, 44 mixed, 117 known results. Independently reviewed: 0 of 162.
+**Catalogue:** 163 entries (157 proof drafts, 6 finite verification records). Lean: 125 complete, 13 supporting lemmas only, 25 not formalized. Novelty: 1 new, 45 mixed, 117 known results. Independently reviewed: 0 of 163.
 
 ✅ Complete formalization of the entry's stated main claim · 🟡 Checked supporting lemmas · ⬜ No Lean formalization.
 
@@ -195,6 +195,7 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 | [Series decomposition of black pebbling and the pebbling number of stacked transformer DAGs](results/transformer-dag-pebbling/PROOF.md) | ⬜ Not formalized |
 | [Two random-feature ridge plateaus cannot identify the Bayes noise: confounding, stability and nearest-neighbour upper bounds](results/noise-misspecification-confounding/PROOF.md) | ⬜ Not formalized |
 | [e-LOND on a reused panel: validity under adaptive queries with one-bit feedback](results/elond-adaptive-reuse/PROOF.md) | ⬜ Not formalized |
+| [Integer bit allocation as a multiple-choice knapsack: exactness conditions for the Lagrangian greedy and a computable gap certificate](results/mixed-precision-bit-allocation/PROOF.md) | ⬜ Not formalized |
 
 <!-- END GENERATED LEAN STATUS -->
 

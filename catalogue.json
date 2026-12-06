@@ -9827,6 +9827,77 @@
         "online-elond-barriers"
       ],
       "novelty": "mixed"
+    },
+    {
+      "id": "mixed-precision-bit-allocation",
+      "title": "Integer bit allocation as a multiple-choice knapsack: exactness conditions for the Lagrangian greedy and a computable gap certificate",
+      "subject": "Combinatorial optimization",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Layers have finite option sets (integer cost, rational distortion); choose one option per layer to minimise total distortion within an integer budget B (multiple-choice knapsack, the model of integer mixed-precision bit allocation with additive distortion). (T2) The hull greedy, with collinear points kept, is optimal at every budget equal to one of its state costs, for arbitrary distortions. (T3) For every B >= C0, L(B) = D_k - (B - C_k) lam_{k+1} is a lower bound on the optimum for arbitrary distortions, and greedy-skip minus L(B) is a certified additive gap, computed exactly in O(N log N). (T4) If every layer is convex and every cost step in every layer equals the same u, the greedy prefix is optimal for every B >= C0; this fails if collinear points are dropped, if a layer is non-convex, or if cost steps differ (including non-contiguous bit sets of equal size). (T5) If the gcds of the layers' cost increments form a divisibility chain, an exact dynamic programme over floor-divided residual budgets solves arbitrary distortions, although the greedy is not exact (counterexample with optimum 120 against greedy 140). (T6) Layers with uniform contiguous steps and convex distortion in s unit classes are solved exactly by enumerating s-1 increment counts. (T7) The floor and ceil granularity dynamic programmes give lower and upper bounds that coincide when G divides all costs. Finite-instance verification against exhaustive enumeration only; these are not proofs for unrestricted instance sizes. (T8) An exact solver combining the Lagrangian dual bound, reduced-cost fixing and a bounded Pareto DP over a core is correct for arbitrary distortions (classical method: Dyer, Kayal and Walker 1984; Pisinger 1995). (T9) A frontier built from the hull states plus exact solves has a certified tolerance: for every budget the best listed point is within eps of the optimum. (T10) Conditional on A1 (loss C^2 on the convex hull of the quantized weights) and A2 (caller-supplied Hessian-block norm bounds), the true loss increase of any allocation lies between two separable envelopes, so the certified-regret problem is again a multiple-choice knapsack; measured Hessian bounds are estimates, not proofs. (T11) For independent zero-mean perturbations the cross terms have mean zero and an explicit variance; this excludes deterministic rounding. The MCKP formulation, the Lagrangian greedy (Everett 1963, Shoham and Gersho 1988) and the dual bound are known; the exactness conditions and counterexamples are not claimed to be new beyond a dated search.",
+      "proof": "results/mixed-precision-bit-allocation/PROOF.md",
+      "tests": [
+        "test_bit_allocation.py"
+      ],
+      "implementation": [
+        "solved/bit_allocation.py",
+        "checks/bit_allocation.py",
+        "checks/expected/bit-allocation.json"
+      ],
+      "formalization": {
+        "status": "none",
+        "files": [],
+        "scope": "No proof-assistant formalization is claimed. Results are hand proofs checked by exact finite computation."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1287/opre.11.3.399",
+          "recorded": "2026-12-06",
+          "title": "Generalized Lagrange Multiplier Method for Solving Problems of Optimum Allocation of Resources"
+        },
+        {
+          "url": "https://doi.org/10.1109/29.90373",
+          "recorded": "2026-12-06",
+          "title": "Efficient bit allocation for an arbitrary set of quantizers"
+        },
+        {
+          "url": "https://doi.org/10.1287/mnsc.13.3.210",
+          "recorded": "2026-12-06",
+          "title": "Discrete Optimization Via Marginal Analysis"
+        },
+        {
+          "url": "https://dblp.org/rec/journals/ipl/VerhaeghA97",
+          "recorded": "2026-12-06",
+          "title": "A polynomial-time algorithm for knapsack with divisible item sizes"
+        },
+        {
+          "url": "https://arxiv.org/abs/2110.06554",
+          "recorded": "2026-12-06",
+          "title": "Towards Mixed-Precision Quantization of Neural Networks via Constrained Optimization"
+        },
+        {
+          "url": "https://arxiv.org/abs/2011.10680",
+          "recorded": "2026-12-06",
+          "title": "HAWQV3: Dyadic Neural Network Quantization"
+        },
+        {
+          "url": "https://arxiv.org/abs/2410.14649",
+          "recorded": "2026-12-06",
+          "title": "EvoPress: Accurate Dynamic Model Compression via Evolutionary Search"
+        },
+        {
+          "url": "https://doi.org/10.1016/0377-2217(95)00015-I",
+          "recorded": "2026-12-06",
+          "title": "A minimal algorithm for the multiple-choice knapsack problem"
+        },
+        {
+          "url": "https://doi.org/10.1016/0377-0427(84)90023-2",
+          "recorded": "2026-12-06",
+          "title": "A branch and bound algorithm for solving the multiple-choice knapsack problem"
+        }
+      ],
+      "dependencies": [],
+      "novelty": "mixed"
     }
   ]
 }

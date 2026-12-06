@@ -1,0 +1,57 @@
+{
+  "counterexamples": {
+    "chain": {
+      "budget": 6,
+      "chain_dp": "120",
+      "dual_bound": "116",
+      "greedy_prefix": "141",
+      "greedy_skip": "140",
+      "opt": "120",
+      "units": [
+        1,
+        2
+      ]
+    },
+    "noncontiguous": {
+      "budget": 6,
+      "dual_bound": "29",
+      "greedy_skip": "36",
+      "opt": "31"
+    },
+    "nonconvex": {
+      "budget": 3,
+      "dual_bound": "80",
+      "greedy_prefix": "100",
+      "opt": "90"
+    },
+    "unbounded_ratio": {
+      "10": {
+        "greedy_skip": "11",
+        "opt": "3"
+      },
+      "100": {
+        "greedy_skip": "101",
+        "opt": "3"
+      },
+      "1000": {
+        "greedy_skip": "1001",
+        "opt": "3"
+      }
+    }
+  },
+  "random": {
+    "breakpoint_optimal": 3315,
+    "certificate_exact": 3534,
+    "certificate_sound": 4500,
+    "chain_dp_ok": 3843,
+    "chain_instances": 1281,
+    "core_solve_exact": 4500,
+    "feasible": 4500,
+    "infeasible": 1500,
+    "prefix_optimal": 4153,
+    "sandwich_ok": 4500,
+    "seed": 1,
+    "skip_optimal": 4261,
+    "trials": 1500
+  }
+}

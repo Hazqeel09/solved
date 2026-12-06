@@ -66,6 +66,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Singleton, binary Plotkin, Hamming and Gilbert-Varshamov bounds for block codes](results/coding-singleton-plotkin-hamming/PROOF.md) | proof-draft | complete |
 
+## Combinatorial optimization
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Integer bit allocation as a multiple-choice knapsack: exactness conditions for the Lagrangian greedy and a computable gap certificate](results/mixed-precision-bit-allocation/PROOF.md) | proof-draft | none |
+
 ## Combinatorics
 
 | Result | Status | Formalization |
