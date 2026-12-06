@@ -1,21 +1,109 @@
-# Underactuated Thrust-Vectoring Pareto Envelopes, Attitude Lag, and Ceiling-Suction Walls
+# Rate-limited tilt: extremal endpoints and blind-window miss floor
 
-## Problem Statement
+Motivation only: a thrust-vectored body accelerates laterally by tilting, and tilting is rate-limited.
+This restricts where it can be after a window `[0, tau]` in which it is not observed. No operational or
+engineering claim is made; the statements concern a scalar double integrator whose acceleration is a
+monotone function of a rate-limited angle.
 
-Establish five exact nonlinear flight-mechanics and underactuated control theorems for a thrust-vectoring body with thrust limit $a_{\max} > g$, tilt limit $\theta_{\max} < \pi/2$, angular rate limit $\omega_{\max} > 0$, and Cheeseman–Bennett image-sink ceiling suction:
+## Setting
 
-1. **Coupled Thrust–Tilt Acceleration Pareto Envelope.** For $a_z = a_T \cos\theta - g \ge 0$ and $a_{xy} = a_T \sin\theta$ ($0 \le a_T \le a_{\max}, 0 \le \theta \le \theta_{\max} < \pi/2$), $a_z \le a_{\max} - g$, $a_{xy} \le \min\bigl(\sqrt{a_{\max}^2 - (g + a_z)^2},\, (g + a_z)\tan\theta_{\max}\bigr)$, and the thrust-circle envelope is strictly decreasing in $a_z$.
-2. **Minimum-Time Attitude Reorientation & Blind-Lag Miss Penalty.** Reversing tilt from $+\theta$ to $-\theta$ at rate limit $\omega_{\max}$ takes $\tau_{\mathrm{slew}} = 2\theta/\omega_{\max}$, inflating evasive miss distance by $\Delta d_{\mathrm{slew}} = \frac{1}{2} a_e((\tau + \tau_{\mathrm{slew}})^2 - \tau^2) = a_e \tau \tau_{\mathrm{slew}} + \frac{1}{2} a_e \tau_{\mathrm{slew}}^2 > 0$.
-3. **Hover-to-Sprint Thrust-to-Weight Margin Wall.** Sustaining level flight ($a_T \cos\theta \ge g$) with lateral acceleration $a_{xy} = a_T \sin\theta$ mandates $a_{\max}/g \ge \sqrt{1 + (a_{xy}/g)^2}$ and $a_{\max}/g \ge 1/\cos\theta$.
-4. **Ceiling-Suction Stick-Escape Boundary.** With suction ratio $s(z_c) = c_s / (1 + (z_c/R)^2)$ and idle thrust-to-weight ratio $r_{\mathrm{idle}} \in (0, 1)$, downward escape acceleration $g(1 - (1 + s(z_c))r_{\mathrm{idle}})$ stays strictly positive if and only if $(z_c/R)^2 > c_s / ((1 - r_{\mathrm{idle}})/r_{\mathrm{idle}}) - 1$, whereas active climb $r_T > 1/(1 + s(z_c))$ causes runaway upward attraction.
-5. **Maximum Tilted-Inflow Lateral-Sweep Suction Cone.** For $\theta \in [0, \pi/2)$, normal axial inflow $V_\perp = V_z \cos\theta + V_x \sin\theta > 0$ holds if and only if $V_z + V_x \tan\theta > 0$.
+- Lateral coordinate `x'' = phi(theta(t))` in integral form (Lean `pos` of
+  [delayed-intercept-miss-barriers](../delayed-intercept-miss-barriers/PROOF.md); **modelling assumption**,
+  no ODE theorem).
+- Parameters: `omega >= 0` (tilt-rate limit), `c >= 0` (tilt range), `|theta0| <= c`, `tau >= 0`; `phi` monotone
+  on `[-c, c]`.
+- Admissible tilt history (Lean `TiltAdmissible`): `theta(0) = theta0`, `|theta(s)| <= c` on `[0, tau]`,
+  `|theta(t) - theta(s)| <= omega |t - s|` on `[0, tau]`, and `phi o theta` interval-integrable.
+- Extremal histories: `tiltHi(s) = min(theta0 + omega s, c)`, `tiltLo(s) = max(theta0 - omega s, -c)`.
+  `Xhi`, `Xlo` denote the endpoints `pos x0 v0 (phi o tiltHi) tau`, `pos x0 v0 (phi o tiltLo) tau`.
+- Altitude-hold instance (modelling): thrust `T` with `T cos theta = g` gives lateral acceleration
+  `T sin theta = g tan theta`; feasible while `g / cos theta <= a_max`.
 
-## Literature Context
+## Results
 
-- R. Mahony, V. Kumar, and P. Corke (2012), *Multirotor Aerial Vehicles: Modeling, Estimation, and Control of Quadrotor*, IEEE Robotics & Automation Magazine 19(3):20–32, <https://doi.org/10.1109/MRA.2012.2206474>.
-- J. G. Leishman (2006), *Principles of Helicopter Aerodynamics* (2nd ed.), Cambridge University Press, <https://doi.org/10.1017/CBO9780511813535>.
+1. **Extremal endpoints.** `tiltHi` and `tiltLo` are admissible, and every admissible history has
+   `Xlo <= pos(phi o theta) <= Xhi`; both bounds are attained (by `tiltLo`, `tiltHi`).
+   Lean: `Formal.Physics.ThrustIntercept.tilt_reach_extremes` (with `tilt_between`, `tiltHi_admissible`,
+   `tiltLo_admissible`).
+2. **Blind-window miss floor.** For every committed lateral position `y`, the worst admissible history gives
+   miss exactly `max(|y - Xhi|, |y - Xlo|)` (upper bound for all histories; attained); `Xlo <= Xhi`; this is
+   `>= (Xhi - Xlo)/2` for all `y`, with equality at `y = (Xhi + Xlo)/2`.
+   Lean: `Formal.Physics.ThrustIntercept.tilt_blind_miss_floor`.
+3. **Rate limits never enlarge the reach.** `Xhi - Xlo <= (phi(c) - phi(-c)) tau^2 / 2`.
+   Lean: `Formal.Physics.ThrustIntercept.tilt_reach_width_le`. (Strict inequality for finite `omega` is observed
+   in the Python tests but is **not** proved.)
+4. **Altitude-hold instance.** `T cos theta = g`, `cos theta > 0` gives `T sin theta = g tan theta`; for
+   `0 < g <= a_max` and `|theta| <= arccos(g/a_max)` the required thrust is `<= a_max`; `g tan` is monotone
+   on `[-c, c]` for `g >= 0`, `c < pi/2`. Hence Results 1-3 apply with `phi = g tan`.
+   Lean: `Formal.Physics.ThrustIntercept.altitude_hold_lateral`,
+   `Formal.Physics.ThrustIntercept.altitude_hold_thrust_le`,
+   `Formal.Physics.ThrustIntercept.gtan_monotoneOn`.
+
+Elementary lemmas (kept; relabelled):
+
+5. Thrust-circle and tilt-cone ceilings on `a_xy` and the strict trade-off with climb acceleration.
+   `Formal.Physics.ThrustIntercept.thrust_tilt_pareto`.
+6. Algebraic identity `(1/2) a_e ((tau + s)^2 - tau^2) = a_e tau s + (1/2) a_e s^2 > 0` for `s = 2 theta/omega`
+   taken as given. `Formal.Physics.ThrustIntercept.slew_miss_penalty`. (The minimum slew time is *not*
+   proved there; Result 1 is the substantive statement about rate limits.)
+7. Level-flight thrust-to-weight bounds `sqrt(1 + (a_xy/g)^2)` and `sec theta`.
+   `Formal.Physics.ThrustIntercept.hover_sprint_twr`.
+8. Algebra of an *assumed* suction model `s(z) = c_s/(1 + (z/R)^2)`: positivity of `g (1 - (1 + s) r_idle)` iff
+   `c_s/((1 - r_idle)/r_idle) - 1 < (z/R)^2`. The model is a hypothesis with no literature source (the former
+   attribution to "Cheeseman-Bennett" was removed). `Formal.Physics.ThrustIntercept.ceiling_suction_wall`.
+9. `V_z cos theta + V_x sin theta > 0 <-> V_z + V_x tan theta > 0` for `0 <= theta < pi/2`.
+   `Formal.Physics.ThrustIntercept.tilted_inflow_cone`.
+
+## Proofs
+
+*Result 1.* From `|theta(s) - theta(0)| <= omega s` and `|theta| <= c`: `max(theta0 - omega s, -c) <= theta(s) <=
+min(theta0 + omega s, c)`. `min`/`max` of an `omega`-Lipschitz function and a constant are `omega`-Lipschitz
+(`|min a b - min c d| <= max |a - c| |b - d|`); `tiltHi` is nondecreasing and `tiltLo` nonincreasing, so with `phi`
+monotone on `[-c, c]` the compositions are monotone, hence interval-integrable. Monotonicity of `phi` gives
+`phi(tiltLo) <= phi(theta) <= phi(tiltHi)` pointwise on `[0, tau]`, and `pos` is monotone in the control
+(`pos_mono`: integrate the pointwise inequality twice).
+
+*Result 2.* If `Xlo <= X <= Xhi` then `|y - X| <= max(|y - Xhi|, |y - Xlo|)`; attained at an end. Also
+`Xhi - Xlo <= |y - Xhi| + |y - Xlo| <= 2 max(...)`; at the midpoint both terms equal `(Xhi - Xlo)/2`.
+
+*Result 3.* `phi(tiltHi) <= phi(c)`, `phi(tiltLo) >= phi(-c)`; compare with constant controls via `pos_mono`
+and `pos_const` (`pos` of a constant `u` is `x0 + tau v0 + (tau^2/2) u`).
+
+*Result 4.* `tan = sin/cos`. `cos` is antitone on `[0, pi]` and `cos(arccos q) = q`, so `cos theta >= g/a_max`.
+`tan` is strictly monotone on `(-pi/2, pi/2)`.
+
+## Novelty and prior work
+
+Status: **known / elementary**.
+
+- The planar thrust-vectored model (thrust along the body axis tilted by `theta`, lateral acceleration
+  `T sin theta`, altitude hold `T cos theta = g`) is the standard underactuated quadrotor model; see
+  Mahony, Kumar and Corke, "Multirotor Aerial Vehicles: Modeling, Estimation, and Control of Quadrotor"
+  (IEEE Robotics & Automation Magazine, 2012). I have not verified a section number.
+- Results 1-3 combine the pointwise extremality of the fastest-rise/fall history for a monotone map
+  (an elementary order argument) with the reach-ball logic of the companion entry
+  [delayed-intercept-miss-barriers](../delayed-intercept-miss-barriers/PROOF.md), which in turn rests on the
+  classical attainable-set arguments of linear pursuit games (Hajek, *Pursuit Games*, 1975; Isaacs,
+  *Differential Games*, 1965). I make no novelty or priority claim.
+- Elementary lemmas 5-9 are textbook trigonometry/algebra; the suction law of Lemma 8 is an unsourced hypothesis.
+
+Search record (2026-12-06; the search may be incomplete): arXiv API and web queries for rate-limited tilt
+reachable sets of quadrotors, attitude-rate-limited reach in pursuit-evasion miss distance, and Lean/Mathlib
+pursuit-evasion formalizations returned nothing on this exact statement. No claim about any specific vehicle
+is made.
 
 ## Verification
 
-- Lean 4.34.1 / Mathlib formalization: [ThrustIntercept.lean](../../formal/Formal/Physics/ThrustIntercept.lean) (see [FORMALIZATION.md](FORMALIZATION.md)).
-- Exact rational and floating-point oracle: [thrust_intercept.py](../../solved/thrust_intercept.py); tests: [test_thrust_intercept.py](../../tests/test_thrust_intercept.py).
+- Lean: `formal/Formal/Physics/ThrustIntercept.lean` (imports `Formal.Physics.DelayIntercept`).
+- Python (`solved/thrust_intercept.py`, `tests/test_thrust_intercept.py`): for `phi = id` the closed forms
+  `Xhi`, `Xlo` (exact Fractions, derived by direct integration of `min(theta0 + omega s, c)`) are compared with
+  brute-force enumeration of all piecewise-linear tilt histories with slopes in `{-omega, 0, +omega}` on a 6-cell
+  grid (exact Simpson on each linear piece), plus seeded random admissible histories; a float `g tan` check is a
+  non-certificate sanity test. Edge cases: `omega = 0`, `tau = 0`, large `omega`, invalid parameters.
+
+## Scope and limitations
+
+- Only the lateral coordinate; vertical dynamics enter only through the altitude-hold relation.
+- The closed form of `Xhi` for `phi = id` is checked numerically (oracle above), not formalized.
+- Strictness of Result 3 for finite `omega` is not proved.
+- No interception or engineering performance claim.

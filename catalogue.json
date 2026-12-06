@@ -4856,11 +4856,11 @@
     },
     {
       "id": "delayed-intercept-miss-barriers",
-      "title": "Delayed-intercept miss-distance floors, actuator lag, ZEM feasibility, and coast trade-offs",
+      "title": "Blind-window pursuit: reachable balls and the exact minimax miss value for bounded-acceleration double integrators",
       "subject": "Control theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact differential-game and guidance-control theorems for delayed pursuit-evasion: (1) irreducible worst-case evasive miss floor max_{s=+-1} ||p_P - (p_nom + s (a_e tau^2 / 2) e)|| >= a_e tau^2 / 2 attained at p_nom; (2) first-order actuator-lag displacement deficit (1/2) a_p t^2 - x(t) = a_p tau_a (t - tau_a (1 - exp(-t/tau_a))) in (0, a_p tau_a t); (3) exact ZEM capture feasibility equivalence tau_eff <= sqrt(2 (R_cap - m_noise) / a_e); (4) Isaacs acceleration-ratio wall proving indefinite escape for a_p <= a_e vs. exact closure time sqrt(2 d_0 / (a_p - a_e)) for a_p > a_e; and (5) exact terminal ballistic-coast range threshold d_0 < V_c sqrt(2 w_act / a_e).",
+      "statement": "Setting: real Banach space E, double integrators x'' = a with |a|<=A on a blind window [0,tau] (open-loop controls, integral form). (1) The reachable set at time tau is exactly the closed ball of radius A tau^2/2 about x0+tau v0. (2) Against a committed point y the worst evader control gives miss exactly |y-c_E|+r_E (attained). (3) With r_P=A_P tau^2/2, r_E=A_E tau^2/2, D=|c_P-c_E|, the pursuer-first minimax miss is exactly V=max(0,D-r_P)+r_E, guaranteed by a constant pursuer control and forced by a constant evader control. (4) Guaranteed capture within R holds iff r_E<=R and D<=r_P+(R-r_E). (5) The evader-first value is W=max(0,D+r_E-r_P), strictly below V when D<r_P and r_E>0, so no pair of admissible open-loop controls is a saddle point. Also kept as elementary lemmas: two-point floor, first-order actuator-lag deficit, ZEM latency ceiling, constant-acceleration gap closure (formerly mislabelled Isaacs wall), coast threshold. Known results re-derived; interception is motivation only.",
       "proof": "results/delayed-intercept-miss-barriers/PROOF.md",
       "tests": [
         "test_delayed_intercept.py"
@@ -4873,27 +4873,58 @@
         "files": [
           "formal/Formal/Physics/DelayIntercept.lean"
         ],
-        "statement_correspondence": "results/delayed-intercept-miss-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib: reachable ball of the integral-form double integrator in a real Banach space, worst-case miss against a committed point, exact open-loop pursuer-first and evader-first values with constant-control witnesses, capture iff, value gap and absence of a pure saddle, plus five elementary algebraic lemmas. Dynamics are encoded in integral form (modelling assumption); feedback strategies are not formalized.",
         "theorems": [
+          "Formal.Physics.DelayIntercept.reach_eq_closedBall",
+          "Formal.Physics.DelayIntercept.pos_sub_le",
+          "Formal.Physics.DelayIntercept.evader_worst_miss",
+          "Formal.Physics.DelayIntercept.blind_pursuit_value",
+          "Formal.Physics.DelayIntercept.blind_capture_iff",
+          "Formal.Physics.DelayIntercept.evader_first_value",
+          "Formal.Physics.DelayIntercept.commit_order_gap",
           "Formal.Physics.DelayIntercept.latency_sq_miss_floor",
           "Formal.Physics.DelayIntercept.actuator_lag_penalty",
           "Formal.Physics.DelayIntercept.zem_capture_feasible",
-          "Formal.Physics.DelayIntercept.maneuver_ratio_wall",
-          "Formal.Physics.DelayIntercept.ballistic_coast_cutoff"
+          "Formal.Physics.DelayIntercept.constant_accel_gap_closure",
+          "Formal.Physics.DelayIntercept.ballistic_coast_cutoff",
+          "Formal.Physics.DelayIntercept.no_pure_saddle"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the irreducible latency-squared evasive miss floor, first-order actuator-lag displacement deficit, ZEM capture latency ceiling, Isaacs acceleration-ratio wall, and terminal ballistic-coast range threshold."
+        "statement_correspondence": "results/delayed-intercept-miss-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.2307/3613661",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Differential Games. A Mathematical Theory with Applications to Warfare and Pursuit, Control and Optimization. By Rufus Isaacs. Pp. xxii, 384. 113s. 1965. (Wiley)"
+        },
+        {
+          "url": "https://doi.org/10.1016/s0076-5392(08)x6014-x",
+          "recorded": "2026-12-06",
+          "title": "Pursuit Games - An Introduction to the Theory and Applications of Differential Games of Pursuit and Evasion"
+        },
+        {
+          "url": "https://doi.org/10.1007/bfb0007147",
+          "recorded": "2026-12-06",
+          "title": "A linear differential pursuit game"
         },
         {
           "url": "https://doi.org/10.1016/B978-0-12-012717-7.50009-7",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Solution Techniques for Realistic Pursuit-Evasion Games"
+        },
+        {
+          "url": "https://doi.org/10.1007/0-8176-4501-2_4",
+          "recorded": "2026-12-06",
+          "title": "New Approach to Improve the Accuracy in Delayed Information Pursuit-Evasion Games"
+        },
+        {
+          "url": "https://arxiv.org/abs/2606.24542",
+          "recorded": "2026-12-06",
+          "title": "Multiplayer Reach-Avoid Differential Games with Defender-Side Information Delay"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "event-spectral-discrimination-barriers",
@@ -5619,11 +5650,11 @@
     },
     {
       "id": "underactuated-thrust-intercept-barriers",
-      "title": "Underactuated thrust-vectoring Pareto envelopes, attitude slew lag, and ceiling-suction walls",
-      "subject": "Flight mechanics and control theory",
+      "title": "Rate-limited tilt: extremal endpoints and exact blind-window lateral miss floor, with elementary thrust-vectoring lemmas",
+      "subject": "Control theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact nonlinear flight-mechanics theorems for an underactuated thrust-vectoring body: (1) coupled climb-lateral acceleration obeys a_z <= a_max - g and a_xy <= min(sqrt(a_max^2 - (g + a_z)^2), (g + a_z) tan(theta_max)) with strict monotonic trade-off; (2) reversing tilt from +theta to -theta at rate limit omega_max adds minimum slew time 2 theta / omega_max and exact evasive miss increment a_e tau tau_slew + (1/2) a_e tau_slew^2 > 0; (3) sustaining level lateral sprint requires thrust-to-weight ratio >= sqrt(1 + (a_xy/g)^2) and >= sec(theta); (4) Cheeseman-Bennett image-sink ceiling suction s(z_c) = c_s/(1 + (z_c/R)^2) allows positive downward idle escape iff (z_c/R)^2 > c_s/((1 - r_idle)/r_idle) - 1, while active thrust r_T > 1/(1 + s) causes runaway attraction; and (5) tilted rotor normal axial inflow V_z cos(theta) + V_x sin(theta) > 0 iff V_z + V_x tan(theta) > 0.",
+      "statement": "Setting: lateral motion x'' = phi(theta(t)) in integral form, phi monotone on [-c,c], tilt history theta with theta(0)=theta0, |theta|<=c, omega-Lipschitz. (1) The fastest-rise min(theta0+omega s,c) and fastest-fall max(theta0-omega s,-c) histories are admissible and every admissible history ends between their endpoints Xlo<=X<=Xhi (both endpoints attained; that every intermediate value is reached is not claimed). (2) The worst-case blind-window miss against a committed position y is exactly max(|y-Xhi|,|y-Xlo|); its minimum over y is (Xhi-Xlo)/2, attained at the midpoint. (3) Xhi-Xlo<=(phi(c)-phi(-c))tau^2/2. (4) For altitude hold T cos theta=g, lateral acceleration is g tan theta, feasible when |theta|<=arccos(g/a_max), and g tan is monotone on [-c,c], c<pi/2. Elementary lemmas kept: thrust-circle/tilt-cone bounds, slew identity (slew time assumed), hover thrust-to-weight, an assumed suction model (no literature source), tilted-inflow cone. Interception is motivation only.",
       "proof": "results/underactuated-thrust-intercept-barriers/PROOF.md",
       "tests": [
         "test_thrust_intercept.py"
@@ -5636,30 +5667,43 @@
         "files": [
           "formal/Formal/Physics/ThrustIntercept.lean"
         ],
-        "statement_correspondence": "results/underactuated-thrust-intercept-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib: extremal rate-limited tilt histories with their endpoints, exact blind-window lateral miss floor with attainment, width bound, altitude-hold lemmas, and five elementary lemmas. Closed form for phi=id and strictness of the width bound are not formalized.",
         "theorems": [
+          "Formal.Physics.ThrustIntercept.tilt_reach_extremes",
+          "Formal.Physics.ThrustIntercept.tilt_blind_miss_floor",
+          "Formal.Physics.ThrustIntercept.tilt_reach_width_le",
+          "Formal.Physics.ThrustIntercept.altitude_hold_lateral",
+          "Formal.Physics.ThrustIntercept.altitude_hold_thrust_le",
+          "Formal.Physics.ThrustIntercept.gtan_monotoneOn",
           "Formal.Physics.ThrustIntercept.thrust_tilt_pareto",
           "Formal.Physics.ThrustIntercept.slew_miss_penalty",
           "Formal.Physics.ThrustIntercept.hover_sprint_twr",
           "Formal.Physics.ThrustIntercept.ceiling_suction_wall",
           "Formal.Physics.ThrustIntercept.tilted_inflow_cone"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of coupled thrust-tilt Pareto envelopes, attitude reorientation blind-lag penalties, hover-to-sprint TWR walls, ceiling-suction stick-escape boundaries, and tilted-inflow suction cones."
+        "statement_correspondence": "results/underactuated-thrust-intercept-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1109/MRA.2012.2206474",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Multirotor Aerial Vehicles: Modeling, Estimation, and Control of Quadrotor"
         },
         {
-          "url": "https://doi.org/10.1017/CBO9780511813535",
-          "recorded": "2026-12-02"
+          "url": "https://doi.org/10.1016/s0076-5392(08)x6014-x",
+          "recorded": "2026-12-06",
+          "title": "Pursuit Games - An Introduction to the Theory and Applications of Differential Games of Pursuit and Evasion"
+        },
+        {
+          "url": "https://doi.org/10.2307/3613661",
+          "recorded": "2026-12-06",
+          "title": "Differential Games. A Mathematical Theory with Applications to Warfare and Pursuit, Control and Optimization. By Rufus Isaacs. Pp. xxii, 384. 113s. 1965. (Wiley)"
         }
       ],
       "dependencies": [
-        "rotor-inflow-capture-barriers",
         "delayed-intercept-miss-barriers"
-      ]
+      ],
+      "novelty": "known"
     },
     {
       "id": "assignment-occlusion-barriers",

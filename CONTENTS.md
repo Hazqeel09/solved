@@ -101,9 +101,10 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Delayed-intercept miss-distance floors, actuator lag, ZEM feasibility, and coast trade-offs](results/delayed-intercept-miss-barriers/PROOF.md) | proof-draft | complete |
+| [Blind-window pursuit: reachable balls and the exact minimax miss value for bounded-acceleration double integrators](results/delayed-intercept-miss-barriers/PROOF.md) | proof-draft | complete |
 | [Dynamic geofence standoff radius, discrete-time CBF forward invariance, and safety QP filter](results/dynamic-geofence-safety-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete-time Lyapunov decay, ISS tubes, one-step scalar LQR, actuator-saturation escape, and deadzone steps](results/lyapunov-stability-control/PROOF.md) | proof-draft | complete |
+| [Rate-limited tilt: extremal endpoints and exact blind-window lateral miss floor, with elementary thrust-vectoring lemmas](results/underactuated-thrust-intercept-barriers/PROOF.md) | proof-draft | complete |
 | [Real-time lockstep grid lag, Zilberstein anytime stopping, and clamped score sensitivity](results/realtime-anytime-lockstep-barriers/PROOF.md) | proof-draft | complete |
 
 ## Convex geometry
@@ -154,12 +155,6 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Kabsch–Umeyama alignment: trace form, O(3) versus SO(3) optima with a 2σ₃ trace gap, and centroid decoupling](results/kabsch-procrustes-rigidity/PROOF.md) | proof-draft | complete |
 | [Triangle-inequality closure, Heron and Cayley-Menger identities, and elementary pair facts](results/triangle-pair-closure-barriers/PROOF.md) | proof-draft | complete |
 | [Welch coherence bound, Gershgorin lower frame bound, and regular-simplex attainment in R^d](results/superposition-welch-barriers/PROOF.md) | proof-draft | complete |
-
-## Flight mechanics and control theory
-
-| Result | Status | Formalization |
-|---|---|---|
-| [Underactuated thrust-vectoring Pareto envelopes, attitude slew lag, and ceiling-suction walls](results/underactuated-thrust-intercept-barriers/PROOF.md) | proof-draft | complete |
 
 ## Fluid mechanics
 

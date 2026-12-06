@@ -753,8 +753,16 @@
         "Formal.Physics.DelayIntercept.latency_sq_miss_floor",
         "Formal.Physics.DelayIntercept.actuator_lag_penalty",
         "Formal.Physics.DelayIntercept.zem_capture_feasible",
-        "Formal.Physics.DelayIntercept.maneuver_ratio_wall",
-        "Formal.Physics.DelayIntercept.ballistic_coast_cutoff"
+        "Formal.Physics.DelayIntercept.constant_accel_gap_closure",
+        "Formal.Physics.DelayIntercept.ballistic_coast_cutoff",
+        "Formal.Physics.DelayIntercept.pos_sub_le",
+        "Formal.Physics.DelayIntercept.reach_eq_closedBall",
+        "Formal.Physics.DelayIntercept.evader_worst_miss",
+        "Formal.Physics.DelayIntercept.blind_pursuit_value",
+        "Formal.Physics.DelayIntercept.blind_capture_iff",
+        "Formal.Physics.DelayIntercept.evader_first_value",
+        "Formal.Physics.DelayIntercept.commit_order_gap",
+        "Formal.Physics.DelayIntercept.no_pure_saddle"
       ]
     },
     {
@@ -988,7 +996,13 @@
         "Formal.Physics.ThrustIntercept.slew_miss_penalty",
         "Formal.Physics.ThrustIntercept.hover_sprint_twr",
         "Formal.Physics.ThrustIntercept.ceiling_suction_wall",
-        "Formal.Physics.ThrustIntercept.tilted_inflow_cone"
+        "Formal.Physics.ThrustIntercept.tilted_inflow_cone",
+        "Formal.Physics.ThrustIntercept.tilt_reach_extremes",
+        "Formal.Physics.ThrustIntercept.tilt_blind_miss_floor",
+        "Formal.Physics.ThrustIntercept.tilt_reach_width_le",
+        "Formal.Physics.ThrustIntercept.altitude_hold_lateral",
+        "Formal.Physics.ThrustIntercept.altitude_hold_thrust_le",
+        "Formal.Physics.ThrustIntercept.gtan_monotoneOn"
       ]
     },
     {

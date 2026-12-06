@@ -1,24 +1,42 @@
-# Formalization Notes: `delayed-intercept-miss-barriers`
+# Formalization: `delayed-intercept-miss-barriers`
 
-## Lean Module
+Module: [`formal/Formal/Physics/DelayIntercept.lean`](../../formal/Formal/Physics/DelayIntercept.lean).
+Namespace `Formal.Physics.DelayIntercept`. Toolchain: Lean 4 with the repository's pinned Mathlib.
+Checked on the verification pod (EXIT 0, no warnings of consequence).
 
-- **Source:** [`formal/Formal/Physics/DelayIntercept.lean`](../../formal/Formal/Physics/DelayIntercept.lean)
-- **Axiom Audit:** [`formal/FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean) — every exported theorem depends exclusively on `[propext, Classical.choice, Quot.sound]`.
+| PROOF.md result | Lean theorem | Exact content of the Lean statement |
+|---|---|---|
+| 1 | `Formal.Physics.DelayIntercept.reach_eq_closedBall` | `E` real normed, complete; `0 <= A`, `0 < tau`: `{y | exists a, Admissible A tau a /\ pos x0 v0 a tau = y} = closedBall (x0 + tau • v0) (A * tau^2/2)`. |
+| 1 (inclusion) | `Formal.Physics.DelayIntercept.pos_sub_le` | admissible `a`, `0 <= tau`: `‖pos x0 v0 a tau - (x0 + tau • v0)‖ <= A * tau^2/2`. |
+| 2 | `Formal.Physics.DelayIntercept.evader_worst_miss` | `Nontrivial E`, `0 <= A`, `0 < tau`: for all admissible `a`, `‖y - pos‖ <= ‖y - c‖ + A tau^2/2`, and some constant control `fun _ => u` with `‖u‖ <= A` gives equality. |
+| 3 | `Formal.Physics.DelayIntercept.blind_pursuit_value` | `Nontrivial E`, `0 <= A_P, A_E`, `0 < tau`: (exists `u`, `‖u‖ <= A_P`, such that the constant control `fun _ => u` gives miss `<= V` against all admissible evader controls) and (for every admissible pursuer control exists `u`, `‖u‖ <= A_E`, with `V <= miss` against `fun _ => u`), `V = max 0 (D - r_P) + r_E`. |
+| 4 | `Formal.Physics.DelayIntercept.blind_capture_iff` | same hypotheses, `R` arbitrary: guaranteed-miss-`<= R` iff `r_E <= R /\ D <= r_P + (R - r_E)`. |
+| 5 | `Formal.Physics.DelayIntercept.evader_first_value` | same hypotheses: (for all admissible evader controls exists a constant pursuer reply with miss `<= W`) and (exists constant evader control such that every admissible pursuer control has `W <= miss`), `W = max 0 (D + r_E - r_P)`. |
+| 5 (gap) | `Formal.Physics.DelayIntercept.commit_order_gap` | reals `D < r_P`, `0 < r_E`: `max 0 (D + r_E - r_P) < max 0 (D - r_P) + r_E`. |
+| 5 (no saddle) | `Formal.Physics.DelayIntercept.no_pure_saddle` | `Nontrivial E`, `D < r_P`, `0 < r_E`: there is no pair of admissible controls `(b, a)` with `miss(b,a') <= miss(b,a)` for all admissible `a'` and `miss(b,a) <= miss(b',a)` for all admissible `b'`. |
+| 6 | `Formal.Physics.DelayIntercept.latency_sq_miss_floor` | inner product space, `‖e‖ = 1`, `0 <= a_e`: the two-point floor and attainment at `p_nom`. |
+| 7 | `Formal.Physics.DelayIntercept.actuator_lag_penalty` | given formula for `x(t)`; identity and strict bounds for `a_p, tau_a, t > 0`. |
+| 8 | `Formal.Physics.DelayIntercept.zem_capture_feasible` | `0 < a_e`, `m < R`, `0 <= tau`: stated iff. |
+| 9 | `Formal.Physics.DelayIntercept.constant_accel_gap_closure` | `0 < d0`: positivity for `a_p <= a_e`; for `a_e < a_p`, `T* > 0` and the gap vanishes at `T*`. |
+| 10 | `Formal.Physics.DelayIntercept.ballistic_coast_cutoff` | positive data: stated iff. |
 
-## Exported Theorems
+Supporting lemmas: `exists_const_control`, `vel`, `pos`, `Admissible`, `admissible_const`, `intervalIntegrable_primitive`,
+`pos_const`, `pos_mono` (scalar monotonicity, used by the thrust entry), `exists_unit_dir`, `ball_dist`.
 
-| Theorem | Summary |
-| --- | --- |
-| `Formal.Physics.DelayIntercept.latency_sq_miss_floor` | Irreducible worst-case evasive miss floor $\frac{1}{2} a_e \tau^2$ with exact minimax attainment at $p_{\mathrm{nom}}$. |
-| `Formal.Physics.DelayIntercept.actuator_lag_penalty` | Exact first-order actuator-lag displacement deficit strictly in $(0, a_p \tau_a t)$ for all $t > 0$. |
-| `Formal.Physics.DelayIntercept.zem_capture_feasible` | Exact ZEM capture feasibility equivalence $\tau_{\mathrm{eff}} \le \sqrt{2(R_{\mathrm{cap}} - m_{\mathrm{noise}})/a_e}$. |
-| `Formal.Physics.DelayIntercept.maneuver_ratio_wall` | Indefinite escape for $a_p \le a_e$ vs. exact intercept time $\sqrt{2 d_0 / (a_p - a_e)}$ for $a_p > a_e$. |
-| `Formal.Physics.DelayIntercept.ballistic_coast_cutoff` | Exact range threshold $d_0 < V_c \sqrt{2 w_{\mathrm{act}} / a_e}$ where terminal coasting lowers worst-case miss. |
+## Modelling assumptions taken as hypotheses
 
-## Reproducibility
+- Dynamics `x'' = a` is encoded by the integral definitions `vel`, `pos`; no ODE existence/uniqueness is formalized.
+- Controls are open-loop, interval-integrable and norm-bounded on `[0, tau]`.
+- The actuator-lag position formula in Result 7 is given, not derived.
 
-```sh
-cd formal && lake build Formal.Physics.DelayIntercept FormalTests.Axioms
-python3 -m scripts.verify delayed-intercept-miss-barriers
-python3 -m unittest tests/test_delayed_intercept.py -v
-```
+## Not formalized
+
+- Feedback (closed-loop) strategies, speed bounds, mixed strategies, and any multi-window game.
+- Any link to a physical system.
+- The literature statements in PROOF.md "Novelty and prior work" (cited, not formalized).
+
+## Trust
+
+Kernel-checked; no `sorry`/`axiom`. The axiom audit lives in `formal/FormalTests/Axioms.lean`
+(generated by the integrator from the catalogue; theorem `maneuver_ratio_wall` was renamed
+`constant_accel_gap_closure`).
