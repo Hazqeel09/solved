@@ -172,7 +172,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Minimax weak duality, cyclic RPS equilibrium, 2x2 saddles, and replicator KL conservation](results/nash-minimax-replicator-barriers/PROOF.md) | proof-draft | complete |
+| [Von Neumann minimax for finite zero-sum games, exploitability, and replicator KL conservation](results/nash-minimax-replicator-barriers/PROOF.md) | proof-draft | complete |
 
 ## Geometric numerical integration
 
@@ -238,7 +238,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Newsvendor critical fractile, Cournot profit dissipation, TWAP impact, and Kelly log-growth](results/newsvendor-cournot-market-barriers/PROOF.md) | proof-draft | complete |
+| [Newsvendor optimality, linear Cournot equilibrium, equal-split quadratic cost, and binary Kelly growth](results/newsvendor-cournot-market-barriers/PROOF.md) | proof-draft | complete |
 
 ## Mathematical statistics
 
@@ -271,8 +271,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Three-axis data-parameter-noise risk floors, ridge DoF, and Mallows Cp identities](results/three-axis-noise-scaling-barriers/PROOF.md) | proof-draft | complete |
 | [Noiseless search, betting test martingales on finite spaces, growth-rate sample sizes and e-value peeking costs](results/noisy-bisect-eprocess-power/PROOF.md) | proof-draft | complete |
 | [Common random numbers variance reduction, antithetic coupling, seat swapping, and stratification](results/crn-paired-seed-variance-barriers/PROOF.md) | proof-draft | complete |
-| [Ledoit-Wolf optimal covariance shrinkage, condition contraction, and Marchenko-Pastur walls](results/ledoit-wolf-shrinkage-barriers/PROOF.md) | proof-draft | complete |
-| [Neyman-Pearson likelihood-ratio optimality, Chernoff exponents, and document-length walls](results/chernoff-stein-attribution-barriers/PROOF.md) | proof-draft | complete |
+| [Ledoit-Wolf oracle shrinkage intensity and elementary conditioning facts](results/ledoit-wolf-shrinkage-barriers/PROOF.md) | proof-draft | complete |
+| [Neyman-Pearson lemma, Chernoff bound for i.i.d. tests, and a finite-n Stein converse](results/chernoff-stein-attribution-barriers/PROOF.md) | proof-draft | complete |
 | [Empirical-Bayes shrinkage, Baranchik positive-part James-Stein dominance, and target encoding](results/james-stein-shrinkage-dominance/PROOF.md) | proof-draft | complete |
 | [Le Cam two-point, Pinsker-KL, Fano, and Assouad minimax lower-bound barriers](results/fano-lecam-minimax-barriers/PROOF.md) | proof-draft | complete |
 | [Renyi differential privacy composition, optimal conversion order, and utility variance floors](results/renyi-dp-composition-barriers/PROOF.md) | proof-draft | complete |

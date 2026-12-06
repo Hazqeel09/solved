@@ -7433,11 +7433,11 @@
     },
     {
       "id": "newsvendor-cournot-market-barriers",
-      "title": "Newsvendor critical fractile, Cournot profit dissipation, TWAP impact, and Kelly log-growth",
+      "title": "Newsvendor optimality, linear Cournot equilibrium, equal-split quadratic cost, and binary Kelly growth",
       "subject": "Mathematical economics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact market-equilibrium and optimal-allocation theorems: (1) Newsvendor marginal stocking improves iff F <= c_u / (c_u + c_o) in (0, 1); (2) N-firm linear Cournot Nash q* = (a - c)/((N + 1)b) is unique best response with monopoly-to-Cournot profit ratio (N + 1)^2 / (4N) >= 1 (9/8 for duopoly); (3) Almgren-Chriss quadratic temporary-impact cost obeys sum v_i^2 = Q^2/|I| + sum (v_i - Q/|I|)^2 >= Q^2/|I|; (4) zero-salvage over-ordering incurs exact spoilage shortfall c(q - d) > 0; and (5) binary Kelly fraction f* = 2p - 1 globally maximizes p ln(1 + f) + (1 - p) ln(1 - f).",
+      "statement": "Textbook optimisation facts over the reals (no market-performance claim): (1) newsvendor marginal condition co F - cu (1 - F) <= 0 iff F <= cu/(cu+co) in (0,1); (2) for finite demand on {0..N} with zero salvage, pi(q+1) - pi(q) = p(1 - F(q)) - c, and an order quantity q0 with F(q) < (p-c)/p for q < q0 and F(q0) >= (p-c)/p maximises expected profit over all integer q; (3) in linear Cournot (P = a - bQ, a > c, b > 0, N >= 1) q* = (a-c)/((N+1)b) is the unique best response to N-1 rivals producing q*, and monopoly-to-Cournot industry profit ratio is (N+1)^2/(4N) >= 1; (4) sum v_i^2 = Q^2/n + sum (v_i - Q/n)^2, with equality to Q^2/n iff v is the equal split; (5) with zero salvage, order q > demand d loses c(q-d) relative to perfect foresight; (6) binary Kelly: f* = 2p-1 maximises p ln(1+f) + (1-p) ln(1-f) over (-1,1), uniquely.",
       "proof": "results/newsvendor-cournot-market-barriers/PROOF.md",
       "tests": [
         "test_market_impact.py"
@@ -7450,35 +7450,50 @@
         "files": [
           "formal/Formal/Stats/MarketImpact.lean"
         ],
-        "statement_correspondence": "results/newsvendor-cournot-market-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of the newsvendor marginal condition, the finite-demand unit-increment identity and optimality of the critical-fractile order quantity, the symmetric linear-Cournot best-response (with uniqueness) and profit ratio, the equal-split minimiser of a quadratic schedule cost (with uniqueness), a zero-salvage arithmetic identity, and the binary Kelly maximiser (with uniqueness). Not formalized: continuous demand, full Almgren-Chriss optimisation, uniqueness of the Cournot equilibrium among asymmetric profiles, any market-performance claim.",
         "theorems": [
           "Formal.Stats.MarketImpact.newsvendor_fractile",
+          "Formal.Stats.MarketImpact.nv_increment",
+          "Formal.Stats.MarketImpact.newsvendor_optimal_order",
           "Formal.Stats.MarketImpact.cournot_nash_dissip",
           "Formal.Stats.MarketImpact.twap_quad_impact_opt",
           "Formal.Stats.MarketImpact.zero_salvage_loss",
           "Formal.Stats.MarketImpact.kelly_log_growth_opt"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Newsvendor critical fractile, N-firm Cournot Nash and dissipation ratio, Almgren-Chriss TWAP optimality, perishable spoilage loss, and binary Kelly log-growth optimality."
+        "statement_correspondence": "results/newsvendor-cournot-market-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.2307/1906813",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Optimal Inventory Policy"
+        },
+        {
+          "url": "https://archive.org/details/researchesintom00fishgoog",
+          "recorded": "2026-12-06",
+          "title": "Researches into the mathematical principles of the theory of wealth, 1838. With an essay, Cournot and mathematical economics and a Bibliography of mathematical economics"
+        },
+        {
+          "url": "https://doi.org/10.1002/j.1538-7305.1956.tb03809.x",
+          "recorded": "2026-12-06",
+          "title": "A New Interpretation of Information Rate"
         },
         {
           "url": "https://doi.org/10.21314/JOR.2001.041",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Optimal execution of portfolio transactions"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "nash-minimax-replicator-barriers",
-      "title": "Minimax weak duality, cyclic RPS equilibrium, 2x2 saddles, and replicator KL conservation",
+      "title": "Von Neumann minimax for finite zero-sum games, exploitability, and replicator KL conservation",
       "subject": "Game theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact strategic-equilibrium theorems: (1) universal weak minimax inequality sup_x inf_y f <= inf_y sup_x f; (2) cyclic 3x3 RPS uniform (1/3, 1/3, 1/3) guarantees value 0 against every opponent while pure strategies face -1 counters; (3) asymmetric 2x2 zero-sum game [[a, -b], [-c, d]] has exact interior mixed saddle (p*, q*, v*); (4) total Nash exploitability >= 0 vanishes iff both players achieve zero unilateral regret; and (5) interior zero-sum replicator KL divergence has identically zero time derivative.",
+      "statement": "For a finite zero-sum game with payoff matrix A: (1) weak minimax sup_x inf_y f <= inf_y sup_x f for finite nonempty strategy sets; (2) von Neumann's minimax theorem: there are mixed strategies xs, ys and a value v with v <= xs^T A y' for all mixed y' and x'^T A ys <= v for all mixed x' (obtained from Mathlib's Sion minimax theorem); (3) exploitability max_i (A y)_i - min_j (x^T A)_j is >= 0 and is 0 iff (x,y) is a saddle point; (4) for solutions of the zero-sum bimatrix replicator ODE that are positive and simplex-valued, with an interior equilibrium (xs, ys) satisfying A ys = v and xs^T A = v, KL(xs||x(t)) + KL(ys||y(t)) is constant in t; (5) rock-paper-scissors uniform strategy earns 0 against every opponent and an asymmetric 2x2 game has the explicit interior saddle (p*, q*, v*).",
       "proof": "results/nash-minimax-replicator-barriers/PROOF.md",
       "tests": [
         "test_nash_minimax.py"
@@ -7491,23 +7506,54 @@
         "files": [
           "formal/Formal/Stats/NashMinimax.lean"
         ],
-        "statement_correspondence": "results/nash-minimax-replicator-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of finite weak minimax, von Neumann's minimax theorem via Sion (finite zero-sum games, mixed strategies), exploitability nonnegativity and its characterisation of saddle points, conservation of KL(xs||x)+KL(ys||y) along HasDerivAt solutions of the zero-sum replicator ODE with an interior equilibrium (hypotheses stated explicitly), and two explicit small games. Not formalized: existence of solutions or of an interior equilibrium, recurrence, general-sum games.",
         "theorems": [
-          "Formal.Stats.NashMinimax.weak_minimax_ineq",
-          "Formal.Stats.NashMinimax.rps_nash_exploit",
-          "Formal.Stats.NashMinimax.two_by_two_saddle",
-          "Formal.Stats.NashMinimax.nash_exploit_nonneg",
-          "Formal.Stats.NashMinimax.kl_lyapunov_zero_sum"
+          "Formal.Stats.NashMinimax.weak_minimax_finite",
+          "Formal.Stats.NashMinimax.von_neumann_minimax",
+          "Formal.Stats.NashMinimax.exploitability_nonneg",
+          "Formal.Stats.NashMinimax.exploitability_eq_zero_iff",
+          "Formal.Stats.NashMinimax.replicator_kl_conserved",
+          "Formal.Stats.NashMinimax.rps_uniform_guarantee",
+          "Formal.Stats.NashMinimax.two_by_two_saddle"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of weak minimax duality, 3x3 RPS zero-exploitability Nash, 2x2 asymmetric mixed saddles, exploitability rigidity, and zero-sum replicator KL-Lyapunov conservation."
+        "statement_correspondence": "results/nash-minimax-replicator-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
+          "url": "https://doi.org/10.1007/BF01448847",
+          "recorded": "2026-12-06",
+          "title": "Zur Theorie der Gesellschaftsspiele"
+        },
+        {
+          "url": "https://doi.org/10.2140/pjm.1958.8.171",
+          "recorded": "2026-12-06",
+          "title": "On general minimax theorems"
+        },
+        {
           "url": "https://doi.org/10.1073/pnas.36.1.48",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Equilibrium points in n-person games"
+        },
+        {
+          "url": "https://doi.org/10.1016/0025-5564(78)90077-9",
+          "recorded": "2026-12-06",
+          "title": "Evolutionary stable strategies and game dynamics"
+        },
+        {
+          "url": "https://doi.org/10.1007/bf02409754",
+          "recorded": "2026-12-06",
+          "title": "Evolutionary dynamics for bimatrix games: A Hamiltonian system?"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9781139173179",
+          "recorded": "2026-12-06",
+          "title": "Evolutionary Games and Population Dynamics"
         }
       ],
-      "dependencies": []
+      "dependencies": [
+        "certification-samples"
+      ],
+      "novelty": "known"
     },
     {
       "id": "crn-paired-seed-variance-barriers",
@@ -7585,11 +7631,11 @@
     },
     {
       "id": "ledoit-wolf-shrinkage-barriers",
-      "title": "Ledoit-Wolf optimal covariance shrinkage, condition contraction, and Marchenko-Pastur walls",
+      "title": "Ledoit-Wolf oracle shrinkage intensity and elementary conditioning facts",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact high-dimensional covariance theorems: (1) Ledoit-Wolf shrinkage risk (1 - a)^2 b^2 + a^2 d^2 is uniquely minimized at a* = b^2/(b^2 + d^2) achieving b^2 d^2/(b^2 + d^2) < min(b^2, d^2); (2) linear shrinkage strictly contracts eigenvalue condition number below lmax/lmin; (3) n < p forces rank deficit p - n >= 1 and n/p < 1; (4) Marchenko-Pastur condition ratio ((1 + sqrt(gamma))/(1 - sqrt(gamma)))^2 > 1 strictly increases and exceeds 1/(1 - sqrt(gamma))^2; and (5) regularized LDA SNR delta^2/(lam + alpha) remains positive and bounded by delta^2/alpha.",
+      "statement": "For a random matrix S on a finite probability space with E[S] = Sigma entrywise, a scalar mu, and squared Frobenius loss: (1) E||rho mu I + (1-rho) S - Sigma||^2 = (1-rho)^2 beta2 + rho^2 alpha2 with alpha2 = ||mu I - Sigma||^2, beta2 = E||S - Sigma||^2; (2) if alpha2 + beta2 > 0 the unique minimiser is rho* = beta2/(alpha2+beta2) with minimum alpha2 beta2/(alpha2+beta2) <= min(alpha2, beta2) (the Ledoit-Wolf oracle intensity); plus elementary facts: (3) shrinkage strictly lowers lmax/lmin for mu in [lmin, lmax]; (4) rank(X X^T) <= n < p makes X X^T singular; (5) the ratio ((1+sqrt g)/(1-sqrt g))^2 of Marchenko-Pastur support edges is >1 and strictly increasing in g (algebra only); (6) 0 < delta^2/(lam+a) <= delta^2/a.",
       "proof": "results/ledoit-wolf-shrinkage-barriers/PROOF.md",
       "tests": [
         "test_ledoit_wolf.py"
@@ -7602,31 +7648,34 @@
         "files": [
           "formal/Formal/Stats/LedoitWolf.lean"
         ],
-        "statement_correspondence": "results/ledoit-wolf-shrinkage-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of the risk decomposition and oracle shrinkage intensity for an unbiased random matrix on a finite probability space (hypotheses explicit), plus elementary conditioning facts: scalar condition-number contraction, the rank bound rank(X X^T) <= n for a p x n matrix, the algebra of the Marchenko-Pastur edge ratio, and a scalar ridge bound. Not formalized: the plug-in estimator, unbiasedness of the sample covariance, the Marchenko-Pastur law.",
         "theorems": [
-          "Formal.Stats.LedoitWolf.lw_opt_shrinkage",
+          "Formal.Stats.LedoitWolf.risk_decomp",
+          "Formal.Stats.LedoitWolf.lw_oracle_shrinkage",
           "Formal.Stats.LedoitWolf.shrink_cond_contract",
           "Formal.Stats.LedoitWolf.sample_cov_rank_wall",
-          "Formal.Stats.LedoitWolf.marchenko_pastur_cond",
-          "Formal.Stats.LedoitWolf.reg_lda_snr_floor"
+          "Formal.Stats.LedoitWolf.mp_edge_ratio_mono",
+          "Formal.Stats.LedoitWolf.ridge_ratio_bounds"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Ledoit-Wolf optimal shrinkage, condition-number contraction, n < p rank deficiency, Marchenko-Pastur spectral blow-up, and regularized LDA SNR stability."
+        "statement_correspondence": "results/ledoit-wolf-shrinkage-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1016/s0047-259x(03)00096-4",
-          "recorded": "2026-12-04"
+          "url": "https://doi.org/10.1016/S0047-259X(03)00096-4",
+          "recorded": "2026-12-06",
+          "title": "A well-conditioned estimator for large-dimensional covariance matrices"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "chernoff-stein-attribution-barriers",
-      "title": "Neyman-Pearson likelihood-ratio optimality, Chernoff exponents, and document-length walls",
+      "title": "Neyman-Pearson lemma, Chernoff bound for i.i.d. tests, and a finite-n Stein converse",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact hypothesis-testing theorems: (1) finite-space Neyman-Pearson likelihood-ratio test maximizes power at fixed false-positive rate; (2) Chernoff-Bhattacharyya overlap ceiling sum min(p_x, q_x) <= sum p_x^t q_x^(1-t) for t in (0, 1); (3) product-sequence overlap B^L = exp(-L C) strictly decays with L; (4) exponential error <= eps iff document length L >= ln(1/eps)/C; and (5) M-class union bound obeys sum exp(-L C_j) <= M exp(-L C_min).",
+      "statement": "On finite sample spaces: (1) the Neyman-Pearson likelihood-ratio test maximises power among tests of no larger size; (2) sum min(p,q) <= sum p^t q^(1-t) for t in (0,1); (3) for L i.i.d. observations sum_xs min(p^L, q^L) <= (sum p^t q^(1-t))^L, with the sample-size reading that L >= ln(1/eps)/(-ln B) gives error <= eps; (4) a scalar union bound; (5) finite-n Stein converse: for q > 0 and any randomised test accepting p^n with probability a and q^n with probability b in (0,1), a ln(1/b) <= n KL(p||q) + ln 2, hence type-I error <= eps < 1 forces b >= exp(-(n KL + ln 2)/(1-eps)). The asymptotic Chernoff-Stein exponent theorem is not claimed.",
       "proof": "results/chernoff-stein-attribution-barriers/PROOF.md",
       "tests": [
         "test_chernoff_stein.py"
@@ -7639,27 +7688,46 @@
         "files": [
           "formal/Formal/Stats/ChernoffStein.lean"
         ],
-        "statement_correspondence": "results/chernoff-stein-attribution-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of the finite-space Neyman-Pearson lemma, the pointwise and i.i.d. Chernoff-Bhattacharyya bounds, scalar sample-size and union-bound lemmas, and a finite-n Stein converse derived from the data-processing inequality and KL tensorization of Divergence.lean. Not formalized: the asymptotic Chernoff-Stein theorem (exponent equals KL) and its achievability, Chernoff information as the exact Bayes exponent, any attribution application.",
         "theorems": [
           "Formal.Stats.ChernoffStein.neyman_pearson_opt",
           "Formal.Stats.ChernoffStein.chernoff_t_ceiling",
+          "Formal.Stats.ChernoffStein.chernoff_iid_bound",
           "Formal.Stats.ChernoffStein.product_exp_decay",
-          "Formal.Stats.ChernoffStein.min_doc_len_floor",
-          "Formal.Stats.ChernoffStein.multiclass_union_exp"
+          "Formal.Stats.ChernoffStein.exp_decay_length_threshold",
+          "Formal.Stats.ChernoffStein.chernoff_error_le_of_length",
+          "Formal.Stats.ChernoffStein.multiclass_union_exp",
+          "Formal.Stats.ChernoffStein.stein_converse_finite",
+          "Formal.Stats.ChernoffStein.stein_type_two_lower_bound"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Neyman-Pearson optimality, Chernoff-Bhattacharyya overlap ceilings, product exponential decay, minimum document-length floors, and multi-class union bounds."
+        "statement_correspondence": "results/chernoff-stein-attribution-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1098/rsta.1933.0009",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "IX. On the problem of the most efficient tests of statistical hypotheses"
         },
         {
           "url": "https://doi.org/10.1214/aoms/1177729330",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "A Measure of Asymptotic Efficiency for Tests of a Hypothesis Based on the sum of Observations"
+        },
+        {
+          "url": "https://doi.org/10.1002/047174882X",
+          "recorded": "2026-12-06",
+          "title": "Elements of Information Theory"
+        },
+        {
+          "url": "https://doi.org/10.1214/aoms/1177728347",
+          "recorded": "2026-12-06",
+          "title": "Large-Sample Theory: Parametric Case"
         }
       ],
-      "dependencies": []
+      "dependencies": [
+        "certification-samples"
+      ],
+      "novelty": "known"
     },
     {
       "id": "james-stein-shrinkage-dominance",

@@ -1101,9 +1101,13 @@
       "theorems": [
         "Formal.Stats.ChernoffStein.neyman_pearson_opt",
         "Formal.Stats.ChernoffStein.chernoff_t_ceiling",
+        "Formal.Stats.ChernoffStein.chernoff_iid_bound",
         "Formal.Stats.ChernoffStein.product_exp_decay",
-        "Formal.Stats.ChernoffStein.min_doc_len_floor",
-        "Formal.Stats.ChernoffStein.multiclass_union_exp"
+        "Formal.Stats.ChernoffStein.exp_decay_length_threshold",
+        "Formal.Stats.ChernoffStein.chernoff_error_le_of_length",
+        "Formal.Stats.ChernoffStein.multiclass_union_exp",
+        "Formal.Stats.ChernoffStein.stein_converse_finite",
+        "Formal.Stats.ChernoffStein.stein_type_two_lower_bound"
       ]
     },
     {
@@ -1397,11 +1401,12 @@
     {
       "file": "formal/Formal/Stats/LedoitWolf.lean",
       "theorems": [
-        "Formal.Stats.LedoitWolf.lw_opt_shrinkage",
+        "Formal.Stats.LedoitWolf.risk_decomp",
+        "Formal.Stats.LedoitWolf.lw_oracle_shrinkage",
         "Formal.Stats.LedoitWolf.shrink_cond_contract",
         "Formal.Stats.LedoitWolf.sample_cov_rank_wall",
-        "Formal.Stats.LedoitWolf.marchenko_pastur_cond",
-        "Formal.Stats.LedoitWolf.reg_lda_snr_floor"
+        "Formal.Stats.LedoitWolf.mp_edge_ratio_mono",
+        "Formal.Stats.LedoitWolf.ridge_ratio_bounds"
       ]
     },
     {
@@ -1451,6 +1456,8 @@
       "file": "formal/Formal/Stats/MarketImpact.lean",
       "theorems": [
         "Formal.Stats.MarketImpact.newsvendor_fractile",
+        "Formal.Stats.MarketImpact.nv_increment",
+        "Formal.Stats.MarketImpact.newsvendor_optimal_order",
         "Formal.Stats.MarketImpact.cournot_nash_dissip",
         "Formal.Stats.MarketImpact.twap_quad_impact_opt",
         "Formal.Stats.MarketImpact.zero_salvage_loss",
@@ -1509,11 +1516,13 @@
     {
       "file": "formal/Formal/Stats/NashMinimax.lean",
       "theorems": [
-        "Formal.Stats.NashMinimax.weak_minimax_ineq",
-        "Formal.Stats.NashMinimax.rps_nash_exploit",
-        "Formal.Stats.NashMinimax.two_by_two_saddle",
-        "Formal.Stats.NashMinimax.nash_exploit_nonneg",
-        "Formal.Stats.NashMinimax.kl_lyapunov_zero_sum"
+        "Formal.Stats.NashMinimax.weak_minimax_finite",
+        "Formal.Stats.NashMinimax.von_neumann_minimax",
+        "Formal.Stats.NashMinimax.exploitability_nonneg",
+        "Formal.Stats.NashMinimax.exploitability_eq_zero_iff",
+        "Formal.Stats.NashMinimax.replicator_kl_conserved",
+        "Formal.Stats.NashMinimax.rps_uniform_guarantee",
+        "Formal.Stats.NashMinimax.two_by_two_saddle"
       ]
     },
     {
