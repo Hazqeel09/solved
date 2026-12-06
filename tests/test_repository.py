@@ -137,6 +137,8 @@ class RepositoryTests(unittest.TestCase):
                 "[ok](https://example.org) [self](README.md)\n```sh\n[code](missing)\n```\n"
             )
             check_links(root)
+            p.write_text("Inline `[j=k](1-rho)` and ``x `[a](b)` y`` are code, not links.\n")
+            check_links(root)
             for link in ("missing.md", "../outside.md"):
                 p.write_text(f"[bad]({link})\n")
                 with self.assertRaises(ValueError):

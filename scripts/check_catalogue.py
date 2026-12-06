@@ -252,7 +252,9 @@ def check_links(root):
     for path in root.rglob("*.md"):
         if any(part.startswith(".") for part in path.relative_to(root).parts):
             continue
+        # Code is not prose: drop fenced blocks, then inline code spans (any backtick run length).
         text = re.sub(r"```.*?```", "", path.read_text(), flags=re.S)
+        text = re.sub(r"(`+)(?!`).*?(?<!`)\1(?!`)", "", text, flags=re.S)
         for target in re.findall(r"\]\(([^\s)]+)\)", text):
             parts = urlsplit(target.strip("<>"))
             if parts.scheme or not parts.path:
