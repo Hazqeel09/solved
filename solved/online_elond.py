@@ -1,8 +1,7 @@
-"""Exact rational certificates for online e-LOND FDR, Amdahl, Roofline, and halving.
+"""Exact rational checks for online e-LOND FDR control (Xu-Ramdas 2024).
 
-Covers Xu-Ramdas online e-LOND arbitrary-dependence FDR control, dominance over online
-Bonferroni, Amdahl's Law architectural speedup ceiling, Williams-Waterman-Patterson
-Roofline latency floor and ridge point, and Successive-Halving resource bounds.
+Trajectory simulation, exact FDR by enumeration of a finite probability space, and the
+pathwise false-discovery-proportion bound.
 """
 
 from __future__ import annotations
@@ -109,44 +108,30 @@ def elond_fdr_certificate_exact(
     )
 
 
-def amdahl_speedup_exact(fraction_accel: int | Fraction, factor: int | Fraction) -> Fraction:
-    """Return exact Amdahl speedup `1 / (1 - p + p / k)`."""
-    p = _as_fraction(fraction_accel)
-    k = _as_fraction(factor)
-    if not (0 <= p < 1):
-        raise ValueError("fraction_accel must lie in [0, 1)")
-    if k < 1:
-        raise ValueError("factor must be >= 1")
-    return Fraction(1, 1) / (1 - p + p / k)
+def elond_fdp_exact(rejections: Sequence[bool], null_indices: Sequence[int]) -> Fraction:
+    """False discovery proportion `|R cap H0| / max(|R|, 1)` of one realised rejection set."""
+    t_len = len(rejections)
+    nulls = set(null_indices)
+    if any(t < 0 or t >= t_len for t in nulls):
+        raise ValueError("null_indices out of range")
+    total = sum(1 for r in rejections if r)
+    false = sum(1 for t, r in enumerate(rejections) if r and t in nulls)
+    return Fraction(false, max(total, 1))
 
 
-def roofline_latency_exact(
-    flops: int | Fraction,
-    traffic_bytes: int | Fraction,
-    peak_compute: int | Fraction,
-    bandwidth: int | Fraction,
-) -> tuple[Fraction, Fraction, str]:
-    """Return `(min_latency, ridge_intensity, regime)` for exact Roofline analysis."""
-    f = _as_fraction(flops)
-    b = _as_fraction(traffic_bytes)
-    pi = _as_fraction(peak_compute)
-    beta = _as_fraction(bandwidth)
-    if f < 0 or b <= 0 or pi <= 0 or beta <= 0:
-        raise ValueError("require flops >= 0 and bytes, peak_compute, bandwidth > 0")
-    t_comp = f / pi
-    t_mem = b / beta
-    ridge = pi / beta
-    regime = "memory-bound" if f / b <= ridge else "compute-bound"
-    return max(t_comp, t_mem), ridge, regime
-
-
-def successive_halving_budget_exact(
-    rounds: int, initial_candidates: int, base_budget: int | Fraction
+def elond_pathwise_bound_exact(
+    e_stream: Sequence[int | Fraction],
+    gammas: Sequence[int | Fraction],
+    alpha: int | Fraction,
+    null_indices: Sequence[int],
 ) -> tuple[Fraction, Fraction]:
-    """Return `(total_budget_ceiling, final_arm_budget)` for `R` halving rounds."""
-    if rounds < 1 or initial_candidates < 1:
-        raise ValueError("rounds and initial_candidates must be >= 1")
-    b0 = _as_fraction(base_budget)
-    if b0 < 0:
-        raise ValueError("base_budget must be non-negative")
-    return Fraction(rounds * initial_candidates) * b0, b0 * (2 ** (rounds - 1))
+    """Return `(FDP, alpha * sum_{t in H0} gamma_t E_t)` for one realisation.
+
+    The first entry never exceeds the second (pathwise e-LOND inequality, Xu-Ramdas 2024).
+    """
+    rej = elond_trajectory_exact(e_stream, gammas, alpha)
+    gs = [_as_fraction(g) for g in gammas]
+    es = [_as_fraction(e) for e in e_stream]
+    a_f = _as_fraction(alpha)
+    bound = a_f * sum((gs[t] * es[t] for t in set(null_indices)), Fraction(0))
+    return elond_fdp_exact(rej, null_indices), bound

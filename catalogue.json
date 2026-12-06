@@ -4124,11 +4124,11 @@
     },
     {
       "id": "optimal-transport-barriers",
-      "title": "Discrete optimal transport duality, Sinkhorn entropic sandwiches, and score-matching blindness",
+      "title": "Finite discrete optimal transport: Kantorovich duality, entropic regularisation and Sinkhorn scaling, Wasserstein–TV sandwich, and a score-matching blindness envelope",
       "subject": "Statistical physics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact non-asymptotic results for optimal transport and score-based modeling: (1) Kantorovich weak duality sum a_i u_i + sum b_j v_j <= sum pi_{ij} C_{ij} and exact complementary slackness equivalence; (2) sharp two-sided Sinkhorn entropic bias sandwich <C, pi> <= F_eps(pi) <= <C, pi> + eps min(H(a), H(b)) via mutual information; (3) exact Sinkhorn Gibbs-kernel optimality and Bregman-KL excess F_eps(pi) - F_eps(pi*) = eps D_KL(pi || pi*) >= 0; (4) Wasserstein-Total-Variation metric sandwich d_min TV(a, b) <= W_1(a, b) <= D_max TV(a, b) with constructive maximal-overlap coupling witness; and (5) exact score-difference cancellation and non-asymptotic exp(-mu^2 / 2) Gaussian envelope on the Fisher-divergence integrand for separated 1D Gaussian mixtures.",
+      "statement": "Machine-checked proofs, on finite spaces, of: (1) Kantorovich weak duality with the complementary-slackness equivalence; (2) strong duality without gap: an optimal coupling exists and the supremum of dual values sum a u + sum b v over u_i + v_j <= C_ij equals the minimum transport cost (dual attainment not proved); (3) the per-plan entropic sandwich <C,pi> <= F_eps(pi) <= <C,pi> + eps min(H(a),H(b)); (4) Sinkhorn half-steps enforce one marginal exactly, and a fixed point of both half-steps is a Gibbs-form coupling P with F_eps(pi) - F_eps(P) = eps KL(pi||P) and F_eps(P) <= F_eps(pi) for every coupling pi; convergence of the iteration is not proved; (5) the Wasserstein-TV sandwich d_min TV <= W1 <= D_max TV; (6) a pointwise envelope for the Fisher-divergence integrand of two separated Gaussian mixtures with different weights (the phenomenon is due to Wenliang and Kanagawa 2020).",
       "proof": "results/optimal-transport-barriers/PROOF.md",
       "tests": [
         "test_optimal_transport.py"
@@ -4139,37 +4139,78 @@
       "formalization": {
         "status": "complete",
         "files": [
-          "formal/Formal/Physics/OptTransport.lean"
+          "formal/Formal/Physics/OptTransport.lean",
+          "formal/Formal/Physics/OptTransportDuality.lean"
         ],
-        "statement_correspondence": "results/optimal-transport-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib formalization of the results in PROOF.md, in two modules; strong duality is proved by a Farkas-type separation argument, with dual attainment, Sinkhorn convergence and the integrated Fisher bound not formalized.",
         "theorems": [
           "Formal.Physics.OptTransport.kantorovich_weak_duality",
+          "Formal.Physics.OptTransportDuality.weak_duality",
+          "Formal.Physics.OptTransportDuality.exists_optimal_coupling",
+          "Formal.Physics.OptTransportDuality.kantorovich_strong_duality",
           "Formal.Physics.OptTransport.sinkhorn_entropic_sandwich",
+          "Formal.Physics.OptTransportDuality.vUpdate_col_marginal",
+          "Formal.Physics.OptTransportDuality.uUpdate_row_marginal",
+          "Formal.Physics.OptTransportDuality.sinkhorn_fixed_point_optimal",
           "Formal.Physics.OptTransport.sinkhorn_gibbs_optimality",
           "Formal.Physics.OptTransport.wasserstein_tv_sandwich",
-          "Formal.Physics.OptTransport.score_mode_blindness"
+          "Formal.Physics.OptTransport.score_mode_blindness",
+          "Formal.Physics.OptTransportDuality.kantorovich_strong_duality_isLUB"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Kantorovich weak duality and complementary slackness, Sinkhorn entropic regularization bias sandwich, Gibbs-kernel KL uniqueness, Wasserstein-TV metric sandwich with maximal-overlap witness, and non-asymptotic Gaussian-mixture score-matching mode-weight blindness."
+        "statement_correspondence": "results/optimal-transport-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1561/2200000073",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Computational Optimal Transport with Applications to Data Sciences"
+        },
+        {
+          "url": "https://doi.org/10.2307/2314570",
+          "recorded": "2026-12-06",
+          "title": "Diagonal Equivalence to Matrices with Prescribed Row and Column Sums"
+        },
+        {
+          "url": "https://arxiv.org/abs/1306.0895",
+          "recorded": "2026-12-06",
+          "title": "Sinkhorn Distances: Lightspeed Computation of Optimal Transportation Distances"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.1751-5823.2002.tb00178.x",
+          "recorded": "2026-12-06",
+          "title": "On Choosing and Bounding Probability Metrics"
+        },
+        {
+          "url": "https://arxiv.org/abs/2008.10087",
+          "recorded": "2026-12-06",
+          "title": "Blindness of score-based methods to isolated components and mixing proportions"
         },
         {
           "url": "https://arxiv.org/abs/2210.00726",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Statistical Efficiency of Score Matching: The View from Isoperimetry"
+        },
+        {
+          "url": "https://doi.org/10.1007/s10958-006-0049-2",
+          "recorded": "2026-12-06",
+          "title": "On the Translocation of Masses"
+        },
+        {
+          "url": "https://doi.org/10.1090/gsm/058",
+          "recorded": "2026-12-06",
+          "title": "Topics in Optimal Transportation"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "se3-frame-equivariance",
-      "title": "SE(3) local-frame equivariance, FAPE invariance, chiral reflection sign flip, and 1D pair obstructions",
+      "title": "SE(d) local frames: FAPE invariance, chirality, softmax Invariant Point Attention equivariance, and the additive-versus-pairwise obstruction",
       "subject": "Metric geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact algebraic and geometric theorems governing rigid-frame representations: (1) the SE(d) rigid-frame action (R, t) . x = R x + t satisfies associativity, exact two-sided inversion (R^T, -R^T t), and orthogonality closure; (2) local frame coordinates T_i^(-1) x_j and clipped Frame-Aligned Point Error (FAPE) are identically invariant under independent global rigid motions; (3) any orientation-reversing Q in O(3) (det Q = -1) preserves all pairwise squared distances while strictly negating signed triple-product volumes det(Q M) = -det(M); (4) Invariant Point Attention squared interaction distances and normalized local-frame value aggregations are identically SE(d)-equivariant; and (5) any 1D additive pairwise potential f(i) + g(j) satisfies the exact Monge identity and incurs universal approximation floors l_inf >= |Delta|/4 and l_2^2 >= Delta^2 / 4 against any 2D matrix with cross-difference Delta.",
+      "statement": "Machine-checked proofs of known facts about rigid frames: (1) the SE(d) frame action composes, inverts and preserves distances; (2) local coordinates and the clamped Frame-Aligned Point Error (with epsilon) are invariant under independent global rigid motions of prediction and ground truth; (3) orthogonal Q with det Q = -1 negates signed volumes det(QM) = -det M while preserving distances; (4) Invariant Point Attention with softmax weights computed from invariant logits (scalar query/key products, pair bias, frame-transformed point distances): logits and weights are invariant, weights are positive and sum to 1, the global output transforms as Qo + a and the local output is invariant (AlphaFold 2 SI 1.8.2); also an elementary fixed-weight aggregation lemma; (5) for any additive f(i) + g(j) the four residuals on a 2x2 block have squared sum >= Delta^2/4 and maximum absolute value >= |Delta|/4, and both are attained for every 2x2 matrix.",
       "proof": "results/se3-frame-equivariance/PROOF.md",
       "tests": [
         "test_rigid_frames.py"
@@ -4182,23 +4223,29 @@
         "files": [
           "formal/Formal/Geometry/SE3Frames.lean"
         ],
-        "statement_correspondence": "results/se3-frame-equivariance/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib formalization of the results in PROOF.md for one IPA head with free real parameters; learned layers, multiple heads and frame construction are not modelled; sharpness is proved for 2x2 matrices only.",
         "theorems": [
           "Formal.Geometry.SE3Frames.se3_group_action_laws",
           "Formal.Geometry.SE3Frames.fape_se3_invariance",
           "Formal.Geometry.SE3Frames.reflection_signed_vol_flip",
-          "Formal.Geometry.SE3Frames.ipa_attention_equivariance",
-          "Formal.Geometry.SE3Frames.pair_monge_1d_obstruction"
+          "Formal.Geometry.SE3Frames.frame_aggregation_equivariance",
+          "Formal.Geometry.SE3Frames.ipa_softmax_equivariance",
+          "Formal.Geometry.SE3Frames.additive_monge_identity",
+          "Formal.Geometry.SE3Frames.pair_monge_1d_obstruction",
+          "Formal.Geometry.SE3Frames.pair_monge_linf_floor",
+          "Formal.Geometry.SE3Frames.pair_monge_floor_attained"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of SE(d) rigid-frame group action laws, FAPE global rigid-motion invariance, O(3) reflection signed-volume negation with distance preservation, IPA equivariance, and the 1D-additive vs. 2D-pairwise Monge approximation floor."
+        "statement_correspondence": "results/se3-frame-equivariance/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1038/s41586-021-03819-2",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "Highly accurate protein structure prediction with AlphaFold"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "orthogonal-gauge-transfer",
@@ -4254,11 +4301,11 @@
     },
     {
       "id": "online-elond-barriers",
-      "title": "Online e-LOND arbitrary-dependence FDR, Amdahl and Roofline ceilings, and successive halving budgets",
+      "title": "Online e-LOND FDR control under arbitrary dependence",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact non-asymptotic bounds for online sequential testing and compute-budgeted search: (1) online e-LOND with nonnegative weights summing to <= 1 and adaptive threshold alpha_t = alpha gamma_t (R_{t-1} + 1) satisfies the pathwise inequality V_T / max(R_T, 1) <= alpha sum_{t in H_0} gamma_t E_t and controls FDR <= alpha under arbitrary dependence; (2) e-LOND achieves an exact (R_{t-1} + 1)-fold threshold relaxation over online Bonferroni, strictly dominating whenever R_{t-1} >= 1; (3) Amdahl's speedup S(s, p) = 1/(s + (1 - s)/p) satisfies 1 <= S(s, p) <= min(p, 1/s) with strict ceiling S(s, p) < 1/s for all finite p when s < 1; (4) Roofline latency T >= max(W/P, Q/B) enforces throughput <= min(P, (W/Q) B) with a sharp ridge-point transition at I* = P/B; and (5) geometric successive halving with n_k <= n_0 / eta^k and r_k = r_0 eta^k maintains round-invariant cost <= n_0 r_0 and total budget <= R n_0 r_0.",
+      "statement": "Online e-LOND (Xu and Ramdas 2024) on a finite probability space: any rejection rule that rejects at t only if 1 <= alpha gamma_t (R_{t-1}+1) E_t, with nonnegative weights gamma summing to at most 1 and arbitrarily dependent nonnegative e-values with null mean at most 1, has FDR <= alpha sum_{t in H0} gamma_t <= alpha; and the e-LOND threshold 1/(alpha gamma (R+1)) never exceeds the online Bonferroni threshold 1/(alpha gamma), strictly when R >= 1.",
       "proof": "results/online-elond-barriers/PROOF.md",
       "tests": [
         "test_online_elond.py"
@@ -4271,27 +4318,22 @@
         "files": [
           "formal/Formal/Stats/OnlineELOND.lean"
         ],
-        "statement_correspondence": "results/online-elond-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib formalization of the two results in PROOF.md on a finite probability space; the rejection rule is any rule rejecting only when the e-LOND inequality holds.",
         "theorems": [
           "Formal.Stats.OnlineELOND.elond_online_fdr_control",
-          "Formal.Stats.OnlineELOND.elond_dominates_bonferroni",
-          "Formal.Stats.OnlineELOND.amdahl_speedup_ceiling",
-          "Formal.Stats.OnlineELOND.roofline_latency_floor",
-          "Formal.Stats.OnlineELOND.successive_halving_budget"
+          "Formal.Stats.OnlineELOND.elond_dominates_bonferroni"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of online e-LOND pathwise and expected arbitrary-dependence FDR control, strict dominance over online Bonferroni, Amdahl's speedup ceiling, Roofline latency/throughput ridge-point transition, and successive-halving resource conservation."
+        "statement_correspondence": "results/online-elond-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/2311.06412",
-          "recorded": "2026-12-01"
-        },
-        {
-          "url": "https://doi.org/10.1145/1498765.1498785",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "Online multiple testing with e-values"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "attention-geometry-barriers",
@@ -5140,11 +5182,11 @@
     },
     {
       "id": "kabsch-procrustes-rigidity",
-      "title": "Kabsch-Umeyama rigid alignment, algebraic SO(3) chiral reflection gap, and centroid decoupling",
+      "title": "Kabsch–Umeyama alignment: trace form, O(3) versus SO(3) optima with a 2σ₃ trace gap, and centroid decoupling",
       "subject": "Euclidean geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact rigid-body point-cloud alignment theorems: (1) orthogonal alignment squared error decomposes exactly as ||R X - Y||_F^2 = ||X||_F^2 + ||Y||_F^2 - 2 tr(R X Y^T); (2) every orthogonal matrix Q in O(d) satisfies |Q_ii| <= 1 and sum_i sigma_i Q_ii <= sum_i sigma_i for nonnegative singular values; (3) every proper 3D rotation Q in SO(3) satisfies the exact algebraic trace identity (1 - Q_00 - Q_11 + Q_22)(1 + tr Q) = (Q_10 - Q_01)^2, the universal bound Q_00 + Q_11 - Q_22 <= 1, and the chiral trace cap sigma_1 Q_00 + sigma_2 Q_11 - sigma_3 Q_22 <= sigma_1 + sigma_2 - sigma_3 (creating the exact 4 sigma_3 squared-error gap vs. O(3)); (4) linear isometries satisfy Lipschitz perturbation stability | ||R x' - y'|| - ||R x - y|| | <= eps_x + eps_y; and (5) translation and rotation decouple via the exact centroid Pythagorean identity sum ||R x_i + t - y_i||^2 = sum ||R(x_i - x_bar) - (y_i - y_bar)||^2 + N ||t - (y_bar - R x_bar)||^2.",
+      "statement": "Machine-checked proofs of known Procrustes facts: (1) for orthogonal R the squared alignment error equals ||X||^2 + ||Y||^2 - 2 sum <R x_i, y_i>; (2) diagonal trace cap sum sigma_i Q_ii <= sum sigma_i, attained at Q = I; (3) for Q in SO(3), (1 - Q00 - Q11 + Q22)(1 + tr Q) = (Q10 - Q01)^2, Q00 + Q11 - Q22 <= 1 and sigma_1 Q00 + sigma_2 Q11 - sigma_3 Q22 <= sigma_1 + sigma_2 - sigma_3, attained at Q = I; (4) Lipschitz stability of aligned distance under a linear isometry; (5) the centroid Pythagorean decomposition of the squared error; (6) for A = U diag(sigma) V^T with det U det V = -1 (SVD taken as hypothesis), the maximum of tr(RA) is sigma_1 + sigma_2 + sigma_3 over O(3), attained at V U^T, and sigma_1 + sigma_2 - sigma_3 over SO(3), attained at V diag(1,1,-1) U^T, so the optima differ by exactly 2 sigma_3 in trace and 4 sigma_3 in squared error. Uniqueness of the optimiser is not claimed.",
       "proof": "results/kabsch-procrustes-rigidity/PROOF.md",
       "tests": [
         "test_kabsch_rigid.py"
@@ -5157,27 +5199,39 @@
         "files": [
           "formal/Formal/Geometry/KabschRigid.lean"
         ],
-        "statement_correspondence": "results/kabsch-procrustes-rigidity/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib formalization of the six results in PROOF.md; the SVD of the cross-covariance is a hypothesis of result 6 and the det U det V = +1 case is not a Lean theorem.",
         "theorems": [
           "Formal.Geometry.KabschRigid.kabsch_trace_equiv",
           "Formal.Geometry.KabschRigid.ortho_diag_trace_cap",
-          "Formal.Geometry.KabschRigid.so3_chiral_4sigma_gap",
+          "Formal.Geometry.KabschRigid.ortho_diag_trace_attained",
+          "Formal.Geometry.KabschRigid.so3_chiral_trace_cap",
+          "Formal.Geometry.KabschRigid.so3_chiral_trace_cap_attained",
           "Formal.Geometry.KabschRigid.rigid_perturb_rmsd_lip",
-          "Formal.Geometry.KabschRigid.centroid_opt_decomp"
+          "Formal.Geometry.KabschRigid.centroid_opt_decomp",
+          "Formal.Geometry.KabschRigid.kabsch_so3_o3_trace_gap",
+          "Formal.Geometry.KabschRigid.kabsch_so3_o3_sqerr_gap"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Kabsch-Procrustes trace equivalence, orthogonal diagonal trace cap, pure algebraic SO(3) chiral 4 sigma_3 reflection gap, rigid-alignment perturbation Lipschitz bound, and exact centroid Pythagorean decoupling."
+        "statement_correspondence": "results/kabsch-procrustes-rigidity/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1107/S0567739476001873",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "A solution for the best rotation to relate two sets of vectors"
+        },
+        {
+          "url": "https://doi.org/10.1107/S0567739478001680",
+          "recorded": "2026-12-06",
+          "title": "A discussion of the solution for the best rotation to relate two sets of vectors"
         },
         {
           "url": "https://doi.org/10.1109/34.88573",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Least-squares estimation of transformation parameters between two point patterns"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "diffusion-snr-schedule-barriers",
@@ -7429,6 +7483,67 @@
         }
       ],
       "dependencies": []
+    },
+    {
+      "id": "parallel-compute-elementary-bounds",
+      "title": "Amdahl, Roofline algebra and successive-halving budget bounds",
+      "subject": "Computer systems",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Elementary bounds, not statistics: (1) Amdahl speedup S = 1/(1-p+p/k) satisfies 1 <= S <= k, is monotone in k, and S < 1/(1-p) for p > 0; (2) Roofline algebra: T_min = max(F/P, B/beta) is a definition of the model floor with two regime identities, and under the model assumption T >= F/P, T >= B/beta the throughput is at most min(P, (F/B) beta); (3) successive-halving budget sum n_r b0 eta^r <= R N0 b0 for any factor eta given n_r eta^r <= N0, with equality for n_r = N0/eta^r when eta > 0. The Roofline floor is a modelling assumption and no halving survival guarantee is claimed.",
+      "proof": "results/parallel-compute-elementary-bounds/PROOF.md",
+      "tests": [
+        "test_compute_scaling.py"
+      ],
+      "implementation": [
+        "solved/compute_scaling.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/ComputeScaling.lean"
+        ],
+        "scope": "Lean 4 / Mathlib formalization of the elementary results in PROOF.md; the Roofline floor and the halving counts are hypotheses.",
+        "theorems": [
+          "Formal.Stats.ComputeScaling.amdahl_speedup_ceiling",
+          "Formal.Stats.ComputeScaling.amdahl_speedup_le_factor",
+          "Formal.Stats.ComputeScaling.roofline_latency_floor",
+          "Formal.Stats.ComputeScaling.roofline_throughput_bound",
+          "Formal.Stats.ComputeScaling.successive_halving_budget",
+          "Formal.Stats.ComputeScaling.successive_halving_budget_eta",
+          "Formal.Stats.ComputeScaling.successive_halving_budget_tight"
+        ],
+        "statement_correspondence": "results/parallel-compute-elementary-bounds/FORMALIZATION.md"
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1145/1465482.1465560",
+          "recorded": "2026-12-06",
+          "title": "Validity of the single processor approach to achieving large scale computing capabilities"
+        },
+        {
+          "url": "https://doi.org/10.1145/1498765.1498785",
+          "recorded": "2026-12-06",
+          "title": "Roofline: an insightful visual performance model for multicore architectures"
+        },
+        {
+          "url": "https://proceedings.mlr.press/v28/karnin13.html",
+          "recorded": "2026-12-06",
+          "title": "Almost Optimal Exploration in Multi-Armed Bandits"
+        },
+        {
+          "url": "https://arxiv.org/abs/1502.07943",
+          "recorded": "2026-12-06",
+          "title": "Non-stochastic Best Arm Identification and Hyperparameter Optimization"
+        },
+        {
+          "url": "https://arxiv.org/abs/1603.06560",
+          "recorded": "2026-12-06",
+          "title": "Hyperband: A Novel Bandit-Based Approach to Hyperparameter Optimization"
+        }
+      ],
+      "dependencies": [],
+      "novelty": "known"
     }
   ]
 }

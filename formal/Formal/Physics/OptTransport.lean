@@ -1,17 +1,20 @@
 import Mathlib
 
 /-!
-# Discrete Optimal Transport, Sinkhorn Entropic Sandwiches, and Score-Matching Blindness
+# Discrete optimal transport, entropic regularisation, and score-matching blindness
 
-Formalizes five sharp barriers in optimal transport and score-based generative modeling:
-1. Kantorovich weak duality and complementary slackness on finite coupling spaces;
-2. Exact two-sided Sinkhorn entropic regularization bias sandwich
-   `OT(C) ≤ OT_ε(C) ≤ OT(C) + ε * min(H(a), H(b))` via mutual information;
-3. Exact Gibbs-kernel optimality and KL uniqueness of the Sinkhorn coupling `π*`;
-4. Wasserstein–Total-Variation metric sandwich `d_min * TV(a, b) ≤ W₁(a, b) ≤ D_max * TV(a, b)`;
-5. Exact non-asymptotic Fisher-divergence / score-matching mode-weight blindness barrier:
-   for two separated 1D Gaussian mixtures `w N(-μ, 1) + (1-w) N(+μ, 1)`, the score
-   difference collapses exponentially as `exp(-μ² / 2)` uniformly in the Fisher integrand!
+Formalizes, for finite spaces:
+1. Kantorovich *weak* duality and the complementary-slackness equivalence
+   (`kantorovich_weak_duality`); strong duality is in `Formal.Physics.OptTransportDuality`;
+2. the per-plan entropic sandwich `⟨C, π⟩ ≤ F_ε(π) ≤ ⟨C, π⟩ + ε * min (H a, H b)` with
+   `F_ε(π) = ⟨C, π⟩ + ε D_KL(π ‖ a ⊗ b)` (`sinkhorn_entropic_sandwich`);
+3. the KL excess identity `F_ε(π) - F_ε(π*) = ε D_KL(π ‖ π*)` for a feasible plan `π*` *assumed* to
+   have Gibbs (Sinkhorn scaling) form (`sinkhorn_gibbs_optimality`); that Sinkhorn fixed points
+   have this form is in `Formal.Physics.OptTransportDuality`;
+4. the Wasserstein-TV sandwich on a finite space (`wasserstein_tv_sandwich`);
+5. a pointwise envelope for the Fisher-divergence integrand of two separated unit-variance
+   Gaussian mixtures with different mode weights (`score_mode_blindness`); the closed form of
+   the score is taken as the definition (see Wenliang–Kanagawa 2020 for the phenomenon).
 -/
 
 open scoped BigOperators
@@ -118,11 +121,11 @@ lemma klDiv_nonneg {ι : Type*} [Fintype ι] (p q : ι → ℝ)
   rw [Finset.sum_sub_distrib, hsum, sub_self] at hsum_le
   exact hsum_le
 
-/-- **Theorem 2 (Exact Two-Sided Sinkhorn Entropic Regularization Bias Sandwich).**
+/-- **Theorem 2 (Entropic regularisation bias sandwich via mutual information).**
 For any coupling `π` with positive marginals `a, b` (`∑ a = ∑ b = 1`, `π i j ≥ 0`) and
-regularization `ε > 0`, the mutual information `I(π) = D_KL(π ‖ a ⊗ b)` satisfies
+regularization `ε ≥ 0`, the mutual information `I(π) = D_KL(π ‖ a ⊗ b)` satisfies
 `0 ≤ I(π) ≤ min (H(a)) (H(b))`. Consequently the entropic transport cost
-`F_ε(π) = ⟨C, π⟩ + ε * I(π)` obeys the sharp two-sided sandwich
+`F_ε(π) = ⟨C, π⟩ + ε * I(π)` obeys the two-sided sandwich
 `⟨C, π⟩ ≤ F_ε(π) ≤ ⟨C, π⟩ + ε * min (H(a)) (H(b))`. -/
 theorem sinkhorn_entropic_sandwich {m n : ℕ}
     (a : Fin m → ℝ) (b : Fin n → ℝ) (C : Fin m → Fin n → ℝ)
@@ -231,7 +234,7 @@ theorem sinkhorn_entropic_sandwich {m n : ℕ}
   · linarith [mul_nonneg hε hI_nn]
   · linarith [mul_le_mul_of_nonneg_left hI_min hε]
 
-/-- **Theorem 3 (Exact Sinkhorn Gibbs-Kernel Optimality & KL Bregman Excess).**
+/-- **Theorem 3 (Gibbs-form couplings minimise the entropic objective: KL excess identity).**
 If a coupling `πStar` with marginals `(a, b)` takes the Sinkhorn Gibbs-scaling form
 `πStar i j = a i * b j * exp ((u i + v j - C i j) / ε)` (`ε > 0`), then every feasible
 coupling `π` with the same marginals satisfies the exact Bregman–KL identity
@@ -319,7 +322,7 @@ noncomputable def tvDist {n : ℕ} (a b : Fin n → ℝ) : ℝ :=
 On any finite space with metric/cost `d : Fin n → Fin n → ℝ` (`d i i = 0`, `d_min ≤ d i j`
 for `i ≠ j`, `d i j ≤ D_max` for all `i, j`):
 (a) every coupling `π` of `(a, b)` satisfies `d_min * TV(a, b) ≤ ∑_{i,j} π i j * d i j`;
-(b) if `TV(a, b) > 0`, the optimal maximal-overlap coupling achieves
+(b) if `TV(a, b) > 0`, the maximal-overlap coupling (not claimed W₁-optimal) achieves
     `∑_{i,j} π_opt i j * d i j ≤ D_max * TV(a, b)`. -/
 theorem wasserstein_tv_sandwich {n : ℕ}
     (a b : Fin n → ℝ) (ha_nn : ∀ i, 0 ≤ a i) (hb_nn : ∀ i, 0 ≤ b i)
@@ -482,15 +485,14 @@ theorem wasserstein_tv_sandwich {n : ℕ}
                 rw [hfac, hpos_sum, hneg_sum]
                 field_simp [ne_of_gt htv_pos]
 
-/-- **Theorem 5 (Exact Non-Asymptotic Score-Matching Mode-Weight Blindness Barrier).**
+/-- **Theorem 5 (Score-matching mode-weight blindness: pointwise Fisher-integrand envelope).**
 Consider two 1D symmetric Gaussian mixtures with unit variance and mode separation `2 μ`:
 `p_w(x) = (2π)^{-1/2} (w exp(-(x + μ)²/2) + (1 - w) exp(-(x - μ)²/2))`
-with mode weights `w, w' ∈ (0, 1)`. Their exact score difference `s_w(x) - s_{w'}(x)` obeys
+with mode weights `w, w' ∈ (0, 1)`. Their score difference `s_w(x) - s_{w'}(x)` (the closed form of `(log p_w)'`, taken as the definition `s_w` below) obeys
 the exact cancellation identity, and for EVERY `x ∈ ℝ` the Fisher-divergence integrand obeys
 `p_w(x) * (s_w(x) - s_{w'}(x))² ≤ C(w, w', μ) * exp(-μ² / 2) * (exp(-x² / 2) / √(2π))`,
 where `C(w, w', μ) = μ² (w - w')² / (2 √(w (1 - w)) w' (1 - w'))`.
-Thus the total Fisher divergence collapses exponentially in `μ²` even when `|w - w'|` is
-order unity (large total-variation distance between mixtures). -/
+(Integrating this pointwise envelope over `x` is not done in this file.) -/
 theorem score_mode_blindness {w w' μ : ℝ}
     (hw0 : 0 < w) (hw1 : w < 1) (hw'0 : 0 < w') (hw'1 : w' < 1) (x : ℝ) :
     let φ : ℝ := Real.exp (-(x ^ 2) / 2) / Real.sqrt (2 * Real.pi)

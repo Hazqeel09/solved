@@ -1,21 +1,34 @@
-# Online e-LOND Arbitrary-Dependence FDR, Amdahl and Roofline Ceilings, and Successive Halving Budgets
+# Online e-LOND: FDR control under arbitrary dependence
 
-## 1. Statement of the Problem
+(The Amdahl, Roofline and successive-halving results formerly in this entry are now the entry `parallel-compute-elementary-bounds`.)
 
-Sequential online hypothesis testing and compute-budgeted architecture/model search are governed by five sharp non-asymptotic bounds:
+## Setting
 
-1. **Online e-LOND Arbitrary-Dependence FDR Control:** Consider a stream of $T$ online tests with nonnegative weights $\gamma_t \ge 0$ ($\sum_{t=1}^T \gamma_t \le 1$) and significance level $\alpha > 0$. At step $t$, let $R_{t-1}$ be the cumulative discoveries prior to $t$, set the threshold $\alpha_t = \alpha \gamma_t (R_{t-1} + 1)$, and reject $H_t$ if $E_t \ge 1/\alpha_t$ (so $D_t = \mathbf{1}\{E_t \ge 1/\alpha_t\}$). On every realization of any dependence structure, the false discovery proportion obeys the exact deterministic inequality
-   $$\frac{\sum_{t \in \mathcal{H}_0} D_t}{\max(R_T, 1)} \le \alpha \sum_{t \in \mathcal{H}_0} \gamma_t E_t,$$
-   and hence if $\mathbb{E}[E_t] \le 1$ for all $t \in \mathcal{H}_0$, taking expectations yields $\mathrm{FDR} \le \alpha \sum_{t \in \mathcal{H}_0} \gamma_t \le \alpha$ under arbitrary dependence.
-2. **Strict Dominance of e-LOND over Online Bonferroni:** Whenever $R_{t-1} \ge 0$, the e-LOND rejection threshold $1/(\alpha \gamma_t (R_{t-1} + 1))$ is never stricter than the online Bonferroni threshold $1/(\alpha \gamma_t)$, and is strictly smaller whenever $R_{t-1} \ge 1$, giving an exact $(R_{t-1} + 1)$-fold threshold relaxation per prior discovery.
-3. **Amdahl's Law Speedup Ceiling:** For a workload with serial fraction $s \in (0, 1]$ and parallel fraction $1 - s$ accelerated by factor $p \ge 1$, the end-to-end speedup $S(s, p) = 1/(s + (1 - s)/p)$ satisfies $1 \le S(s, p) < 1/s$ (with $S(s, p) \le p$) and is strictly bounded below $1/s$ for every finite $p$ whenever $s < 1$.
-4. **Roofline Latency Floor & Ridge-Point Phase Transition:** On hardware with peak compute throughput $P > 0$ and memory bandwidth $B > 0$, any kernel performing $W > 0$ operations and transferring $Q > 0$ bytes obeys the latency floor $T \ge \max(W/P, Q/B)$, with attained throughput $W/T \le \min(P, (W/Q) B)$ transitioning sharply at the arithmetic-intensity ridge point $I^* = P/B$.
-5. **Successive Halving / Hyperband Budget Conservation:** Across $R$ halving rounds starting from $n_0$ candidates with elimination factor $\eta \ge 2$ and per-round per-candidate resource $r_k = r_0 \eta^k$, maintaining $n_k \le n_0 / \eta^k$ candidates keeps every round's cost bounded by $n_0 r_0$, yielding total resource budget $\le R \cdot n_0 r_0$ while promoting survivors to horizon $r_0 \eta^{R-1}$.
+A stream of $T$ hypotheses on a finite probability space $(\Omega, p)$ (weights $p_\omega \ge 0$); null set $H_0$; weights $\gamma_t \ge 0$ with $\sum_t\gamma_t \le 1$; arbitrary (possibly dependent) nonnegative e-values $E_t$ with $\sum_\omega p_\omega E_t(\omega) \le 1$ for $t \in H_0$; level $\alpha > 0$. A rejection rule is any rule such that "reject at $t$" implies $1 \le \alpha\gamma_t(R_{t-1}+1)E_t$, where $R_{t-1}$ is the number of earlier rejections. The e-LOND rule rejects exactly when the inequality holds; the Lean statement covers every rule that rejects only when it holds. $\mathrm{FDR} = \sum_\omega p_\omega\,|R\cap H_0|/\max(|R|,1)$. No modelling assumptions beyond this.
 
-## 2. Proofs
+## Results
 
-Theorem 1 notes that for each rejected null $t \in \mathcal{H}_0$ ($D_t = 1$), $E_t \ge 1/(\alpha \gamma_t (R_{t-1} + 1))$ implies $D_t \le \alpha \gamma_t (R_{t-1} + 1) E_t \le \alpha \gamma_t \max(R_T, 1) E_t$ since $R_{t-1} + 1 \le R_t \le R_T$ whenever $D_t = 1$; summing over $\mathcal{H}_0$ and dividing by $\max(R_T, 1) \ge 1$ gives the deterministic pathwise bound, and linearity of finite expectation yields $\mathrm{FDR} \le \alpha$. Theorem 2 follows directly from $R_{t-1} + 1 \ge 1$ (strict for $R_{t-1} \ge 1$). Theorem 3 uses $s + (1 - s)/p > s$ for $s < 1, p > 0$ and $s + (1 - s)/p \le 1$ for $p \ge 1$. Theorem 4 divides $W$ by $T \ge W/P$ and $T \ge Q/B$ and compares $P$ against $(W/Q)B$ at $W/Q = P/B$. Theorem 5 multiplies $n_k \le n_0/\eta^k$ by $r_0 \eta^k$ to get $n_k r_k \le n_0 r_0$ in every round and sums over $k = 0, \dots, R-1$.
+1. (Xu & Ramdas 2024, arXiv:2311.06412, the e-LOND guarantee; the Lean statement is on a finite space and slightly more general in the rule.) Under the Setting, $\mathrm{FDR} \le \alpha\sum_{t\in H_0}\gamma_t \le \alpha$. The proof goes through the pathwise inequality $\mathrm{FDP}(\omega)\le\alpha\sum_{t\in H_0}\gamma_tE_t(\omega)$ (a step inside the Lean proof, also tested exactly). Lean: `Formal.Stats.OnlineELOND.elond_online_fdr_control`.
+2. (Elementary threshold comparison.) For $\alpha,\gamma > 0$ and $R \in \mathbb{N}$: $1/(\alpha\gamma(R+1)) \le 1/(\alpha\gamma)$, strictly if $R \ge 1$; so the e-LOND threshold on $E_t$ is never above the online Bonferroni one. Lean: `elond_dominates_bonferroni`. This compares thresholds only; no power statement is made.
 
-## 3. Literature Context
+## Proofs
 
-Online FDR control under arbitrary dependence via e-LOND was introduced by Xu and Ramdas (2024, *AISTATS 2024*, [https://arxiv.org/abs/2311.06412](https://arxiv.org/abs/2311.06412)). The Roofline visual performance model and ridge-point characterization were introduced by Williams, Waterman, and Patterson (2009, *Communications of the ACM* 52(4):65–76, [doi:10.1145/1498765.1498785](https://doi.org/10.1145/1498765.1498785)).
+1. If $R(\omega) = \emptyset$ the proportion is 0. Otherwise each rejected null $t$ has $\{s < t: \text{rejected}\}\cup\{t\} \subseteq R$, so $R_{t-1}+1 \le |R|$ and $1/|R| \le 1/(R_{t-1}+1) \le \alpha\gamma_tE_t$. Summing over $R\cap H_0$ and enlarging to $H_0$ (terms are $\ge 0$) gives the pathwise bound. Taking expectations over the finite space gives $\alpha\sum_{H_0}\gamma_t$. No independence is used.
+2. $R+1 \ge 1$ (and $> 1$ if $R \ge 1$).
+
+## Novelty and prior work
+
+**Known.** Result 1 is Xu & Ramdas (2024); Result 2 is elementary. The contribution is a machine-checked finite-space formalization. No claim of new mathematics. No literature search for novelty was run.
+
+## Verification
+
+- Lean: `formal/Formal/Stats/OnlineELOND.lean`, see FORMALIZATION.md.
+- Python (`solved/online_elond.py`, `tests/test_online_elond.py`, exact `Fraction`): exact enumeration of the whole finite probability space (120 seeded random spaces, dependent nulls rescaled to mean $\le 1$): pathwise FDP $\le \alpha\sum_{H_0}\gamma_tE_t$ on every outcome and exact FDR $\le \alpha\sum_{H_0}\gamma_t$; a perfectly comonotone adversarial case; a horizon-one example where FDR equals $\alpha$ exactly (shows the bound cannot be improved in general; a test-level observation, not a Lean theorem); a case where e-LOND rejects and online Bonferroni does not; invalid-input checks.
+
+## Scope and limitations
+
+- Finite probability space; the bound is pathwise, so adaptivity of $E_t$ is not used. Power is not claimed beyond the threshold comparison. The "reject iff" e-LOND rule is covered as a special case, not formalized separately.
+
+## References
+
+- Z. Xu, A. Ramdas, "Online multiple testing with e-values", AISTATS 2024, arXiv:2311.06412.

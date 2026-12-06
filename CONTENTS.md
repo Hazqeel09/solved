@@ -79,6 +79,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Group testing: counting bound, Dorfman cutoff, adaptive pair threshold, and disjunct decoding](results/combinatorial-pooling-barriers/PROOF.md) | proof-draft | complete |
 
+## Computer systems
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Amdahl, Roofline algebra and successive-halving budget bounds](results/parallel-compute-elementary-bounds/PROOF.md) | proof-draft | complete |
+
 ## Constraint satisfaction
 
 | Result | Status | Formalization |
@@ -145,7 +151,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Kabsch-Umeyama rigid alignment, algebraic SO(3) chiral reflection gap, and centroid decoupling](results/kabsch-procrustes-rigidity/PROOF.md) | proof-draft | complete |
+| [Kabsch–Umeyama alignment: trace form, O(3) versus SO(3) optima with a 2σ₃ trace gap, and centroid decoupling](results/kabsch-procrustes-rigidity/PROOF.md) | proof-draft | complete |
 | [Triangle-inequality pair closure, Cayley-Menger realizability, and multiplicative separation](results/triangle-pair-closure-barriers/PROOF.md) | proof-draft | complete |
 | [Welch coherence lower bound, sparse recovery spark, and overcomplete superposition capacity](results/superposition-welch-barriers/PROOF.md) | proof-draft | complete |
 
@@ -247,7 +253,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [e-value validity, self-consistent e-BH FDR control, test-supermartingale anytime validity, and selection ceilings](results/anytime-evalue-barriers/PROOF.md) | proof-draft | complete |
 | [Ridge optimality, Sherman-Morrison inversion, OBS pruning, and the Eckart-Young-Mirsky theorem (no leave-one-out result)](results/ridge-loo-capacity-barriers/PROOF.md) | proof-draft | complete |
 | [RMSNorm orthogonal gauge invariance, optimal scalar rescaling, transport consistency, FFN-to-GLU identity, and linear CKA invariance and decoupling](results/orthogonal-gauge-transfer/PROOF.md) | proof-draft | complete |
-| [Online e-LOND arbitrary-dependence FDR, Amdahl and Roofline ceilings, and successive halving budgets](results/online-elond-barriers/PROOF.md) | proof-draft | complete |
+| [Online e-LOND FDR control under arbitrary dependence](results/online-elond-barriers/PROOF.md) | proof-draft | complete |
 | [Attention window truncation, softmax stability, iterated Dobrushin contraction, and the rank-d linear-attention wall](results/attention-geometry-barriers/PROOF.md) | proof-draft | complete |
 | [Generator-vs-selector regret decomposition, Best-of-K sample walls, and scorer noise bounds](results/generator-selector-barriers/PROOF.md) | proof-draft | complete |
 | [Bregman mirror descent, Hoeffding MGF, Hedge regret, and curvature-sharpened submodular greedy](results/mirror-descent-barriers/PROOF.md) | proof-draft | complete |
@@ -291,7 +297,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Elementary bounds relating TM-score, GDT-TS and mean-square deviation of a fixed deviation profile](results/structural-metric-barriers/PROOF.md) | proof-draft | complete |
 | [Fixed-bond-length chains: reachability bounds, two-link closure, three-bond span, and the discrete Fenchel theorem](results/backbone-kinematics-barriers/PROOF.md) | proof-draft | complete |
-| [SE(3) local-frame equivariance, FAPE invariance, chiral reflection sign flip, and 1D pair obstructions](results/se3-frame-equivariance/PROOF.md) | proof-draft | complete |
+| [SE(d) local frames: FAPE invariance, chirality, softmax Invariant Point Attention equivariance, and the additive-versus-pairwise obstruction](results/se3-frame-equivariance/PROOF.md) | proof-draft | complete |
 | [Steric packing: radius-of-gyration floor and its attainment, excluded-volume wall from disjoint balls, Lennard-Jones minimum, clash repair with attainment, and cosine/simplex ceilings](results/steric-packing-barriers/PROOF.md) | proof-draft | complete |
 | [Spectral graph Laplacian, Easy and Hard Cheeger bounds, and edge-weight monotonicity](results/spectral-graph-barriers/PROOF.md) | proof-draft | complete |
 
@@ -398,7 +404,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Van 't Hoff least squares and statistical compensation, heat-capacity stability window, and Gibbs-Bogoliubov identities](results/thermo-compensation-barriers/PROOF.md) | proof-draft | complete |
 | [Potts zero-sum gauge optimality, multi-information floor, and Chow-Liu optimisation over rooted spanning trees](results/potts-gauge-barriers/PROOF.md) | proof-draft | complete |
 | [Discrete transition path theory: committor existence and uniqueness, Thomson duality, cut-set bound, and a replica-exchange inequality](results/transition-path-barriers/PROOF.md) | proof-draft | complete |
-| [Discrete optimal transport duality, Sinkhorn entropic sandwiches, and score-matching blindness](results/optimal-transport-barriers/PROOF.md) | proof-draft | complete |
+| [Finite discrete optimal transport: Kantorovich duality, entropic regularisation and Sinkhorn scaling, Wasserstein–TV sandwich, and a score-matching blindness envelope](results/optimal-transport-barriers/PROOF.md) | proof-draft | complete |
 | [Diffusion log-SNR schedules, Tweedie score identity, Gaussian I-MMSE, and discretization optimality](results/diffusion-snr-schedule-barriers/PROOF.md) | proof-draft | complete |
 | [Debye-Huckel Yukawa screening, cutoff truncation tails, and Manning condensation walls](results/debye-huckel-electrostatics/PROOF.md) | proof-draft | complete |
 

@@ -7,6 +7,7 @@ sandwiches, and exact non-asymptotic Gaussian-mixture score-matching blindness.
 
 from __future__ import annotations
 
+import itertools
 import math
 from dataclasses import dataclass
 from fractions import Fraction
@@ -163,3 +164,189 @@ def score_mode_blindness_bound(
     )
     integrated_ceiling = prefactor * math.exp(-(mu * mu) / 2.0)
     return integrand, integrated_ceiling * phi, integrated_ceiling
+
+
+# ---------------------------------------------------------------------------
+# Exact finite transport LP (vertex enumeration), exact Sinkhorn scaling steps
+# ---------------------------------------------------------------------------
+
+
+def _solve_linear_exact(
+    mat: Sequence[Sequence[Fraction]], rhs: Sequence[Fraction]
+) -> list[Fraction] | None:
+    """Solve `mat x = rhs` exactly when the solution is unique and exists, else return None."""
+    rows = len(mat)
+    cols = len(mat[0]) if rows else 0
+    aug = [list(r) + [b] for r, b in zip(mat, rhs)]
+    pivots: list[int] = []
+    r = 0
+    for c in range(cols):
+        piv = next((i for i in range(r, rows) if aug[i][c] != 0), None)
+        if piv is None:
+            return None  # a free column: not unique
+        aug[r], aug[piv] = aug[piv], aug[r]
+        inv = 1 / aug[r][c]
+        aug[r] = [v * inv for v in aug[r]]
+        for i in range(rows):
+            if i != r and aug[i][c] != 0:
+                f = aug[i][c]
+                aug[i] = [vi - f * vr for vi, vr in zip(aug[i], aug[r])]
+        pivots.append(c)
+        r += 1
+    if any(aug[i][cols] != 0 for i in range(r, rows)):
+        return None  # inconsistent
+    return [aug[i][cols] for i in range(cols)]
+
+
+def _validate_ot_inputs(a, b, cost):
+    a_f = [_as_fraction(x) for x in a]
+    b_f = [_as_fraction(x) for x in b]
+    c_f = [[_as_fraction(x) for x in row] for row in cost]
+    m, n = len(a_f), len(b_f)
+    if m == 0 or n == 0:
+        raise ValueError("marginals must be non-empty")
+    if any(x < 0 for x in a_f) or any(y < 0 for y in b_f):
+        raise ValueError("marginals must be non-negative")
+    if sum(a_f, Fraction(0)) != sum(b_f, Fraction(0)):
+        raise ValueError("marginals must have equal total mass")
+    if len(c_f) != m or any(len(row) != n for row in c_f):
+        raise ValueError("cost matrix shape mismatch")
+    return a_f, b_f, c_f
+
+
+def transport_lp_exact(
+    a: Sequence[int | Fraction],
+    b: Sequence[int | Fraction],
+    cost: Sequence[Sequence[int | Fraction]],
+) -> tuple[Fraction, list[list[Fraction]]]:
+    """Exact optimum of the transport LP by enumerating basic feasible solutions.
+
+    Every vertex of the transport polytope has a support of at most `m + n - 1` cells, so the
+    minimum of the linear objective over the (bounded) polytope is attained at a basic solution
+    obtained by solving the marginal equations on a support of exactly `m + n - 1` cells (cells
+    not in the support are 0).  Intended for small `m, n` (an independent oracle, not an
+    efficient solver).
+    """
+    a_f, b_f, c_f = _validate_ot_inputs(a, b, cost)
+    m, n = len(a_f), len(b_f)
+    cells = [(i, j) for i in range(m) for j in range(n)]
+    k = m + n - 1
+    best: tuple[Fraction, list[list[Fraction]]] | None = None
+    for support in itertools.combinations(cells, k):
+        rows = []
+        rhs = []
+        for i in range(m):
+            rows.append([Fraction(int(c[0] == i)) for c in support])
+            rhs.append(a_f[i])
+        for j in range(n):
+            rows.append([Fraction(int(c[1] == j)) for c in support])
+            rhs.append(b_f[j])
+        sol = _solve_linear_exact(rows, rhs)
+        if sol is None or any(x < 0 for x in sol):
+            continue
+        plan = [[Fraction(0)] * n for _ in range(m)]
+        for (i, j), val in zip(support, sol):
+            plan[i][j] = val
+        val = sum((plan[i][j] * c_f[i][j] for i, j in cells), Fraction(0))
+        if best is None or val < best[0]:
+            best = (val, plan)
+    if best is None:
+        raise ValueError("no feasible plan found")
+    return best
+
+
+def transport_dual_exact(
+    a: Sequence[int | Fraction],
+    b: Sequence[int | Fraction],
+    cost: Sequence[Sequence[int | Fraction]],
+) -> tuple[Fraction, list[Fraction], list[Fraction]]:
+    """Exact optimum of the dual LP `max a.u + b.v s.t. u_i + v_j <= C_ij` by basis enumeration.
+
+    The dual is invariant under `(u + t, v - t)`; fixing `v_{n-1} = 0` gives a pointed
+    polyhedron whose vertices solve `u_i + v_j = C_ij` on `m + n - 1` cells forming a basis.
+    """
+    a_f, b_f, c_f = _validate_ot_inputs(a, b, cost)
+    m, n = len(a_f), len(b_f)
+    cells = [(i, j) for i in range(m) for j in range(n)]
+    best: tuple[Fraction, list[Fraction], list[Fraction]] | None = None
+    for support in itertools.combinations(cells, m + n - 1):
+        rows = [
+            [Fraction(int(c[0] == i)) for i in range(m)]
+            + [Fraction(int(c[1] == j)) for j in range(n)]
+            for c in support
+        ]
+        rhs = [c_f[c[0]][c[1]] for c in support]
+        rows.append([Fraction(0)] * (m + n - 1) + [Fraction(1)])  # gauge v_{n-1} = 0
+        rhs.append(Fraction(0))
+        sol = _solve_linear_exact(rows, rhs)
+        if sol is None:
+            continue
+        u, v = sol[:m], sol[m:]
+        if any(u[i] + v[j] > c_f[i][j] for i, j in cells):
+            continue
+        val = sum((a_f[i] * u[i] for i in range(m)), Fraction(0)) + sum(
+            (b_f[j] * v[j] for j in range(n)), Fraction(0)
+        )
+        if best is None or val > best[0]:
+            best = (val, u, v)
+    if best is None:
+        raise ValueError("no dual vertex found")
+    return best
+
+
+def sinkhorn_exact_steps(
+    kernel: Sequence[Sequence[int | Fraction]],
+    a: Sequence[int | Fraction],
+    b: Sequence[int | Fraction],
+    steps: int,
+) -> tuple[list[Fraction], list[Fraction]]:
+    """Run `steps` rounds of Sinkhorn scaling `v = b / (K^T u)`, `u = a / (K v)` in exact rationals.
+
+    Starts from `u = 1`.  After the column half-step the column marginals of `diag(u) K diag(v)`
+    equal `b` exactly, and after the row half-step the row marginals equal `a` exactly (checked
+    in the tests).  Convergence of the iteration is *not* certified here.
+    """
+    k = [[_as_fraction(x) for x in row] for row in kernel]
+    a_f = [_as_fraction(x) for x in a]
+    b_f = [_as_fraction(x) for x in b]
+    m, n = len(a_f), len(b_f)
+    if steps < 0 or m == 0 or n == 0 or len(k) != m or any(len(r) != n for r in k):
+        raise ValueError("invalid dimensions or step count")
+    if (
+        any(x <= 0 for row in k for x in row)
+        or any(x <= 0 for x in a_f)
+        or any(y <= 0 for y in b_f)
+    ):
+        raise ValueError("kernel and marginals must be strictly positive")
+    u = [Fraction(1)] * m
+    v = [Fraction(1)] * n
+    for _ in range(steps):
+        v = [b_f[j] / sum(k[i][j] * u[i] for i in range(m)) for j in range(n)]
+        u = [a_f[i] / sum(k[i][j] * v[j] for j in range(n)) for i in range(m)]
+    return u, v
+
+
+def scaled_plan_exact(
+    kernel: Sequence[Sequence[int | Fraction]], u: Sequence[Fraction], v: Sequence[Fraction]
+) -> list[list[Fraction]]:
+    """The plan `diag(u) K diag(v)`."""
+    return [
+        [u[i] * _as_fraction(kernel[i][j]) * v[j] for j in range(len(v))] for i in range(len(u))
+    ]
+
+
+def entropic_objective_float(
+    plan: Sequence[Sequence[float]],
+    cost: Sequence[Sequence[float]],
+    a: Sequence[float],
+    b: Sequence[float],
+    eps: float,
+) -> float:
+    """`F_eps(pi) = <C, pi> + eps * KL(pi || a (x) b)` in floating point (non-certificate)."""
+    total = 0.0
+    for i, row in enumerate(plan):
+        for j, p in enumerate(row):
+            total += p * cost[i][j]
+            if p > 0.0:
+                total += eps * p * math.log(p / (a[i] * b[j]))
+    return total

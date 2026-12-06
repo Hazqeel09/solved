@@ -153,3 +153,4 @@ import Formal.Physics.OpticalStrobe
 import Formal.Physics.AnytimeLockstep
 import Formal.Physics.InfoThermo
 import Formal.Physics.QuantumBounds
+import Formal.Stats.ComputeScaling

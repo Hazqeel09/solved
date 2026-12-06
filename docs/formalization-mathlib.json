@@ -286,9 +286,13 @@
       "theorems": [
         "Formal.Geometry.KabschRigid.kabsch_trace_equiv",
         "Formal.Geometry.KabschRigid.ortho_diag_trace_cap",
-        "Formal.Geometry.KabschRigid.so3_chiral_4sigma_gap",
+        "Formal.Geometry.KabschRigid.so3_chiral_trace_cap",
+        "Formal.Geometry.KabschRigid.ortho_diag_trace_attained",
+        "Formal.Geometry.KabschRigid.so3_chiral_trace_cap_attained",
         "Formal.Geometry.KabschRigid.rigid_perturb_rmsd_lip",
-        "Formal.Geometry.KabschRigid.centroid_opt_decomp"
+        "Formal.Geometry.KabschRigid.centroid_opt_decomp",
+        "Formal.Geometry.KabschRigid.kabsch_so3_o3_trace_gap",
+        "Formal.Geometry.KabschRigid.kabsch_so3_o3_sqerr_gap"
       ]
     },
     {
@@ -337,8 +341,12 @@
         "Formal.Geometry.SE3Frames.se3_group_action_laws",
         "Formal.Geometry.SE3Frames.fape_se3_invariance",
         "Formal.Geometry.SE3Frames.reflection_signed_vol_flip",
-        "Formal.Geometry.SE3Frames.ipa_attention_equivariance",
-        "Formal.Geometry.SE3Frames.pair_monge_1d_obstruction"
+        "Formal.Geometry.SE3Frames.frame_aggregation_equivariance",
+        "Formal.Geometry.SE3Frames.ipa_softmax_equivariance",
+        "Formal.Geometry.SE3Frames.pair_monge_1d_obstruction",
+        "Formal.Geometry.SE3Frames.additive_monge_identity",
+        "Formal.Geometry.SE3Frames.pair_monge_linf_floor",
+        "Formal.Geometry.SE3Frames.pair_monge_floor_attained"
       ]
     },
     {
@@ -784,6 +792,18 @@
       ]
     },
     {
+      "file": "formal/Formal/Physics/OptTransportDuality.lean",
+      "theorems": [
+        "Formal.Physics.OptTransportDuality.weak_duality",
+        "Formal.Physics.OptTransportDuality.exists_optimal_coupling",
+        "Formal.Physics.OptTransportDuality.kantorovich_strong_duality",
+        "Formal.Physics.OptTransportDuality.kantorovich_strong_duality_isLUB",
+        "Formal.Physics.OptTransportDuality.vUpdate_col_marginal",
+        "Formal.Physics.OptTransportDuality.uUpdate_row_marginal",
+        "Formal.Physics.OptTransportDuality.sinkhorn_fixed_point_optimal"
+      ]
+    },
+    {
       "file": "formal/Formal/Physics/OpticalStrobe.lean",
       "theorems": [
         "Formal.Physics.OpticalStrobe.gaussian_bloom_rad",
@@ -1006,6 +1026,18 @@
         "Formal.Stats.CodingBounds.hamming_sphere_pack",
         "Formal.Stats.CodingBounds.gilbert_varshamov_lb",
         "Formal.Stats.CodingBounds.unique_decode_radius"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/ComputeScaling.lean",
+      "theorems": [
+        "Formal.Stats.ComputeScaling.amdahl_speedup_ceiling",
+        "Formal.Stats.ComputeScaling.roofline_latency_floor",
+        "Formal.Stats.ComputeScaling.successive_halving_budget",
+        "Formal.Stats.ComputeScaling.amdahl_speedup_le_factor",
+        "Formal.Stats.ComputeScaling.roofline_throughput_bound",
+        "Formal.Stats.ComputeScaling.successive_halving_budget_eta",
+        "Formal.Stats.ComputeScaling.successive_halving_budget_tight"
       ]
     },
     {
@@ -1395,10 +1427,7 @@
       "file": "formal/Formal/Stats/OnlineELOND.lean",
       "theorems": [
         "Formal.Stats.OnlineELOND.elond_online_fdr_control",
-        "Formal.Stats.OnlineELOND.elond_dominates_bonferroni",
-        "Formal.Stats.OnlineELOND.amdahl_speedup_ceiling",
-        "Formal.Stats.OnlineELOND.roofline_latency_floor",
-        "Formal.Stats.OnlineELOND.successive_halving_budget"
+        "Formal.Stats.OnlineELOND.elond_dominates_bonferroni"
       ]
     },
     {
