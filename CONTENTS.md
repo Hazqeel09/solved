@@ -160,8 +160,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Actuator-disc rotor inflow, Stokes relaxation, suction funneling, and bluff-body deflection](results/rotor-inflow-capture-barriers/PROOF.md) | proof-draft | complete |
-| [Bluff-body quadratic drag, finite-disk axial inflow envelope, and duct aperture barriers](results/bluff-drag-finite-disk-inflow/PROOF.md) | proof-draft | complete |
+| [Actuator-disc momentum theory, streamtube capture radius, Stokes particle response, and vortex-cylinder axis flow](results/rotor-inflow-capture-barriers/PROOF.md) | proof-draft | complete |
+| [Quadratic-drag fall, source-disc axial inflow integral, and the Stokes-Newton drag crossover](results/bluff-drag-finite-disk-inflow/PROOF.md) | proof-draft | complete |
 
 ## Game theory
 

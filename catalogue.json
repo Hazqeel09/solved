@@ -4782,11 +4782,11 @@
     },
     {
       "id": "rotor-inflow-capture-barriers",
-      "title": "Actuator-disc rotor inflow, Stokes relaxation, suction funneling, and bluff-body deflection",
+      "title": "Actuator-disc momentum theory, streamtube capture radius, Stokes particle response, and vortex-cylinder axis flow",
       "subject": "Fluid mechanics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact fluid-mechanics theorems for low-inertia Stokes particles in axisymmetric actuator-disc flow fields: (1) Rankine-Froude momentum balance 2 rho A v_h^2 = T, far-wake area contraction A/2, and axial-climb induced velocity v_i(V_c) obeying v_i (v_i + V_c) = v_h^2 with 0 < v_i < v_h < v_i + V_c; (2) exact exponential Stokes velocity relaxation ||v(t) - u|| = exp(-t/tau_s) ||v_0 - u|| and integrated slip <= tau_s ||v_0 - u||; (3) jet-side no-capture obstruction when V_a <= v_jet and strictly positive Stokes radial deflection under outflow; (4) upper-hemisphere incompressible streamtube capture radius r_cap(V_c) = R sqrt(1 + v_i(V_c)/V_c) strictly exceeding R for all V_c, v_h > 0 with strict climb-speed monotonicity; and (5) 3D spherical bluff-body dipole streamline outward deflection rho_0 < rho and off-center inflow velocity dominance.",
+      "statement": "Machine-checked derivations for an idealized actuator disc and Stokes particles. (1) From mass, momentum and energy conservation of a uniformly loaded disc in axial climb V_c >= 0: far-wake increment w = 2 v_i, v_i (v_i + V_c) = T/(2 rho A), v_i = (sqrt(V_c^2 + 4 v_h^2) - V_c)/2, wake area A_w (V_c + 2 v_i) = A (V_c + v_i) (A_w = A/2 in hover), with solvability. (2) The streamtube capture radius r_c^2/R^2 = (1 + sqrt(1 + 4 (v_h/V_c)^2))/2 > 1, derived from streamtube mass conservation. (3) The linear Stokes ODE v' = (g(t) - v)/tau, solutions defined on all of R: uniqueness, exponential relaxation, slip displacement bound tau |v0 - u|, ramp-flow lag a tau (a limit), and radial deflection u_r (T - tau (1 - exp(-T/tau))). (4) On-axis velocity (gamma/2)(1 + z/sqrt(R^2+z^2)) of a semi-infinite vortex cylinder of strength gamma, from integrating the ring kernel (the integral is 1 + z/sqrt(R^2+z^2)); its disc value is half the far-wake value, consistent with w = 2 v_i. Elementary supporting facts: closed-form inequalities for v_i and r_c, streamline displacement past a sphere. The ring Biot-Savart kernel and sphere stream function are modelling inputs; descent states and particle capture criteria are not treated.",
       "proof": "results/rotor-inflow-capture-barriers/PROOF.md",
       "tests": [
         "test_rotor_inflow.py"
@@ -4799,23 +4799,58 @@
         "files": [
           "formal/Formal/Physics/RotorInflow.lean"
         ],
-        "statement_correspondence": "results/rotor-inflow-capture-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib derivations listed in FORMALIZATION.md. Modelling inputs (disc conservation laws, streamtube mass balance, Stokes ODE, ring Biot-Savart kernel, sphere stream function) are hypotheses or integrands. Descent states, particle capture criteria and nonlinear drag are not formalized.",
         "theorems": [
+          "Formal.Physics.RotorInflow.actuator_disc_derivation",
+          "Formal.Physics.RotorInflow.actuator_disc_exists",
+          "Formal.Physics.RotorInflow.climb_root_eq",
+          "Formal.Physics.RotorInflow.capture_radius_from_streamtube",
+          "Formal.Physics.RotorInflow.capture_radius_from_actuator_disc",
           "Formal.Physics.RotorInflow.actuator_disc_momentum",
-          "Formal.Physics.RotorInflow.stokes_relaxation_envelope",
-          "Formal.Physics.RotorInflow.slipstream_deflection_wall",
           "Formal.Physics.RotorInflow.upward_suction_magnify",
-          "Formal.Physics.RotorInflow.bluff_body_offset_dom"
+          "Formal.Physics.RotorInflow.stokes_ode_unique",
+          "Formal.Physics.RotorInflow.stokes_const_flow_solution",
+          "Formal.Physics.RotorInflow.stokes_relaxation_envelope",
+          "Formal.Physics.RotorInflow.stokes_displacement",
+          "Formal.Physics.RotorInflow.stokes_ramp_lag",
+          "Formal.Physics.RotorInflow.stokes_radial_deflection",
+          "Formal.Physics.RotorInflow.vortex_cylinder_axis_integral",
+          "Formal.Physics.RotorInflow.vortex_cylinder_half_rule",
+          "Formal.Physics.RotorInflow.sphere_streamline_displacement"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Rankine-Froude actuator-disc momentum and climb inflow, Stokes exponential relaxation and slip lag, jet-side deflection obstruction, upper-hemisphere suction capture magnification, and 3D spherical bluff-body streamline deflection."
+        "statement_correspondence": "results/rotor-inflow-capture-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1017/CBO9780511813535",
-          "recorded": "2026-12-02"
+          "url": "https://doi.org/10.1017/CBO9780511574481",
+          "recorded": "2026-12-06",
+          "title": "The Elements of Aerofoil and Airscrew Theory"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9781139235655",
+          "recorded": "2026-12-06",
+          "title": "Rotorcraft Aeromechanics"
+        },
+        {
+          "url": "https://ntrs.nasa.gov/citations/19930083618",
+          "recorded": "2026-12-06",
+          "title": "The normal component of the induced velocity in the vicinity of a lifting rotor and some examples of its application"
+        },
+        {
+          "url": "https://doi.org/10.1063/1.864230",
+          "recorded": "2026-12-06",
+          "title": "Equation of motion for a small rigid sphere in a nonuniform flow"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9780511800955",
+          "recorded": "2026-12-06",
+          "title": "An Introduction to Fluid Dynamics"
         }
       ],
-      "dependencies": []
+      "dependencies": [
+        "bluff-drag-finite-disk-inflow"
+      ],
+      "novelty": "known"
     },
     {
       "id": "shared-frame-stereo-bounds",
@@ -6975,11 +7010,11 @@
     },
     {
       "id": "bluff-drag-finite-disk-inflow",
-      "title": "Bluff-body quadratic drag, finite-disk axial inflow envelope, and duct aperture barriers",
+      "title": "Quadratic-drag fall, source-disc axial inflow integral, and the Stokes-Newton drag crossover",
       "subject": "Fluid mechanics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact fluid-mechanics theorems: (1) Newtonian quadratic-drag terminal velocity v_t = sqrt(2 m g / (rho Cd A)) solves (1/2) rho Cd A v_t^2 = m g and decreases in Cd; (2) exact finite-disk axial decay f(R, z) = 1 - z / sqrt(R^2 + z^2) lies in (0, 1], equals 1 at z = 0, and strictly decreases in z; (3) exact two-sided algebraic sandwich R^2 / (2(R^2 + z^2)) < f(R, z) < R^2 / (2 z^2) for all R, z > 0; (4) Stokes-vs-Newtonian Reynolds crossover Re_c = 24 / Cd; and (5) projected tilted duct aperture A0 cos(theta) strictly decreases on (0, pi/2].",
+      "statement": "Machine-checked results under stated modelling inputs. (1) The Newton-drag fall ODE v' = g - (rho Cd A/(2m)) v^2, v(0)=0 has the explicit solution v_t (1-q)/(1+q), q = exp(-2 g t/v_t): strictly increasing, bounded by v_t = sqrt(2 m g/(rho Cd A)), tending to v_t; v_t is the unique positive equilibrium (uniqueness of the initial-value solution is not formalized). (2) Integrating the point-source kernel over a disc of radius R gives on the axis ∫_0^R r z/(r^2+z^2)^(3/2) dr = 1 - z/sqrt(R^2+z^2) for z > 0, so the finite-disc profile is derived rather than defined. (3) The profile is positive, <= 1, strictly decreasing in z, and satisfies R^2/(2(R^2+z^2)) < f < R^2/(2 z^2). (4) From Stokes and Newton force laws on a sphere, Newton drag exceeds Stokes drag iff Re > 24/Cd. (5) Elementary: tilted aperture A0 cos(theta) strictly decreases on (0, pi/2].",
       "proof": "results/bluff-drag-finite-disk-inflow/PROOF.md",
       "tests": [
         "test_bluff_disk.py"
@@ -6992,23 +7027,27 @@
         "files": [
           "formal/Formal/Physics/BluffDisk.lean"
         ],
-        "statement_correspondence": "results/bluff-drag-finite-disk-inflow/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib. The fall solution, source-disc axial integral, profile properties, force-law crossover and aperture monotonicity are proved; the drag laws and source kernel are modelling inputs. Initial-value uniqueness for the fall ODE and sharpness of the envelope constants are not formalized.",
         "theorems": [
+          "Formal.Physics.BluffDisk.quadratic_drag_fall",
           "Formal.Physics.BluffDisk.newton_term_velocity",
+          "Formal.Physics.BluffDisk.source_disc_axis_integral",
           "Formal.Physics.BluffDisk.finite_disk_decay",
           "Formal.Physics.BluffDisk.finite_disk_envelope",
-          "Formal.Physics.BluffDisk.reynolds_crossover",
+          "Formal.Physics.BluffDisk.stokes_newton_force_crossover",
           "Formal.Physics.BluffDisk.duct_tilt_aperture"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Newtonian terminal velocity, finite-disk axial inflow decay and two-sided algebraic envelope, Stokes-vs-Newtonian Reynolds crossover, and tilted duct aperture."
+        "statement_correspondence": "results/bluff-drag-finite-disk-inflow/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1017/CBO9780511800955",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "An Introduction to Fluid Dynamics"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "acoustic-startle-stealth-barriers",

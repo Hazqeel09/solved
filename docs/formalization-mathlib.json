@@ -744,10 +744,12 @@
     {
       "file": "formal/Formal/Physics/BluffDisk.lean",
       "theorems": [
-        "Formal.Physics.BluffDisk.newton_term_velocity",
+        "Formal.Physics.BluffDisk.quadratic_drag_fall",
+        "Formal.Physics.BluffDisk.source_disc_axis_integral",
         "Formal.Physics.BluffDisk.finite_disk_decay",
         "Formal.Physics.BluffDisk.finite_disk_envelope",
-        "Formal.Physics.BluffDisk.reynolds_crossover",
+        "Formal.Physics.BluffDisk.newton_term_velocity",
+        "Formal.Physics.BluffDisk.stokes_newton_force_crossover",
         "Formal.Physics.BluffDisk.duct_tilt_aperture"
       ]
     },
@@ -959,11 +961,22 @@
     {
       "file": "formal/Formal/Physics/RotorInflow.lean",
       "theorems": [
+        "Formal.Physics.RotorInflow.climb_root_eq",
+        "Formal.Physics.RotorInflow.actuator_disc_derivation",
+        "Formal.Physics.RotorInflow.actuator_disc_exists",
+        "Formal.Physics.RotorInflow.capture_radius_from_streamtube",
+        "Formal.Physics.RotorInflow.capture_radius_from_actuator_disc",
         "Formal.Physics.RotorInflow.actuator_disc_momentum",
+        "Formal.Physics.RotorInflow.stokes_ode_unique",
+        "Formal.Physics.RotorInflow.stokes_const_flow_solution",
         "Formal.Physics.RotorInflow.stokes_relaxation_envelope",
-        "Formal.Physics.RotorInflow.slipstream_deflection_wall",
+        "Formal.Physics.RotorInflow.stokes_displacement",
+        "Formal.Physics.RotorInflow.stokes_ramp_lag",
+        "Formal.Physics.RotorInflow.stokes_radial_deflection",
         "Formal.Physics.RotorInflow.upward_suction_magnify",
-        "Formal.Physics.RotorInflow.bluff_body_offset_dom"
+        "Formal.Physics.RotorInflow.vortex_cylinder_axis_integral",
+        "Formal.Physics.RotorInflow.vortex_cylinder_half_rule",
+        "Formal.Physics.RotorInflow.sphere_streamline_displacement"
       ]
     },
     {
