@@ -186,6 +186,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Exact register requirements for a fixed one-shot DAG](results/one-shot-registers/PROOF.md) | proof-draft | none |
+| [A seven-vertex DAG on which no visit rule bounds the pebbling number exactly](results/dag-visit-bound-gap/PROOF.md) | finite-verification | none |
 
 ## Linear algebra
 

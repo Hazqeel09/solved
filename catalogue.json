@@ -9577,6 +9577,52 @@
       ],
       "dependencies": [],
       "novelty": "known"
+    },
+    {
+      "id": "dag-visit-bound-gap",
+      "title": "A seven-vertex DAG on which no visit rule bounds the pebbling number exactly",
+      "subject": "Graph algorithms",
+      "status": "finite-verification",
+      "review": "independent-review-pending",
+      "statement": "For the DAG on {0,...,6} with edges 0>3 0>4 1>3 1>4 1>6 2>5 2>6 3>2 3>6 4>2 4>5 6>5, the black pebbling number with recomputation is 5 (4 with sliding), while the maximum over every visit rule r (Definition 1 of Bilardi and De Stefani, arXiv 2210.01897) of the boundary complexity b_r of the reverse DAG is 3, so the visit lower bound is not exactly tight under either pebbling convention. An exhaustive enumeration up to isomorphism finds no DAG with at most 6 vertices with p != max_r b_r + 1 (no sliding) and exactly 15 on 7 vertices (243,668 DAGs, 243,653 tight). The seven-vertex DAG's values were checked by two independent programs and by the module here; the 15 non-tight DAGs by the implementer's search and a second implementer-written program; the n = 6 and n = 7 tightness counts by one program (a subset of witnesses was re-verified), and n <= 5 by an independent reviewer program. This does NOT resolve the open question of Bilardi and De Stefani, which asks for tightness up to constant factors. Their Theorem 5 is correct under their sliding convention; without sliding p >= b_r + 1 is a trivial sharpening. For in-forests, p = b_top + 1 was observed computationally for n <= 8 only and is close to classical tree-pebbling results.",
+      "proof": "results/dag-visit-bound-gap/PROOF.md",
+      "tests": [
+        "test_dag_pebbling.py"
+      ],
+      "implementation": [
+        "solved/dag_pebbling.py",
+        "checks/dag_visit_gap.py",
+        "checks/expected/dag-visit-gap.json"
+      ],
+      "formalization": {
+        "status": "none",
+        "files": [],
+        "scope": "No proof-assistant formalization is claimed. All results are finite computations."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.4230/LIPIcs.FSTTCS.2022.7",
+          "recorded": "2026-12-06",
+          "title": "The DAG Visit Approach for Pebbling and I/O Lower Bounds"
+        },
+        {
+          "url": "https://doi.org/10.1007/3-540-40064-8_6",
+          "recorded": "2026-12-06",
+          "title": "On the Space and Access Complexity of Computation DAGs"
+        },
+        {
+          "url": "https://arxiv.org/abs/2410.20547",
+          "recorded": "2026-12-06",
+          "title": "A universal bound on the space complexity of Directed Acyclic Graph computations"
+        },
+        {
+          "url": "https://doi.org/10.1016/0020-0190(80)90136-2",
+          "recorded": "2026-12-06",
+          "title": "The space complexity of pebble games on trees"
+        }
+      ],
+      "dependencies": [],
+      "novelty": "mixed"
     }
   ]
 }

@@ -1,0 +1,100 @@
+{
+  "edges": [
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      6,
+      5
+    ]
+  ],
+  "max_boundary_complexity_full_definition_1": 3,
+  "max_boundary_complexity_without_empty_enablers": 3,
+  "n": 7,
+  "pebbling_number": 5,
+  "pebbling_number_sliding": 4,
+  "rule_behaviours_full_definition_1": 728271,
+  "rule_behaviours_without_empty_enablers": 4608,
+  "schedule": [
+    [
+      "place",
+      0
+    ],
+    [
+      "place",
+      1
+    ],
+    [
+      "place",
+      3
+    ],
+    [
+      "place",
+      4
+    ],
+    [
+      "remove",
+      0
+    ],
+    [
+      "place",
+      2
+    ],
+    [
+      "place",
+      6
+    ],
+    [
+      "remove",
+      1
+    ],
+    [
+      "place",
+      5
+    ]
+  ],
+  "schedule_complete": true,
+  "schedule_peak": 5,
+  "top_rule_boundary_complexity": 2
+}
