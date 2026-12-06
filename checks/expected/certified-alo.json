@@ -1,0 +1,42 @@
+[
+  {
+    "certified": 7,
+    "logit_bound_over_error_max": "1.969e+02",
+    "logit_bound_over_error_median": "9.101e+00",
+    "logit_bound_over_error_min": "5.976e+00",
+    "max_logit_bound": "4.098e+01",
+    "name": "k2-zero-sum",
+    "samples": 8,
+    "violations": 0
+  },
+  {
+    "certified": 8,
+    "logit_bound_over_error_max": "4.113e+01",
+    "logit_bound_over_error_median": "6.031e+00",
+    "logit_bound_over_error_min": "2.045e+00",
+    "max_logit_bound": "2.280e+00",
+    "name": "k3-penalised",
+    "samples": 9,
+    "violations": 0
+  },
+  {
+    "certified": 10,
+    "logit_bound_over_error_max": "1.119e+02",
+    "logit_bound_over_error_median": "3.682e+00",
+    "logit_bound_over_error_min": "2.189e+00",
+    "max_logit_bound": "2.320e+01",
+    "name": "k4-zero-sum",
+    "samples": 10,
+    "violations": 0
+  },
+  {
+    "certified": 2,
+    "logit_bound_over_error_max": "8.102e+03",
+    "logit_bound_over_error_median": "4.053e+03",
+    "logit_bound_over_error_min": "3.497e+00",
+    "max_logit_bound": "8.376e+02",
+    "name": "k3-wide",
+    "samples": 5,
+    "violations": 0
+  }
+]

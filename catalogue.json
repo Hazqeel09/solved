@@ -9898,6 +9898,87 @@
       ],
       "dependencies": [],
       "novelty": "mixed"
+    },
+    {
+      "id": "certified-alo-multinomial",
+      "title": "A computable per-sample certificate for approximate leave-one-out in L2-penalised multinomial logistic regression",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Let F(phi) = sum_j [lse(A_j phi) - (A_j phi)_{y_j}] + (1/2) phi' Lam phi with Lam >= 0 diagonal, phi_hat any point with Hessian H > 0, and fix a sample i with G = F minus its term, N = Hess G(phi_hat) = H - A_i' S_i A_i, leverage eta_i = lambda_max(S_i Gamma_i) < 1. Let phi~ be the one-Newton-step (ALO) point, g^ = grad G(phi~) computed exactly, gamma = (g^' N^{-1} g^)^{1/2}, rho = max_{j != i} range(A_j (phi~ - phi_hat)), q = max_{j != i} q_j / sqrt(1 - eta_i) with q_j the largest pairwise-difference norm of A_j H^{-1} A_j', and a = q gamma e^rho < 1. Then G has a unique minimiser phi* (the exact leave-i-out fit), ||phi* - phi~||_N <= -ln(1 - a)/q, and with c = A_i N^{-1} g^, kappa = rho + q tau, r2 = sqrt(lambda_max(A_i N^{-1} A_i')) (e^kappa - 1) gamma, the second Newton step satisfies ||A_i phi* - (A_i phi~ - c)||_2 <= r2, so ||c|| - r2 <= ||A_i phi* - A_i phi~||_2 <= ||c|| + r2 (a-posteriori sharpness (||c|| + r2)/(||c|| - r2) when r2 < ||c||), plus explicit loss bounds from convexity and a second-order Taylor bound (not the exact maximum over the logit ball). The proof uses a range-seminorm form of generalised self-concordance of softmax cross-entropy with constant 1 and no Lipschitz or strong-convexity constants; it covers an unpenalised zero-sum intercept and weights. Finite verification with interval arithmetic (mpmath.iv) against exact 50-digit refits: 1258 certified (sample, fit) pairs on a 144-configuration edge-case grid (K = 2, 3, 4; p > n; lam in {10, 0.1, 0.001}; high leverage; separable; singleton classes; exact and perturbed fits), 0 violations; median bound/true-error ratio 2.0 for the ALO logits (the first draft of the certificate had 120) and 22 for the second step, with large ratios (90th percentile 27) at high leverage. Not a theorem about floating point: the arah float64 implementation uses a conditioning margin and is not outward-rounded. Not formalized; independent review pending.",
+      "proof": "results/certified-alo-multinomial/PROOF.md",
+      "tests": [
+        "test_certified_alo.py"
+      ],
+      "implementation": [
+        "solved/certified_alo.py",
+        "checks/certified_alo.py",
+        "checks/expected/certified-alo.json"
+      ],
+      "formalization": {
+        "status": "none",
+        "files": [],
+        "scope": "No proof-assistant formalization is claimed. The theorem is proved on paper; the implementation is tested against exact refits on a finite grid."
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1801.10243",
+          "recorded": "2026-12-07",
+          "title": "A scalable estimate of the out-of-sample prediction error via approximate leave-one-out cross-validation"
+        },
+        {
+          "url": "https://arxiv.org/abs/2003.00617",
+          "recorded": "2026-12-07",
+          "title": "Approximate Cross-validation: Guarantees for Model Assessment and Selection"
+        },
+        {
+          "url": "https://arxiv.org/abs/1806.00550",
+          "recorded": "2026-12-07",
+          "title": "A Swiss Army Infinitesimal Jackknife"
+        },
+        {
+          "url": "https://arxiv.org/abs/2303.02732",
+          "recorded": "2026-12-07",
+          "title": "Iterative Approximate Cross-Validation"
+        },
+        {
+          "url": "https://arxiv.org/abs/1905.13289",
+          "recorded": "2026-12-07",
+          "title": "On the Accuracy of Influence Functions for Measuring Group Effects"
+        },
+        {
+          "url": "https://arxiv.org/abs/1911.03030",
+          "recorded": "2026-12-07",
+          "title": "Certified Data Removal from Machine Learning Models"
+        },
+        {
+          "url": "https://arxiv.org/abs/0910.4627",
+          "recorded": "2026-12-07",
+          "title": "Self-concordant analysis for logistic regression"
+        },
+        {
+          "url": "https://arxiv.org/abs/1902.03046",
+          "recorded": "2026-12-07",
+          "title": "Beyond Least-Squares: Fast Rates for Regularized Empirical Risk Minimization through Self-Concordance"
+        },
+        {
+          "url": "https://arxiv.org/abs/1703.04599",
+          "recorded": "2026-12-07",
+          "title": "Generalized Self-Concordant Functions: A Recipe for Newton-Type Methods"
+        },
+        {
+          "url": "https://arxiv.org/abs/1905.13657",
+          "recorded": "2026-12-07",
+          "title": "Approximate Cross-Validation in High Dimensions with Guarantees"
+        },
+        {
+          "url": "https://arxiv.org/abs/2310.17629",
+          "recorded": "2026-12-07",
+          "title": "Approximate Leave-one-out Cross Validation for Regression with l1 Regularizers"
+        }
+      ],
+      "dependencies": [],
+      "novelty": "mixed"
     }
   ]
 }

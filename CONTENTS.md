@@ -275,6 +275,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Renyi divergence on finite spaces: composition, post-processing, order monotonicity, and the Gaussian mechanism](results/renyi-dp-composition-barriers/PROOF.md) | proof-draft | complete |
 | [InfoNCE lower bound on mutual information (finite), with elementary alignment-uniformity, EWC-quadratic, KV-cache and attention-sink identities](results/contrastive-ewc-kv-barriers/PROOF.md) | proof-draft | complete |
 | [e-LOND on a reused panel: validity under adaptive queries with one-bit feedback](results/elond-adaptive-reuse/PROOF.md) | proof-draft | none |
+| [A computable per-sample certificate for approximate leave-one-out in L2-penalised multinomial logistic regression](results/certified-alo-multinomial/PROOF.md) | proof-draft | none |
 
 ## Matroid theory
 

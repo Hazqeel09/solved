@@ -27,7 +27,7 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 
 <!-- BEGIN GENERATED LEAN STATUS -->
 
-**Catalogue:** 163 entries (157 proof drafts, 6 finite verification records). Lean: 125 complete, 13 supporting lemmas only, 25 not formalized. Novelty: 1 new, 45 mixed, 117 known results. Independently reviewed: 0 of 163.
+**Catalogue:** 164 entries (158 proof drafts, 6 finite verification records). Lean: 125 complete, 13 supporting lemmas only, 26 not formalized. Novelty: 1 new, 46 mixed, 117 known results. Independently reviewed: 0 of 164.
 
 ✅ Complete formalization of the entry's stated main claim · 🟡 Checked supporting lemmas · ⬜ No Lean formalization.
 
@@ -196,6 +196,7 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 | [Two random-feature ridge plateaus cannot identify the Bayes noise: confounding, stability and nearest-neighbour upper bounds](results/noise-misspecification-confounding/PROOF.md) | ⬜ Not formalized |
 | [e-LOND on a reused panel: validity under adaptive queries with one-bit feedback](results/elond-adaptive-reuse/PROOF.md) | ⬜ Not formalized |
 | [Integer bit allocation as a multiple-choice knapsack: exactness conditions for the Lagrangian greedy and a computable gap certificate](results/mixed-precision-bit-allocation/PROOF.md) | ⬜ Not formalized |
+| [A computable per-sample certificate for approximate leave-one-out in L2-penalised multinomial logistic regression](results/certified-alo-multinomial/PROOF.md) | ⬜ Not formalized |
 
 <!-- END GENERATED LEAN STATUS -->
 
