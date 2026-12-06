@@ -1,4 +1,4 @@
-"""Variational Goodhart bounds, heavy-tail Rényi/χ² rescue, and Gibbs phase transitions.
+"""Finite-space KL, χ² and Gibbs bounds for proxy over-optimization, and tilting-curve phase transitions.
 
 Companion to ``results/variational-goodhart-bounds/PROOF.md`` and the Lean 4 / Mathlib
 formalization in ``formal/Formal/Stats/GoodhartBounds.lean``.
@@ -6,8 +6,8 @@ formalization in ``formal/Formal/Stats/GoodhartBounds.lean``.
 Exact ``fractions.Fraction`` arithmetic is used for discrete means, variances, covariances,
 Pearson χ²-divergence, Kish relative effective sample size (ESS), multi-proxy ensemble variance
 quadratic forms, and conditional top-α event distributions. Numerically stable transcendental
-routines evaluate Gibbs tilts, cumulant generating functions, KL / Rényi divergences, Sanov
-Bernoulli-KL Goodhart bounds, Catastrophic Goodhart witnesses, and the exact zero-covariance
+routines evaluate Gibbs tilts, cumulant generating functions, KL / Rényi divergences, Bernoulli-KL
+bounds for bounded errors, the two-point variance-separation witness, and the zero-covariance
 Goodhart peak β*.
 """
 
@@ -257,12 +257,12 @@ def cov_float(p: Sequence[float], f: Sequence[float], g: Sequence[float]) -> flo
     return sum(pi * (fi - mf) * (gi - mg) for pi, fi, gi in zip(p, f, g))
 
 
-def catastrophic_goodhart_witness(
+def two_point_variance_separation_witness(
     kl_budget: float,
     sigma: float,
     target_damage: float,
 ) -> tuple[list[float], list[float], list[float]]:
-    """Construct a 2-state Catastrophic Goodhart witness matching Theorem 2f.
+    """Construct a 2-state witness for the two-point KL-versus-variance separation (Lean ``kl_two_point_variance_separation``).
 
     Uses the minimal exponential scale ``T`` (growing only logarithmically in
     ``target_damage / (sigma * kl_budget)``, avoiding IEEE-754 underflow) with
@@ -289,7 +289,7 @@ def catastrophic_goodhart_witness(
                 ]
                 return p, q, eps
         big_t = max(big_t + 2.0, big_t * 1.25)
-    raise RuntimeError("failed to construct catastrophic witness within iteration limit")
+    raise RuntimeError("failed to construct two-point separation witness within iteration limit")
 
 
 def find_goodhart_peak(

@@ -5,6 +5,7 @@ Uses only Python stdlib ``unittest.TestCase`` (no external test runner required)
 
 from __future__ import annotations
 
+import itertools
 import math
 import random
 import unittest
@@ -101,8 +102,8 @@ class GoodhartHierarchyAndRescueTests(unittest.TestCase):
             self.assertEqual(gb.exact_variance(p, eps_star), chi2)
             self.assertEqual(gb.exact_mean(q, eps_star) - gb.exact_mean(p, eps_star), chi2)
 
-    def test_sanov_bounded_and_renyi_lq_bounds(self):
-        """Theorems 2(1) and 2(5): Sanov Bernoulli-KL and general Rényi-r L^s rescue."""
+    def test_bounded_kl_and_renyi_lq_bounds(self):
+        """Theorems 2(1) and 2(5): Bernoulli-KL (data-processing) bound and general Rényi-r L^s bound."""
         rng = random.Random(303)
         for _ in range(50):
             n = rng.randint(2, 6)
@@ -116,8 +117,8 @@ class GoodhartHierarchyAndRescueTests(unittest.TestCase):
             kl = gb.kl_divergence(q, p)
             mq = gb.mean_float(q, eps)
             mp = gb.mean_float(p, eps)
-            sanov = gb.binary_kl((mq - a) / (b - a), (mp - a) / (b - a))
-            self.assertLessEqual(sanov, kl + 1e-12)
+            bern_kl = gb.binary_kl((mq - a) / (b - a), (mp - a) / (b - a))
+            self.assertLessEqual(bern_kl, kl + 1e-12)
             self.assertLessEqual(abs(mq - mp), (b - a) * math.sqrt(kl / 2.0) + 1e-12)
 
             for r in (1.5, 2.0, 3.0, 5.0):
@@ -126,15 +127,15 @@ class GoodhartHierarchyAndRescueTests(unittest.TestCase):
                 dr = gb.renyi_divergence(r, q, p)
                 self.assertLessEqual(abs(mq), lq_norm * math.exp(dr / s) + 1e-11)
 
-    def test_catastrophic_goodhart_kl_impossibility_witness(self):
-        """Theorem 2(6): arbitrarily small KL budget still allows arbitrarily large damage."""
+    def test_two_point_variance_separation_witness(self):
+        """Result 8 (two-point KL-versus-variance separation): fixed KL, unbounded E_q[eps]."""
         for kl_budget, sigma, target in [
             (0.5, 1.0, 10.0),
             (0.05, 1.0, 50.0),
             (0.01, 0.25, 100.0),
             (2.0, 3.0, 1000.0),
         ]:
-            p, q, eps = gb.catastrophic_goodhart_witness(kl_budget, sigma, target)
+            p, q, eps = gb.two_point_variance_separation_witness(kl_budget, sigma, target)
             self.assertAlmostEqual(sum(p), 1.0, places=15)
             self.assertAlmostEqual(sum(q), 1.0, places=15)
             self.assertAlmostEqual(gb.mean_float(p, eps), 0.0, places=11)
@@ -221,13 +222,71 @@ class ValidationEdgeCasesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             gb.renyi_divergence(1.0, [0.5, 0.5], [0.5, 0.5])
         with self.assertRaises(ValueError):
-            gb.catastrophic_goodhart_witness(0.0, 1.0, 10.0)
+            gb.two_point_variance_separation_witness(0.0, 1.0, 10.0)
         with self.assertRaises(ValueError):
             gb.exact_equicorrelated_variance_floor(3, 1, Fraction(-2, 3))
         with self.assertRaises(ValueError):
             gb.exact_conditional_pmf([Fraction(1, 2), Fraction(1, 2)], set())
         with self.assertRaises(ValueError):
             gb.find_goodhart_peak([0.5, 0.5], [0.0, 1.0], [1.0, 0.0])
+
+
+class BruteForceOracleTests(unittest.TestCase):
+    """Oracles built from first principles on small finite spaces."""
+
+    def test_equicorrelated_variance_and_unique_minimizer_by_enumeration(self) -> None:
+        # eps_k = Z0 + Z_k with independent Rademacher Z's: sigma^2 = 2, rho = 1/2, K = 3.
+        K = 3
+        points = list(itertools.product((-1, 1), repeat=K + 1))
+        p = [Fraction(1, len(points))] * len(points)
+        eps = [[x[0] + x[k + 1] for x in points] for k in range(K)]
+        sigma2, rho = Fraction(2), Fraction(1, 2)
+        grid = [Fraction(a, 6) for a in range(-6, 13)]
+        best = None
+        minimizers = []
+        for w0 in grid:
+            for w1 in grid:
+                w2 = 1 - w0 - w1
+                w = (w0, w1, w2)
+                var = gb.exact_variance(
+                    p, [sum(w[k] * eps[k][i] for k in range(K)) for i in range(len(points))]
+                )
+                self.assertEqual(var, sigma2 * (rho + (1 - rho) * sum(x * x for x in w)))
+                if best is None or var < best:
+                    best, minimizers = var, [w]
+                elif var == best:
+                    minimizers.append(w)
+        self.assertEqual(best, sigma2 * (rho + (1 - rho) / K))
+        self.assertEqual(minimizers, [(Fraction(1, 3),) * 3])
+        self.assertGreaterEqual(best, rho * sigma2)
+
+    def test_top_alpha_events_attain_both_divergences(self) -> None:
+        p = [Fraction(1, 8), Fraction(1, 8), Fraction(1, 4), Fraction(1, 2)]
+        seen = 0
+        for mask in range(1, 1 << len(p)):
+            a = sum((p[i] for i in range(len(p)) if mask >> i & 1), Fraction(0))
+            q = [p[i] / a if mask >> i & 1 else Fraction(0) for i in range(len(p))]
+            chi2 = gb.exact_chi2_divergence(q, p)
+            self.assertEqual(chi2, 1 / a - 1)
+            kl = sum(qi * math.log(float(qi / pi)) for qi, pi in zip(q, p) if qi > 0)
+            self.assertAlmostEqual(kl, math.log(float(1 / a)), delta=1e-12)  # float sanity
+            seen += 1
+        self.assertEqual(seen, 15)
+
+    def test_chi2_rescue_by_exhaustive_search_over_integer_errors(self) -> None:
+        p = [Fraction(1, 2), Fraction(1, 3), Fraction(1, 6)]
+        q = [Fraction(1, 6), Fraction(1, 6), Fraction(2, 3)]
+        chi2 = gb.exact_chi2_divergence(q, p)
+        worst = Fraction(0)
+        for e in itertools.product(range(-4, 5), repeat=3):
+            gap = abs(gb.exact_mean(q, e) - gb.exact_mean(p, e))
+            var = gb.exact_variance(p, e)
+            self.assertLessEqual(gap * gap, var * chi2)
+            worst = max(worst, gap * gap)
+        # extremal error attains equality
+        es = gb.exact_chi2_extremal_error(q, p)
+        gap = gb.exact_mean(q, es) - gb.exact_mean(p, es)
+        self.assertEqual(gap * gap, gb.exact_variance(p, es) * chi2)
 
 
 if __name__ == "__main__":

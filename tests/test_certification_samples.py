@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import math
 import unittest
 from fractions import Fraction
@@ -122,6 +123,74 @@ class CertificationSamplesTests(unittest.TestCase):
         self.assertAlmostEqual(bernoulli_kl(0.05, 0.10), 0.016707, delta=1e-6)
         for a in (0.01, 0.1, 0.4):
             self.assertAlmostEqual(bernoulli_kl(a, a), 0.0, delta=1e-12)
+
+
+class EnumerationOracleTests(unittest.TestCase):
+    """Oracles that enumerate the actual product law on {0,1}^n (not the closed form)."""
+
+    @staticmethod
+    def _zero_prob(p: Fraction, n: int) -> Fraction:
+        total = Fraction(0)
+        for x in itertools.product((0, 1), repeat=n):
+            if sum(x) == 0:
+                w = Fraction(1)
+                for xi in x:
+                    w *= p if xi else 1 - p
+                total += w
+        return total
+
+    def test_zero_violation_probability_by_enumeration(self) -> None:
+        for n in range(0, 9):
+            for p in (Fraction(1, 10), Fraction(1, 3), Fraction(1, 2), Fraction(9, 10)):
+                self.assertEqual(self._zero_prob(p, n), zero_violation_prob(p, n))
+
+    def test_sup_over_noncompliant_region_is_attained_at_alpha(self) -> None:
+        # sup_{p >= alpha} P_p(0 violations) = (1-alpha)^n, attained at p = alpha.
+        for alpha in (Fraction(1, 20), Fraction(1, 10), Fraction(1, 4)):
+            for n in (1, 3, 6, 8):
+                grid = [alpha + Fraction(k, 40) * (1 - alpha) for k in range(0, 40)]
+                vals = [self._zero_prob(p, n) for p in grid]
+                self.assertEqual(max(vals), (1 - alpha) ** n)
+                self.assertEqual(vals[0], (1 - alpha) ** n)
+                self.assertTrue(all(a >= b for a, b in zip(vals, vals[1:])))
+
+    def test_certification_is_sound_for_every_noncompliant_p(self) -> None:
+        for alpha, delta in ((Fraction(1, 4), Fraction(1, 5)), (Fraction(1, 2), Fraction(1, 8))):
+            n = min_trials(alpha, delta)
+            for k in range(0, 101):
+                p = alpha + (1 - alpha) * Fraction(k, 100)
+                self.assertLessEqual(self._zero_prob(p, n), delta)
+
+    def test_detection_bounds_hold_for_the_exactly_optimal_test(self) -> None:
+        # Le Cam: the best test has error sum = sum_x min(P1(x), P2(x)) (enumerated exactly).
+        # Float inequalities below are exact-slack sanity checks (tolerance 1e-12).
+        for n in range(1, 8):
+            for p1, p2 in ((0.1, 0.3), (0.2, 0.5), (0.05, 0.1)):
+                err = 0.0
+                for x in itertools.product((0, 1), repeat=n):
+                    a = b = 1.0
+                    for xi in x:
+                        a *= p1 if xi else 1 - p1
+                        b *= p2 if xi else 1 - p2
+                    err += min(a, b)
+                delta = err / 2
+                if not 0 < delta < 0.5:
+                    continue
+                nkl = n * bernoulli_kl(p1, p2)
+                self.assertGreaterEqual(nkl + 1e-12, 2 * (1 - 2 * delta) ** 2)
+                self.assertGreaterEqual(nkl + 1e-12, math.log(1 / (4 * delta * (1 - delta))))
+
+    def test_boundary_alpha_delta_values(self) -> None:
+        self.assertEqual(min_trials(Fraction(1, 2), Fraction(1, 2)), 1)
+        self.assertEqual(zero_violation_prob(Fraction(1, 2), 0), 1)
+        with self.assertRaises(ValueError):
+            zero_violation_prob(Fraction(-1, 10), 3)
+        with self.assertRaises(ValueError):
+            zero_violation_prob(Fraction(11, 10), 3)
+        self.assertEqual(zero_violation_prob(Fraction(0), 3), 1)
+        self.assertEqual(zero_violation_prob(Fraction(1), 3), 0)
+        with self.assertRaises(ValueError):
+            zero_violation_prob(Fraction(1, 2), -1)
 
 
 if __name__ == "__main__":

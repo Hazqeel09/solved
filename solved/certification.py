@@ -88,7 +88,9 @@ def zero_violation_prob(p: RationalLike, n: int) -> Fraction:
     """Exact zero-violation probability ``(1 - p)^n``."""
     if n < 0:
         raise ValueError("n must be non-negative")
-    pf = _as_open_unit_fraction(p, "p")
+    pf = Fraction(p)
+    if not (Fraction(0) <= pf <= Fraction(1)):
+        raise ValueError(f"p must lie in [0, 1], got {p!r}")
     return (Fraction(1) - pf) ** n
 
 

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import itertools
 import math
+import random
 import unittest
 from fractions import Fraction
 
@@ -99,7 +101,7 @@ class DistributionShiftTests(unittest.TestCase):
             return fin_mean_exact(dist, [abs(hx - fx) for hx, fx in zip(h, f, strict=True)])
 
         self.assertEqual(abs_risk(p, h_opt, f_p) + abs_risk(q, h_opt, f_q), floor)
-        # Any other hypothesis must have joint risk >= floor and obey sharp Ben-David
+        # Any other hypothesis must have joint risk >= floor and obey the TV domain-adaptation
         h_test = [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)]
         self.assertGreaterEqual(abs_risk(p, h_test, f_p) + abs_risk(q, h_test, f_q), floor)
         self.assertLessEqual(
@@ -209,6 +211,126 @@ class DistributionShiftTests(unittest.TestCase):
             clipped_iw_exact([Fraction(1)], [Fraction(1)], [Fraction(2)], Fraction(1), Fraction(1))
         with self.assertRaises(ValueError):
             optimal_clipped_iw_threshold(-0.1, 10)
+
+
+class BruteForceOracleTests(unittest.TestCase):
+    """Exhaustive / enumerative oracles on small finite spaces (exact Fractions)."""
+
+    @staticmethod
+    def _rand_pmf(rng: random.Random, n: int) -> list[Fraction]:
+        w = [rng.randint(0, 6) for _ in range(n)]
+        if sum(w) == 0:
+            w[0] = 1
+        s = sum(w)
+        return [Fraction(x, s) for x in w]
+
+    def test_tv_equals_max_over_events_and_over_01_losses(self) -> None:
+        rng = random.Random(20261206)
+        for _ in range(60):
+            n = rng.randint(1, 5)
+            p, q = self._rand_pmf(rng, n), self._rand_pmf(rng, n)
+            best_event = max(
+                sum(q[i] - p[i] for i in range(n) if mask >> i & 1) for mask in range(1 << n)
+            )
+            self.assertEqual(best_event, fin_tv_exact(p, q))
+            # sup over losses in [0,1] of E_q l - E_p l is attained at a 0-1 loss.
+            self.assertEqual(
+                best_event,
+                max(
+                    fin_mean_exact(q, loss) - fin_mean_exact(p, loss)
+                    for loss in itertools.product((0, 1), repeat=n)
+                ),
+            )
+
+    def test_covariate_shift_constant_one_is_attained(self) -> None:
+        rng = random.Random(7)
+        for _ in range(40):
+            n = rng.randint(2, 5)
+            p, q = self._rand_pmf(rng, n), self._rand_pmf(rng, n)
+            tv = fin_tv_exact(p, q)
+            h = [1 if p[i] <= q[i] else 0 for i in range(n)]
+            risk_q = sum(q[i] * h[i] for i in range(n))  # f = 0, loss |h - f|
+            risk_p = sum(p[i] * h[i] for i in range(n))
+            self.assertEqual(risk_q, risk_p + tv)
+
+    def test_genuine_ben_david_hdh_bound_exhaustive(self) -> None:
+        # Finite class H of {0,1}-valued hypotheses on a 3-point space, all labelings fP, fQ.
+        rng = random.Random(1995)
+        funcs = list(itertools.product((0, 1), repeat=3))
+
+        def dis(m: list[Fraction], g: tuple, g2: tuple) -> Fraction:
+            return sum((m[i] for i in range(3) if g[i] != g2[i]), Fraction(0))
+
+        for _ in range(12):
+            p, q = self._rand_pmf(rng, 3), self._rand_pmf(rng, 3)
+            H = rng.sample(funcs, rng.randint(1, 5))
+            half_d = max(abs(dis(q, a, b) - dis(p, a, b)) for a in H for b in H)
+            for fP in funcs:
+                for fQ in funcs:
+                    for h in H:
+                        for hs in H:
+                            lhs = dis(q, h, fQ)
+                            rhs = dis(p, h, fP) + half_d + dis(p, hs, fP) + dis(q, hs, fQ)
+                            self.assertLessEqual(lhs, rhs)
+
+    def test_concept_drift_floor_by_exhaustive_minimization(self) -> None:
+        rng = random.Random(99)
+        for _ in range(30):
+            n = 3
+            p, q = self._rand_pmf(rng, n), self._rand_pmf(rng, n)
+            fp = [rng.randint(0, 2) for _ in range(n)]
+            fq = [rng.randint(0, 2) for _ in range(n)]
+            best = min(
+                sum(p[i] * abs(h[i] - fp[i]) + q[i] * abs(h[i] - fq[i]) for i in range(n))
+                for h in itertools.product(range(3), repeat=n)
+            )
+            floor, _ = concept_drift_floor_exact(p, q, fp, fq)
+            self.assertEqual(best, floor)
+
+    def test_chi2_by_definition_and_anchoring_cap_by_scan(self) -> None:
+        rng = random.Random(3)
+        for _ in range(40):
+            n = rng.randint(2, 5)
+            p, q = self._rand_pmf(rng, n), self._rand_pmf(rng, n)
+            for lam in (Fraction(1, 10), Fraction(1, 2), Fraction(9, 10), Fraction(1)):
+                m = [(1 - lam) * a + lam * b for a, b in zip(p, q)]
+                chi2 = sum(
+                    (b - a) ** 2 / a for a, b in zip(m, q) if a > 0
+                )  # a = 0 implies b = 0 since lam > 0
+                self.assertLessEqual(chi2, (1 - lam) / lam)
+                if lam < 1 and all(a * b == 0 for a, b in zip(p, q)):
+                    self.assertEqual(chi2, (1 - lam) / lam)
+        # Equality branch, reached deterministically: disjoint supports give equality ...
+        p, q = (
+            [Fraction(1, 2), Fraction(1, 2), Fraction(0)],
+            [Fraction(0), Fraction(0), Fraction(1)],
+        )
+        for lam in (Fraction(1, 10), Fraction(1, 2), Fraction(9, 10)):
+            m = [(1 - lam) * a + lam * b for a, b in zip(p, q)]
+            self.assertEqual(sum((b - a) ** 2 / a for a, b in zip(m, q)), (1 - lam) / lam)
+        # ... and overlapping supports give strict inequality.
+        p, q = [Fraction(1, 2), Fraction(1, 2)], [Fraction(1, 4), Fraction(3, 4)]
+        lam = Fraction(1, 2)
+        m = [(1 - lam) * a + lam * b for a, b in zip(p, q)]
+        self.assertLess(sum((b - a) ** 2 / a for a, b in zip(m, q)), (1 - lam) / lam)
+
+    def test_clipped_bias_bound_by_direct_computation(self) -> None:
+        rng = random.Random(11)
+        for _ in range(60):
+            n = rng.randint(2, 5)
+            p = [Fraction(rng.randint(1, 6)) for _ in range(n)]
+            p = [x / sum(p) for x in p]
+            q = self._rand_pmf(rng, n)
+            loss = [Fraction(rng.randint(0, 8), 8) for _ in range(n)]
+            M = Fraction(rng.randint(1, 12), 2)
+            wM = [min(q[i] / p[i], M) for i in range(n)]
+            bias = sum(q[i] * loss[i] for i in range(n)) - sum(
+                p[i] * wM[i] * loss[i] for i in range(n)
+            )
+            chi2 = sum(q[i] ** 2 / p[i] for i in range(n)) - 1
+            self.assertGreaterEqual(bias, 0)
+            self.assertLessEqual(bias, Fraction(1) / (4 * M) * (1 + chi2))
+            self.assertLessEqual(sum(p[i] * (wM[i] * loss[i]) ** 2 for i in range(n)), M)
 
 
 if __name__ == "__main__":

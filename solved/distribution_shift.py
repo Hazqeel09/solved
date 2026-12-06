@@ -7,15 +7,16 @@ oracles corresponding to ``results/distribution-shift-barriers`` and
 - Exact TV oscillation risk-shift envelope and two-level attainment witness.
 - Exact covariate-shift importance-weighted risk decomposition, variance
   explosion bounds, and Kish effective sample factor ``1 / (1 + chi^2(Q || P))``.
-- Sharp Ben-David domain adaptation bound and exact concept-drift impossibility
-  floor ``sum_x min(P_x, Q_x) |f_P(x) - f_Q(x)|`` with attainment witness.
+- Total-variation domain-adaptation bound (a triangle inequality; the genuine
+  Ben-David d_{H delta H} bound is checked in the tests by exhaustive enumeration)
+  and the concept-drift impossibility floor ``sum_x min(P_x, Q_x) |f_P(x) - f_Q(x)|`` with attainment witness.
 - Optimal discrete ``0``-``1`` transport coupling ``pi*(x, y)`` attaining ``TV(P, Q)``.
 - Exact multi-target Pythagorean risk decomposition and irreducible Bayes
   conflict floor ``C(pi, P, y)`` (including shared-marginal pairwise formula).
 - Active target-domain anchoring ``P_lambda = (1 - lambda) P + lambda Q`` exact
   ``chi^2`` collapse and support-independent cap ``(1 - lambda) / lambda``.
-- Exact clipped importance-weighting bias-variance trade-off and optimal
-  clipping threshold ``M*(n) = (n (1 + chi^2)^2 / 8)^(1/3)``.
+- Clipped importance-weighting bias and variance bounds and the (heuristic, not
+  formalized) clipping threshold ``M*(n) = (n (1 + chi^2)^2 / 8)^(1/3)``.
 """
 
 from __future__ import annotations

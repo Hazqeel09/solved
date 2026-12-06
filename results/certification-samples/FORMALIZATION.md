@@ -1,30 +1,42 @@
-# Formal statement correspondence
+# Formalization: certification-samples
 
-All main claims of [PROOF.md](PROOF.md) are formalized in the Lean 4.34.1 / Mathlib project
-`formal/` in [`formal/Formal/Stats/Divergence.lean`](../../formal/Formal/Stats/Divergence.lean) and
-[`formal/Formal/Stats/Certification.lean`](../../formal/Formal/Stats/Certification.lean).
+- Lean modules: [`formal/Formal/Stats/Certification.lean`](../../formal/Formal/Stats/Certification.lean)
+  (namespace `Solved.Stats.Certification`) and
+  [`formal/Formal/Stats/Divergence.lean`](../../formal/Formal/Stats/Divergence.lean)
+  (namespace `Solved.Stats`).
+- Toolchain: Lean 4.34.1 with Mathlib (pinned in `formal/lake-manifest.json`).
+- Status: `complete` for Results 1-4 of PROOF.md.
 
-| Mathematical object or theorem | Lean definition or theorem |
-|---|---|
-| Total variation $\mathrm{TV}(P, Q)$ and KL divergence $\mathrm{KL}(P \| Q)$ on finite types | `Solved.Stats.finTV`, `Solved.Stats.finKL` ([`Divergence.lean`](../../formal/Formal/Stats/Divergence.lean)) |
-| Binary KL divergence $\mathrm{kl}(a \| b)$ and $n$-fold i.i.d. Bernoulli law | `Solved.Stats.binKL`, `Solved.Stats.iidLaw`, `Solved.Stats.bernPMF` |
-| Le Cam's two-point inequality, Gibbs' inequality, log-sum inequality, data processing inequality, tensorization | `le_cam_two_point`, `finKL_nonneg`, `log_sum_ineq`, `binKL_le_finKL`, `finKL_iid` |
-| Binary Pinsker inequality $2(a-b)^2 \le \mathrm{kl}(a \| b)$ for $a\in[0,1]$, $b\in(0,1)$ | `Solved.Stats.two_mul_sq_le_binKL` |
-| Finite Pinsker inequality $2\,\mathrm{TV}(P,Q)^2 \le \mathrm{KL}(P \| Q)$ | `Solved.Stats.two_mul_finTV_sq_le_finKL` |
-| Sharp Bretagnolle–Huber inequality $e^{-\mathrm{KL}(P\|Q)} \le 1 - \mathrm{TV}(P,Q)^2$ | `Solved.Stats.exp_neg_finKL_le_one_sub_finTV_sq` |
-| Its logarithmic form $-\ln(1-\mathrm{TV}(P,Q)^2) \le \mathrm{KL}(P \| Q)$ when $\mathrm{TV}(P,Q)<1$ | `Solved.Stats.neg_log_one_sub_finTV_sq_le_finKL` |
-| Minimal zero-violation sample size $n^\ast(\alpha, \delta) = \lceil \ln\delta / \ln(1 - \alpha) \rceil$ | `Solved.Stats.Certification.minTrials` ([`Certification.lean`](../../formal/Formal/Stats/Certification.lean)) |
-| Theorem 1: $(1 - \alpha)^n \le \delta \iff \ln\delta / \ln(1 - \alpha) \le n$ | `Solved.Stats.Certification.zero_violation_iff` |
-| Theorem 1 & Proposition 2: admissibility and strict minimality of $n^\ast(\alpha, \delta)$ | `Solved.Stats.Certification.minTrials_spec` |
-| Theorem 3a: Pinsker lower bound $2(1 - 2\delta)^2 \le n\,\mathrm{kl}(p_1 \| p_2)$ for every randomized test | `Solved.Stats.Certification.detection_lower_bound_pinsker` |
-| Theorem 3b: Bretagnolle–Huber lower bound $\ln(1/(4\delta(1-\delta))) \le n\,\mathrm{kl}(p_1 \| p_2)$ for every randomized test | `Solved.Stats.Certification.detection_lower_bound_bh` |
-| Theorem 4a: $\ln(1-2\alpha)/\ln(1-\alpha) > 2$, $(1-2\alpha)^{n^\ast} < \delta^2$, and separation $< \delta$ | `Solved.Stats.Certification.log_ratio_doubled_gt_two`, `Solved.Stats.Certification.zero_violation_doubled_lt_sq` |
-| Theorem 4b: halved-rate certification ceiling $(1 - \alpha/2)^{n^\ast} \le \delta^{\ln(3/4)/\ln(1/2)} < \delta^{2/5}$ | `Solved.Stats.Certification.zero_violation_halved_le` |
+| PROOF.md result | Lean theorem | Content of the Lean statement |
+|---|---|---|
+| 1(a) | `Solved.Stats.Certification.zero_violation_sup` | for `alpha < 1`, every `n`: `(1-alpha)^n` is the greatest element of `{ iidLaw n (bernPMF p) (fun _ => false) \| alpha <= p <= 1 }` |
+| 1(a) | `Solved.Stats.Certification.zero_violation_prob_eq` | `iidLaw n (bernPMF p) (fun _ => false) = (1-p)^n` for all real `p` |
+| 1(b) | `Solved.Stats.Certification.zero_violation_iff` | `0<alpha<1`, `0<delta`: `(1-alpha)^n <= delta <-> log delta / log (1-alpha) <= n` |
+| 1(c) | `Solved.Stats.Certification.minTrials_spec` | `minTrials alpha delta = ceil(log delta / log(1-alpha))` satisfies `(1-alpha)^n <= delta` and every `m < n` has `delta < (1-alpha)^m` |
+| 2 | `Solved.Stats.Certification.zero_violation_minimal_sample` | `0<alpha<1`, `0<delta<1`, `n = minTrials alpha delta`: every `p in [alpha,1]` has zero-violation probability `<= delta` at `n`; every `m < n` has some `p in [alpha,1]` with probability `> delta` |
+| 3 | `Solved.Stats.Certification.detection_lower_bound_pinsker` | `p1,p2 in (0,1)`, `delta <= 1/2`, `phi in [0,1]` with `sum (1-phi) P1 + sum phi P2 <= 2 delta` (on `iidLaw` of `bernPMF`): `2(1-2 delta)^2 <= n * binKL p1 p2` |
+| 3 | `Solved.Stats.Certification.detection_lower_bound_bh` | same with `0 < delta < 1/2`: `log(1/(4 delta (1-delta))) <= n * binKL p1 p2` |
+| 4(a) | `Solved.Stats.Certification.log_ratio_doubled_gt_two` | `0<alpha<1/2`: `2 < log(1-2alpha)/log(1-alpha)` |
+| 4(a) | `Solved.Stats.Certification.zero_violation_doubled_lt_sq` | `0<alpha<1/2`, `0<delta<1`: `(1-2alpha)^n < delta^2` and `abs((1-alpha)^n - (1-2alpha)^n) < delta` at `n = minTrials alpha delta` |
+| 4(b) | `Solved.Stats.Certification.zero_violation_halved_le` | `0<alpha<=1/2`, `0<delta<1`: `(1-alpha/2)^n <= delta^(log(3/4)/log(1/2)) < delta^(2/5)` at `n = minTrials alpha delta` |
 
-Every registered theorem is checked by `#guard_msgs` in
-[`formal/FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean) to depend only on the
-standard Lean axioms `[propext, Classical.choice, Quot.sound]`, with no `sorry`, `admit`, or
-`native_decide`.
+Supporting results in `Divergence.lean` used by Result 3 (all in `Solved.Stats`):
+`le_cam_two_point`, `finKL_nonneg` (Gibbs), `log_sum_ineq`, `binKL_le_finKL` (data processing),
+`finKL_iid` (tensorization), `two_mul_sq_le_binKL` (binary Pinsker),
+`two_mul_finTV_sq_le_finKL` (Pinsker), `exp_neg_finKL_le_one_sub_finTV_sq`
+(`exp(-KL) <= 1 - TV^2`), `neg_log_one_sub_finTV_sq_le_finKL`.
 
-**Outside this formalization.** Floating-point decimal values in the worked table (checked
-separately in Python) and any claims of priority or downstream application.
+## Modelling assumptions taken as hypotheses
+
+None beyond the stated parameter ranges. The i.i.d. Bernoulli model is the definition of
+`iidLaw n (bernPMF p)`; tests `phi` are `[0,1]`-valued functions on `Fin n -> Bool`.
+
+## Not formalized
+
+- Numerical worked values (Python only).
+- That the detection bounds are not sharp / that no better test exists: not claimed.
+
+## Trust
+
+Kernel-checked Lean. The axiom audit is the generated file
+[`formal/FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean).

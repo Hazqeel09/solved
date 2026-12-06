@@ -29,18 +29,18 @@ These are exact computer certificates in Python. They are **not claimed as resul
 | [Maximal-energy integral circulant graphs of order 2^a p^b](results/icg-energy-even-orders/PROOF.md) | [✅ Complete](results/icg-energy-even-orders/FORMALIZATION.md) |
 | [Maximal-energy integral circulant graphs with two symbolic primes](results/icg-energy-two-symbolic-primes/PROOF.md) | [✅ Complete](results/icg-energy-two-symbolic-primes/FORMALIZATION.md) |
 | [The maximal energy of integral circulant graphs of order 2p^b](results/icg-energy-2pb/PROOF.md) | [✅ Complete](results/icg-energy-2pb/FORMALIZATION.md) |
-| [Exact sample requirements for certifying a bounded violation rate](results/certification-samples/PROOF.md) | [✅ Complete](results/certification-samples/FORMALIZATION.md) |
+| [Zero-violation sample sizes, two-point detection lower bounds, and the bounding-versus-detecting gap](results/certification-samples/PROOF.md) | [✅ Complete](results/certification-samples/FORMALIZATION.md) |
 | [Sharp ranking envelopes under total variation overlap](results/separability-ceiling/PROOF.md) | [✅ Complete](results/separability-ceiling/FORMALIZATION.md) |
 | [Measurement complexity of adaptive threshold screening](results/cohort-classification-cost/PROOF.md) | [✅ Complete](results/cohort-classification-cost/FORMALIZATION.md) |
 | [Sharp correlated portfolio hit-probability bounds and submodular certificates](results/correlated-portfolio-bounds/PROOF.md) | [✅ Complete](results/correlated-portfolio-bounds/FORMALIZATION.md) |
 | [Spherical separation obstructions and bipartite reconciliation duality](results/spherical-epitope-separation/PROOF.md) | [✅ Complete](results/spherical-epitope-separation/FORMALIZATION.md) |
 | [Multi-species equilibrium Hopfield barriers and therapeutic-window limits](results/equilibrium-hopfield-barrier/PROOF.md) | [✅ Complete](results/equilibrium-hopfield-barrier/FORMALIZATION.md) |
 | [Sharp nonlinear thermodynamic response bounds for nonequilibrium Markov networks](results/nonequilibrium-nonlinear-response/PROOF.md) | [✅ Complete](results/nonequilibrium-nonlinear-response/FORMALIZATION.md) |
-| [Variational Goodhart theory, heavy-tail Renyi/chi-squared rescue, and Gibbs phase transitions](results/variational-goodhart-bounds/PROOF.md) | [✅ Complete](results/variational-goodhart-bounds/FORMALIZATION.md) |
+| [Finite-space KL, chi-squared and Gibbs bounds for proxy over-optimization (Goodhart)](results/variational-goodhart-bounds/PROOF.md) | [✅ Complete](results/variational-goodhart-bounds/FORMALIZATION.md) |
 | [Exact kinetic proofreading error-dissipation and multi-stage yield-error barriers](results/kinetic-proofreading-barriers/PROOF.md) | [✅ Complete](results/kinetic-proofreading-barriers/FORMALIZATION.md) |
 | [Exact non-asymptotic free-energy perturbation, Bennett acceptance ratio, and Jarzynski bias barriers](results/jarzynski-fep-barriers/PROOF.md) | [✅ Complete](results/jarzynski-fep-barriers/FORMALIZATION.md) |
 | [Information-geometric active experimental design, Kiefer-Wolfowitz duality, and batch correlation loss](results/active-design-optimality/PROOF.md) | [✅ Complete](results/active-design-optimality/FORMALIZATION.md) |
-| [Non-asymptotic distribution-shift risk envelopes, active target-domain anchoring, and multi-target conflict](results/distribution-shift-barriers/PROOF.md) | [✅ Complete](results/distribution-shift-barriers/FORMALIZATION.md) |
+| [Finite-space distribution-shift bounds: TV, importance weights, anchoring, and a Ben-David d_HΔH bound](results/distribution-shift-barriers/PROOF.md) | [✅ Complete](results/distribution-shift-barriers/FORMALIZATION.md) |
 | [Feynman-Kac and Sequential Monte Carlo steering, importance-sampling collapse, and optimal annealing barriers](results/feynman-kac-smc-barriers/PROOF.md) | [✅ Complete](results/feynman-kac-smc-barriers/FORMALIZATION.md) |
 | [Wyman protonation-linkage thermodynamics and sharp recycling-antibody pH-switch ceilings](results/wyman-ph-switch-barriers/PROOF.md) | [✅ Complete](results/wyman-ph-switch-barriers/FORMALIZATION.md) |
 | [Conformational pre-organization, subspace rigidification laws, and CS/IF kinetic reversal](results/preorganization-binding-barriers/PROOF.md) | [✅ Complete](results/preorganization-binding-barriers/FORMALIZATION.md) |

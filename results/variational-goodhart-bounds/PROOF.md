@@ -1,143 +1,164 @@
-# Variational Goodhart Theory, Heavy-Tail Rényi/$\chi^2$ Rescue, and Gibbs Phase Transitions
+# Finite-space KL, chi-squared and Gibbs bounds for proxy over-optimization (Goodhart)
 
-**Status:** proof-draft (complete Lean 4 / Mathlib formalization; independent mathematical review pending)
+## Setting
 
-## Problem Statement and Context
+All objects live on a finite set `X` with a base law `P0` with `P0(x) > 0` and `sum P0 = 1`
+(strict positivity of `P0` is assumed in every Lean theorem below except where the Lean statement
+requires only the hypotheses listed in FORMALIZATION.md). `Q` is any probability vector on `X`.
 
-In computational optimization, sequential Monte Carlo / Feynman–Kac steering, reinforcement learning from feedback, and virtual screening, one optimizes a **proxy score** $g : X \to \mathbb{R}$ in place of an unobservable **true utility** $u : X \to \mathbb{R}$, with proxy error $\varepsilon = g - u$, by reweighting or tilting a reference distribution $P_0$ to a selected distribution $Q$.
+- `E_Q[f] = sum Q f`, `Var`, `Cov` are the finite-space moments under the stated law.
+- `KL(Q||P0) = sum Q ln(Q/P0)`; `chi2(Q||P0) = sum P0 (Q/P0 - 1)^2`;
+  `D_r(Q||P0) = (1/(r-1)) ln sum P0 (Q/P0)^r` for `r > 1`; `ESS_rel = (sum Q^2/P0)^(-1)`.
+- `Lambda_g(b) = ln sum P0 e^{b g}` and the Gibbs tilt `P_b = P0 e^{b g - Lambda_g(b)}`.
+- `eps = g - u` is the proxy error (modelling vocabulary only; no claim depends on the
+  interpretation of `g` and `u`).
 
-KL-divergence regularization ($D_{\mathrm{KL}}(Q \| P_0) \le B$) is the standard safeguard against **Goodhart's Law** (over-optimization of $g$ degrading $u$). Recent theoretical work by El-Mhamdi and Hoang (2024) and Kwa, Thomas, and Garriga-Alonso (*NeurIPS* 2024, *Catastrophic Goodhart*) proved that KL regularization breaks down catastrophically when the proxy error $\varepsilon$ is heavy-tailed.
+Nothing here is a statement about reinforcement learning, language models or any application.
+Those are motivation only.
 
-Here we develop and machine-verify a **complete non-asymptotic variational Goodhart theory** on finite probability spaces $(X, P_0)$ ($P_0(x) > 0$, $\sum_x P_0(x) = 1$), unifying:
-1. Exact Gibbs–Donsker–Varadhan free-energy duality and fluctuation–dissipation identities along the tilting curve $P_\beta \propto P_0 e^{\beta g}$;
-2. The complete **tail-regime Goodhart hierarchy** — exact Sanov / Bernoulli-KL for bounded errors, sharp $\sigma\sqrt{2 D_{\mathrm{KL}}}$ for sub-Gaussian errors, **exact distribution-free $\chi^2$ / Kish-ESS rescue** $\sigma\sqrt{1/\mathrm{ESS}_{\mathrm{rel}} - 1}$ requiring only finite variance (with exact attainment for every $Q \ne P_0$), and general $L^s$ / Rényi-$r$ Hölder rescue;
-3. An explicit **non-asymptotic Catastrophic Goodhart impossibility theorem for KL** under unit-variance error, paired with exact $\chi^2$ detection;
-4. A **non-Gaussian finite-space Goodhart phase-transition theorem** establishing exact zero-covariance stationarity $\mathrm{Cov}_{P_{\beta^*}}(u, g) = 0$ at the interior optimum and guaranteed collapse beyond a finite threshold $\beta_{\mathrm{coll}}$;
-5. **Multi-proxy consensus variance reduction** and the **irreducible echo-chamber floor** $\rho\sigma^2$;
-6. **CVaR / top-$\alpha$ selection duality** linking $\alpha$-bounded tilts ($Q \le \alpha^{-1} P_0$) to both KL ($\ln(1/\alpha)$) and $\chi^2$ ($1/\alpha - 1$) ceilings and the Rockafellar–Uryasev–Chernoff free-energy bound.
+## Results
 
----
+1. **Gibbs variational identity (Donsker and Varadhan 1975; Gibbs variational principle).**
+   For `b > 0` (for `b < 0` the inequality reverses): `E_Q[g] - KL(Q||P0)/b = Lambda_g(b)/b - KL(Q||P_b)/b <= Lambda_g(b)/b`, with
+   equality iff `Q = P_b`; hence `E_Q[g] <= (Lambda_g(b) + KL(Q||P0))/b`.
+   Lean: `gibbs_variational_identity`, `donsker_varadhan_bound`.
+2. **Tilting-curve derivatives (standard exponential-family identities).** For all real `b`
+   and observable `u`: `Lambda_g' = E_{P_b}[g]`, `d/db E_{P_b}[u] = Cov_{P_b}(u,g)`,
+   `d/db E_{P_b}[g] = Var_{P_b}(g)`, `d/db KL(P_b||P0) = b Var_{P_b}(g)`.
+   Lean: `gibbs_fluctuation_dissipation`.
+3. **Bounded error (data processing for the Bernoulli image; Pinsker 1964; not Sanov's theorem).** If `a <= eps <= b`,
+   `a < b`, `a < E_P0[eps] < b`: `binKL((E_Q eps - a)/(b-a) || (E_P0 eps - a)/(b-a)) <= KL(Q||P0)`
+   and `|E_Q eps - E_P0 eps| <= (b-a) sqrt(KL/2)`.
+   Lean: `bounded_error_kl_bound`.
+4. **Sub-Gaussian error (transportation / Donsker-Varadhan argument; see Boucheron, Lugosi,
+   Massart 2013, Concentration Inequalities, Ch. 4).** If the centred CGFs of `+-eps` are
+   `<= sigma^2 l^2/2` for all `l > 0`, then `|E_Q eps - E_P0 eps| <= sigma sqrt(2 KL)`.
+   Lean: `subgaussian_goodhart_gap`.
+5. **Divergence chain.** `0 <= KL <= D_2 = ln(1+chi2) <= chi2`.
+   Lean: `kl_le_renyi2_le_chi2`.
+6. **chi-squared / Kish-ESS bound (Cauchy-Schwarz).** `|E_Q eps - E_P0 eps| <=
+   sqrt(Var_P0 eps) sqrt(chi2(Q||P0))` and `chi2 = 1/ESS_rel - 1`; the centred error
+   `eps*(x) = Q(x)/P0(x) - 1` has mean 0, variance `chi2`, and attains equality.
+   Lean: `chi2_ess_goodhart_rescue`.
+7. **Holder / Renyi bound.** For `1/r + 1/s = 1`, `r,s > 1`:
+   `|E_Q eps| <= (E_P0 |eps|^s)^(1/s) exp(D_r(Q||P0)/s)`. Lean: `renyi_lq_goodhart_rescue`.
+8. **Two-point KL-versus-variance separation** (elementary construction; see "Relation to
+   Kwa et al."). For every `B, sigma, M > 0` there are `p, q` on `Bool` and `eps` with
+   `E_p eps = 0`, `Var_p eps = sigma^2`, `KL(q||p) <= B`, `E_q eps >= M`, and
+   `E_q eps = sigma sqrt(chi2(q||p))`. Lean: `kl_two_point_variance_separation`.
+9. **Phase transition along the tilting curve (elementary analysis, finite space).** Assume
+   `Cov_P0(u,g) > 0` and `E_P0[u | g = g_max] < E_P0[u]`. Then `E_{P_b}[u] -> E_P0[u | g = g_max]`
+   as `b -> infinity`; there is `b_coll > 0` with `E_{P_b}[u] < E_P0[u]` for all `b >= b_coll`;
+   and there is `b* > 0` maximising `E_{P_b}[u]` over `b >= 0`, with `E_{P_b*}[u] > E_P0[u]` and
+   `Cov_{P_b*}(u,g) = 0`. (The Lean statement gives `b*` as a global maximiser over `[0, inf)`;
+   that `b* < b_coll` follows because `E_{P_b}[u] < E_P0[u] < E_{P_b*}[u]` for `b >= b_coll`.)
+   Lean: `goodhart_phase_transition`.
+10. **Several proxies.** For arbitrary real weights `w`, `eps_w = sum w_k eps_k`:
+    `Var_P0(eps_w) = sum_{j,k} w_j w_k Cov(eps_j, eps_k)` and
+    `|E_Q eps_w - E_P0 eps_w| <= sqrt(Var_P0 eps_w) sqrt(chi2)`. Lean: `consensus_goodhart_bound`.
+11. **Equicorrelated proxies.** If `Var eps_k = sigma^2`, `Cov(eps_j,eps_k) = rho sigma^2`
+    (`j != k`), `sum w = 1`: `V = sigma^2 (rho + (1-rho) sum w^2)`; for `rho <= 1`,
+    `V >= sigma^2 (rho + (1-rho)/K)`; for `0 <= rho <= 1`, `V >= rho sigma^2`. For `rho < 1`,
+    `sigma != 0` (and `K >= 1`): `V = sigma^2(rho + (1-rho)/K)` iff `w_k = 1/K` for all `k`. All of
+    Result 11 requires `sum w = 1` (with `w = 0` the variance is 0, not `>= rho sigma^2`).
+    Lean: `equicorrelated_consensus_floor`, `equicorrelated_uniform_unique` (new in this revision).
+12. **alpha-bounded tilts (CVaR; Rockafellar and Uryasev 2000).** If `0 < a` and `Q <= P0/a`:
+    `KL <= ln(1/a)`, `chi2 <= 1/a - 1`; for every event `E` with `P0(E) = a` the conditional law
+    `Q_E` satisfies `Q_E <= P0/a` and attains both bounds with equality. Under the extra
+    hypotheses: `|E_Q eps - E_P0 eps| <= sqrt(Var eps) sqrt(1/a - 1)`, and for sub-Gaussian `eps`
+    `<= sigma sqrt(2 ln(1/a))`, and `E_Q[L] <= (Lambda_L(b) + ln(1/a))/b` for `b > 0` only.
+    Lean: `cvar_top_alpha_div_bounds`, `cvar_goodhart_and_chernoff`.
 
-## Main Theorems
+## Proofs
 
-Let $P_0(x) > 0$ ($\sum_{x \in X} P_0(x) = 1$) be a base distribution on a finite set $X$, and let $Q(x) \ge 0$ ($\sum_x Q(x) = 1$) be any tilted distribution. Write $\Lambda_g(\beta) = \ln\sum_x P_0(x)e^{\beta g(x)}$, $P_\beta(x) = P_0(x)e^{\beta g(x) - \Lambda_g(\beta)}$, $\chi^2(Q \| P_0) = \sum_x P_0(x)(Q(x)/P_0(x) - 1)^2$, $\mathrm{ESS}_{\mathrm{rel}}(Q \| P_0) = (\sum_x Q(x)^2/P_0(x))^{-1}$, and $D_r(Q \| P_0) = \frac{1}{r - 1}\ln\sum_x P_0(x)(Q(x)/P_0(x))^r$ ($r > 1$).
+1. Expanding `KL(Q||P_b) = KL(Q||P0) - b E_Q[g] + Lambda_g(b)` and using `KL(Q||P_b) >= 0`
+   (Gibbs' inequality) gives the identity and inequality; equality iff `Q = P_b` is the
+   equality case of Gibbs' inequality.
+2. Differentiate the finite sums `sum P0 e^{bg}` and `sum P0 u e^{bg}`; the quotient rule gives
+   the covariance and variance; `KL(P_b||P0) = b E_{P_b}[g] - Lambda_g(b)` gives the last.
+3. Apply the finite data-processing inequality to `phi = (eps-a)/(b-a) in [0,1]`; then binary
+   Pinsker `2(x-y)^2 <= binKL(x||y)`.
+4. Donsker-Varadhan with `lambda eps` and the sub-Gaussian bound gives
+   `l (E_Q eps - mu) <= sigma^2 l^2/2 + KL`; optimise `l = sqrt(2KL)/sigma` (separate cases
+   `sigma = 0`, `KL = 0`); repeat for `-eps`.
+5. `ln t <= t - 1` applied to `(Q/P0)/sum(Q^2/P0)` gives `KL <= D_2`; `D_2 = ln(1+chi2)` is the
+   definition together with `sum Q^2/P0 = 1 + chi2`; `ln(1+x) <= x`.
+6. `E_Q eps - E_P0 eps = sum (sqrt P0 (eps - mu))(sqrt P0 (Q/P0 - 1))`; Cauchy-Schwarz.
+   For `eps*`: the sum equals `sum P0 (Q/P0-1)^2 = chi2 = sqrt(chi2) sqrt(chi2)`.
+7. Holder for `(P0^{1/r} Q/P0)(P0^{1/s}|eps|)`, then identify the first factor with
+   `exp(D_r/s)`.
+8. Take `T = max(4, 2B, 64M/(sigma B) + 4, 8/B)`, `p1 = e^{-T}`, `q1 = B/(2T)`, `p = Bern(p1)`,
+   `q = Bern(q1)`, `eps = (sigma sqrt((1-p1)/p1), -sigma sqrt(p1/(1-p1)))`. Then `E_p eps = 0`,
+   `Var_p eps = sigma^2`, `KL <= q1 T = B/2`, and `e^{T/2} >= T^2/8` yields `E_q eps >= M`. The
+   formula `E_q eps = sigma sqrt(chi2)` is a computation.
+9. Factor `e^{b g_max}`: non-maximal weights vanish, giving the limit and `b_coll`.
+   `d/db E_{P_b}[u] |_0 = Cov_P0(u,g) > 0` gives some `b1` with `E_{P_b1}[u] > E_P0[u]`; the
+   continuous function on a compact interval attains a maximum, interior because both endpoints
+   are strictly worse, and Fermat's rule gives `Cov = 0` (Result 2).
+10. Expand the variance of a linear combination and apply Result 6.
+11. `Cov(eps_j,eps_k) = rho sigma^2 + [j=k](1-rho)sigma^2`, so `V` is as stated; `sum w^2 >= 1/K`
+    and `sum w^2 >= 0`. For uniqueness: `sum (w_k - 1/K)^2 = sum w^2 - 1/K`, which vanishes iff
+    `w = 1/K`, and `(1-rho) sigma^2 > 0`.
+12. `Q <= P0/a` gives `ln(Q/P0) <= ln(1/a)` pointwise and `Q^2/P0 <= Q/a`; on `Q_E`, `KL =
+    ln(1/a)` and `chi2 = sum_E P0/a^2 - 1 = 1/a - 1` by direct evaluation. The rest follows from
+    Results 6, 4 and 1.
 
-### Theorem 1 (Gibbs–Donsker–Varadhan Free-Energy Identity & Fluctuation–Dissipation)
-1. **(Free-energy identity & uniqueness):** For every $\beta > 0$ and every distribution $Q$,
-   $$
-   \mathbb{E}_Q[g] - \frac{1}{\beta} D_{\mathrm{KL}}(Q \| P_0) \;=\; \frac{1}{\beta}\Lambda_g(\beta) - \frac{1}{\beta} D_{\mathrm{KL}}(Q \| P_\beta) \;\le\; \frac{1}{\beta}\Lambda_g(\beta),
-   $$
-   with equality **if and only if** $Q = P_\beta$. Consequently $\mathbb{E}_Q[g] \le (\Lambda_g(\beta) + D_{\mathrm{KL}}(Q \| P_0))/\beta$.
-2. **(Exact tilted derivatives):** For every $\beta \in \mathbb{R}$ and every observable $u : X \to \mathbb{R}$,
-   $$
-   \frac{d}{d\beta}\Lambda_g(\beta) = \mathbb{E}_{P_\beta}[g], \quad
-   \frac{d}{d\beta}\mathbb{E}_{P_\beta}[u] = \mathrm{Cov}_{P_\beta}(u, g), \quad
-   \frac{d}{d\beta}\mathbb{E}_{P_\beta}[g] = \mathrm{Var}_{P_\beta}(g) \ge 0, \quad
-   \frac{d}{d\beta} D_{\mathrm{KL}}(P_\beta \| P_0) = \beta\,\mathrm{Var}_{P_\beta}(g).
-   $$
+## Novelty and prior work
 
-### Theorem 2 (Tail-Regime Goodhart Hierarchy, Heavy-Tail Rescue, & KL Impossibility)
-1. **(Bounded error — exact Sanov / Bernoulli-KL & Pinsker corollary):** If $a \le \varepsilon(x) \le b$ ($a < b$) with $a < \mathbb{E}_{P_0}[\varepsilon] < b$, then
-   $$
-   d_{\mathrm{kl}}\!\left(\frac{\mathbb{E}_Q[\varepsilon] - a}{b - a} \;\Big\|\; \frac{\mathbb{E}_{P_0}[\varepsilon] - a}{b - a}\right) \le D_{\mathrm{KL}}(Q \| P_0),
-   \qquad
-   \bigl|\mathbb{E}_Q[\varepsilon] - \mathbb{E}_{P_0}[\varepsilon]\bigr| \le (b - a)\sqrt{\frac{D_{\mathrm{KL}}(Q \| P_0)}{2}}.
-   $$
-2. **(Sub-Gaussian error):** If $\Lambda_{\pm(\varepsilon - \mu_\varepsilon)}(\lambda) \le \frac{1}{2}\sigma^2\lambda^2$ for all $\lambda > 0$ ($\sigma \ge 0$), then
-   $$
-   \bigl|\mathbb{E}_Q[\varepsilon] - \mathbb{E}_{P_0}[\varepsilon]\bigr| \le \sigma\sqrt{2\,D_{\mathrm{KL}}(Q \| P_0)}.
-   $$
-3. **(Divergence hierarchy):** $0 \le D_{\mathrm{KL}}(Q \| P_0) \le D_2(Q \| P_0) = \ln\bigl(1 + \chi^2(Q \| P_0)\bigr) \le \chi^2(Q \| P_0)$.
-4. **(Heavy-tail-safe $\chi^2$ / Kish-ESS rescue & exact attainment):** With **zero** sub-Gaussian or MGF assumptions,
-   $$
-   \bigl|\mathbb{E}_Q[\varepsilon] - \mathbb{E}_{P_0}[\varepsilon]\bigr| \le \sqrt{\mathrm{Var}_{P_0}(\varepsilon)}\,\sqrt{\chi^2(Q \| P_0)} = \sqrt{\mathrm{Var}_{P_0}(\varepsilon)}\,\sqrt{\frac{1}{\mathrm{ESS}_{\mathrm{rel}}(Q \| P_0)} - 1}.
-   $$
-   For every $Q$, the centered extremal error $\varepsilon^*(x) = Q(x)/P_0(x) - 1$ satisfies $\mathbb{E}_{P_0}[\varepsilon^*] = 0$, $\mathrm{Var}_{P_0}(\varepsilon^*) = \chi^2(Q \| P_0)$, and attains **exact equality**.
-5. **(General $L^s$ / Rényi-$r$ rescue):** For conjugate exponents $r, s > 1$ ($\frac{1}{r} + \frac{1}{s} = 1$),
-   $$
-   \bigl|\mathbb{E}_Q[\varepsilon]\bigr| \le \bigl(\mathbb{E}_{P_0}[|\varepsilon|^s]\bigr)^{1/s}\,\exp\!\left(\frac{1}{s} D_r(Q \| P_0)\right).
-   $$
-6. **(Catastrophic Goodhart impossibility under KL):** For **every** KL budget $B > 0$, **every** variance scale $\sigma > 0$, and **every** damage threshold $M > 0$, there exist a 2-state probability space $(P_0, Q)$ and centered error $\varepsilon$ with $\mathbb{E}_{P_0}[\varepsilon] = 0$, $\mathrm{Var}_{P_0}(\varepsilon) = \sigma^2$, and $D_{\mathrm{KL}}(Q \| P_0) \le B$, yet $\mathbb{E}_Q[\varepsilon] \ge M$ (while $\chi^2$ detects the exact damage: $\mathbb{E}_Q[\varepsilon] = \sigma\sqrt{\chi^2(Q \| P_0)}$).
+Status: **mixed**, with almost everything known.
+- Known, with where each appears: Results 1-2 (Donsker and Varadhan 1975; the Gibbs variational
+  principle and exponential-family cumulant identities, Brown 1986, Fundamentals of Statistical Exponential Families, Ch. 2; chapter not re-checked); Result 3
+  (data processing and Pinsker 1964); Result 4 (transportation/Donsker-Varadhan argument,
+  Boucheron, Lugosi and Massart 2013, Ch. 4, Section 4.9 area, pinpoint not re-checked); Result 5,
+  6, 7 (Renyi 1961 ("On Measures of Entropy and Information"); Cauchy-Schwarz and Holder; the chi-squared bound is the standard
+  importance-weight second-moment argument, cf. Kish 1965); Result 10-11 (variance of a linear
+  combination; textbook); Result 12 (Rockafellar and Uryasev 2000, with the standard bound
+  `Q <= P0/a`).
+- Possibly new as stated: the combination in Result 9 (an interior optimum with `Cov = 0` along the
+  tilting curve under the trap condition) and the specific two-point example of Result 8. Both
+  are elementary. Search record (2026-12-06): arXiv API title queries (combinations of Goodhart, exponential
+  tilting, KL) returned no matching paper; two web searches (standard mode) on "Gibbs tilting ...
+  interior optimum zero covariance proxy over-optimization" found only related, not identical,
+  work: Kwa et al. arXiv:2407.14503 and Khalaf et al., "Inference-Time Reward Hacking in Large
+  Language Models", arXiv:2506.19248, which observe qualitatively that the true reward under
+  exponential tilting peaks and then collapses, and El-Mhamdi and Hoang arXiv:2410.09638. So the
+  qualitative phenomenon is known; only the finite-space statement with the stationarity
+  condition `Cov = 0` and the trap condition is not located in prior work. The search may be
+  incomplete.
 
-### Theorem 3 (Non-Gaussian Finite-Space Goodhart Phase-Transition Theorem)
-Suppose $\mathrm{Cov}_{P_0}(u, g) > 0$ and the proxy-maximizing slice $M_g = \{x \in X : g(x) = \max_y g(y)\}$ is a Goodhart trap: $\mathbb{E}_{P_0}[u \mid M_g] < \mathbb{E}_{P_0}[u]$. Then along $\beta \mapsto P_\beta$:
-1. $\lim_{\beta \to +\infty} \mathbb{E}_{P_\beta}[u] = \mathbb{E}_{P_0}[u \mid M_g]$;
-2. There exists $\beta_{\mathrm{coll}} > 0$ such that $\mathbb{E}_{P_\beta}[u] < \mathbb{E}_{P_0}[u]$ for **all** $\beta \ge \beta_{\mathrm{coll}}$;
-3. There exists an interior global maximizer $\beta^* \in (0, \beta_{\mathrm{coll}})$ of $\mathbb{E}_{P_\beta}[u]$ on $[0, \infty)$ satisfying $\mathbb{E}_{P_{\beta^*}}[u] > \mathbb{E}_{P_0}[u]$ and exact zero-covariance stationarity $\mathrm{Cov}_{P_{\beta^*}}(u, g) = 0$.
+### Relation to Kwa et al. (arXiv:2407.14503)
 
-### Theorem 4 (Multi-Proxy Consensus Goodhart Reduction & Echo-Chamber Floor)
-For $K$ proxies with errors $\varepsilon_1, \dots, \varepsilon_K$ and weights $w_1, \dots, w_K$ ($\sum_k w_k = 1$), $\bar{\varepsilon}_w = \sum_k w_k \varepsilon_k$ obeys
-$$
-\bigl|\mathbb{E}_Q[\bar{\varepsilon}_w] - \mathbb{E}_{P_0}[\bar{\varepsilon}_w]\bigr| \le \sqrt{\sum_{j,k} w_j w_k \mathrm{Cov}_{P_0}(\varepsilon_j, \varepsilon_k)}\,\sqrt{\chi^2(Q \| P_0)}.
-$$
-If the proxies are equicorrelated ($\mathrm{Var}_{P_0}(\varepsilon_k) = \sigma^2$, $\mathrm{Cov}_{P_0}(\varepsilon_j, \varepsilon_k) = \rho\sigma^2$ for $j \ne k$), then:
-- $\mathrm{Var}_{P_0}(\bar{\varepsilon}_w) = \sigma^2\bigl(\rho + (1 - \rho)\sum_k w_k^2\bigr)$,
-- For $\rho \le 1$, uniform weighting $w_k = 1/K$ achieves the global minimum $\sigma^2(\rho + (1 - \rho)/K)$,
-- **(Echo-chamber floor):** For $0 \le \rho \le 1$, **every** weighting and **every** $K \ge 1$ obeys $\mathrm{Var}_{P_0}(\bar{\varepsilon}_w) \ge \rho\sigma^2$.
+Kwa, Thomas and Garriga-Alonso, "Catastrophic Goodhart: regularizing RLHF with KL divergence
+does not mitigate heavy-tailed reward misspecification" (arXiv:2407.14503, NeurIPS 2024) call
+"catastrophic Goodhart" the situation where, for a heavy-tailed error distribution, some
+policies obtain arbitrarily high proxy reward with KL to the base model going to zero while the
+true utility stays no higher than the base model. Result 8 is different: the base law, tilt and
+error are chosen after the budget `B` and target `M`, the error has fixed finite variance (so it
+is not heavy-tailed in that paper's sense), and it states only that `E_q[eps]` is unbounded under
+a fixed KL budget. It is consistent with Result 6 (a `chi2` bound is the right control under a
+variance assumption) but does not formalize the paper's theorem. The earlier statement that
+Result 8 is "the Catastrophic Goodhart impossibility theorem" is withdrawn.
+The paper by El-Mhamdi and Hoang (arXiv:2410.09638) concerns tail conditions for the correlation
+between goal and measure under optimisation; none of its results is formalized here.
 
-### Theorem 5 (CVaR / Top-$\alpha$ Selection Duality & Escape-Resilience Bridge)
-For any tail level $\alpha \in (0, 1]$ and any $\alpha$-bounded tilt $Q$ ($Q(x) \le \alpha^{-1} P_0(x)$ for all $x$):
-1. $D_{\mathrm{KL}}(Q \| P_0) \le \ln(1/\alpha)$ and $\chi^2(Q \| P_0) \le \frac{1}{\alpha} - 1$, with **exact simultaneous equality** for the conditional distribution $Q_E = P_0(\cdot \mid E)$ on any event $E$ of mass $P_0(E) = \alpha$;
-2. Consequently, $|\mathbb{E}_Q[\varepsilon] - \mathbb{E}_{P_0}[\varepsilon]| \le \sqrt{\mathrm{Var}_{P_0}(\varepsilon)}\sqrt{\frac{1}{\alpha} - 1}$ (heavy-tailed), $|\mathbb{E}_Q[\varepsilon] - \mathbb{E}_{P_0}[\varepsilon]| \le \sigma\sqrt{2\ln(1/\alpha)}$ (sub-Gaussian), and $\mathbb{E}_Q[L] \le \frac{\Lambda_L(\beta) + \ln(1/\alpha)}{\beta}$ for every loss $L$ and $\beta > 0$ (Rockafellar–Uryasev–Chernoff ceiling).
+## Verification
 
----
+Lean: `formal/Formal/Stats/GoodhartBounds.lean` (imports `Formal.Stats.Divergence`); see
+FORMALIZATION.md. Python (`solved/goodhart_bounds.py`, `tests/test_goodhart_bounds.py`) checks
+the formulas against independent brute-force enumeration on small finite spaces (see tests).
 
-## Proof Outlines
+## Scope and limitations
 
-- **Theorem 1:** Direct algebraic expansion of $D_{\mathrm{KL}}(Q \| P_\beta) = D_{\mathrm{KL}}(Q \| P_0) - \beta\mathbb{E}_Q[g] + \Lambda_g(\beta)$ combines with Gibbs' inequality $D_{\mathrm{KL}}(Q \| P_\beta) \ge 0$; strictness of $\ln u \le u - 1$ ($u > 0$, equality iff $u = 1$) characterizes $Q = P_\beta$. Differentiating $M_g(\beta)$ and $N_u(\beta)/M_g(\beta)$ by the quotient rule produces $\mathbb{E}_{P_\beta}[g]$, $\mathrm{Cov}_{P_\beta}(u, g)$, $\mathrm{Var}_{P_\beta}(g)$, and $\frac{d}{d\beta}(\beta\mathbb{E}_{P_\beta}[g] - \Lambda_g(\beta)) = \beta\mathrm{Var}_{P_\beta}(g)$.
-- **Theorem 2:**
-  - (1) Applying data processing (`binKL_le_finKL` from `Formal/Stats/Divergence.lean`) to $\varphi(x) = (\varepsilon(x) - a)/(b - a) \in [0, 1]$ yields the Sanov bound, and binary Pinsker (`two_mul_sq_le_binKL`) yields the $(b - a)\sqrt{\mathrm{KL}/2}$ corollary.
-  - (2) Optimizing Donsker–Varadhan over $\lambda = \sqrt{2 D_{\mathrm{KL}}}/\sigma > 0$ (with boundary handling for $\sigma = 0$ and $D_{\mathrm{KL}} = 0$) gives $\sigma\sqrt{2 D_{\mathrm{KL}}}$.
-  - (3)–(5) $\ln u \le u - 1$ applied to $(Q/P_0)/(\sum Q^2/P_0)$ proves $D_{\mathrm{KL}} \le D_2 \le \chi^2$. Rewriting $\mathbb{E}_Q[\varepsilon] - \mathbb{E}_{P_0}[\varepsilon] = \sum_x (\sqrt{P_0}(\varepsilon - \mu_\varepsilon))(\sqrt{P_0}(Q/P_0 - 1))$ and applying Cauchy–Schwarz gives the $\chi^2$ / ESS rescue; Hölder's inequality on $(P_0^{1/r} Q/P_0)(P_0^{1/s}|\varepsilon|)$ gives the general Rényi-$r$ rescue.
-  - (6) Take $T = \max(4, 2B, 64 M/(\sigma B) + 4, 8/B)$, $p_1 = e^{-T}$, $q_1 = B/(2T) \le 1/4$, $P_0 = \mathrm{Bern}(p_1)$, $Q = \mathrm{Bern}(q_1)$, and $\varepsilon = (\sigma\sqrt{(1-p_1)/p_1}, -\sigma\sqrt{p_1/(1-p_1)})$. Then $\mathbb{E}_{P_0}[\varepsilon] = 0$, $\mathrm{Var}_{P_0}(\varepsilon) = \sigma^2$, $D_{\mathrm{KL}}(Q \| P_0) \le q_1 T = B/2 \le B$, while $e^{T/2} \ge T^2/8$ forces $\mathbb{E}_Q[\varepsilon] = \sigma\frac{q_1 - p_1}{\sqrt{p_1(1-p_1)}} \ge \frac{\sigma B T}{32} \ge M$ and equals $\sigma\sqrt{\chi^2(Q \| P_0)}$.
-- **Theorem 3:** Factoring $e^{\beta g_{\max}}$ from numerator and denominator sends all non-maximizing weights $e^{\beta(g(x) - g_{\max})} \to 0$, proving $\mathbb{E}_{P_\beta}[u] \to \mathbb{E}_{P_0}[u \mid M_g] < \mathbb{E}_{P_0}[u]$ and yielding $\beta_{\mathrm{coll}} > 0$. Since $\frac{d}{d\beta}\mathbb{E}_{P_\beta}[u]\big|_0 = \mathrm{Cov}_{P_0}(u, g) > 0$, some $\beta_1 \in (0, \beta_{\mathrm{coll}})$ satisfies $\mathbb{E}_{P_{\beta_1}}[u] > \mathbb{E}_{P_0}[u]$. Continuity on compact $[0, \beta_{\mathrm{coll}}]$ gives a global maximizer $\beta^* \in (0, \beta_{\mathrm{coll}})$ (strictly interior since both endpoints are strictly suboptimal), so Fermat's theorem gives $\mathrm{Cov}_{P_{\beta^*}}(u, g) = 0$.
-- **Theorem 4 & Theorem 5:** Expanding $\mathrm{Var}_{P_0}(\sum w_k \varepsilon_k)$ gives the covariance quadratic form; Cauchy–Schwarz $(\sum w_k)^2 \le K\sum w_k^2$ establishes the uniform minimum and echo-chamber floor. For $Q \le \alpha^{-1} P_0$, pointwise monotonicity of $\ln(Q/P_0) \le \ln(1/\alpha)$ and $Q^2/P_0 \le Q/\alpha$ proves both divergence bounds, with exact algebraic evaluation on $Q_E$. $\square$
+- Finite spaces only; no continuous or infinite-support statement.
+- No heavy-tailed-error theorem of the Kwa et al. type is proved.
+- Result 8 is an existence statement for a two-point example.
+- Phase-transition numbers in earlier drafts were illustrative and are not part of the result.
+- No claim about RLHF, drug design or any application.
 
----
+## References
 
-## Quantitative Illustrations
-
-Computed via `solved/goodhart_bounds.py`:
-
-### Top-$\alpha$ Selection: Sub-Gaussian vs. Heavy-Tailed ($\sigma_\varepsilon = 1$)
-
-| Selection fraction $\alpha$ | Max KL $\ln(1/\alpha)$ | Sub-Gaussian ceiling $\sqrt{2\ln(1/\alpha)}$ | Heavy-tail $\chi^2$/ESS ceiling $\sqrt{1/\alpha - 1}$ | Heavy-tail / Sub-Gaussian ratio |
-|---:|---:|---:|---:|---:|
-| 0.500 | 0.693 | 1.177 | 1.000 | 0.85$\times$ |
-| 0.200 | 1.609 | 1.794 | 2.000 | 1.11$\times$ |
-| 0.100 | 2.303 | 2.146 | 3.000 | 1.40$\times$ |
-| 0.050 | 2.996 | 2.448 | 4.359 | 1.78$\times$ |
-| 0.010 | 4.605 | 3.035 | 9.950 | 3.28$\times$ |
-| 0.001 | 6.908 | 3.717 | 31.607 | 8.50$\times$ |
-
-### Echo-Chamber Consensus Multiplier $\sqrt{\rho + (1-\rho)/K}$
-
-| Correlation $\rho$ | Irreducible floor $\sqrt{\rho}$ | $K=1$ | $K=2$ | $K=4$ | $K=8$ | $K=32$ |
-|---:|---:|---:|---:|---:|---:|---:|
-| 0.00 | 0.0000 | 1.0000 | 0.7071 | 0.5000 | 0.3536 | 0.1768 |
-| 0.25 | 0.5000 | 1.0000 | 0.7906 | 0.6614 | 0.5863 | 0.5229 |
-| 0.50 | 0.7071 | 1.0000 | 0.8660 | 0.7906 | 0.7500 | 0.7181 |
-| 0.80 | 0.8944 | 1.0000 | 0.9487 | 0.9220 | 0.9083 | 0.8979 |
-
-### Non-Gaussian Goodhart Phase Transition ($P_0 = (0.60, 0.35, 0.05)$, $g = (0, 1, 2)$, $u = (0, 1, -2)$)
-
-Baseline $\mathbb{E}_{P_0}[u] = +0.2500$, $\mathrm{Cov}_{P_0}(u, g) = +0.0375 > 0$, trap limit $\mathbb{E}_{P_0}[u \mid M_g] = -2.0000$:
-
-| Tilt $\beta$ | $\mathbb{E}_{P_\beta}[u]$ | $\mathbb{E}_{P_\beta}[g]$ | $\mathrm{Cov}_{P_\beta}(u, g)$ | $D_{\mathrm{KL}}(P_\beta \| P_0)$ |
-|---:|---:|---:|---:|---:|
-| 0.0000 | $+0.2500$ | $0.4500$ | $+0.0375$ | $0.0000$ |
-| **0.1490** ($\beta^*$) | **$+0.2529$** | $0.5039$ | **$0.0000$** | $0.0041$ |
-| 0.5000 | $+0.2325$ | $0.6465$ | $-0.1249$ | $0.0510$ |
-| 2.0000 | $-0.4857$ | $1.3600$ | $-0.7480$ | $0.9424$ |
-| 5.0000 | $-1.8639$ | $1.9539$ | $-0.1309$ | $2.7188$ |
-
----
-
-## Primary Literature & Novelty Boundary
-
-- M. D. Donsker and S. R. S. Varadhan, *Asymptotic evaluation of certain Markov process expectations for large time, I*, Comm. Pure Appl. Math. **28** (1975), 1–47.
-- R. T. Rockafellar and S. Uryasev, *Optimization of conditional value-at-risk*, J. Risk **2** (2000), 21–41.
-- E.-M. El-Mhamdi and L. N. Hoang, *On Goodhart's law, with an application to value alignment*, arXiv:2410.09638 (2024).
-- T. Kwa, D. Thomas, and A. Garriga-Alonso, *Catastrophic Goodhart: Regularizing RLHF with KL divergence does not mitigate heavy-tailed reward misspecification*, NeurIPS (2024), arXiv:2407.13303.
-
-**Novelty scope:** Theorem 1 formalizes classical Gibbs–Donsker–Varadhan duality and exponential-family fluctuation–dissipation on finite probability spaces. Theorems 2–5 synthesize and machine-verify a unified non-asymptotic Goodhart framework: the exact Sanov Bernoulli-KL bounded-error bound, the elementary 2-state finite-variance Catastrophic Goodhart impossibility theorem for KL paired with its exact $\chi^2$/Kish-ESS and Rényi-$r$ Hölder rescues, the non-Gaussian finite-space Goodhart phase-transition theorem with exact zero-covariance optimality $\mathrm{Cov}_{P_{\beta^*}}(u, g) = 0$, the equicorrelated echo-chamber floor, and the simultaneous KL/$\chi^2$ CVaR duality bridge.
+- Donsker and Varadhan, doi:10.1002/cpa.3160280102.
+- Rockafellar and Uryasev, doi:10.21314/JOR.2000.038.
+- Kwa, Thomas, Garriga-Alonso, arXiv:2407.14503. El-Mhamdi and Hoang, arXiv:2410.09638.
+- Boucheron, Lugosi, Massart, "Concentration Inequalities", OUP 2013, doi:10.1093/acprof:oso/9780199535255.001.0001.
+- Pinsker 1964, https://openlibrary.org/works/OL160665W; Kish, "Survey sampling" (1965), https://openlibrary.org/works/OL2512606W.

@@ -1474,11 +1474,11 @@
     },
     {
       "id": "certification-samples",
-      "title": "Exact sample requirements for certifying a bounded violation rate",
+      "title": "Zero-violation sample sizes, two-point detection lower bounds, and the bounding-versus-detecting gap",
       "subject": "Statistical certification",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Observing zero violations in n independent Bernoulli(p) trials certifies p <= alpha at confidence 1 - delta exactly when n >= ln(delta)/ln(1 - alpha). Every randomized test distinguishing p1 from p2 with error sum <= 2*delta satisfies n*kl(p1||p2) >= max(2(1-2*delta)^2, ln(1/(4*delta*(1-delta)))). At n = ceil(ln(delta)/ln(1 - alpha)), the zero-violation probability at p = 2*alpha is < delta^2 (separation from p = alpha is < delta), while the certification probability at a compliant halved rate p = alpha/2 is <= delta^(ln(3/4)/ln(1/2)) < delta^(2/5).",
+      "statement": "For i.i.d. Bernoulli(p) trials and 0 < alpha, delta < 1: sup over p in [alpha,1] of P_p(0 violations) = (1-alpha)^n, attained at p = alpha; (1-alpha)^n <= delta iff n >= ln(delta)/ln(1-alpha); with n* = ceil(ln(delta)/ln(1-alpha)), every p in [alpha,1] has P_p(0 violations) <= delta at n* trials and every m < n* has some p in [alpha,1] (p = alpha) with P_p(0 violations) > delta, so n* is least within the zero-violation rule. For p1, p2 in (0,1) and every randomized test with Type I + Type II error <= 2*delta: if delta <= 1/2 then n*kl(p1||p2) >= 2(1-2*delta)^2 (Pinsker), and if 0 < delta < 1/2 then n*kl(p1||p2) >= ln(1/(4*delta*(1-delta))) (Bretagnolle-Huber); both fail for larger delta. At n = n*, for 0 < alpha < 1/2 the zero-violation probability at p = 2*alpha is < delta^2 (so it differs from that at p = alpha by < delta), and for 0 < alpha <= 1/2 the probability of certifying at p = alpha/2 is <= delta^(ln(3/4)/ln(1/2)) < delta^(2/5).",
       "proof": "results/certification-samples/PROOF.md",
       "tests": [
         "test_certification_samples.py"
@@ -1492,8 +1492,11 @@
           "formal/Formal/Stats/Divergence.lean",
           "formal/Formal/Stats/Certification.lean"
         ],
-        "statement_correspondence": "results/certification-samples/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs, on finite product spaces {0,1}^n, of: the supremum of the zero-violation probability over p >= alpha (attained at alpha), the iff threshold and the worst-case minimality of n* within the zero-violation rule, Pinsker and Bretagnolle-Huber two-point detection lower bounds for randomized tests (with finite-space Le Cam, Gibbs, log-sum, data processing, KL tensorization, Pinsker and exp(-KL) <= 1 - TV^2 proved in Divergence.lean), and the doubled/halved-rate separation inequalities. The bounds are lower bounds, not claimed sharp.",
         "theorems": [
+          "Solved.Stats.Certification.zero_violation_prob_eq",
+          "Solved.Stats.Certification.zero_violation_sup",
+          "Solved.Stats.Certification.zero_violation_minimal_sample",
           "Solved.Stats.Certification.zero_violation_iff",
           "Solved.Stats.Certification.minTrials_spec",
           "Solved.Stats.Certification.detection_lower_bound_pinsker",
@@ -1511,23 +1514,42 @@
           "Solved.Stats.exp_neg_finKL_le_one_sub_finTV_sq",
           "Solved.Stats.neg_log_one_sub_finTV_sq_le_finKL"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Theorems 1-4 and Proposition 2, including from-scratch proofs of Le Cam's two-point inequality, Gibbs' inequality, the log-sum and data processing inequalities, KL tensorization, finite Pinsker's inequality, and the sharp Bretagnolle-Huber inequality."
+        "statement_correspondence": "results/certification-samples/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1001/jama.1983.03330370053031",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "If Nothing Goes Wrong, Is Everything All Right?"
         },
         {
-          "url": "https://doi.org/10.1007/978-0-387-79052-7",
-          "recorded": "2026-11-29"
+          "url": "https://doi.org/10.1007/b13794",
+          "recorded": "2026-12-06",
+          "title": "Introduction to Nonparametric Estimation"
         },
         {
           "url": "https://doi.org/10.1007/BF00535278",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "Estimation des densités: risque minimax"
+        },
+        {
+          "url": "https://arxiv.org/abs/2202.07198",
+          "recorded": "2026-12-06",
+          "title": "A short note on an inequality between KL and TV"
+        },
+        {
+          "url": "https://doi.org/10.1214/aos/1193342380",
+          "recorded": "2026-12-06",
+          "title": "Convergence of Estimates Under Dimensionality Restrictions"
+        },
+        {
+          "url": "https://openlibrary.org/works/OL160665W",
+          "recorded": "2026-12-06",
+          "title": "Information and information stability of random variables and processes"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "separability-ceiling",
@@ -1894,11 +1916,11 @@
     },
     {
       "id": "variational-goodhart-bounds",
-      "title": "Variational Goodhart theory, heavy-tail Renyi/chi-squared rescue, and Gibbs phase transitions",
+      "title": "Finite-space KL, chi-squared and Gibbs bounds for proxy over-optimization (Goodhart)",
       "subject": "Statistical certification",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "On any finite probability space (X, P_0) with positive base distribution P_0 and any tilted distribution Q: (1) E_Q[g] - beta^-1 KL(Q || P_0) = beta^-1 Lambda_g(beta) - beta^-1 KL(Q || P_beta) <= beta^-1 Lambda_g(beta) with equality iff Q = P_beta, and along beta -> P_beta, Lambda'_g = E[g], (d/dbeta) E[u] = Cov(u, g), (d/dbeta) E[g] = Var(g), and (d/dbeta) KL(P_beta || P_0) = beta Var(g); (2) bounded errors in [a, b] obey binKL((E_Q[eps]-a)/(b-a) || (E_{P_0}[eps]-a)/(b-a)) <= KL(Q || P_0), sub-Gaussian errors obey |E_Q[eps] - E_{P_0}[eps]| <= sigma sqrt(2 KL(Q || P_0)), while arbitrary finite-variance errors obey the heavy-tail-safe distribution-free rescue |E_Q[eps] - E_{P_0}[eps]| <= sqrt(Var(eps)) sqrt(chi^2(Q || P_0)) = sqrt(Var(eps)) sqrt(1/ESS_rel - 1) (with exact attainment for every Q) and L^s errors obey the Renyi-r Holder bound; (3) for every B, sigma, M > 0 there exists a 2-state unit-variance-scaled error with KL(Q || P_0) <= B yet E_Q[eps] >= M (Catastrophic Goodhart impossibility under KL); (4) whenever Cov_{P_0}(u, g) > 0 and E_{P_0}[u | g = g_max] < E_{P_0}[u], E_{P_beta}[u] converges to E_{P_0}[u | g = g_max], drops strictly below baseline for all beta >= beta_coll, and attains a global maximum at an interior beta* in (0, beta_coll) with Cov_{P_{beta*}}(u, g) = 0; (5) equicorrelated K-proxy ensembles achieve minimal variance sigma^2 (rho + (1-rho)/K) at uniform weights and face the irreducible echo-chamber floor rho sigma^2; (6) every alpha-bounded tilt Q <= alpha^-1 P_0 obeys KL <= ln(1/alpha) and chi^2 <= 1/alpha - 1 (attained simultaneously on conditional events) and the Rockafellar-Uryasev-Chernoff free-energy ceiling.",
+      "statement": "On a finite probability space (X, P_0) with P_0 > 0 and any probability vector Q: (1) for beta > 0, E_Q[g] - KL(Q||P_0)/beta = Lambda_g(beta)/beta - KL(Q||P_beta)/beta <= Lambda_g(beta)/beta with equality iff Q = P_beta (the inequality reverses for beta < 0); and for every real beta, Lambda' = E_{P_beta}[g], dE_{P_beta}[u]/dbeta = Cov(u,g), dE_{P_beta}[g]/dbeta = Var(g), dKL(P_beta||P_0)/dbeta = beta Var(g); (2) error bounds: if a <= eps <= b with a < b and a < E_P0[eps] < b, then binKL((E_Q eps - a)/(b-a) || (E_P0 eps - a)/(b-a)) <= KL(Q||P_0) and |E_Q eps - E_P0 eps| <= (b-a) sqrt(KL/2); if the centred CGFs of +-eps are <= sigma^2 l^2/2 for all l > 0 (sigma >= 0) then |E_Q eps - E_P0 eps| <= sigma sqrt(2 KL); for any eps, |E_Q eps - E_P0 eps| <= sqrt(Var_P0 eps) sqrt(chi^2(Q||P_0)) with chi^2 = 1/ESS_rel - 1, with equality for eps* = Q/P_0 - 1; for conjugate r, s > 1, |E_Q eps| <= (E_P0|eps|^s)^(1/s) exp(D_r(Q||P_0)/s); and 0 <= KL <= ln(1+chi^2) <= chi^2; (3) a two-point KL-versus-variance separation: for all B, sigma, M > 0 there exist p, q, eps on two states with E_p eps = 0, Var_p eps = sigma^2, KL(q||p) <= B and E_q eps >= M (this is not the heavy-tailed-error theorem of Kwa et al., arXiv:2407.14503); (4) if Cov_P0(u,g) > 0 and E_P0[u | g = g_max] < E_P0[u], then E_{P_beta}[u] -> E_P0[u | g = g_max], E_{P_beta}[u] < E_P0[u] for all beta >= some beta_coll, and E_{P_beta}[u] has a global maximiser beta* > 0 over [0, inf) with E_{P_beta*}[u] > E_P0[u] and Cov_{P_beta*}(u,g) = 0; (5) for K >= 1 proxies with Var eps_k = sigma^2, Cov(eps_j,eps_k) = rho sigma^2 (j != k) and weights with sum w = 1, V = Var(sum w_k eps_k) = sigma^2(rho + (1-rho) sum w^2); for rho <= 1, V >= sigma^2(rho + (1-rho)/K); for 0 <= rho <= 1, V >= rho sigma^2; for rho < 1 and sigma != 0, V = sigma^2(rho + (1-rho)/K) iff w_k = 1/K for all k; (6) for a > 0 and every Q with Q <= P_0/a: KL <= ln(1/a) and chi^2 <= 1/a - 1, both attained by the conditional law of P_0 on any event of mass a; |E_Q eps - E_P0 eps| <= sqrt(Var eps) sqrt(1/a - 1); for sub-Gaussian eps as in (2), <= sigma sqrt(2 ln(1/a)); and for beta > 0, E_Q[L] <= (Lambda_L(beta) + ln(1/a))/beta.",
       "proof": "results/variational-goodhart-bounds/PROOF.md",
       "tests": [
         "test_goodhart_bounds.py"
@@ -1912,46 +1934,82 @@
           "formal/Formal/Stats/Divergence.lean",
           "formal/Formal/Stats/GoodhartBounds.lean"
         ],
-        "statement_correspondence": "results/variational-goodhart-bounds/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs on finite probability spaces of the Gibbs-Donsker-Varadhan identity and tilting-curve derivative identities, the bounded (Bernoulli-KL, Pinsker), sub-Gaussian, chi-squared/Kish-ESS (with attainment) and Renyi-Holder error bounds, the KL <= Renyi-2 = ln(1+chi^2) <= chi^2 chain, a two-point KL-versus-variance separation example (not the Kwa et al. heavy-tail theorem), the finite-space tilting-curve phase transition, the equicorrelated multi-proxy variance formula with floor and uniqueness of uniform weights, and alpha-bounded-tilt KL/chi^2 bounds with attainment.",
         "theorems": [
           "Solved.Stats.Goodhart.gibbs_variational_identity",
           "Solved.Stats.Goodhart.donsker_varadhan_bound",
           "Solved.Stats.Goodhart.gibbs_fluctuation_dissipation",
-          "Solved.Stats.Goodhart.bounded_goodhart_sanov_bound",
+          "Solved.Stats.Goodhart.bounded_error_kl_bound",
           "Solved.Stats.Goodhart.subgaussian_goodhart_gap",
           "Solved.Stats.Goodhart.kl_le_renyi2_le_chi2",
           "Solved.Stats.Goodhart.chi2_ess_goodhart_rescue",
           "Solved.Stats.Goodhart.renyi_lq_goodhart_rescue",
-          "Solved.Stats.Goodhart.kl_catastrophic_goodhart",
+          "Solved.Stats.Goodhart.kl_two_point_variance_separation",
           "Solved.Stats.Goodhart.goodhart_phase_transition",
           "Solved.Stats.Goodhart.consensus_goodhart_bound",
           "Solved.Stats.Goodhart.equicorrelated_consensus_floor",
           "Solved.Stats.Goodhart.cvar_top_alpha_div_bounds",
-          "Solved.Stats.Goodhart.cvar_goodhart_and_chernoff"
+          "Solved.Stats.Goodhart.cvar_goodhart_and_chernoff",
+          "Solved.Stats.Goodhart.equicorrelated_uniform_unique"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Gibbs-Donsker-Varadhan duality and fluctuation-dissipation, Sanov/Bernoulli-KL and sub-Gaussian Goodhart bounds, the KL <= Renyi-2 <= chi^2 hierarchy, heavy-tail chi^2/Kish-ESS and Renyi-r L^s rescues with attainment, the 2-state Catastrophic Goodhart impossibility theorem for KL, the non-Gaussian finite-space Goodhart phase-transition theorem with Cov_{P_{beta*}}(u, g) = 0, equicorrelated multi-proxy consensus and echo-chamber floor, and simultaneous KL/chi^2 CVaR duality."
+        "statement_correspondence": "results/variational-goodhart-bounds/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1002/cpa.3160280102",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "Asymptotic evaluation of certain markov process expectations for large time, I"
         },
         {
           "url": "https://doi.org/10.21314/JOR.2000.038",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "Optimization of conditional value-at-risk"
         },
         {
-          "url": "https://arxiv.org/abs/2407.13303",
-          "recorded": "2026-11-29"
+          "url": "https://arxiv.org/abs/2407.14503",
+          "recorded": "2026-12-06",
+          "title": "Catastrophic Goodhart: regularizing RLHF with KL divergence does not mitigate heavy-tailed reward misspecification"
         },
         {
           "url": "https://arxiv.org/abs/2410.09638",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "On Goodhart's law, with an application to value alignment"
+        },
+        {
+          "url": "https://doi.org/10.1093/acprof:oso/9780199535255.001.0001",
+          "recorded": "2026-12-06",
+          "title": "Concentration Inequalities"
+        },
+        {
+          "url": "https://openlibrary.org/works/OL160665W",
+          "recorded": "2026-12-06",
+          "title": "Information and information stability of random variables and processes"
+        },
+        {
+          "url": "https://openlibrary.org/works/OL2512606W",
+          "recorded": "2026-12-06",
+          "title": "Survey sampling"
+        },
+        {
+          "url": "https://projecteuclid.org/download/pdf_1/euclid.bsmsp/1200512181",
+          "recorded": "2026-12-06",
+          "title": "On Measures of Entropy and Information"
+        },
+        {
+          "url": "https://doi.org/10.1214/lnms/1215466757",
+          "recorded": "2026-12-06",
+          "title": "Fundamentals of statistical exponential families with applications in statistical decision theory"
+        },
+        {
+          "url": "https://arxiv.org/abs/2506.19248",
+          "recorded": "2026-12-06",
+          "title": "Inference-Time Reward Hacking in Large Language Models"
         }
       ],
       "dependencies": [
         "certification-samples"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "kinetic-proofreading-barriers",
@@ -2137,11 +2195,11 @@
     },
     {
       "id": "distribution-shift-barriers",
-      "title": "Non-asymptotic distribution-shift risk envelopes, active target-domain anchoring, and multi-target conflict",
+      "title": "Finite-space distribution-shift bounds: TV, importance weights, anchoring, and a Ben-David d_HΔH bound",
       "subject": "Statistical certification",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "On any finite state space with source P and target Q: (1) every loss in [a, b] obeys |E_Q[l] - E_P[l]| <= (b - a) TV(P, Q), attained by a two-level witness; (2) for P > 0 and importance weight w = Q/P, E_P[w l] = E_Q[l], E_P[(w l)^2] = E_Q[w l^2], Var_P(w l) = E_Q[(w - 1) l^2] + Var_Q(l), E_P[(w l)^2] >= c^2 (1 + chi^2(Q || P)) for l >= c >= 0, and Var_P(w) = chi^2(Q || P); (3) for hypotheses h, h* in [0, 1], R_Q(h, f_Q) <= R_P(h, f_P) + TV(P, Q) + R_P(h*, f_P) + R_Q(h*, f_Q), while every h obeys the exact concept-drift floor R_P(h, f_P) + R_Q(h, f_Q) >= sum_x min(P_x, Q_x) |f_P(x) - f_Q(x)| with attainment; (4) every L-Lipschitz loss obeys |E_Q[l] - E_P[l]| <= L sum_{x,y} pi(x, y) d(x, y) for every coupling pi, with an explicit discrete 0-1 coupling attaining TV(P, Q); (5) across targets s with weights pi_s, marginals P_s, and targets y_s, sum_s pi_s E_{P_s}[(h - y_s)^2] = E_{P_bar}[(h - y_bar)^2] + C(pi, P, y), forcing both average and worst-target risk >= C(pi, P, y) (= (1/2) sum_{s,t} pi_s pi_t E_{P_0}[(y_s - y_t)^2] under shared P_0); (6) anchoring P_lambda = (1 - lambda) P + lambda Q (lambda in (0, 1]) guarantees chi^2(Q || P_lambda) <= (1 - lambda)/lambda (equality iff disjoint supports for lambda < 1), linear contraction chi^2(Q || P_{lambda_2}) <= ((1 - lambda_2)/(1 - lambda_1)) chi^2(Q || P_{lambda_1}), and chi^2(Q || P_lambda) <= (1 - lambda) chi^2(Q || P) for P > 0; (7) clipped weights w_M = min(Q/P, M) on 0 <= l <= B satisfy 0 <= E_Q[l] - E_P[w_M l] <= (B/(4M))(1 + chi^2(Q || P)) and Var_P(w_M l) <= B^2 M; and (8) TV/Pinsker and variance/Popoviciu chi^2 envelopes form a unified shift hierarchy.",
+      "statement": "On a finite space with source P and target Q: (1) every loss in [a,b] obeys |E_Q l - E_P l| <= (b-a) TV(P,Q), attained by a two-level loss; (2) for P > 0 and w = Q/P: E_P[w l] = E_Q[l], E_P[(w l)^2] = E_Q[w l^2], Var_P(w l) = E_Q[(w-1) l^2] + Var_Q(l), E_P[(w l)^2] >= c^2 (1 + chi^2) for l >= c >= 0, Var_P(w) = chi^2(Q||P); (3) for absolute loss and [0,1]-valued h, h*: R_Q(h,f_Q) <= R_P(h,f_P) + TV(P,Q) + R_P(h*,f_P) + R_Q(h*,f_Q) (a TV triangle inequality, not the d_HΔH bound; for covariate shift it improves the 2*TV of Ben-David et al. 2010, Theorem 1 to TV), (for f_P in [0,1] and h in [0,1], f_Q = f_P) R_Q(h,f_P) <= R_P(h,f_P) + TV(P,Q), and the constant 1 on TV is attained, and every h obeys R_P(h,f_P) + R_Q(h,f_Q) >= sum_x min(P_x,Q_x)|f_P(x) - f_Q(x)| with attainment; (4) for a finite nonempty class H of {0,1}-valued hypotheses with deterministic labels f_P, f_Q and 0-1 risks, every h, h* in H satisfy eps_Q(h) <= eps_P(h) + (1/2) d_HΔH(P,Q) + eps_P(h*) + eps_Q(h*), where (1/2) d_HΔH = max over g, g' in H of |Q(g != g') - P(g != g')| (Ben-David et al. 2010, Lemma 3 with the proof of Theorem 2; their Theorem 1 is the d_1 bound); (5) every L-Lipschitz loss obeys |E_Q l - E_P l| <= L sum pi d for every coupling pi, and a coupling with 0-1 cost TV(P,Q) exists; (6) the multi-target Pythagorean decomposition sum_s pi_s E_{P_s}[(h-y_s)^2] = E_Pbar[(h-ybar)^2] + C(pi,P,y) forces average and worst-target risk >= C; (7) for the defensive mixture P_lam = (1-lam) P + lam Q (Hesterberg 1995): chi^2(Q||P_lam) <= (1-lam)/lam (equality iff disjoint supports for lam < 1), chi^2(Q||P_lam2) <= ((1-lam2)/(1-lam1)) chi^2(Q||P_lam1), and chi^2(Q||P_lam) <= (1-lam) chi^2(Q||P) for P > 0; (8) clipped weights w_M = min(Q/P, M) on 0 <= l <= B satisfy 0 <= E_Q l - E_P[w_M l] <= (B/(4M))(1 + chi^2) and Var_P(w_M l) <= B^2 M (no attainment claimed); (9) TV/Pinsker and variance/Popoviciu/chi^2 envelopes.",
       "proof": "results/distribution-shift-barriers/PROOF.md",
       "tests": [
         "test_distribution_shift.py"
@@ -2156,37 +2214,68 @@
           "formal/Formal/Stats/GoodhartBounds.lean",
           "formal/Formal/Stats/DistributionShift.lean"
         ],
-        "statement_correspondence": "results/distribution-shift-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs on finite spaces of: the TV risk-shift envelope with an attaining loss; importance-weight second-moment/variance identities and the Kish factor; a TV domain-adaptation bound (renamed from a mislabelled Ben-David theorem) with attainment of the constant 1 for covariate shift and the concept-drift floor; the genuine Ben-David et al. d_HΔH bound for a finite hypothesis class with 0-1 risk and deterministic labels; Kantorovich-Rubinstein coupling bound with a 0-1 coupling of cost TV; the multi-target Pythagorean decomposition; chi^2 bounds for the defensive mixture; clipped-weight bias/variance bounds (no attainment); and the TV/Pinsker/Popoviciu hierarchy. Sampling/VC terms and randomized labels are not formalized.",
         "theorems": [
           "Solved.Stats.Shift.tv_risk_shift_envelope",
           "Solved.Stats.Shift.iw_variance_explosion",
-          "Solved.Stats.Shift.ben_david_domain_adapt_bound",
+          "Solved.Stats.Shift.tv_domain_adapt_bound",
+          "Solved.Stats.Shift.covariate_shift_tv_attained",
+          "Solved.Stats.Shift.ben_david_hdh_bound",
           "Solved.Stats.Shift.wasserstein1_risk_shift",
           "Solved.Stats.Shift.multi_target_bayes_conflict",
           "Solved.Stats.Shift.active_anchoring_chi2_collapse",
           "Solved.Stats.Shift.clipped_iw_bias_variance_tradeoff",
           "Solved.Stats.Shift.shift_envelope_hierarchy"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of sharp oscillation TV risk-shift bounds with attainment, exact covariate-shift importance-weight variance decomposition and Kish collapse, constant-1 Ben-David domain adaptation and concept-drift impossibility floor, Kantorovich-Rubinstein coupling bounds with optimal discrete 0-1 coupling, multi-target Pythagorean risk decomposition and minimax Bayes-conflict floor, arbitrary-support active target-domain anchoring chi^2 collapse and linear contraction, sharp 1/(4M) clipped importance-weighting bias-variance bounds, and the unified TV/Pinsker/Popoviciu/chi^2 shift hierarchy."
+        "statement_correspondence": "results/distribution-shift-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1007/s10994-009-5152-4",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "A theory of learning from different domains"
         },
         {
           "url": "https://doi.org/10.1198/106186008X320456",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "Truncated Importance Sampling"
+        },
+        {
+          "url": "https://doi.org/10.1080/00401706.1995.10484303",
+          "recorded": "2026-12-06",
+          "title": "Weighted Average Importance Sampling and Defensive Mixture Distributions"
+        },
+        {
+          "url": "https://proceedings.neurips.cc/paper/2010/hash/59c33016884a62116be975a9bb8257e3-Abstract.html",
+          "recorded": "2026-12-06",
+          "title": "Learning Bounds for Importance Weighting"
         },
         {
           "url": "https://doi.org/10.1007/978-3-540-71050-9",
-          "recorded": "2026-11-29"
+          "recorded": "2026-11-29",
+          "title": "Optimal Transport"
+        },
+        {
+          "url": "https://openlibrary.org/works/OL2512606W",
+          "recorded": "2026-12-06",
+          "title": "Survey sampling"
+        },
+        {
+          "url": "https://openlibrary.org/works/OL160665W",
+          "recorded": "2026-12-06",
+          "title": "Information and information stability of random variables and processes"
+        },
+        {
+          "url": "https://arxiv.org/abs/1901.09453",
+          "recorded": "2026-12-06",
+          "title": "On Learning Invariant Representation for Domain Adaptation"
         }
       ],
       "dependencies": [
         "certification-samples",
         "variational-goodhart-bounds"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "feynman-kac-smc-barriers",
