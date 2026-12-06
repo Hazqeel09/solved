@@ -13,6 +13,7 @@ The main claim is the table in [PROOF.md](PROOF.md): for each listed order $n=2^
 | Energy as the $L^1$ norm of $T_a(2)\,Y\,T_b(p)^{\mathsf T}$ | `ICGGeneral.energy_icgAdj_pq` (Dong), specialized in `Solved.ICG.energy_eq_L1mat` |
 | Divisor sets as masks on the exponent box, and back | `maskOfDivs`, `divsOfMask`, `divsOfMask_maskOfDivs`, `maskOfDivs_divsOfMask` |
 | Entries as integer polynomials in $p$ | `entryP`, `eval_entryP`, `L1mat_eq` (local factors `tentP`, `eval_tentP` against Dong's `Tent`) |
+| The reference (unpacked) certificate on polynomial lists and its soundness | `certify`, `Solved.ICG.certify_sound` in [`EvenCert.lean`](../../formal/Formal/ICG/EvenCert.lean) |
 | The packed branch-and-bound certificate and its soundness | `certifyP`, `Solved.ICG.certifyP_sound`; search `Solved.Cert.Packed.bnbP`, `bnbP_sound`; node test `nodeTest_spec` |
 | The certificate at one prime and its soundness | `certifyAt`, `Solved.ICG.certifyAt_sound` |
 | From a certificate to graph energy | `Solved.ICG.energy_le_of_certifyP`, `Solved.ICG.energy_le_of_certifyAt` |

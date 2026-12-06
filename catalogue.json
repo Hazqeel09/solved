@@ -218,7 +218,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "The number of shortest-defect-two endpoints through N is \u0398((log log N)^5), and a complete level L contains \u0398(L^4).",
+      "statement": "The number of shortest-defect-two endpoints through N is Θ((log log N)^5), and a complete level L contains Θ(L^4).",
       "proof": "results/two-defect-counting/PROOF.md",
       "tests": [
         "test_counting.py"
@@ -248,7 +248,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For fixed s, complete-level counts have order \u0398_s(L^(2s)); nonsquare and squaring-ray-entry counts have order \u0398_s(L^(2s\u22121)) for s\u22651.",
+      "statement": "For fixed s, complete-level counts have order Θ_s(L^(2s)); nonsquare and squaring-ray-entry counts have order Θ_s(L^(2s−1)) for s≥1.",
       "proof": "results/fixed-defect-counting/PROOF.md",
       "tests": [
         "test_fixed_defect.py",
@@ -285,7 +285,7 @@
       "subject": "Order theory and arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "The draft derives well-ordering and type \u03c9^\u03c9 for real AM-chain defects, plus the lower bound \u03c9^k on each slice below k.",
+      "statement": "The draft derives well-ordering and type ω^ω for real AM-chain defects, plus the lower bound ω^k on each slice below k.",
       "proof": "results/am-defect-order/PROOF.md",
       "tests": [
         "test_square_controls.py",
@@ -330,7 +330,7 @@
       "subject": "Order theory and arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "The draft derives order type \u03c9^k for the real-defect slice below every positive integer k.",
+      "statement": "The draft derives order type ω^k for the real-defect slice below every positive integer k.",
       "proof": "results/am-defect-slices/PROOF.md",
       "tests": [
         "test_normalized_mass.py"
@@ -364,7 +364,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For N_n=2^(2^n)\u22121, the minimum cost of +,\u00d7 programs from 1 exceeds the minimum cost of integer +,\u2212,\u00d7 programs by a quantity tending to infinity.",
+      "statement": "For N_n=2^(2^n)−1, the minimum cost of +,× programs from 1 exceeds the minimum cost of integer +,−,× programs by a quantity tending to infinity.",
       "proof": "results/subtraction-gap/PROOF.md",
       "tests": [
         "test_square_controls.py",
@@ -731,11 +731,11 @@
     },
     {
       "id": "scholz-finite",
-      "title": "Star-chain lifting and finite Scholz\u2013Brauer certificates",
+      "title": "Star-chain lifting and finite Scholz–Brauer certificates",
       "subject": "Addition chains",
       "status": "finite-verification",
       "review": "independent-review-pending",
-      "statement": "The classical star-chain lifting gives the Scholz\u2013Brauer upper bound whenever a shortest exponent chain is a star chain; verification here covers n=1,\u2026,59.",
+      "statement": "The classical star-chain lifting gives the Scholz–Brauer upper bound whenever a shortest exponent chain is a star chain; verification here covers n=1,…,59.",
       "proof": "results/scholz-finite/PROOF.md",
       "tests": [
         "test_classical.py"
@@ -875,7 +875,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Integer diagonal profiles decide ideal intersection for positive square-run controls. A Valk\u2013Jantzen basis computation gives complete control-specific cutoffs and, with bounded marked-code coverage, a computable universal additive-gap threshold. No practical universal threshold or complexity bound is claimed.",
+      "statement": "Integer diagonal profiles decide ideal intersection for positive square-run controls. A Valk–Jantzen basis computation gives complete control-specific cutoffs and, with bounded marked-code coverage, a computable universal additive-gap threshold. No practical universal threshold or complexity bound is claimed.",
       "proof": "results/effective-control-cutoffs/PROOF.md",
       "tests": [
         "test_control_profiles.py",
@@ -1248,7 +1248,11 @@
           "formal/Formal/Cert/PackedBB.lean",
           "formal/Formal/Cert/Pack.lean",
           "formal/Formal/Cert/BranchBound.lean",
-          "formal/FormalTests/Axioms.lean"
+          "formal/FormalTests/Axioms.lean",
+          "formal/Formal/ICG/TwoPowGraph.lean",
+          "formal/Formal/ICG/TwoPowMax.lean",
+          "formal/Formal/ICG/TwoPowThree.lean",
+          "formal/Formal/ICG/TwoPowChain.lean"
         ],
         "statement_correspondence": "results/icg-energy-even-orders/FORMALIZATION.md",
         "theorems": [
@@ -1273,7 +1277,15 @@
           "Solved.ICG.Families.energy_6_1",
           "Solved.ICG.Families.energy_7_1",
           "Solved.ICG.energy_le_of_certifyP",
-          "Solved.ICG.energy_le_of_certifyAt"
+          "Solved.ICG.energy_le_of_certifyAt",
+          "Solved.ICG.certify_sound",
+          "Solved.ICG.certifyP_sound",
+          "Solved.ICG.certifyAt_sound",
+          "Solved.ICG.TwoPow.energy_le",
+          "Solved.ICG.TwoPow.energy_max",
+          "Solved.ICG.TwoPow.energy_eq_max_iff",
+          "Solved.ICG.TwoPow.energy_max_three",
+          "Solved.ICG.TwoPow.energy_max_odd"
         ],
         "scope": "Every row of the table, and the maximal energy and the maximisers of 2^a p for every a >= 2 and prime p >= 5 (energy_max, energy_max_odd, energy_eq_max_iff), is a theorem about graph energy in the Lean 4.34.1 / Mathlib project formal/, proved end to end from Mathlib's eigenvalues through Dong's bridge; certificates are checked with decide +kernel, without native_decide. Odd orders, three or more primes, more than 16 exponent cells outside 2^a p, the maximisers of 2^a * 3 for a >= 8, closed forms in b (for a = 1 see icg-energy-2pb), and novelty are outside this formalization."
       },
@@ -1327,7 +1339,9 @@
           "formal/Formal/Cert/PackedData.lean",
           "formal/Formal/Cert/PackedBB.lean",
           "formal/Formal/Cert/BPoly.lean",
-          "formal/FormalTests/Axioms.lean"
+          "formal/FormalTests/Axioms.lean",
+          "formal/Formal/ICG/MultiMax.lean",
+          "formal/Formal/ICG/MultiRatio.lean"
         ],
         "statement_correspondence": "results/icg-energy-two-symbolic-primes/FORMALIZATION.md",
         "theorems": [
@@ -1350,7 +1364,17 @@
           "Solved.ICG.Multi.Families.energy_35_p_q_lt",
           "Solved.ICG.Multi.Families.energy_35_p_q_gt",
           "Solved.ICG.Multi.energy_icgAdj_multi",
-          "Solved.ICG.Multi.energy_le_of_certifyM"
+          "Solved.ICG.Multi.energy_le_of_certifyM",
+          "Solved.ICG.Multi.certifyM_sound",
+          "Solved.ICG.Multi.certifyMax_sound",
+          "Solved.ICG.Multi.Families.energy_2_p2_q_gt",
+          "Solved.ICG.Multi.Families.energy_2_p3_q_gt",
+          "Solved.ICG.Multi.Families.ratio_ne_zero",
+          "Solved.ICG.Multi.Families.energy_2_p2_q_gt_A",
+          "Solved.ICG.Multi.Families.energy_2_p2_q_gt_B",
+          "Solved.ICG.Multi.Families.ratio3_ne_zero",
+          "Solved.ICG.Multi.Families.energy_2_p3_q_gt_A",
+          "Solved.ICG.Multi.Families.energy_2_p3_q_gt_B"
         ],
         "scope": "Every row of the table is a theorem about graph energy in the Lean 4.34.1 / Mathlib project formal/, proved from Mathlib's eigenvalues through a k-prime spectral bridge and checked with decide +kernel, without native_decide. Other orders and novelty are outside this formalization."
       },
@@ -1405,7 +1429,12 @@
           "Solved.ICG.TwoPb.energy_max_all",
           "Solved.ICG.TwoPb.energy_max",
           "Solved.ICG.TwoPb.energy_le",
-          "Solved.ICG.TwoPb.closed_form_eq_family"
+          "Solved.ICG.TwoPb.closed_form_eq_family",
+          "Solved.ICG.TwoPb.energy_eq_chain",
+          "Solved.ICG.TwoPb.Ssum_closed",
+          "Solved.ICG.TwoPb.Ssum_eq_poly",
+          "Solved.ICG.TwoPb.chain_le",
+          "Solved.ICG.TwoPb.lower_chain"
         ],
         "scope": "The maximal energy and one maximiser of ICG(2p^b, S) for every odd prime p and every b >= 1, as theorems about graph energy in the Lean 4.34.1 / Mathlib project formal/, with the generated step certificates checked by linear_combination and positivity, without native_decide. The complete list of maximisers and novelty are outside this formalization."
       },
@@ -1471,7 +1500,16 @@
           "Solved.Stats.Certification.detection_lower_bound_bh",
           "Solved.Stats.Certification.log_ratio_doubled_gt_two",
           "Solved.Stats.Certification.zero_violation_doubled_lt_sq",
-          "Solved.Stats.Certification.zero_violation_halved_le"
+          "Solved.Stats.Certification.zero_violation_halved_le",
+          "Solved.Stats.le_cam_two_point",
+          "Solved.Stats.finKL_nonneg",
+          "Solved.Stats.log_sum_ineq",
+          "Solved.Stats.binKL_le_finKL",
+          "Solved.Stats.finKL_iid",
+          "Solved.Stats.two_mul_sq_le_binKL",
+          "Solved.Stats.two_mul_finTV_sq_le_finKL",
+          "Solved.Stats.exp_neg_finKL_le_one_sub_finTV_sq",
+          "Solved.Stats.neg_log_one_sub_finTV_sq_le_finKL"
         ],
         "scope": "Complete Lean 4.34.1 / Mathlib formalization of Theorems 1-4 and Proposition 2, including from-scratch proofs of Le Cam's two-point inequality, Gibbs' inequality, the log-sum and data processing inequalities, KL tensorization, finite Pinsker's inequality, and the sharp Bretagnolle-Huber inequality."
       },

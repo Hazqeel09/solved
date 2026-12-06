@@ -3,15 +3,51 @@
 import argparse
 import json
 import re
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
+from scripts.catalogue_io import ROOT, dump_catalogue, load_catalogue, unique_object
+from scripts.lean_decls import declarations, forbidden_constructs
+from scripts.lean_registry import AUDIT, REGISTRY, cited_theorems, render_audit, render_registry
+
+__all__ = ["ROOT", "REGISTRIES", "unique_object", "validate", "validate_mathlib_registry"]
+
 STATUSES = {"open", "proof-draft", "finite-verification", "reviewed-proof", "withdrawn"}
+REVIEW_STATES = {"independent-review-pending", "independently-reviewed"}
+FORMAL_STATES = {"none", "supporting-lemmas", "complete"}
+# Whether an entry presents new mathematics, re-derives established results, or both. The
+# manuscript says which claims are which (CONTRIBUTING.md, item 3).
+NOVELTY = {"new", "known", "mixed"}
+ENTRY_KEYS = {
+    "required": {
+        "id",
+        "title",
+        "subject",
+        "status",
+        "review",
+        "statement",
+        "proof",
+        "tests",
+        "implementation",
+        "formalization",
+        "sources",
+        "dependencies",
+    },
+    # source_digest: SHA-256 of the private manuscript an entry was imported from (provenance;
+    # see docs/verification.md). The input itself stays outside the repository.
+    "optional": {"review_links", "novelty", "source_digest"},
+}
+FORMAL_KEYS = {
+    "required": {"status", "files", "scope"},
+    "optional": {"theorems", "statement_correspondence"},
+}
+SOURCE_KEYS = {"required": {"url", "recorded"}, "optional": {"title"}}
 LEAN_BEGIN = "<!-- BEGIN GENERATED LEAN STATUS -->"
 LEAN_END = "<!-- END GENERATED LEAN STATUS -->"
-# Theorem registries: the Lean 4.8 core project lean/ and the Mathlib project formal/.
-REGISTRIES = ("docs/formalization.json", "docs/formalization-mathlib.json")
+# Theorem registries: the Lean 4.8 core project lean/ (maintained by hand) and the Mathlib
+# project formal/ (generated from this catalogue by scripts.lean_registry).
+REGISTRIES = ("docs/formalization.json", REGISTRY)
 
 
 def local_file(root, name):
@@ -23,94 +59,144 @@ def local_file(root, name):
     return path
 
 
-def unique_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(f"duplicate JSON key: {key}")
-        result[key] = value
-    return result
+def check_keys(where, obj, keys):
+    if not isinstance(obj, dict):
+        raise ValueError(f"{where}: expected an object")
+    missing = keys["required"] - obj.keys()
+    unknown = obj.keys() - keys["required"] - keys["optional"]
+    if missing or unknown:
+        raise ValueError(f"{where}: missing keys {sorted(missing)}, unknown keys {sorted(unknown)}")
+
+
+def nonempty_text(where, value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{where} must be nonempty text")
+
+
+def mentioned(name, text):
+    """True when a theorem's short name appears as a whole identifier in the text."""
+    short = re.escape(name.rpartition(".")[2])
+    return re.search(rf"(?<![\w']){short}(?![\w'])", text) is not None
+
+
+def validate_formalization(slug, item, root, legacy_registry):
+    formal = item["formalization"]
+    check_keys(f"{slug}.formalization", formal, FORMAL_KEYS)
+    nonempty_text(f"{slug}: formalization scope", formal["scope"])
+    if formal["status"] not in FORMAL_STATES:
+        raise ValueError(f"{slug}: invalid formalization state")
+    files = formal["files"]
+    if not isinstance(files, list) or bool(files) != (formal["status"] != "none"):
+        raise ValueError(f"{slug}: inconsistent formalization files")
+    if len(set(files)) != len(files):
+        raise ValueError(f"{slug}: duplicate formalization file")
+    for name in files:
+        if not name.endswith(".lean") or not name.startswith(("lean/", "formal/")):
+            raise ValueError(f"{slug}: formalization files must be Lean modules: {name}")
+        local_file(root, name)
+    correspondence = formal.get("statement_correspondence")
+    if formal["status"] == "complete" and not correspondence:
+        raise ValueError(f"{slug}: complete formalization needs a statement correspondence")
+    if correspondence is not None and correspondence != f"results/{slug}/FORMALIZATION.md":
+        raise ValueError(f"{slug}: statement correspondence path must match id")
+    named = formal.get("theorems", [])
+    if not isinstance(named, list) or any(not isinstance(n, str) or not n for n in named):
+        raise ValueError(f"{slug}: theorems must be a list of declaration names")
+    if len(set(named)) != len(named):
+        raise ValueError(f"{slug}: duplicate theorem name")
+    if formal["status"] == "complete" and not named:
+        raise ValueError(f"{slug}: complete formalization needs named theorem declarations")
+    if formal["status"] == "none" and named:
+        raise ValueError(f"{slug}: theorems need formalization files")
+    if len({name.split("/", 1)[0] for name in files}) > 1:
+        raise ValueError(f"{slug}: cite modules of one Lean project per entry")
+    declared = {name: declarations(local_file(root, name).read_text()) for name in files}
+    for theorem in named:
+        owners = [name for name in files if theorem in declared[name]]
+        if len(owners) != 1:
+            raise ValueError(f"{slug}: {theorem} must be declared in exactly one cited file")
+        if owners[0].startswith("lean/") and theorem not in legacy_registry.get(owners[0], ()):
+            raise ValueError(f"{slug}: {theorem} is missing from {REGISTRIES[0]}")
+    text = local_file(root, item["proof"]).read_text()
+    if correspondence:
+        text += local_file(root, correspondence).read_text()
+    unnamed = [theorem for theorem in named if not mentioned(theorem, text)]
+    if unnamed:
+        raise ValueError(f"{slug}: correspondence or manuscript must name {', '.join(unnamed)}")
 
 
 def validate(data, root):
-    if not isinstance(data, dict) or data.get("schema_version") != 1:
-        raise ValueError("expected catalogue schema version 1")
-    entries = data.get("entries")
+    if (
+        not isinstance(data, dict)
+        or data.get("schema_version") != 1
+        or set(data)
+        != {
+            "schema_version",
+            "entries",
+        }
+    ):
+        raise ValueError("expected catalogue schema version 1 with only an entry list")
+    entries = data["entries"]
     if not isinstance(entries, list) or not entries:
         raise ValueError("expected nonempty entry list")
+    legacy_registry = {
+        module["file"]: set(module["theorems"])
+        for module in json.loads(local_file(root, REGISTRIES[0]).read_text())["modules"]
+    }
     by_id = {}
     for item in entries:
-        if not isinstance(item, dict):
-            raise ValueError("entry must be an object")
-        slug = item.get("id", "")
+        slug = item.get("id", "") if isinstance(item, dict) else ""
         if not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", slug) or slug in by_id:
-            raise ValueError(f"invalid or duplicate id: {slug}")
+            raise ValueError(f"invalid or duplicate id: {slug!r}")
+        check_keys(slug, item, ENTRY_KEYS)
         by_id[slug] = item
         for key in ("title", "subject", "statement"):
-            if not isinstance(item.get(key), str) or not item[key].strip():
-                raise ValueError(f"{slug}: missing {key}")
-        if item.get("status") not in STATUSES:
+            nonempty_text(f"{slug}: {key}", item[key])
+        if item["status"] not in STATUSES:
             raise ValueError(f"{slug}: invalid status")
-        if item.get("review") not in {"independent-review-pending", "independently-reviewed"}:
+        if item["review"] not in REVIEW_STATES:
             raise ValueError(f"{slug}: invalid review state")
         reviewed = item["review"] == "independently-reviewed"
         if reviewed and not item.get("review_links"):
             raise ValueError(f"{slug}: independent review needs a public record")
         if item["status"] == "reviewed-proof" and not reviewed:
             raise ValueError(f"{slug}: reviewed proof needs independent review")
-        if item.get("proof") != f"results/{slug}/PROOF.md":
+        if "source_digest" in item and not re.fullmatch(
+            r"[0-9a-f]{64}", str(item["source_digest"])
+        ):
+            raise ValueError(f"{slug}: source_digest must be a lowercase SHA-256 hex digest")
+        if "novelty" in item and item["novelty"] not in NOVELTY:
+            raise ValueError(f"{slug}: novelty must be one of {sorted(NOVELTY)}")
+        if item["proof"] != f"results/{slug}/PROOF.md":
             raise ValueError(f"{slug}: proof path must match id")
         local_file(root, item["proof"])
         for key in ("tests", "implementation", "dependencies", "sources"):
-            if not isinstance(item.get(key), list):
+            if not isinstance(item[key], list):
                 raise ValueError(f"{slug}: {key} must be a list")
+            if len(set(map(json.dumps, item[key]))) != len(item[key]):
+                raise ValueError(f"{slug}: duplicate item in {key}")
         for test in item["tests"]:
-            if not re.fullmatch(r"test_[a-z_]+\.py", test):
-                raise ValueError(f"{slug}: invalid test file")
+            if not isinstance(test, str) or not re.fullmatch(r"test_[a-z0-9_]+\.py", test):
+                raise ValueError(f"{slug}: invalid test file {test!r}")
             local_file(root, f"tests/{test}")
         for name in item["implementation"]:
             local_file(root, name)
         if item["status"] == "finite-verification" and not item["tests"]:
             raise ValueError(f"{slug}: finite verification needs executable checks")
-        formal = item.get("formalization")
-        if not isinstance(formal, dict) or not formal.get("scope"):
-            raise ValueError(f"{slug}: formalization needs a scope")
-        if formal.get("status") not in {"none", "supporting-lemmas", "complete"}:
-            raise ValueError(f"{slug}: invalid formalization state")
-        files = formal.get("files")
-        if not isinstance(files, list) or bool(files) != (formal["status"] != "none"):
-            raise ValueError(f"{slug}: inconsistent formalization files")
-        for name in files:
-            local_file(root, name)
-        if formal["status"] == "complete" and not formal.get("statement_correspondence"):
-            raise ValueError(f"{slug}: complete formalization needs a statement correspondence")
-        if formal.get("statement_correspondence"):
-            local_file(root, formal["statement_correspondence"])
-        if formal["status"] == "complete":
-            named = formal.get("theorems")
-            if (
-                not isinstance(named, list)
-                or not named
-                or any(not isinstance(n, str) for n in named)
-            ):
-                raise ValueError(f"{slug}: complete formalization needs named theorem declarations")
-            declared = {
-                theorem
-                for name in REGISTRIES
-                for module in json.loads(local_file(root, name).read_text())["modules"]
-                if module["file"] in files
-                for theorem in module["theorems"]
-            }
-            if len(set(named)) != len(named) or not set(named) <= declared:
-                raise ValueError(
-                    f"{slug}: named formal statements must belong to the cited modules"
-                )
+        validate_formalization(slug, item, root, legacy_registry)
         if not item["sources"]:
             raise ValueError(f"{slug}: primary references are required")
         for source in item["sources"]:
-            parts = urlsplit(source.get("url", ""))
+            check_keys(f"{slug}: source", source, SOURCE_KEYS)
+            parts = urlsplit(source["url"] if isinstance(source["url"], str) else "")
             if parts.scheme != "https" or not parts.netloc:
                 raise ValueError(f"{slug}: invalid source URL")
+            try:
+                date.fromisoformat(source["recorded"])
+            except (TypeError, ValueError):
+                raise ValueError(f"{slug}: source recorded date must be YYYY-MM-DD") from None
+            if "title" in source:
+                nonempty_text(f"{slug}: source title", source["title"])
     active, finished = set(), set()
 
     def visit(slug):
@@ -131,40 +217,34 @@ def validate(data, root):
     actual = {p.relative_to(root).as_posix() for p in (root / "results").glob("*/PROOF.md")}
     if actual != {item["proof"] for item in entries}:
         raise ValueError("every manuscript must have exactly one catalogue entry")
-    validate_mathlib_registry(root)
+    cited_theorems(entries, root)
+    validate_mathlib_registry(root, entries)
     return entries
 
 
-def validate_mathlib_registry(root):
-    """Registered Mathlib-project theorems exist, are complete, and are all axiom-audited.
+def lean_sources(root):
+    """Every Lean source of both projects that the builds compile."""
+    patterns = ("formal/Formal.lean", "formal/Formal/**/*.lean", "formal/FormalTests/*.lean")
+    patterns += ("formal/FormalTests.lean", "lean/*.lean")
+    return sorted({path for pattern in patterns for path in root.glob(pattern)})
+
+
+def validate_mathlib_registry(root, entries=None):
+    """The generated registry and axiom audit match the catalogue, and no source can bypass them.
 
     The audit itself runs when the Lean project builds: each `#guard_msgs` fails unless the
     theorem depends exactly on propext, Classical.choice and Quot.sound.
     """
-    registry = json.loads(local_file(root, REGISTRIES[1]).read_text())
-    names = []
-    for module in registry["modules"]:
-        source = local_file(root, module["file"]).read_text()
-        code = re.sub(r"--[^\n]*", "", re.sub(r"/-.*?-/", "", source, flags=re.S))
-        if re.search(r"\b(?:sorry|admit|native_decide)\b|^axiom ", code, re.M):
-            raise ValueError(f"unfinished proof or project axiom in {module['file']}")
-        namespaces = set(re.findall(r"^namespace ([A-Za-z_][\w.]*)$", source, re.M))
-        for name in module["theorems"]:
-            prefix, _, short = name.rpartition(".")
-            if prefix not in namespaces or not re.search(
-                rf"^theorem {re.escape(short)}\b", source, re.M
-            ):
-                raise ValueError(f"registered theorem not declared in {module['file']}: {name}")
-            names.append(name)
-    if len(set(names)) != len(names):
-        raise ValueError("duplicate registered theorem")
-    audit = local_file(root, registry["audit"]).read_text()
-    if set(re.findall(r"^#print axioms (\S+)$", audit, re.M)) != set(names):
-        raise ValueError("the axiom audit must cover exactly the registered theorems")
-    allowed = "[propext, Classical.choice, Quot.sound]"
-    expected = {f"/-- info: '{n}' depends on axioms: {allowed} -/" for n in names}
-    if set(re.findall(r"^/-- info: .* -/$", audit, re.M)) != expected:
-        raise ValueError("every audited theorem must be guarded against nonstandard axioms")
+    if entries is None:
+        entries = load_catalogue(root)["entries"]
+    for path in lean_sources(root):
+        found = forbidden_constructs(path.read_text())
+        if found:
+            raise ValueError(f"{path.relative_to(root)}: forbidden {', '.join(found)}")
+    if local_file(root, REGISTRY).read_text() != render_registry(entries, root):
+        raise ValueError(f"{REGISTRY} is stale; run python -m scripts.lean_registry")
+    if local_file(root, AUDIT).read_text() != render_audit(entries, root):
+        raise ValueError(f"{AUDIT} is stale; run python -m scripts.lean_registry")
 
 
 def check_links(root):
@@ -235,7 +315,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write-index", action="store_true")
     args = parser.parse_args()
-    data = json.loads((ROOT / "catalogue.json").read_text(), object_pairs_hook=unique_object)
+    data = load_catalogue(ROOT)
+    if (ROOT / "catalogue.json").read_text() != dump_catalogue(data):
+        raise ValueError("catalogue.json is not in canonical form (two-space JSON, UTF-8)")
     entries = validate(data, ROOT)
     generated = contents(entries)
     path = ROOT / "CONTENTS.md"

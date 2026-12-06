@@ -6,7 +6,8 @@ import unittest
 from itertools import product
 from pathlib import Path
 
-from scripts.check_catalogue import REGISTRIES, ROOT, validate_mathlib_registry
+from scripts.check_catalogue import ROOT, validate_mathlib_registry
+from scripts.lean_registry import AUDIT, REGISTRY, render_audit
 from solved import lean_icg as li
 from solved.icg_energy import direct_energy
 
@@ -453,10 +454,6 @@ class Rendering(unittest.TestCase):
         formal = ROOT / "formal"
         self.assertEqual((formal / "Formal/ICG/EvenFamilies.lean").read_text(), li.render(RECORDS))
         self.assertEqual(
-            (formal / "FormalTests/Axioms.lean").read_text(), li.render_axioms(RECORDS)
-        )
-        self.assertEqual((ROOT / REGISTRIES[1]).read_text(), li.render_registry(RECORDS))
-        self.assertEqual(
             (formal / "Formal/ICG/MultiFamilies.lean").read_text(), li.render_multi(RECORDS)
         )
         manuscript = (ROOT / "results/icg-energy-even-orders/PROOF.md").read_text()
@@ -465,9 +462,12 @@ class Rendering(unittest.TestCase):
         self.assertEqual(multi, li.update_multi_table(multi, RECORDS))
 
     def test_axiom_audit_lists_every_family(self):
-        text = li.render_axioms(RECORDS)
+        entries = json.loads((ROOT / "catalogue.json").read_text())["entries"]
+        text = render_audit(entries, ROOT)
         for a, b in EVEN:
             self.assertIn(f"#print axioms Solved.ICG.Families.energy_{a}_{b}\n", text)
+        for name in li.family_theorems(RECORDS) + li.multi_theorems(RECORDS):
+            self.assertIn(f"#print axioms {name}\n", text)
 
 
 class Registry(unittest.TestCase):
@@ -476,11 +476,20 @@ class Registry(unittest.TestCase):
     def copy(self):
         tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, tmp)
-        registry = json.loads((ROOT / REGISTRIES[1]).read_text())
-        for name in [REGISTRIES[1], registry["audit"]] + [m["file"] for m in registry["modules"]]:
+        names = ["catalogue.json", "checks/expected/icg-families.json", REGISTRY, AUDIT]
+        names += [
+            path.relative_to(ROOT).as_posix()
+            for pattern in (
+                "formal/Formal.lean",
+                "formal/Formal/**/*.lean",
+                "formal/FormalTests/*.lean",
+            )
+            for path in ROOT.glob(pattern)
+        ]
+        for name in names:
             (tmp / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / name, tmp / name)
-        return tmp, registry
+        return tmp, json.loads((ROOT / REGISTRY).read_text())
 
     def test_current_registry_passes(self):
         tmp, _ = self.copy()
@@ -488,15 +497,15 @@ class Registry(unittest.TestCase):
 
     def test_rejects_missing_audit_line(self):
         tmp, registry = self.copy()
-        audit = tmp / registry["audit"]
+        audit = tmp / AUDIT
         name = registry["modules"][-1]["theorems"][0]
         audit.write_text(audit.read_text().replace(f"#print axioms {name}\n", ""))
         with self.assertRaises(ValueError):
             validate_mathlib_registry(tmp)
 
     def test_rejects_weakened_guard(self):
-        tmp, registry = self.copy()
-        audit = tmp / registry["audit"]
+        tmp, _ = self.copy()
+        audit = tmp / AUDIT
         audit.write_text(audit.read_text().replace("Quot.sound]", "Quot.sound, sorryAx]", 1))
         with self.assertRaises(ValueError):
             validate_mathlib_registry(tmp)
@@ -504,16 +513,40 @@ class Registry(unittest.TestCase):
     def test_rejects_sorry_in_code_but_not_in_comments(self):
         tmp, registry = self.copy()
         module = tmp / registry["modules"][0]["file"]
-        module.write_text(module.read_text() + "\n-- a remark about sorry\n")
+        module.write_text(
+            module.read_text() + "\n-- a remark about sorry\n/- and /- nested sorry -/ -/\n"
+        )
         validate_mathlib_registry(tmp)
         module.write_text(module.read_text() + "\ntheorem bad : False := sorry\n")
         with self.assertRaises(ValueError):
             validate_mathlib_registry(tmp)
 
-    def test_rejects_undeclared_theorem(self):
+    def test_rejects_bypasses_in_unregistered_modules(self):
+        for line in (
+            "axiom cheat : False",
+            "@[implemented_by id] def f (n : Nat) : Nat := n",
+            "set_option debug.skipKernelTC true in",
+            "theorem t : 2 + 2 = 4 := by native_decide",
+        ):
+            tmp, _ = self.copy()
+            module = tmp / "formal/Formal/Cert/UPoly.lean"
+            module.write_text(module.read_text() + "\n" + line + "\n")
+            with self.assertRaises(ValueError, msg=line):
+                validate_mathlib_registry(tmp)
+
+    def test_rejects_stale_registry(self):
         tmp, registry = self.copy()
         registry["modules"][0]["theorems"].append("Solved.ICG.no_such_theorem")
-        (tmp / REGISTRIES[1]).write_text(json.dumps(registry))
+        (tmp / REGISTRY).write_text(json.dumps(registry, indent=2, ensure_ascii=False) + "\n")
+        with self.assertRaises(ValueError):
+            validate_mathlib_registry(tmp)
+
+    def test_rejects_uncited_generated_theorem(self):
+        tmp, _ = self.copy()
+        catalogue = json.loads((tmp / "catalogue.json").read_text())
+        entry = next(e for e in catalogue["entries"] if e["id"] == "icg-energy-even-orders")
+        entry["formalization"]["theorems"].remove("Solved.ICG.Families.energy_1_1")
+        (tmp / "catalogue.json").write_text(json.dumps(catalogue))
         with self.assertRaises(ValueError):
             validate_mathlib_registry(tmp)
 

@@ -9,8 +9,10 @@ All main claims of [PROOF.md](PROOF.md) are formalized in the Lean 4.34.1 / Math
 | Total variation $\mathrm{TV}(P, Q)$ and KL divergence $\mathrm{KL}(P \| Q)$ on finite types | `Solved.Stats.finTV`, `Solved.Stats.finKL` ([`Divergence.lean`](../../formal/Formal/Stats/Divergence.lean)) |
 | Binary KL divergence $\mathrm{kl}(a \| b)$ and $n$-fold i.i.d. Bernoulli law | `Solved.Stats.binKL`, `Solved.Stats.iidLaw`, `Solved.Stats.bernPMF` |
 | Le Cam's two-point inequality, Gibbs' inequality, log-sum inequality, data processing inequality, tensorization | `le_cam_two_point`, `finKL_nonneg`, `log_sum_ineq`, `binKL_le_finKL`, `finKL_iid` |
+| Binary Pinsker inequality $2(a-b)^2 \le \mathrm{kl}(a \| b)$ for $a\in[0,1]$, $b\in(0,1)$ | `Solved.Stats.two_mul_sq_le_binKL` |
 | Finite Pinsker inequality $2\,\mathrm{TV}(P,Q)^2 \le \mathrm{KL}(P \| Q)$ | `Solved.Stats.two_mul_finTV_sq_le_finKL` |
 | Sharp Bretagnolle–Huber inequality $e^{-\mathrm{KL}(P\|Q)} \le 1 - \mathrm{TV}(P,Q)^2$ | `Solved.Stats.exp_neg_finKL_le_one_sub_finTV_sq` |
+| Its logarithmic form $-\ln(1-\mathrm{TV}(P,Q)^2) \le \mathrm{KL}(P \| Q)$ when $\mathrm{TV}(P,Q)<1$ | `Solved.Stats.neg_log_one_sub_finTV_sq_le_finKL` |
 | Minimal zero-violation sample size $n^\ast(\alpha, \delta) = \lceil \ln\delta / \ln(1 - \alpha) \rceil$ | `Solved.Stats.Certification.minTrials` ([`Certification.lean`](../../formal/Formal/Stats/Certification.lean)) |
 | Theorem 1: $(1 - \alpha)^n \le \delta \iff \ln\delta / \ln(1 - \alpha) \le n$ | `Solved.Stats.Certification.zero_violation_iff` |
 | Theorem 1 & Proposition 2: admissibility and strict minimality of $n^\ast(\alpha, \delta)$ | `Solved.Stats.Certification.minTrials_spec` |

@@ -5,23 +5,16 @@ formal/Formal/ICG/MultiFamilies.lean (region certificates for two symbolic prime
 formal/Formal/ICG/TwoPowThree.lean (cell certificates for 2^a * 3, solved/lean_two_pow_three.py),
 formal/Formal/ICG/TwoPb/*.lean (step certificates for 2 p^b, solved/lean_two_pb.py, from
 checks/expected/two-pb-certificates.json),
-formal/FormalTests/Axioms.lean (axiom audit), docs/formalization-mathlib.json (theorem
-registry of the Mathlib project) and the results table of
-results/icg-energy-even-orders/PROOF.md, from checks/expected/icg-families.json.
+and the results tables of results/icg-energy-even-orders/PROOF.md and
+results/icg-energy-two-symbolic-primes/PROOF.md, from checks/expected/icg-families.json.
+The theorem registry and axiom audit are generated separately by `python -m scripts.lean_registry`.
 """
 
 import argparse
 import sys
 
-from scripts.check_catalogue import ROOT
-from solved.lean_icg import (
-    axioms_from,
-    multi_from,
-    multi_table_from,
-    registry_from,
-    render_from,
-    table_from,
-)
+from scripts.catalogue_io import ROOT
+from solved.lean_icg import multi_from, multi_table_from, render_from, table_from
 from solved.lean_two_pb import HEADER as TWO_PB_HEADER
 from solved.lean_two_pb import OUT as TWO_PB_DIR
 from solved.lean_two_pb import render_all as two_pb_all
@@ -34,8 +27,6 @@ TARGETS = {
     ROOT / "formal" / "Formal" / "ICG" / "EvenFamilies.lean": render_from,
     ROOT / "formal" / "Formal" / "ICG" / "MultiFamilies.lean": multi_from,
     ROOT / "formal" / "Formal" / "ICG" / "TwoPowThree.lean": two_pow_three_from,
-    ROOT / "formal" / "FormalTests" / "Axioms.lean": axioms_from,
-    ROOT / "docs" / "formalization-mathlib.json": registry_from,
     MANUSCRIPT: lambda source: table_from(source, MANUSCRIPT),
     MULTI_MANUSCRIPT: lambda source: multi_table_from(source, MULTI_MANUSCRIPT),
 }

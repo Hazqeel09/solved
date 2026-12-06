@@ -1,6 +1,8 @@
 name: Verify mathematics
 
 on:
+  push:
+  pull_request:
   workflow_dispatch:
 
 concurrency:
@@ -29,6 +31,8 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: python -m scripts.check_catalogue
+      - run: python -m scripts.lean_registry --check
+      - run: python -m scripts.lean_icg_families --check
       - run: python -m scripts.verify all
       - run: python -m scripts.check_certificates
 
