@@ -1,4 +1,4 @@
-"""Exact multi-species equilibrium Hopfield barriers and therapeutic-window limits.
+"""Exact multi-species equilibrium Hopfield barriers and occupancy-threshold limits.
 
 Companion to ``results/equilibrium-hopfield-barrier/PROOF.md`` and the Lean 4 / Mathlib
 formalization in ``formal/Formal/Biophysics/HopfieldBarrier.lean``.
@@ -196,7 +196,7 @@ def min_single_species_valency(
     theta_on: Fraction | int | float | str,
     theta_off: Fraction | int | float | str,
 ) -> int:
-    """Minimum integer equilibrium binding-site count ``n`` needed for a 1D therapeutic window.
+    """Minimum integer equilibrium binding-site count ``n`` needed for a 1D occupancy-threshold pair.
 
     Returns the smallest integer ``n >= 0`` satisfying ``c^n >= odds(theta_on) / odds(theta_off)``
     with exact rational comparison (no floating-point boundary error).
@@ -224,7 +224,7 @@ def equilibrium_window_feasible(
     theta_on: Fraction | int | float | str,
     theta_off: Fraction | int | float | str,
 ) -> bool:
-    """Exact rational check whether Theorem 5 permits an equilibrium therapeutic window."""
+    """Exact rational check whether Theorem 5 permits an occupancy-threshold pair."""
     on = _to_fraction("theta_on", theta_on)
     off = _to_fraction("theta_off", theta_off)
     if not (Fraction(0) < off < Fraction(1) and Fraction(0) < on < Fraction(1)):

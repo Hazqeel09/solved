@@ -1852,11 +1852,11 @@
     },
     {
       "id": "equilibrium-hopfield-barrier",
-      "title": "Multi-species equilibrium Hopfield barriers and therapeutic-window limits",
+      "title": "Equilibrium binding responses: pointwise occupancy bound (Owen-Horowitz), finite-fold odds-ratio and tanh ceilings",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For any 1D thermodynamic-equilibrium rational response r(x) = (sum_{i=0}^n alpha_i x^i) / (sum_{i=0}^n beta_i x^i) with 0 <= alpha_i <= beta_i, |x r'(x)| <= n r(x)(1 - r(x)) <= n/4 at every x > 0 (with single-point equality at any x_0 > 0 with 0 < r(x_0) < 1 forcing r to be the exact degree-n Hill function), and superselectivity obeys x r'(x)/r(x) + n r(x) <= n. For any m-species equilibrium network with site capacities n_1, ..., n_m and any two positive environments x, x', r(x')(1 - r(x)) <= C r(x)(1 - r(x')) and |r(x') - r(x)| <= (sqrt(C) - 1)/(sqrt(C) + 1) = tanh((1/4) sum_k n_k |ln(x'_k/x_k)|) where C = prod_k max(x'_k/x_k, x_k/x'_k)^{n_k}, attained simultaneously by an explicit two-corner logic-gate Hill witness; achieving r(x_on) >= theta_on and r(x_off) <= theta_off forces sum_k n_k |ln(x_on_k/x_off_k)| >= ln((theta_on(1 - theta_off))/(theta_off(1 - theta_on))).",
+      "statement": "Let r(x) = (sum_i alpha_i x^i)/(sum_i beta_i x^i) with 0 <= alpha_i <= beta_i, i <= n (the form of the response of a detailed-balanced n-site binding network, taken from Martinez-Corral et al. 2024 and not derived here). For every x > 0: |x r'(x)| <= n r(x)(1 - r(x)) <= n/4, with equality at a single x_0 with 0 < r(x_0) < 1 forcing r to be the degree-n Hill function; x r'/r + n r <= n. For m species with capacities n_k and two positive environments x, x': r(x')(1 - r(x)) <= C r(x)(1 - r(x')) and |r(x') - r(x)| <= (sqrt C - 1)/(sqrt C + 1) = tanh((1/4) sum_k n_k |ln(x'_k/x_k)|), with C = prod_k max(x'_k/x_k, x_k/x'_k)^{n_k}, both attained simultaneously by an explicit two-corner witness; r(x_on) >= theta_on and r(x_off) <= theta_off force sum_k n_k |ln(x_on,k/x_off,k)| >= ln(theta_on(1 - theta_off)/(theta_off(1 - theta_on))). The pointwise bound and its equality case follow from Owen and Horowitz (Nat. Commun. 14, 1280 (2023), Eq. (16)); the global bound n/4 with its Hill equality case is Stephan (arXiv:2606.11426). The tanh ceiling and the attainment witness follow from Owen and Horowitz Thm 3.1 and App. A plus elementary algebra.",
       "proof": "results/equilibrium-hopfield-barrier/PROOF.md",
       "tests": [
         "test_equilibrium_hopfield_barrier.py"
@@ -1869,7 +1869,7 @@
         "files": [
           "formal/Formal/Biophysics/HopfieldBarrier.lean"
         ],
-        "statement_correspondence": "results/equilibrium-hopfield-barrier/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs, for the rational-function class 0 <= alpha_i <= beta_i, of: the double-sum identity for D^2 x r'; the pointwise bound |x r'| <= n r(1 - r) and its n/4 corollary; single-point Hill rigidity; x r'/r + n r <= n; the multi-species finite-fold odds-ratio bound and its 1D equality case; the (sqrt C - 1)/(sqrt C + 1) ceiling and its tanh form; attainment by a two-corner witness; the occupancy-threshold valency inequality. The identification of this class with detailed-balanced Markov graphs (Martinez-Corral et al. 2024) is cited, not formalized.",
         "theorems": [
           "Solved.Biophysics.Hopfield.polyResp_hasDerivAt",
           "Solved.Biophysics.Hopfield.semilog_deriv_double_sum",
@@ -1882,41 +1882,57 @@
           "Solved.Biophysics.Hopfield.multi_occupancy_separation",
           "Solved.Biophysics.Hopfield.separation_ceiling_eq_tanh",
           "Solved.Biophysics.Hopfield.multi_hopfield_attained",
-          "Solved.Biophysics.Hopfield.therapeutic_window_valency"
+          "Solved.Biophysics.Hopfield.occupancy_threshold_valency"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the exact double-sum semilog derivative identity, pointwise occupancy-sharpness Hopfield barrier and single-point Hill rigidity, global n/4 corollary, superselectivity-occupancy conservation law, multi-species finite-fold odds-ratio barrier, 1D finite-fold Hill rigidity, sharp tanh occupancy-separation ceiling with two-corner logic-gate Hill attainment witness, and the therapeutic-window minimum-valency architectural lower bound."
+        "statement_correspondence": "results/equilibrium-hopfield-barrier/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1073/pnas.71.10.4135",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Kinetic Proofreading: A New Mechanism for Reducing Errors in Biosynthetic Processes Requiring High Specificity"
         },
         {
           "url": "https://doi.org/10.1073/pnas.1105351108",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Designing super selectivity in multivalent nano-particle binding"
         },
         {
           "url": "https://doi.org/10.1016/j.cell.2016.06.012",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Information Integration and Energy Expenditure in Gene Regulation"
         },
         {
           "url": "https://doi.org/10.1073/pnas.2318329121",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "The Hill function is the universal Hopfield barrier for sharpness of input–output responses"
         },
         {
           "url": "https://arxiv.org/abs/2606.11426",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Sharpness characterizes Hill functions"
+        },
+        {
+          "url": "https://arxiv.org/abs/2112.07777",
+          "recorded": "2026-12-06",
+          "title": "Size limits sensitivity in all kinetic schemes"
+        },
+        {
+          "url": "https://doi.org/10.1038/s41467-023-36705-8",
+          "recorded": "2026-12-06",
+          "title": "Size limits the sensitivity of kinetic schemes"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "nonequilibrium-nonlinear-response",
-      "title": "Sharp nonlinear thermodynamic response bounds for nonequilibrium Markov networks",
+      "title": "Finite-perturbation response bounds for rank-1 tree-partitioned steady states, with a Markov-ring instance",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For any rank-1 tree-partitioned steady-state observable r(s) = (a_0 + a_1 s) / ((a_0 + b_0) + (a_1 + b_1) s) with positive weights satisfying the cycle-affinity bound exp(-F) a_0 b_1 <= a_1 b_0 <= exp(F) a_0 b_1 (F >= 0) and any finite barrier perturbation factor c > 0 (Delta = |ln c|, u = max(sqrt(c), 1/sqrt(c)), t = exp(F/2)): the odds ratio obeys r(c s)(1 - r(s)) <= ((1 + u t)/(u + t))^2 r(s)(1 - r(c s)), whose symmetric log-odds ceiling 2 ln((1 + e^((Delta+F)/2))/(e^(Delta/2) + e^(F/2))) is strictly tighter than both Delta tanh(F/4) and min(Delta, F) for all Delta, F > 0; the occupancy shift obeys |r(c s) - r(s)| <= tanh(|ln c|/4) tanh(F/4); both bounds are simultaneously attained by (u, u t, t, 1); the infinitesimal limit recovers |s r'(s)| <= r(s)(1 - r(s)) tanh(F/4) <= (1/4) tanh(F/4); sequential multi-edge perturbations satisfy a telescopic product/tanh composition law; achieving odds ratio R_req > 1 requires sqrt(R_req) < u and F >= 2 ln((u sqrt(R_req) - 1)/(u - sqrt(R_req))); and on every continuous-time Markov N-ring (N >= 2), explicit Kirchhoff spanning-tree weights yield exact master-equation stationarity, the cycle-affinity partition bound, and the full end-to-end nonlinear response ceilings.",
+      "statement": "Let r(s) = (a_0 + a_1 s)/((a_0 + b_0) + (a_1 + b_1) s) with positive weights satisfying the cross-ratio hypothesis exp(-F) a_0 b_1 <= a_1 b_0 <= exp(F) a_0 b_1 (F >= 0; for a general network this hypothesis and the rank-1 reduction are assumptions, not proved here). For a perturbation factor c > 0 (u = max(sqrt c, 1/sqrt c), t = exp(F/2)): r(cs)(1 - r(s)) <= ((1 + ut)/(u + t))^2 r(s)(1 - r(cs)), whose log-odds ceiling 2 ln((1 + e^{(Delta+F)/2})/(e^{Delta/2} + e^{F/2})) is strictly below Delta tanh(F/4) and min(Delta, F) for Delta, F > 0; |r(cs) - r(s)| <= tanh(|ln c|/4) tanh(F/4); both bounds are attained simultaneously by the weights (u, ut, t, 1); |s r'(s)| <= r(1 - r) tanh(F/4); a composition law for successive odds-ratio bounds; sqrt(R) < u and F >= 2 ln((u sqrt R - 1)/(u - sqrt R)) for a switch between occupancy thresholds with odds ratio R. On every continuous-time Markov N-ring (N >= 2) the explicit Kirchhoff weights are stationary (constant edge flux), satisfy the cross-ratio hypothesis with F the ring's cycle affinity, and the end-to-end occupancy response to scaling one edge obeys the two ceilings. No claim is made for general Markov networks.",
       "proof": "results/nonequilibrium-nonlinear-response/PROOF.md",
       "tests": [
         "test_nonequilibrium_response.py"
@@ -1929,47 +1945,58 @@
         "files": [
           "formal/Formal/Biophysics/NonequilibriumResponse.lean"
         ],
-        "statement_correspondence": "results/nonequilibrium-nonlinear-response/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of every result stated in PROOF.md: the rank-1 odds-ratio and occupancy-shift ceilings under the cross-ratio hypothesis, their simultaneous attainment, strict dominance over the integrated linear bound inside the class, the infinitesimal rank-1 bound, the composition law, the minimum-parameter inequality, and the continuous-time Markov N-ring theorems (constant flux and master-equation balance, cross-ratio bound by the ring affinity, end-to-end response). The Markov-chain tree theorem for general networks, the rank-1 reduction for general networks, and the bound of the cross ratio by the maximal cycle affinity for general networks are not formalized and not claimed.",
         "theorems": [
           "Solved.Biophysics.Noneq.rank1Resp_hasDerivAt",
           "Solved.Biophysics.Noneq.nonlinear_odds_ratio_bound",
           "Solved.Biophysics.Noneq.nonlinear_tighter_than_linear",
           "Solved.Biophysics.Noneq.nonlinear_occupancy_shift",
           "Solved.Biophysics.Noneq.nonlinear_bounds_attained",
-          "Solved.Biophysics.Noneq.infinitesimal_ogh_bound",
+          "Solved.Biophysics.Noneq.infinitesimal_rank1_bound",
           "Solved.Biophysics.Noneq.multi_edge_composition",
           "Solved.Biophysics.Noneq.min_affinity_for_switch",
           "Solved.Biophysics.Noneq.ring_steady_state",
           "Solved.Biophysics.Noneq.ring_cycle_affinity_ratio",
           "Solved.Biophysics.Noneq.ring_nonlinear_response"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the exact finite-perturbation nonlinear odds-ratio ceiling, strict sub-linear dominance over integrated Owen-Gingrich-Horowitz linear response, two-tanh occupancy-shift ceiling with simultaneous universal attainment witness, infinitesimal OGH limit, telescopic multi-edge composition law, kinetic impossibility and minimum thermodynamic cycle affinity, and first-principles continuous-time Markov N-ring steady-state, cycle-affinity, and end-to-end nonlinear response theorems."
+        "statement_correspondence": "results/nonequilibrium-nonlinear-response/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1016/0022-5193(66)90137-8",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Studies in irreversible thermodynamics IV. diagrammatic representation of steady state fluxes for unimolecular systems"
         },
         {
           "url": "https://doi.org/10.1103/RevModPhys.48.571",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Network theory of microscopic and macroscopic behavior of master equation systems"
         },
         {
           "url": "https://doi.org/10.1103/PhysRevX.10.011066",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Universal Thermodynamic Bounds on Nonequilibrium Response with Biochemical Applications"
         },
         {
           "url": "https://doi.org/10.1103/PhysRevLett.132.037101",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Nonequilibrium Response for Markov Jump Processes: Exact Results and Tight Bounds"
         },
         {
           "url": "https://arxiv.org/abs/2412.19602",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Nonlinear Response Identities and Bounds for Nonequilibrium Steady States"
+        },
+        {
+          "url": "https://arxiv.org/abs/2112.07777",
+          "recorded": "2026-12-06",
+          "title": "Size limits sensitivity in all kinetic schemes"
         }
       ],
       "dependencies": [
         "equilibrium-hopfield-barrier"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "variational-goodhart-bounds",
@@ -2070,11 +2097,11 @@
     },
     {
       "id": "kinetic-proofreading-barriers",
-      "title": "Exact kinetic proofreading error-dissipation and multi-stage yield-error barriers",
+      "title": "Error floor of the reversible one-stage Hopfield-Ninio scheme and yield-error inequalities for irreversible proofreading cascades",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "In the reversible 1-stage Hopfield-Ninio kinetic proofreading network with binding discrimination gamma > 1, cycle affinity factor a = exp(F) >= 1, and dimensionless kinetic parameters x, y > 0 and catalytic speed w >= 0: (1) detailed balance (a = 1, w = 0) gives error eta = 1/gamma identically and positive speed w > 0 strictly degrades accuracy; (2) for all x, y > 0 and w >= 0, eta >= gamma^-1 ((sqrt(a) + sqrt(gamma))/(1 + sqrt(a gamma)))^2 (strict whenever a > 1 or w > 0), strictly dominating both 1/gamma^2 and 1/(gamma a) and approached as x -> 0+ at y = sqrt(a/gamma); (3) achieving eta <= eta_req < 1/gamma requires eta_req > 1/gamma^2 and F > 2 ln((sqrt(gamma) - sqrt(gamma eta_req))/(gamma sqrt(eta_req) - 1)). In an irreversible M-checkpoint proofreading cascade (M >= 1) with stage yields f_1, ..., f_M in (0, 1] and total cognate yield Y = prod_j f_j: (4) eta(f) = prod_j (gamma - (gamma - 1) f_j)^-1 >= (gamma - (gamma - 1) Y^(1/M))^-M with equality iff f_j = Y^(1/M) for all j, yielding exact finite-M ceilings on Y and lower bounds on futile-cycling waste 1/Y - 1; (5) universally for every M >= 1, eta(f) >= Y^(gamma - 1) (equivalently Y <= eta^(1/(gamma - 1)) and 1/Y >= eta^(-1/(gamma - 1))), and the finite-M Pareto frontier converges to Y^(gamma - 1) as M -> infinity.",
+      "statement": "Model 1: the reversible one-stage Hopfield-Ninio scheme at fixed substrate concentration, where the wrong substrate has k_off and d_+ multiplied by gamma > 1 and the cycle affinity factor is a = exp(F) >= 1. With x, y > 0 and catalytic speed w >= 0: the error is exactly 1/gamma at detailed balance (a = 1, w = 0) and strictly increases with w; eta >= gamma^-1 ((sqrt a + sqrt gamma)/(1 + sqrt(a gamma)))^2, strictly if a > 1 or w > 0, strictly above both gamma^-2 and 1/(gamma a) for a > 1, and approached as x -> 0+ at y = sqrt(a/gamma), w = 0; achieving eta <= eta_req < 1/gamma requires eta_req > gamma^-2 and F > 2 ln((sqrt gamma - sqrt(gamma eta_req))/(gamma sqrt(eta_req) - 1)). Model 2: M independent irreversible checkpoints, each a competition between commitment (rate kf, equal for both substrates) and discard (rate kd for the cognate, gamma kd for the wrong substrate), equal entry flux. Then the error ratio is eta(f) = prod_j (gamma - (gamma - 1) f_j)^-1 with f_j = kf_j/(kf_j + kd_j); Lean proves this from the splitting probabilities kf/(kf+kd) and kf/(kf+gamma kd), which are definitions (the link to a Markov-chain race is not formalized); with Y = prod f_j, eta(f) >= (gamma - (gamma - 1) Y^(1/M))^-M with equality iff all f_j = Y^(1/M); explicit yield and retry-waste bounds follow; for every M, eta(f) >= Y^(gamma - 1), and the finite-M frontier converges to Y^(gamma - 1) as M -> infinity. Only these two models are treated; a driving-limited error floor of the form e^-F/gamma and the Hopfield limit gamma^-2 are known (Sartori and Pigolotti; Hopfield).",
       "proof": "results/kinetic-proofreading-barriers/PROOF.md",
       "tests": [
         "test_kinetic_proofreading.py"
@@ -2087,7 +2114,7 @@
         "files": [
           "formal/Formal/Biophysics/KineticProofreading.lean"
         ],
-        "statement_correspondence": "results/kinetic-proofreading-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs, for the two stated models, of: rate balance of the one-stage closed forms and the reduction to eta(gamma, a; x, y, w); detailed-balance value 1/gamma and monotonicity in w; the finite-affinity error floor with strictness and its attainment as an infimum; the inverse minimum-affinity inequality; the per-stage cascade factor from the splitting probabilities (definitions, not derived from a chain); the M-checkpoint frontier with its equality case; yield and waste bounds; the inequality eta >= Y^(gamma-1) and its M -> infinity limit. The cascade assumptions (independent irreversible stages, gamma-fold discard rate, equal forward rate and entry flux) are modelling assumptions encoded in the definitions. Entropy production and dissipation rate are not formalized.",
         "theorems": [
           "Solved.Biophysics.KPR.kpr1_steady_state",
           "Solved.Biophysics.KPR.kpr1_equilibrium_identity",
@@ -2095,39 +2122,63 @@
           "Solved.Biophysics.KPR.kpr1_exact_error_floor",
           "Solved.Biophysics.KPR.kpr1_floor_sharp",
           "Solved.Biophysics.KPR.kpr1_min_affinity",
+          "Solved.Biophysics.KPR.stage_error_ratio",
+          "Solved.Biophysics.KPR.stageCommit_surjective",
+          "Solved.Biophysics.KPR.cascade_error_derivation",
           "Solved.Biophysics.KPR.kpr_cascade_pareto_frontier",
           "Solved.Biophysics.KPR.kpr_yield_waste_bounds",
           "Solved.Biophysics.KPR.kpr_universal_yield_error_law",
           "Solved.Biophysics.KPR.kpr_pareto_tendsto_universal"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the reversible 1-stage Hopfield-Ninio master-equation steady state, detailed-balance rigidity, speed-accuracy monotonicity, exact finite-dissipation error floor with sharpness and inverse minimum cycle affinity, exact M-checkpoint yield-error Pareto frontier with strict equal-allocation optimality and yield/waste bounds, and the universal stage-independent conservation law eta >= Y^(gamma - 1) with M -> infinity asymptotic attainment."
+        "statement_correspondence": "results/kinetic-proofreading-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1073/pnas.71.10.4135",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Kinetic Proofreading: A New Mechanism for Reducing Errors in Biosynthetic Processes Requiring High Specificity"
         },
         {
           "url": "https://doi.org/10.1016/S0300-9084(75)80139-8",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Kinetic amplification of enzyme discrimination"
         },
         {
           "url": "https://doi.org/10.1073/pnas.1119911109",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Speed, dissipation, and error in kinetic proofreading"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevX.4.021016",
+          "recorded": "2026-12-06",
+          "title": "Discriminatory Proofreading Regimes in Nonequilibrium Systems"
+        },
+        {
+          "url": "https://doi.org/10.1103/PhysRevLett.110.188101",
+          "recorded": "2026-12-06",
+          "title": "Kinetic versus Energetic Discrimination in Biological Copying"
         },
         {
           "url": "https://doi.org/10.1103/PhysRevX.5.041039",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Thermodynamics of Error Correction"
+        },
+        {
+          "url": "https://doi.org/10.1016/S0006-3495(80)85063-6",
+          "recorded": "2026-12-06",
+          "title": "Thermodynamic constraints on kinetic proofreading in biosynthetic pathways"
         },
         {
           "url": "https://doi.org/10.1073/pnas.1614838114",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Elucidating interplay of speed and accuracy in biological error correction"
         }
       ],
       "dependencies": [
         "equilibrium-hopfield-barrier",
         "nonequilibrium-nonlinear-response"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "jarzynski-fep-barriers",

@@ -98,7 +98,7 @@
         "Solved.Biophysics.Hopfield.multi_occupancy_separation",
         "Solved.Biophysics.Hopfield.separation_ceiling_eq_tanh",
         "Solved.Biophysics.Hopfield.multi_hopfield_attained",
-        "Solved.Biophysics.Hopfield.therapeutic_window_valency"
+        "Solved.Biophysics.Hopfield.occupancy_threshold_valency"
       ]
     },
     {
@@ -113,7 +113,10 @@
         "Solved.Biophysics.KPR.kpr_cascade_pareto_frontier",
         "Solved.Biophysics.KPR.kpr_yield_waste_bounds",
         "Solved.Biophysics.KPR.kpr_universal_yield_error_law",
-        "Solved.Biophysics.KPR.kpr_pareto_tendsto_universal"
+        "Solved.Biophysics.KPR.kpr_pareto_tendsto_universal",
+        "Solved.Biophysics.KPR.stage_error_ratio",
+        "Solved.Biophysics.KPR.stageCommit_surjective",
+        "Solved.Biophysics.KPR.cascade_error_derivation"
       ]
     },
     {
@@ -144,7 +147,7 @@
         "Solved.Biophysics.Noneq.nonlinear_tighter_than_linear",
         "Solved.Biophysics.Noneq.nonlinear_occupancy_shift",
         "Solved.Biophysics.Noneq.nonlinear_bounds_attained",
-        "Solved.Biophysics.Noneq.infinitesimal_ogh_bound",
+        "Solved.Biophysics.Noneq.infinitesimal_rank1_bound",
         "Solved.Biophysics.Noneq.multi_edge_composition",
         "Solved.Biophysics.Noneq.min_affinity_for_switch",
         "Solved.Biophysics.Noneq.ring_steady_state",

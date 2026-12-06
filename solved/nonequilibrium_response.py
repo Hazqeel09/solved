@@ -1,4 +1,4 @@
-"""Exact nonlinear thermodynamic response bounds for nonequilibrium Markov networks.
+"""Finite-perturbation response bounds for rank-1 steady-state observables and Markov rings.
 
 Companion to ``results/nonequilibrium-nonlinear-response/PROOF.md`` and the Lean 4 / Mathlib
 formalization in ``formal/Formal/Biophysics/NonequilibriumResponse.lean``.
@@ -8,7 +8,7 @@ observables, semilog derivatives, Kirchhoff spanning-tree steady-state weights o
 Markov N-rings, master-equation stationarity residuals, and edge-partition decompositions.
 Transcendental functions (``exp``, ``log``, ``sqrt``, ``tanh``) evaluate the exact finite-
 perturbation nonlinear odds-ratio ceiling, two-tanh occupancy-shift ceiling, multi-edge
-composition ceilings, and minimum thermodynamic cycle affinity.
+composition ceilings, and minimum cross-ratio parameter F.
 """
 
 from __future__ import annotations
@@ -183,7 +183,7 @@ def multi_edge_ceilings(
 
 
 def min_cycle_affinity_for_odds_ratio(delta: float, required_odds_ratio: float) -> float:
-    """Exact minimum thermodynamic cycle affinity ``F_min`` for a required odds ratio ``R_req``.
+    """Exact minimum cross-ratio parameter F ``F_min`` for a required odds ratio ``R_req``.
 
     Given a single-edge barrier perturbation of magnitude ``Delta = |ln c| > 0`` (so ``u = e^{Delta/2}``),
     achieving an odds ratio ``R_req > 1`` is kinetically impossible whenever ``R_req >= e^{Delta}``
@@ -209,7 +209,7 @@ def min_cycle_affinity_for_odds_ratio(delta: float, required_odds_ratio: float) 
 
 
 # ---------------------------------------------------------------------------
-# First-principles continuous-time Markov N-ring (exact Fraction arithmetic)
+# Continuous-time Markov N-ring (exact Fraction arithmetic)
 # ---------------------------------------------------------------------------
 
 

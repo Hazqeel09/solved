@@ -1,112 +1,83 @@
-# Multi-Species Equilibrium Hopfield Barriers and Therapeutic-Window Limits
+# Equilibrium binding responses: pointwise occupancy bound (Owen-Horowitz), finite-fold odds-ratio and tanh ceilings
 
-**Status.** Complete Lean 4 / Mathlib formalization in [`formal/Formal/Biophysics/HopfieldBarrier.lean`](../../formal/Formal/Biophysics/HopfieldBarrier.lean); exact rational arithmetic implementation in [`solved/hopfield_barrier.py`](../../solved/hopfield_barrier.py) and tests in [`tests/test_equilibrium_hopfield_barrier.py`](../../tests/test_equilibrium_hopfield_barrier.py).
+## Setting
 
-## Problem and scope
+**Class of responses (definition).** Fix `m >= 1` species, capacities `n = (n_1, ..., n_m)` in `N^m`, coefficients `0 <= alpha_i <= beta_i` indexed by `i` in the box `prod_k {0, ..., n_k}`, and concentrations `x` in `R_{>0}^m`:
 
-At thermodynamic equilibrium, the steady-state input-output response (bound fraction, receptor activation, or gene-regulatory output) of any biochemical binding or allosteric network engaging a single ligand at concentration $x > 0$ across at most $n$ binding sites takes the rational form
-$$r(x) = \frac{\sum_{i=0}^{n} \alpha_i x^i}{\sum_{i=0}^{n} \beta_i x^i}, \qquad 0 \le \alpha_i \le \beta_i, \qquad \sum_{i=0}^{n} \beta_i x^i > 0,$$
-where $\beta_i x^i$ is the grand-canonical statistical weight of all microstates with $i$ bound ligands and $\alpha_i x^i$ is the statistical weight of active microstates with $i$ bound ligands. More generally, for an $m$-species equilibrium network (e.g., multispecific binders, allosteric complexes with activators and inhibitors, or multi-antigen logic gates) with per-species binding-site capacities $\mathbf{n} = (n_1, \dots, n_m) \in \mathbb{N}^m$ and ligand concentrations $\mathbf{x} = (x_1, \dots, x_m) \in \mathbb{R}_{>0}^m$,
-$$r(\mathbf{x}) = \frac{\sum_{\mathbf{i} \le \mathbf{n}} \alpha_{\mathbf{i}} \prod_{k=1}^{m} x_k^{i_k}}{\sum_{\mathbf{i} \le \mathbf{n}} \beta_{\mathbf{i}} \prod_{k=1}^{m} x_k^{i_k}}, \qquad 0 \le \alpha_{\mathbf{i}} \le \beta_{\mathbf{i}}.$$
+```
+r(x) = ( sum_i alpha_i prod_k x_k^{i_k} ) / ( sum_i beta_i prod_k x_k^{i_k} ),    D(x) := sum_i beta_i x^i > 0.
+```
 
-This entry proves five exact, sharp thermodynamic limits for this class of equilibrium systems:
+For `m = 1` this is `r(x) = (sum_{i<=n} alpha_i x^i)/(sum_{i<=n} beta_i x^i)`.
 
-1. **Pointwise occupancy–sharpness Hopfield barrier and single-point Hill rigidity:** Strengthening the global semi-log sharpness ceiling $|x r'(x)| \le n/4$ to the exact pointwise envelope $|x r'(x)| \le n\,r(x)(1 - r(x))$ at every $x > 0$, with equality at any single point $x_0 > 0$ ($0 < r(x_0) < 1$) forcing $r$ to be the exact degree-$n$ Hill function identically on $(0, \infty)$.
-2. **Exact superselectivity–occupancy conservation law:** Unifying the Martinez-Veracoechea–Frenkel (2011) superselectivity parameter $\alpha_{\mathrm{sel}}(x) = x r'(x)/r(x)$ with equilibrium allosteric networks via $\alpha_{\mathrm{sel}}(x) + n\,r(x) \le n$.
-3. **Multi-species finite-fold odds-ratio Hopfield barrier and 1D finite-fold rigidity:** Exact global amplification bound between any two environments $\mathbf{x}, \mathbf{x}' \in \mathbb{R}_{>0}^m$ simultaneously allowing activating ($x'_k > x_k$) and repressing ($x'_k < x_k$) species, proved via a single non-negative double-sum factorization.
-4. **Sharp multi-species occupancy-separation ceiling:** $|r(\mathbf{x}') - r(\mathbf{x})| \le \frac{\sqrt{C} - 1}{\sqrt{C} + 1} = \tanh\!\bigl(\frac{1}{4}\sum_{k=1}^m n_k |\ln(x'_k/x_k)|\bigr)$, attained simultaneously with the odds-ratio barrier by an explicit two-corner equilibrium logic-gate Hill witness.
-5. **Minimum valency / therapeutic-window architectural lower bound:** Necessary condition $\sum_{k=1}^m n_k |\ln(x_{\mathrm{on},k}/x_{\mathrm{off},k})| \ge \ln\frac{\theta_{\mathrm{on}}(1-\theta_{\mathrm{off}})}{\theta_{\mathrm{off}}(1-\theta_{\mathrm{on}})}$ for any passive equilibrium architecture to separate on-target occupancy $\ge \theta_{\mathrm{on}}$ from off-target occupancy $\le \theta_{\mathrm{off}}$.
+**Modelling assumption (not proved here).** In the linear framework of Martinez-Corral, Nam, DePace and Gunawardena (PNAS 2024), a Markov process at thermodynamic equilibrium with `n` binding sites for one ligand has an input-output response of this form, with `beta_i x^i` the Boltzmann weight of all microstates with `i` ligands bound and `alpha_i x^i` the weight of the "active" ones. This identification is taken from that paper. Every theorem below is a statement about the rational-function class above, with no Markov-chain content.
 
-## Primary literature and novelty
+**Notation.** `C(x, x'; n) := prod_k max(x'_k/x_k, x_k/x'_k)^{n_k} >= 1`.
 
-- **Background.** Hill functions $\mathcal{H}_n(x) = x^n / (K^n + x^n)$ were introduced empirically by A. V. Hill (1910); J. J. Hopfield (1974) introduced thermodynamic limits on biochemical discrimination; Estrada et al. (2016) framed equilibrium limits on sharpness as *Hopfield barriers*; Martinez-Veracoechea and Frenkel (2011) introduced the multivalent superselectivity parameter $\alpha = d\ln\theta / d\ln n_R$.
-- **Recent prior breakthrough.** Martinez-Corral, Nam, DePace, and Gunawardena (*PNAS*, 2024) formalized the equilibrium rational-function class $0 \le \alpha_i \le \beta_i$ via the linear framework and conjectured from numerical studies ($n = 4, 6$) that the Hill function of degree $n$ forms the universal equilibrium sharpness barrier. Marc Stephan (*arXiv:2606.11426*, June 2026) proved the global supremum bound $\sup_{x > 0} x r'(x) \le n/4$ with equality iff $r$ is a Hill function of degree $n$.
-- **Contribution of this entry.** Using the exact skew-symmetric double-sum factorization $D(x)^2\,x r'(x) = \sum_{i,j} (i - j)\alpha_i(\beta_j - \alpha_j) x^{i+j}$ and its finite-fold counterpart, we provide:
-  1. a **strictly stronger pointwise** envelope $|x r'(x)| \le n\,r(x)(1 - r(x))$ with **single-point** Hill rigidity (recovering Stephan's global $n/4$ bound as an immediate corollary),
-  2. the universal superselectivity conservation law $\alpha_{\mathrm{sel}}(x) + n\,r(x) \le n$ across all equilibrium networks (including partial/non-monotone activation),
-  3. the **multi-species finite-fold** odds-ratio barrier, $\tanh(\frac{1}{4}\sum_k n_k |\ln(x'_k/x_k)|)$ occupancy-separation ceiling with explicit two-corner logic-gate attainment witness, and the therapeutic-window minimum-valency lower bound — all completely formalized and kernel-checked in Lean 4 / Mathlib.
+## Results
 
-## Main statements
+**Theorem 1** (`m = 1`, `n >= 0`, `x > 0`). (Owen and Horowitz 2023, Eqs. (13), (16) for 1.2 and the equality case; Stephan 2026 for the global form; see Novelty)
+1. `D(x)^2 * x r'(x) = sum_{i,j=0}^n (i - j) alpha_i (beta_j - alpha_j) x^{i+j}`. Lean: `Solved.Biophysics.Hopfield.semilog_deriv_double_sum` (derivative by `Solved.Biophysics.Hopfield.polyResp_hasDerivAt`).
+2. `|x r'(x)| <= n r(x)(1 - r(x)) <= n/4`. Lean: `Solved.Biophysics.Hopfield.pointwise_sharpness_bound`; the global form `|x r'| <= n/4` (Stephan 2026, Corollary 3.3) is `Solved.Biophysics.Hopfield.global_hopfield_barrier`.
+3. Rigidity. If `n >= 1`, `0 < r(x_0) < 1` and `x_0 r'(x_0) = n r(x_0)(1 - r(x_0))` for a single `x_0 > 0`, then `beta_0 > 0`, `beta_n > 0` and `r(x) = beta_n x^n/(beta_0 + beta_n x^n)` for all `x > 0` (a Hill function of degree `n`, with `K^n = beta_0/beta_n`). Lean: `Solved.Biophysics.Hopfield.pointwise_sharpness_rigidity`.
 
-### Theorem 1 (Pointwise occupancy–sharpness Hopfield barrier and single-point Hill rigidity)
+**Theorem 2** (`m = 1`, `r(x) > 0`). `x r'(x)/r(x) + n r(x) <= n`, i.e. `x r'/r <= n(1 - r)`. This is Theorem 1.2 divided by `r`, in the notation `alpha_sel = x r'/r` of Martinez-Veracoechea and Frenkel (2011) for the log-log slope. Lean: `Solved.Biophysics.Hopfield.superselectivity_tradeoff`. (Owen and Horowitz 2023, Eq. (16), bound the same log-log slope by `n(1 - r)`.)
 
-Let $n \in \mathbb{N}$, $0 \le \alpha_i \le \beta_i$ ($0 \le i \le n$), and $D(x) = \sum_{i=0}^n \beta_i x^i > 0$ at $x > 0$. Then:
+**Theorem 3** (general `m`; Owen-Horowitz (16) integrated along a path, one species). For `x, x'` in `R_{>0}^m` with `D(x), D(x') > 0`:
+1. `r(x')(1 - r(x)) <= C(x, x'; n) r(x)(1 - r(x'))`. Lean: `Solved.Biophysics.Hopfield.multi_odds_ratio_barrier`.
+2. (`m = 1`, `n >= 1`, `0 < x_1 < x_2`.) If `0 < r(x_1) < 1` and `r(x_2)(1 - r(x_1)) = (x_2/x_1)^n r(x_1)(1 - r(x_2))`, then `r` is the degree-`n` Hill function `beta_n x^n/(beta_0 + beta_n x^n)` with `beta_0, beta_n > 0`. Lean: `Solved.Biophysics.Hopfield.finite_fold_hill_rigidity`.
 
-1. (**Exact double-sum derivative identity.**)
-   $$D(x)^2 \cdot \bigl(x\,r'(x)\bigr) \;=\; \sum_{i=0}^{n} \sum_{j=0}^{n} (i - j)\,\alpha_i(\beta_j - \alpha_j)\,x^{i+j}.$$
-2. (**Pointwise occupancy–sharpness envelope.**)
-   $$\bigl|x\,r'(x)\bigr| \;\le\; n\,r(x)\bigl(1 - r(x)\bigr) \;\le\; \frac{n}{4}.$$
-3. (**Single-point Hill rigidity.**) If $n \ge 1$ and there exists even a *single* $x_0 > 0$ with $0 < r(x_0) < 1$ and $x_0 r'(x_0) = n\,r(x_0)(1 - r(x_0))$, then $\beta_0 > 0$, $\beta_n > 0$, and
-   $$r(x) = \frac{\beta_n x^n}{\beta_0 + \beta_n x^n} \qquad (\forall x > 0).$$
+**Theorem 4** (general `m`, same hypotheses as Theorem 3).
+1. `|r(x') - r(x)| <= (sqrt(C) - 1)/(sqrt(C) + 1)`. Lean: `Solved.Biophysics.Hopfield.multi_occupancy_separation`.
+2. `(sqrt(C) - 1)/(sqrt(C) + 1) = tanh( (1/4) sum_k n_k |ln(x'_k/x_k)| )`, an identity. Lean: `Solved.Biophysics.Hopfield.separation_ceiling_eq_tanh`.
+3. Attainment. For every `m`, `n`, `x`, `x'` there are coefficients `0 <= alpha <= beta`, supported on two opposite corners of the box, with equality in Theorem 3.1 and in Theorem 4.1 simultaneously. Lean: `Solved.Biophysics.Hopfield.multi_hopfield_attained`.
 
-### Theorem 2 (Superselectivity–occupancy conservation law)
+**Theorem 5** (general `m`; Owen-Horowitz (16) integrated, `theta_on, theta_off` in `(0, 1)`). If `r(x_on) >= theta_on` and `r(x_off) <= theta_off`, then `ln( theta_on(1 - theta_off) / (theta_off(1 - theta_on)) ) <= sum_k n_k |ln(x_on,k / x_off,k)|`. Lean: `Solved.Biophysics.Hopfield.occupancy_threshold_valency`. For one species with fold ratio `c = x_on/x_off > 1` this gives the necessary condition `n >= ln(required odds ratio)/ln c`. It is a necessary condition for the class above; it says nothing about any design, drug or therapy (motivation only: it quantifies how many binding sites an equilibrium switch needs).
 
-Under the hypotheses of Theorem 1 with $r(x) > 0$,
-$$\frac{x\,r'(x)}{r(x)} + n\,r(x) \;\le\; n.$$
+## Proofs
 
-### Theorem 3 (Multi-species finite-fold odds-ratio Hopfield barrier and 1D finite-fold rigidity)
+**Theorem 1.1.** Write `N = sum alpha_i x^i`. By the quotient rule `x r' = x(N'D - N D')/D^2`, and `x N' D - x N D' = sum_{i,j} (i - j) alpha_i beta_j x^{i+j}`. The sum `sum_{i,j} (i - j) alpha_i alpha_j x^{i+j}` vanishes by the `i <-> j` antisymmetry; subtracting it gives the claim.
 
-For any $m \in \mathbb{N}$, site capacities $\mathbf{n} = (n_1, \dots, n_m)$, equilibrium coefficients $0 \le \alpha_{\mathbf{i}} \le \beta_{\mathbf{i}}$, and any two strictly positive environments $\mathbf{x}, \mathbf{x}' \in \mathbb{R}_{>0}^m$ with $D(\mathbf{x}) > 0$ and $D(\mathbf{x}') > 0$, define the **multi-species fold capacity**
-$$C(\mathbf{x}, \mathbf{x}'; \mathbf{n}) := \prod_{k=1}^{m} \max\!\left(\frac{x'_k}{x_k},\, \frac{x_k}{x'_k}\right)^{n_k} \ge 1.$$
+**Theorem 1.2.** Every term `alpha_i (beta_j - alpha_j) x^{i+j}` is `>= 0` and `|i - j| <= n`, so `|D^2 x r'| <= n sum alpha_i(beta_j - alpha_j) x^{i+j} = n N (D - N) = n D^2 r(1 - r)`. Divide by `D^2`. Also `r(1 - r) <= 1/4`.
 
-1. (**Multi-species odds-ratio barrier.**)
-   $$r(\mathbf{x}')\bigl(1 - r(\mathbf{x})\bigr) \;\le\; C(\mathbf{x}, \mathbf{x}'; \mathbf{n})\,r(\mathbf{x})\bigl(1 - r(\mathbf{x}')\bigr).$$
-2. (**1D finite-fold Hill rigidity.**) For $m = 1$, $n \ge 1$, and $0 < x_1 < x_2$, if $0 < r(x_1) < 1$ and $r(x_2)(1 - r(x_1)) = (x_2/x_1)^n\,r(x_1)(1 - r(x_2))$, then $\beta_0 > 0$, $\beta_n > 0$, and $r(x) = \frac{\beta_n x^n}{\beta_0 + \beta_n x^n}$ for all $x > 0$.
+**Theorem 1.3.** The slack is `D(x_0)^2 (n r(1 - r) - x_0 r') = sum (n - i + j) alpha_i (beta_j - alpha_j) x_0^{i+j}`, a sum of non-negative terms, and `n - i + j = 0` only for `(i, j) = (n, 0)`. Equality forces `alpha_i(beta_j - alpha_j) = 0` for all `(i, j) != (n, 0)`. Since `0 < r(x_0) < 1`, some `i_0` has `alpha_{i_0} > 0` and some `j_0` has `beta_{j_0} > alpha_{j_0}`; the pair `(i_0, j_0)` must be `(n, 0)`, and the same argument for every such index shows `alpha_i = 0` for `i < n` and `beta_j = alpha_j` for `j > 0`. Hence `alpha_0 = 0`, `beta_0 > 0`, `beta_j = alpha_j = 0` for `0 < j < n`, `alpha_n = beta_n > 0`.
 
-### Theorem 4 (Sharp multi-species occupancy-separation ceiling and attainment witness)
+**Theorem 2.** Divide Theorem 1.2 by `r > 0`.
 
-Under the hypotheses of Theorem 3:
+**Theorem 3.1.** Clearing the positive denominator `D(x) D(x')`, `C r(x)(1 - r(x')) - r(x')(1 - r(x))` equals `sum_{i,j} alpha_i (beta_j - alpha_j) [ C x^i x'^j - x'^i x^j ] / (D(x) D(x'))`. Coordinatewise: if `x_k <= x'_k` then `(x'_k/x_k)^{n_k + j_k} >= (x'_k/x_k)^{i_k}` since `i_k <= n_k + j_k`; if `x'_k <= x_k` then `(x_k/x'_k)^{n_k + i_k} >= (x_k/x'_k)^{j_k}` since `j_k <= n_k + i_k`. Multiplying over `k` shows every bracket is `>= 0`.
 
-1. (**Exact occupancy-separation ceiling.**)
-   $$\bigl|r(\mathbf{x}') - r(\mathbf{x})\bigr| \;\le\; \frac{\sqrt{C(\mathbf{x}, \mathbf{x}'; \mathbf{n})} - 1}{\sqrt{C(\mathbf{x}, \mathbf{x}'; \mathbf{n})} + 1} \;=\; \tanh\!\left(\frac{1}{4}\sum_{k=1}^{m} n_k \left|\ln\frac{x'_k}{x_k}\right|\right).$$
-2. (**Simultaneous attainment.**) For every $m$, every $\mathbf{n}$, and every $\mathbf{x}, \mathbf{x}' \in \mathbb{R}_{>0}^m$, there exist explicit equilibrium coefficients $0 \le \alpha_{\mathbf{i}} \le \beta_{\mathbf{i}}$ supported on at most two opposite corners of the site-occupancy box $\prod_{k=1}^m \{0, \dots, n_k\}$ (an equilibrium logic-gate Hill witness) attaining exact equality in both Theorem 3.1 and Theorem 4.1 simultaneously.
+**Theorem 3.2.** For `m = 1`, `x_1 < x_2`, equality forces every term with `(i, j) != (n, 0)` to vanish because `c^e` is strictly increasing in `e` for `c = x_2/x_1 > 1`; the conclusion follows as in Theorem 1.3.
 
-### Theorem 5 (Minimum valency / therapeutic-window architectural lower bound)
+**Theorem 4.1.** Put `a = r(x)`, `b = r(x')`, `t = sqrt(C) >= 1`. Theorem 3.1 gives `(b - a)(1 + (t^2 - 1)a) <= (t^2 - 1) a (1 - a)`, and
+`(t - 1)(1 + (t^2 - 1)a) - (t + 1)(t^2 - 1) a (1 - a) = (t - 1)(1 - (t + 1)a)^2 >= 0`,
+so `b - a <= (t - 1)/(t + 1)`. Swapping `x, x'` (`C` is symmetric) gives the bound for `a - b`.
 
-If an $m$-species equilibrium network achieves on-target occupancy $r(\mathbf{x}_{\mathrm{on}}) \ge \theta_{\mathrm{on}}$ and off-target occupancy $r(\mathbf{x}_{\mathrm{off}}) \le \theta_{\mathrm{off}}$ with $\theta_{\mathrm{off}}, \theta_{\mathrm{on}} \in (0, 1)$, then
-$$\ln\!\left(\frac{\theta_{\mathrm{on}}(1 - \theta_{\mathrm{off}})}{\theta_{\mathrm{off}}(1 - \theta_{\mathrm{on}})}\right) \;\le\; \sum_{k=1}^{m} n_k \left|\ln\frac{x_{\mathrm{on}, k}}{x_{\mathrm{off}, k}}\right|.$$
-In particular, for a single ligand with fold ratio $c = x_{\mathrm{on}} / x_{\mathrm{off}} > 1$ and $0 < \theta_{\mathrm{off}} < \theta_{\mathrm{on}} < 1$, every passive equilibrium architecture requires integer binding-site capacity
-$$n \;\ge\; \left\lceil \frac{\ln\!\left(\frac{\theta_{\mathrm{on}}(1 - \theta_{\mathrm{off}})}{\theta_{\mathrm{off}}(1 - \theta_{\mathrm{on}})}\right)}{\ln c} \right\rceil.$$
+**Theorem 4.2.** `ln C = sum_k n_k |ln(x'_k/x_k)|` and `tanh(u/2) = (e^u - 1)/(e^u + 1)` with `u = (1/2) ln C`.
 
-## Proof outline
+**Theorem 4.3.** Take `i_on,k = n_k * 1[x_k <= x'_k]`, `i_off,k = n_k * 1[x_k > x'_k]`, `alpha = beta = (x^{i_on} t)^{-1}` at `i_on` and `beta = (x^{i_off})^{-1}`, `alpha = 0` at `i_off` (if `i_on = i_off` the statement is the degenerate case `C = 1`). Then `r(x) = 1/(t + 1)` and `r(x') = t/(t + 1)`; both equalities are verified by direct substitution.
 
-- **Theorem 1 & Theorem 2:** By the quotient rule, $D(x)^2\,x r'(x) = \sum_{i,j} (i - j)\alpha_i \beta_j x^{i+j}$. Because $\sum_{i,j} (i - j)\alpha_i \alpha_j x^{i+j} = 0$ by $(i \leftrightarrow j)$ skew-symmetry, subtracting it yields $\sum_{i,j} (i - j)\alpha_i(\beta_j - \alpha_j) x^{i+j}$. Every term has $\alpha_i(\beta_j - \alpha_j) x^{i+j} \ge 0$ and $-n \le i - j \le n$, while $\sum_{i,j} \alpha_i(\beta_j - \alpha_j) x^{i+j} = D(x)^2 r(x)(1 - r(x))$, giving $|x r'(x)| \le n r(x)(1 - r(x)) \le n/4$ and $\alpha_{\mathrm{sel}}(x) + n r(x) \le n$. The slack $D(x_0)^2(n r(x_0)(1 - r(x_0)) - x_0 r'(x_0)) = \sum_{i,j} (n - i + j)\alpha_i(\beta_j - \alpha_j) x_0^{i+j}$ vanishes iff $\alpha_i(\beta_j - \alpha_j) = 0$ for all $(i, j) \neq (n, 0)$; since $0 < r(x_0) < 1$ forces $\alpha_n > 0$ and $\beta_0 - \alpha_0 > 0$, all interior coefficients vanish and $\alpha_0 = 0, \alpha_n = \beta_n$, proving single-point rigidity.
-- **Theorem 3:** Clearing denominators $D(\mathbf{x}) D(\mathbf{x}') > 0$ rewrites $C\,r(\mathbf{x})(1 - r(\mathbf{x}')) - r(\mathbf{x}')(1 - r(\mathbf{x}))$ as
-  $$\sum_{\mathbf{i}, \mathbf{j}} \alpha_{\mathbf{i}}(\beta_{\mathbf{j}} - \alpha_{\mathbf{j}})\!\left[C \prod_{k=1}^{m} x_k^{i_k} (x'_k)^{j_k} - \prod_{k=1}^{m} (x'_k)^{i_k} x_k^{j_k}\right].$$
-  Coordinatewise, if $x_k \le x'_k$ then $(x'_k/x_k)^{n_k} (x'_k/x_k)^{j_k} \ge (x'_k/x_k)^{i_k}$ since $i_k \le n_k + j_k$; if $x'_k \le x_k$ then $(x_k/x'_k)^{n_k} (x_k/x'_k)^{i_k} \ge (x_k/x'_k)^{j_k}$ since $j_k \le n_k + i_k$. Multiplying across $k = 1, \dots, m$ makes every term non-negative. In 1D with $x_1 < x_2$, strict monotonicity of $c^e$ forces equality iff $\alpha_i(\beta_j - \alpha_j) = 0$ for all $(i, j) \neq (n, 0)$.
-- **Theorem 4 & Theorem 5:** Setting $a = r(\mathbf{x})$, $b = r(\mathbf{x}')$, and $t = \sqrt{C} \ge 1$, the bound $b(1 - a) \le t^2 a(1 - b)$ implies $(b - a)(1 + (t^2 - 1)a) \le (t^2 - 1)a(1 - a)$. The exact identity
-  $$(t - 1)\bigl(1 + (t^2 - 1)a\bigr) - (t + 1)(t^2 - 1)a(1 - a) = (t - 1)\bigl(1 - (t + 1)a\bigr)^2 \ge 0$$
-  yields $b - a \le (t - 1)/(t + 1) = \tanh(\frac{1}{4}\ln C)$, and symmetry in $(\mathbf{x}, \mathbf{x}')$ gives the absolute value bound. Placing weight $c_{\mathrm{on}} = (\mathbf{x}^{\mathbf{i}_{\mathrm{on}}} t)^{-1}$ at corner $i_{\mathrm{on}, k} = n_k \mathbf{1}_{x_k \le x'_k}$ (active) and $c_{\mathrm{off}} = (\mathbf{x}^{\mathbf{i}_{\mathrm{off}}})^{-1}$ at the complementary corner $i_{\mathrm{off}, k} = n_k \mathbf{1}_{x_k > x'_k}$ (inactive) yields $r(\mathbf{x}) = 1/(t + 1)$ and $r(\mathbf{x}') = t/(t + 1)$, attaining both bounds simultaneously. Taking logarithms of Theorem 3.1 under $r(\mathbf{x}_{\mathrm{on}}) \ge \theta_{\mathrm{on}}$ and $r(\mathbf{x}_{\mathrm{off}}) \le \theta_{\mathrm{off}}$ yields Theorem 5.
+**Theorem 5.** Theorem 3.1 with `r(x_off) <= theta_off`, `r(x_on) >= theta_on` and monotonicity of `r/(1 - r)` gives `theta_on(1 - theta_off)/(theta_off(1 - theta_on)) <= C`; take logarithms.
 
-## Worked numerical tables
+## Novelty and prior work
 
-### 1. Single-species sharp occupancy-separation ceiling and minimum equilibrium valency
+Recorded search, 2026-12-06 (the search may be incomplete):
+- Stephan, arXiv:2606.11426v1 (read in full): Theorem 3.1 gives `|x r'| <= (M - m) n/4` (with `m, M` the extreme ratios `alpha_i/beta_i`); Corollary 3.3 gives the global bound `n/4` with equality iff `r` is a Hill function; Remark 3.4 (Bhatia-Davis) gives the pointwise bound `|x r'| <= (n/2) sqrt(r(1 - r))`. The proof uses covariance and Popoviciu's inequality. The paper has no `n r(1 - r)` bound, no odds-ratio bound and no multi-species statement.
+- Comparison with Stephan: `n r(1 - r) <= (n/2) sqrt(r(1 - r))` because `r(1 - r) <= 1/4`, with equality only at `r = 1/2`; so Theorem 1.2 is stronger than Stephan's Remark 3.4 and implies his Corollary 3.3 inequality. Stephan's Hill-function equality case at the maximum is our Theorem 1.3 specialised to `r = 1/2`. Stephan's Theorem 3.1 (the `M - m` refinement, arbitrary real `alpha` with `beta >= 0`) is not reproduced here.
+- Martinez-Corral et al., PNAS 2024 (doi:10.1073/pnas.2318329121): numerical evidence at `n = 4, 6` for the Hill function as barrier for their sharpness measure; no pointwise `r(1 - r)` bound found in the abstract or in the arXiv/bioRxiv text I could reach. Their sharpness measure differs from Stephan's, as Stephan notes.
+- **Owen and Horowitz, "Size limits the sensitivity of kinetic schemes", Nat. Commun. 14, 1280 (2023), doi:10.1038/s41467-023-36705-8 (arXiv:2112.07777), Eqs. (13) and (16)**: for a detailed-balanced binding scheme, any set `X` of states and `pi_X` its steady-state probability, `d log pi_X/d log x = (<n_b>_X - <n_b>_{X^c})(1 - pi_X)`, whose modulus is at most `n(1 - pi_X)`. With `r = pi_X` this is exactly Theorem 2 (`x r'/r <= n(1 - r)`) and, multiplied by `r`, Theorem 1.2 (`|x r'| <= n r(1 - r)`). A response with real `0 <= alpha_i <= beta_i` is realised by splitting each occupancy level into an active and an inactive state. The equality characterisation (Theorem 1.3, single-point Hill rigidity) follows from their identity (16); Theorem 3.1 (one species) and Theorem 5 are (16) integrated along a path in log-coordinates (my reading; I did not carry out the integration for several species in their notation). Theorem 1.2 is also equivalent to `d logit(r)/d ln x <= n`, the classical local Hill-slope bound.
+- Theorems 4.1 to 4.3: Owen and Horowitz Theorem 3.1 (the finite-fold odds-ratio bound) plus elementary algebra give the `(sqrt C - 1)/(sqrt C + 1)` ceiling and its `tanh` form; the Hill equality case gives the attaining witness. Their Appendix A proves the one-species 10%/90% case. I found no separate earlier statement of the multi-species ceiling or the two-corner witness, but they are routine consequences.
+- Hopfield (1974) is the kinetic-proofreading paper (doi:10.1073/pnas.71.10.4135); the term "Hopfield barrier" is due to Estrada et al. (Cell 2016). Hopfield (1974) does not state any of these equilibrium bounds and is listed as background only.
 
-Exact values computed by [`solved/hopfield_barrier.py`](../../solved/hopfield_barrier.py) (rounded to four decimal places):
+Novelty decision: **known**. Theorems 1, 2, 3.1, 4 and 5 and the Hill equality case are Owen and Horowitz (2023, Eqs. (13), (16), Thm 3.1, App. A) and Stephan (2026); this entry formalizes and re-derives them, with multi-species notation and an explicit attainment witness.
 
-| Fold ratio $c$ | Max sep ($n=1$) | Max sep ($n=2$) | Max sep ($n=3$) | Max sep ($n=4$) | Min $n$ for $80\%/10\%$ | Min $n$ for $90\%/5\%$ |
-|---:|---:|---:|---:|---:|---:|---:|
-| $2$ | $0.1716$ | $0.3333$ | $0.4776$ | $0.6000$ | $6$ | $8$ |
-| $3$ | $0.2679$ | $0.5000$ | $0.6772$ | $0.8000$ | $4$ | $5$ |
-| $5$ | $0.3820$ | $0.6667$ | $0.8358$ | $0.9231$ | $3$ | $4$ |
-| $10$ | $0.5195$ | $0.8182$ | $0.9387$ | $0.9802$ | $2$ | $3$ |
+## Verification
 
-### 2. Multi-species equilibrium architectures for an $80\%/10\%$ window (required odds ratio $= 36$)
+- Lean: `formal/Formal/Biophysics/HopfieldBarrier.lean` (see `FORMALIZATION.md`).
+- Python `solved/hopfield_barrier.py`, `tests/test_equilibrium_hopfield_barrier.py`. Independent oracles: (i) microstate enumeration of `n`-site networks with random cooperativity and active fractions, differentiated symbolically with sympy, compared in exact rationals with the closed-form derivative; (ii) a two-species enumerated network checked against the odds-ratio bound and, in exact rational form `C(1 - d)^2 >= (1 + d)^2`, against the tanh ceiling; (iii) exact rational evaluation of the two-corner witness for perfect-square `C`, giving equality `r = 1/(t+1)`, `t/(t+1)`; (iv) a mpmath interval check that `(sqrt C - 1)/(sqrt C + 1)` equals the half-angle form `(e^{2u} - 1)/(e^{2u} + 1)` with `u = (1/4) sum n_k abs(ln(x_k'/x_k))` (`tanh` itself is not evaluated); (v) the failure of the bound when `alpha_i <= beta_i` is dropped (Stephan, Example 3.5), plus the exact Hill equality case and random slack cases. The float functions `occupancy_separation_ceiling`, `tanh_separation_ceiling` and `multi_hopfield_witness` are used only for non-certificate sanity checks.
 
-| Architecture | Capacities $\mathbf{n}$ | Fold ratios $\mathbf{x}_{\mathrm{on}} / \mathbf{x}_{\mathrm{off}}$ | Exact capacity $C$ | Max separation $\frac{\sqrt{C}-1}{\sqrt{C}+1}$ | $80\%/10\%$ feasible? |
-|---|---|---|---:|---:|:---:|
-| Monovalent single target | $(1)$ | $(3)$ | $3$ | $0.2679$ | No |
-| Bivalent single target | $(2)$ | $(3)$ | $9$ | $0.5000$ | No |
-| Trivalent single target | $(3)$ | $(3)$ | $27$ | $0.6772$ | No |
-| Tetravalent single target | $(4)$ | $(3)$ | $81$ | $0.8000$ | Yes |
-| Bispecific AND-gate | $(2, 2)$ | $(3, 3)$ | $81$ | $0.8000$ | Yes |
-| Bispecific NOT-gate | $(2, 2)$ | $(3, 1/4)$ | $144$ | $0.8462$ | Yes |
+## Scope and limitations
 
-## Primary references
-
-- A. V. Hill, *The possible effects of the aggregation of the molecules of haemoglobin on its dissociation curves*, J. Physiol. **40** (1910), iv–vii.
-- J. J. Hopfield, *Kinetic proofreading: a new mechanism for reducing errors in biosynthetic processes requiring high specificity*, Proc. Natl. Acad. Sci. USA **71** (1974), 4135–4139. [doi:10.1073/pnas.71.10.4135](https://doi.org/10.1073/pnas.71.10.4135)
-- F. J. Martinez-Veracoechea and D. Frenkel, *Designing super selectivity in multivalent nano-particle binding*, Proc. Natl. Acad. Sci. USA **108** (2011), 10963–10968. [doi:10.1073/pnas.1105351108](https://doi.org/10.1073/pnas.1105351108)
-- J. Estrada, F. Wong, A. DePace, and J. Gunawardena, *Information integration and energy expenditure in gene regulation*, Cell **166** (2016), 234–244. [doi:10.1016/j.cell.2016.06.012](https://doi.org/10.1016/j.cell.2016.06.012)
-- R. Martinez-Corral, K.-M. Nam, A. H. DePace, and J. Gunawardena, *The Hill function is the universal Hopfield barrier for sharpness of input–output responses*, Proc. Natl. Acad. Sci. USA **121** (2024), e2318329121. [doi:10.1073/pnas.2318329121](https://doi.org/10.1073/pnas.2318329121)
-- M. Stephan, *Sharpness characterizes Hill functions*, arXiv preprint (2026). [arXiv:2606.11426](https://arxiv.org/abs/2606.11426)
+- Only the rational-function class above is treated; the derivation of that class from Markov graphs is cited (Martinez-Corral et al. 2024), not formalized.
+- No claim is made about non-equilibrium systems (see `nonequilibrium-nonlinear-response`) or about any biological or therapeutic application.
+- "Sharp" and "attained" are used only where Theorem 4.3 or Theorem 1.3 prove attainment. The inequality `n r(1 - r) <= n/4` is attained exactly by Hill functions at `x = K`.
+- Stephan's `(M - m)` refinement and the case of coefficients outside `0 <= alpha <= beta` are not covered.

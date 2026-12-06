@@ -1,26 +1,37 @@
-# Formal statement correspondence
+# Formalization: rank-1 response bounds and the Markov ring
 
-All six theorems of [PROOF.md](PROOF.md) are formalized in the Lean 4.34.1 / Mathlib project
-`formal/` in
-[`formal/Formal/Biophysics/NonequilibriumResponse.lean`](../../formal/Formal/Biophysics/NonequilibriumResponse.lean).
+Module: [`formal/Formal/Biophysics/NonequilibriumResponse.lean`](../../formal/Formal/Biophysics/NonequilibriumResponse.lean). Namespace `Solved.Biophysics.Noneq`. Toolchain: Lean 4.34.1 with Mathlib (see `formal/lean-toolchain`).
 
-| Mathematical object or theorem | Lean definition or theorem |
-|---|---|
-| Rank-1 steady-state observable $r(s)$ and exact derivative $r'(s)$ | `Solved.Biophysics.Noneq.rank1Resp`, `rank1Resp_hasDerivAt` |
-| Theorem 1: exact finite-perturbation nonlinear odds-ratio ceiling $r(cs)(1-r(s)) \le ((1+ut)/(u+t))^2 r(s)(1-r(cs))$ | `Solved.Biophysics.Noneq.nonlinear_odds_ratio_bound` |
-| Theorem 2(1): strict dominance over integrated OGH linear response $\Delta\tanh(\mathcal{F}/4)$ and $\min(\Delta, \mathcal{F})$ | `Solved.Biophysics.Noneq.nonlinear_tighter_than_linear` |
-| Theorem 2(2): exact two-tanh occupancy-shift ceiling $|r(cs)-r(s)| \le \tanh(|\ln c|/4)\tanh(\mathcal{F}/4)$ | `Solved.Biophysics.Noneq.nonlinear_occupancy_shift` |
-| Theorem 2(3): exact simultaneous attainment witness $(u, ut, t, 1)$ | `Solved.Biophysics.Noneq.nonlinear_bounds_attained` |
-| Theorem 3: infinitesimal Owen–Gingrich–Horowitz bound $|s r'(s)| \le r(s)(1-r(s))\tanh(\mathcal{F}/4) \le \frac{1}{4}\tanh(\mathcal{F}/4)$ | `Solved.Biophysics.Noneq.infinitesimal_ogh_bound` |
-| Theorem 4: multi-edge sequential composition law (odds ratio and occupancy shift) | `Solved.Biophysics.Noneq.multi_edge_composition` |
-| Theorem 5: kinetic impossibility $\sqrt{R_{\mathrm{req}}} < u$ and minimum cycle affinity $\mathcal{F} \ge 2\ln\frac{u\sqrt{R_{\mathrm{req}}}-1}{u-\sqrt{R_{\mathrm{req}}}}$ | `Solved.Biophysics.Noneq.min_affinity_for_switch` |
-| Theorem 6(1): continuous-time Markov $N$-ring constant net flux & master-equation stationarity | `Solved.Biophysics.Noneq.ring_steady_state` |
-| Theorem 6(2): continuous-time Markov $N$-ring exact cycle-affinity partition inequality | `Solved.Biophysics.Noneq.ring_cycle_affinity_ratio` |
-| Theorem 6(3): end-to-end Markov $N$-ring nonlinear odds-ratio and two-tanh occupancy-shift theorem | `Solved.Biophysics.Noneq.ring_nonlinear_response` |
+Definitions: `rank1Resp`, `rank1Deriv` (rank-1 form and its derivative); `ringPos`, `ringTreeWeight`, `ringSteadyWeight` (explicit Kirchhoff weights on the `N`-ring, `Fin (n+2)`).
 
-Every registered theorem is checked by `#guard_msgs` in
-[`formal/FormalTests/Axioms.lean`](../../formal/FormalTests/Axioms.lean) to depend only on the
-standard Lean axioms `[propext, Classical.choice, Quot.sound]`, with no `sorry`, `admit`, or
-`native_decide`.
+Common hypotheses of the rank-1 theorems (called H_F in PROOF.md): `a_0, b_0, a_1, b_1 > 0`, `s > 0`, `F >= 0`, `exp(-F) * (a_0 b_1) <= a_1 b_0 <= exp(F) * (a_0 b_1)`.
 
-**Outside this formalization.** For continuous-time Markov $N$-rings ($N \ge 2$), the connection from the microscopic master equation to the rank-1 tree partition and cycle-affinity bound is proved completely inside Lean (`ring_steady_state`, `ring_cycle_affinity_ratio`, `ring_nonlinear_response`). The extension of the cycle-affinity partition inequality $e^{-\mathcal{F}} a_0 b_1 \le a_1 b_0 \le e^{\mathcal{F}} a_0 b_1$ to arbitrary multicyclic Markov graphs is cited from Hill (1966), Schnakenberg (1976), and Owen–Gingrich–Horowitz (2020). Decimal table values are verified in Python.
+| PROOF.md result | Lean theorem | Exact content of the Lean statement |
+|---|---|---|
+| derivative | `Solved.Biophysics.Noneq.rank1Resp_hasDerivAt` | `rank1Resp` has derivative `rank1Deriv` at `s` when the denominator is nonzero |
+| Theorem 1 | `Solved.Biophysics.Noneq.nonlinear_odds_ratio_bound` | H_F, `c > 0`: `r(cs)(1 - r(s)) <= ((1 + ut)/(u + t))^2 r(s)(1 - r(cs))`, `u = max(sqrt c, 1/sqrt c)`, `t = exp(F/2)` |
+| Theorem 2.1 | `Solved.Biophysics.Noneq.nonlinear_tighter_than_linear` | `Delta, F > 0`: `2 log((1 + exp((Delta+F)/2))/(exp(Delta/2) + exp(F/2)))` is `< Delta tanh(F/4)` and `< min Delta F` |
+| Theorem 2.2 | `Solved.Biophysics.Noneq.nonlinear_occupancy_shift` | H_F, `c > 0`: `abs(r(cs) - r(s)) <= tanh(abs(log c)/4) tanh(F/4)` |
+| Theorem 2.3 | `Solved.Biophysics.Noneq.nonlinear_bounds_attained` | for `c >= 1`, `F >= 0`: there are positive `(a_0, b_0, a_1, b_1)` with `a_1 b_0 = exp(F) a_0 b_1` and equality in Theorems 1 and 2.2 at `s = 1` |
+| Theorem 3 | `Solved.Biophysics.Noneq.infinitesimal_rank1_bound` | H_F: `abs(s * rank1Deriv) <= r(1 - r) tanh(F/4)` and `<= (1/4) tanh(F/4)`; renamed from `infinitesimal_ogh_bound` |
+| Theorem 4 | `Solved.Biophysics.Noneq.multi_edge_composition` | reals `r_k` in `(0,1)`, `K_k >= 1` with the two step inequalities: end-to-end odds-ratio bound with `(prod K)^2` and `abs(r_m - r_0) <= tanh((1/2) sum log K)` |
+| Theorem 5 | `Solved.Biophysics.Noneq.min_affinity_for_switch` | H_F, `c > 0`, `0 < theta_off < theta_on < 1`, `r(s) <= theta_off`, `r(cs) >= theta_on`: `sqrt R < u` and `2 log((u sqrt R - 1)/(u - sqrt R)) <= F` with `R = theta_on(1-theta_off)/(theta_off(1-theta_on))` |
+| Theorem 6.1 | `Solved.Biophysics.Noneq.ring_steady_state` | any real `kf, kb : Fin (n+2) -> R`: constant edge flux `prod kf - prod kb` and the master-equation balance at every state for `ringSteadyWeight` |
+| Theorem 6.2 | `Solved.Biophysics.Noneq.ring_cycle_affinity_ratio` | positive rates, every `A`: H_F-type two-sided bound with `abs(F)`, `F = log(prod kf/prod kb)`, for the edge-0 partition of the tree weights |
+| Theorem 6.3 | `Solved.Biophysics.Noneq.ring_nonlinear_response` | positive rates, `c > 0`, `A` and `A^c` nonempty: the normalised occupancies before/after scaling `kf 0, kb 0` by `c` satisfy the odds-ratio ceiling and the two-tanh ceiling with `abs(F)` |
+
+## Modelling assumptions taken as hypotheses
+
+- For Theorems 1-5 the rank-1 form and the cross-ratio bound H_F are hypotheses. Nothing in Lean says that a given Markov chain produces them, except for the ring (Theorem 6).
+- Theorem 4 takes the per-step inequalities as hypotheses.
+
+## Not formalized
+
+- The Markov-chain tree theorem for general finite irreducible chains and the resulting rank-1 reduction of the stationary occupancy under symmetric scaling of one edge.
+- The bound of the cross ratio by the maximal cycle affinity for general (multicyclic) networks. No theorem of this repository asserts it; the Python tests only check it numerically on random complete 4-state graphs.
+- Uniqueness of the stationary distribution of the ring (Perron-Frobenius), so `ring_steady_state` shows that `rho` is stationary, and `ring_nonlinear_response` is stated for the normalised `rho`.
+- The linear-response theorem of Owen, Gingrich and Horowitz (2020) and the nonlinear identities of Bao and Liang (arXiv:2412.19602) for general networks.
+
+## Trust
+
+Kernel-checked; no `sorry`, `admit` or `native_decide` (enforced by `python -m scripts.check_catalogue`). The axiom audit in `formal/FormalTests/Axioms.lean` (generated) lists the standard axioms for each theorem above.

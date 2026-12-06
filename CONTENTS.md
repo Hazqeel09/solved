@@ -209,9 +209,9 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Multi-species equilibrium Hopfield barriers and therapeutic-window limits](results/equilibrium-hopfield-barrier/PROOF.md) | proof-draft | complete |
-| [Sharp nonlinear thermodynamic response bounds for nonequilibrium Markov networks](results/nonequilibrium-nonlinear-response/PROOF.md) | proof-draft | complete |
-| [Exact kinetic proofreading error-dissipation and multi-stage yield-error barriers](results/kinetic-proofreading-barriers/PROOF.md) | proof-draft | complete |
+| [Equilibrium binding responses: pointwise occupancy bound (Owen-Horowitz), finite-fold odds-ratio and tanh ceilings](results/equilibrium-hopfield-barrier/PROOF.md) | proof-draft | complete |
+| [Finite-perturbation response bounds for rank-1 tree-partitioned steady states, with a Markov-ring instance](results/nonequilibrium-nonlinear-response/PROOF.md) | proof-draft | complete |
+| [Error floor of the reversible one-stage Hopfield-Ninio scheme and yield-error inequalities for irreversible proofreading cascades](results/kinetic-proofreading-barriers/PROOF.md) | proof-draft | complete |
 | [Wyman protonation-linkage thermodynamics and sharp recycling-antibody pH-switch ceilings](results/wyman-ph-switch-barriers/PROOF.md) | proof-draft | complete |
 | [Conformational pre-organization, subspace rigidification laws, and CS/IF kinetic reversal](results/preorganization-binding-barriers/PROOF.md) | proof-draft | complete |
 | [Quantitative barriers in allosteric cooperativity and multi-domain coupling](results/allosteric-coupling-barriers/PROOF.md) | proof-draft | complete |

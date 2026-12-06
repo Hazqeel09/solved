@@ -1,13 +1,13 @@
-"""Exact kinetic proofreading error-dissipation and multi-stage yield-error barriers.
+"""Exact kinetic proofreading error-affinity and multi-stage yield-error barriers.
 
 Companion to ``results/kinetic-proofreading-barriers/PROOF.md`` and the Lean 4 / Mathlib
 formalization in ``formal/Formal/Biophysics/KineticProofreading.lean``.
 
 Exact ``fractions.Fraction`` arithmetic is used for the 2-intermediate reversible Hopfield-Ninio
 steady-state concentrations, master-equation residuals, dimensionless 1-stage error ratio, and
-M-checkpoint cascade error and yield. Transcendental functions compute the exact finite-dissipation
+M-checkpoint cascade error and yield. Transcendental functions compute the exact finite-affinity
 error floor, minimum cycle affinity, finite-M yield/waste Pareto frontier, and universal
-stage-independent conservation law ``eta >= Y^(gamma - 1)``.
+stage-independent inequality ``eta >= Y^(gamma - 1)``.
 """
 
 from __future__ import annotations
@@ -115,7 +115,7 @@ def kpr1_error(
 
 
 def kpr1_exact_error_floor(gamma: float, affinity: float) -> float:
-    """Exact finite-dissipation 1-stage floor ``γ⁻¹ ((e^{F/2} + √γ) / (1 + e^{F/2} √γ))²``."""
+    """Exact finite-affinity 1-stage floor ``γ⁻¹ ((e^{F/2} + √γ) / (1 + e^{F/2} √γ))²``."""
     g = float(gamma)
     f = float(affinity)
     if g <= 1.0:
@@ -224,7 +224,7 @@ def cascade_yield_and_waste_bounds(
 
 
 def universal_yield_error_floor(gamma: float, yield_val: float) -> float:
-    """Stage-independent universal conservation floor ``η_∞(γ, Y) = Y^{γ - 1}``."""
+    """Stage-independent universal floor ``η_∞(γ, Y) = Y^{γ - 1}``."""
     g = float(gamma)
     y = float(yield_val)
     if g <= 1.0:
