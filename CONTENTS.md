@@ -400,6 +400,12 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Diffusion log-SNR schedules, finite-mixture Tweedie identity, additive-noise-channel Wiener risk, and uniform log-SNR discretization](results/diffusion-snr-schedule-barriers/PROOF.md) | proof-draft | supporting-lemmas |
 | [Debye-Huckel screened potential from the radial linearised Poisson-Boltzmann equation](results/debye-huckel-electrostatics/PROOF.md) | proof-draft | complete |
 
+## Statistics
+
+| Result | Status | Formalization |
+|---|---|---|
+| [Two random-feature ridge plateaus cannot identify the Bayes noise: confounding, stability and nearest-neighbour upper bounds](results/noise-misspecification-confounding/PROOF.md) | proof-draft | none |
+
 ## Stochastic tracking and combinatorial assignment
 
 | Result | Status | Formalization |

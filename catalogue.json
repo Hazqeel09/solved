@@ -9688,6 +9688,87 @@
         "dag-visit-bound-gap"
       ],
       "novelty": "mixed"
+    },
+    {
+      "id": "noise-misspecification-confounding",
+      "title": "Two random-feature ridge plateaus cannot identify the Bayes noise: confounding, stability and nearest-neighbour upper bounds",
+      "subject": "Statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "For (X,Y) with |Y|<=b and Bayes noise sigma^2 = E Var(Y|X): (Lemma 0, Prop E) the expected leave-one-out (LOO) risk of any data-independent ridge fit is sigma^2 plus its excess risk, so the difference of two banks' LOO plateaus is free of sigma^2. (Thm C) For fixed lam>0, two random-feature banks with the same limiting kernel have LOO risks within 2 b^2 (eps_A+eps_B)(lam+kappa)^2/lam^3 with probability 1-delta over the banks, for every distribution of the data; the bound is vacuous as lam->0. (Thm B) If banks and diagnostic see X only through T(X), two laws with the same law of (T(X),Y) give every diagnostic the same output law at every width and n, yet can have different sigma^2 (hidden-coordinate construction; exact discrete analogue). (Thm A) For X on M cells and bounded Y, no diagnostic is uniformly accurate for sigma^2 over piecewise-constant regression functions when M >> n^2 (birthday-collision argument with total variation at most n(n-1)/(2M)). (D1, D3) The plateau and a 1-nearest-neighbour residual variance estimate are upper bounds on sigma^2 in expectation; the nearest-neighbour estimate has an exact expectation identity for homoscedastic noise, a Lipschitz bias bound and, for atomless X, a McDiarmid concentration bound with constant (1+2 gamma_d) R^2/(2n); the concentration constant fails with duplicated inputs. Any lower bound on sigma^2 needs a smoothness assumption. The proofs are by hand and unreviewed; the identities and counting steps are checked exactly on small discrete laws. Elementary; priority is not claimed. Phase 2: (T0) misspecification (excess risk above a tolerance) is certifiable without assumptions by comparing with any independent predictor; (T1) for bounded noise, any rule sound over a sign-mixture family says noise_limited with probability at most delta + exp(-(M-n)/8) + n(n-1)/(2M) even when the noise-limited verdict is correct, so noise_limited needs an assumption or extra data; (T3) matched disjoint input-only pairs give a two-sided Hoeffding interval for sigma^2 conditional on a Lipschitz constant, with critical constant L_crit; (T5) replicate labels give a smoothness-free lower bound on the noise for the model's representation; (T6) pair counts for a target interval width; (T7) a three-way decision rule. All unreviewed; known estimators and rates are cited, and no priority is claimed.",
+      "proof": "results/noise-misspecification-confounding/PROOF.md",
+      "tests": [
+        "test_noise_confounding.py"
+      ],
+      "implementation": [
+        "solved/noise_confounding.py"
+      ],
+      "formalization": {
+        "status": "none",
+        "files": [],
+        "scope": "No proof-assistant formalization is claimed. The exact finite checks test identities and counting steps on small discrete laws only."
+      },
+      "sources": [
+        {
+          "url": "https://doi.org/10.1524/stnd.21.1.15.20315",
+          "recorded": "2026-12-06",
+          "title": "The estimation problem of minimum mean squared error"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-3-642-41136-6_14",
+          "recorded": "2026-12-06",
+          "title": "Strong Universal Consistent Estimate of the Minimum Mean Squared Error"
+        },
+        {
+          "url": "https://doi.org/10.1214/20-aos1944",
+          "recorded": "2026-12-06",
+          "title": "Optimal estimation of variance in nonparametric regression with random design"
+        },
+        {
+          "url": "https://doi.org/10.1007/s10208-006-0196-8",
+          "recorded": "2026-12-06",
+          "title": "Optimal Rates for the Regularized Least-Squares Algorithm"
+        },
+        {
+          "url": "https://arxiv.org/abs/1602.04474",
+          "recorded": "2026-12-06",
+          "title": "Generalization Properties of Learning with Random Features"
+        },
+        {
+          "url": "https://arxiv.org/abs/1505.02097",
+          "recorded": "2026-12-06",
+          "title": "EigenPrism: Inference for High-Dimensional Signal-to-Noise Ratios"
+        },
+        {
+          "url": "https://arxiv.org/abs/2406.11666",
+          "recorded": "2026-12-06",
+          "title": "ROTI-GCV: Generalized Cross-Validation for right-ROTationally Invariant Data"
+        },
+        {
+          "url": "https://doi.org/10.1080/00401706.1979.10489751",
+          "recorded": "2026-12-06",
+          "title": "Generalized Cross-Validation as a Method for Choosing a Good Ridge Parameter"
+        },
+        {
+          "url": "https://arxiv.org/abs/0804.0709",
+          "recorded": "2026-12-06",
+          "title": "Effect of mean on variance function estimation in nonparametric regression"
+        },
+        {
+          "url": "https://doi.org/10.1214/18-ejs1438",
+          "recorded": "2026-12-06",
+          "title": "A nearest neighbor estimate of the residual variance"
+        },
+        {
+          "url": "https://arxiv.org/abs/2202.00395",
+          "recorded": "2026-12-06",
+          "title": "Is the Performance of My Deep Network Too Good to Be True? A Direct Approach to Estimating the Bayes Error in Binary Classification"
+        }
+      ],
+      "dependencies": [
+        "split-leakage-barriers"
+      ],
+      "novelty": "mixed"
     }
   ]
 }

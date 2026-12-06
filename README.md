@@ -27,7 +27,7 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 
 <!-- BEGIN GENERATED LEAN STATUS -->
 
-**Catalogue:** 160 entries (154 proof drafts, 6 finite verification records). Lean: 125 complete, 13 supporting lemmas only, 22 not formalized. Novelty: 1 new, 42 mixed, 117 known results. Independently reviewed: 0 of 160.
+**Catalogue:** 161 entries (155 proof drafts, 6 finite verification records). Lean: 125 complete, 13 supporting lemmas only, 23 not formalized. Novelty: 1 new, 43 mixed, 117 known results. Independently reviewed: 0 of 161.
 
 ✅ Complete formalization of the entry's stated main claim · 🟡 Checked supporting lemmas · ⬜ No Lean formalization.
 
@@ -193,6 +193,7 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 | [Exact certificates for maximal-energy integral circulant graphs at the primes 2 and 3](results/icg-energy-exceptional-orders/PROOF.md) | ⬜ Not formalized |
 | [A seven-vertex DAG on which no visit rule bounds the pebbling number exactly](results/dag-visit-bound-gap/PROOF.md) | ⬜ Not formalized |
 | [Series decomposition of black pebbling and the pebbling number of stacked transformer DAGs](results/transformer-dag-pebbling/PROOF.md) | ⬜ Not formalized |
+| [Two random-feature ridge plateaus cannot identify the Bayes noise: confounding, stability and nearest-neighbour upper bounds](results/noise-misspecification-confounding/PROOF.md) | ⬜ Not formalized |
 
 <!-- END GENERATED LEAN STATUS -->
 
