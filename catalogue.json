@@ -4968,11 +4968,11 @@
     },
     {
       "id": "event-spectral-discrimination-barriers",
-      "title": "Event-stream spectral discrimination, Nyquist aliasing, frequency CRLB, and Wald stopping barriers",
+      "title": "Aliasing, jitter attenuation, Poisson clutter, and Wald's identity with the SPRT sample-size lower bound",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact signal-processing and sequential-testing theorems for harmonic frequency discrimination: (1) discrete-time Nyquist aliasing shift and folding cosine collision identities exhibiting strict lower aliases whenever f_s < 2 f_max; (2) Gaussian timestamp-jitter phasor attenuation exp(-2 pi^2 f_0^2 sigma_t^2) and exact jitter ceiling; (3) inhomogeneous Poisson event-stream frequency CRLB exact T^(-3) cubic scaling and 1 + 2 lambda_bg / lambda_sig clutter inflation; (4) positivity of binary KL and Wald sequential stopping-time lower bound E[T_stop] >= d_bin(1 - beta, alpha) / D_KL >= ((1 - beta) ln(1 / alpha) - ln 2) / D_KL; and (5) Poisson KL divergence nonnegativity, rigidity, and strict degradation under additive background clutter.",
+      "statement": "Finite-alphabet and signal results: (1) real-cosine aliasing and folding for uniform sampling, and an iff characterisation of aliasing of integer frequencies on N samples (k = k' mod N); (2) the Gaussian jitter phasor E exp(2 pi i f eps) = exp(-2 pi^2 f^2 sigma^2) and its threshold algebra; (3) Poisson KL rate nonnegativity, rigidity and strict degradation under shared background; (4) Wald's identity E[S_tau] = mu E[tau] for any deterministic stopping rule with bounded horizon on a finite alphabet; (5) Wald's lower bound binKL(P1 A, P0 A) <= KL(q1||q0) E1[tau] on the expected sample size, proved without assuming Wald's identity, and its error-probability form ((1-beta) ln(1/alpha) - ln 2)/KL <= E1[tau]. No Cramer-Rao statement is made.",
       "proof": "results/event-spectral-discrimination-barriers/PROOF.md",
       "tests": [
         "test_event_spectral.py"
@@ -4983,25 +4983,47 @@
       "formalization": {
         "status": "complete",
         "files": [
-          "formal/Formal/Stats/EventSpectral.lean"
+          "formal/Formal/Stats/EventSpectral.lean",
+          "formal/Formal/Stats/WaldSequential.lean"
         ],
-        "statement_correspondence": "results/event-spectral-discrimination-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib. Aliasing, jitter characteristic function, Poisson KL, Wald's identity and the sequential expected-sample-size lower bound on a finite alphabet with bounded horizon (backward-induction tree expectation, deterministic rules). No Fisher-information or CRLB result.",
         "theorems": [
           "Formal.Stats.EventSpectral.nyquist_aliasing_wall",
+          "Formal.Stats.EventSpectral.dft_alias_iff",
+          "Formal.Stats.EventSpectral.jitter_phasor_gaussian",
           "Formal.Stats.EventSpectral.poisson_jitter_atten",
-          "Formal.Stats.EventSpectral.event_freq_crlb_bound",
-          "Formal.Stats.EventSpectral.wald_sprt_stopping_lb",
-          "Formal.Stats.EventSpectral.poisson_kl_rate_exact"
+          "Formal.Stats.EventSpectral.poisson_kl_clutter_degradation",
+          "Formal.Stats.WaldSequential.wald_identity",
+          "Formal.Stats.WaldSequential.sprt_asn_lower_bound",
+          "Formal.Stats.WaldSequential.binKL_floor",
+          "Formal.Stats.WaldSequential.sprt_asn_lower_bound_error_form"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of discrete Nyquist aliasing collision identities, timestamp-jitter phasor attenuation, Poisson event-stream frequency CRLB cubic/clutter scaling, Wald SPRT stopping-time lower bounds, and strict clutter degradation of Poisson KL rate."
+        "statement_correspondence": "results/event-spectral-discrimination-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1214/aoms/1177731118",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Sequential Tests of Statistical Hypotheses"
+        },
+        {
+          "url": "https://doi.org/10.1214/aoms/1177731235",
+          "recorded": "2026-12-06",
+          "title": "On Cumulative Sums of Random Variables"
+        },
+        {
+          "url": "https://doi.org/10.1214/aoms/1177730197",
+          "recorded": "2026-12-06",
+          "title": "Optimum Character of the Sequential Probability Ratio Test"
+        },
+        {
+          "url": "https://doi.org/10.1109/JRPROC.1949.232969",
+          "recorded": "2026-12-06",
+          "title": "Communication in the Presence of Noise"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "dynamic-geofence-safety-barriers",
@@ -7100,11 +7122,11 @@
     },
     {
       "id": "acoustic-startle-stealth-barriers",
-      "title": "Acoustic startle horizons, closing-speed stealth races, and dipole sixth-power scaling",
+      "title": "Spherical decay from power conservation, a critical approach speed, and the dipole sixth-power law",
       "subject": "Acoustics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact aeroacoustic and pursuit-evasion theorems: (1) spherical acoustic pressure p(r) = p0 (r0 / r) halves on doubled distance with inverse-square intensity; (2) pressure exceeds threshold p_th iff r <= R_s = r0 (p0 / p_th); (3) zero-evasion closing stealth holds iff R_s <= v_c t_r; (4) post-startle evasive displacement (1/2) a_e (R_s / v_c - t_r)^2 strictly decreases with closing speed; and (5) aeroacoustic dipole power C omega^6 drops by exact factor 64 upon halving angular speed.",
+      "statement": "Under stated modelling assumptions: (1) lossless spherical power conservation gives p(r) = p(r0) r0/r; (2) elementary startle horizon and zero-evasion algebra; (3) a critical approach speed v* = Rs/(tr + sqrt(2 rho/ae)) below which lateral displacement exceeds the threshold rho, with displacement exactly rho at v*; (4) for a compact dipole with power <Fdot^2>/(12 pi rho c^3) and F = k w^2 sin(w t), the period-averaged power is k^2 w^6/(24 pi rho c^3), so halving w divides power by 64.",
       "proof": "results/acoustic-startle-stealth-barriers/PROOF.md",
       "tests": [
         "test_acoustic_stealth.py"
@@ -7117,23 +7139,31 @@
         "files": [
           "formal/Formal/Physics/AcousticStealth.lean"
         ],
-        "statement_correspondence": "results/acoustic-startle-stealth-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib. Derivations are conditional on the stated modelling assumptions (power conservation, constant-speed approach, compact-dipole power formula, force amplitude proportional to w^2); the dipole result uses Mathlib's integral of cos^2.",
         "theorems": [
-          "Formal.Physics.AcousticStealth.spherical_inv_dist",
+          "Formal.Physics.AcousticStealth.spherical_decay_from_power",
           "Formal.Physics.AcousticStealth.startle_horizon_eq",
-          "Formal.Physics.AcousticStealth.stealth_race_zero",
-          "Formal.Physics.AcousticStealth.evasive_disp_exact",
-          "Formal.Physics.AcousticStealth.dipole_sixth_power"
+          "Formal.Physics.AcousticStealth.reaction_window_zero",
+          "Formal.Physics.AcousticStealth.critical_approach_speed",
+          "Formal.Physics.AcousticStealth.dipole_power_sixth",
+          "Formal.Physics.AcousticStealth.dipole_power_scaling"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of spherical pressure decay, exact startle horizon, closing-speed stealth zero-evasion criterion, evasive displacement envelope, and dipole sixth-power scaling."
+        "statement_correspondence": "results/acoustic-startle-stealth-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1098/rspa.1952.0060",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "On sound generated aerodynamically I. General theory"
+        },
+        {
+          "url": "https://doi.org/10.1098/rspa.1955.0191",
+          "recorded": "2026-12-06",
+          "title": "The influence of solid boundaries upon aerodynamic sound"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "battery-sag-peukert-barriers",
@@ -7183,11 +7213,11 @@
     },
     {
       "id": "optical-bloom-strobe-barriers",
-      "title": "Gaussian PSF halo bloom, time-division strobing SNR, and motion-blur ceilings",
+      "title": "Optimal gated integration (matched filter), strobe gain, and elementary optics facts",
       "subject": "Optics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact optical sensing theorems: (1) Gaussian PSF halo falls below I_th iff r >= sigma sqrt(2 ln(Ip / Ith)); (2) guarded TDM exposure windows are strictly disjoint with zero simultaneous bloom overlap; (3) average-power-constrained pulsed illumination at duty cycle d in (0, 1) boosts ambient-noise SNR by exact factor 1 / sqrt(d) > 1; (4) reducing background radiance strictly improves both Weber and Michelson contrast; and (5) image-plane motion blur stays within p_b iff t_exp <= p_b / v.",
+      "statement": "Finite-bin linear detectors: squared SNR (sum w s)^2/(sum w^2 v) is at most sum s^2/v (weighted Cauchy-Schwarz), attained by w = s/v; for a signal on a gate of m bins with constant background variance the 0/1 gate attains the optimum m a^2/b; at equal energy the ratio of best squared SNRs of pulsed (m of n bins) to uniform illumination is exactly n/m = 1/d. Elementary facts kept as such: Gaussian PSF bloom radius, strobe SNR 1/sqrt(d), contrast monotonicity, motion-blur ceiling.",
       "proof": "results/optical-bloom-strobe-barriers/PROOF.md",
       "tests": [
         "test_optical_strobe.py"
@@ -7200,23 +7230,34 @@
         "files": [
           "formal/Formal/Physics/OpticalStrobe.lean"
         ],
-        "statement_correspondence": "results/optical-bloom-strobe-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib. Matched-filter bound, attainment, gate optimality and exact n/m ratio under a constant-noise-variance modelling assumption; elementary algebra for the remaining statements. Uniqueness of the maximiser is not formalized.",
         "theorems": [
+          "Formal.Physics.OpticalStrobe.matched_filter_snr_le",
+          "Formal.Physics.OpticalStrobe.matched_filter_attained",
+          "Formal.Physics.OpticalStrobe.gated_snr_optimal",
+          "Formal.Physics.OpticalStrobe.strobe_vs_cw_optimum",
           "Formal.Physics.OpticalStrobe.gaussian_bloom_rad",
-          "Formal.Physics.OpticalStrobe.tdm_zero_bloom",
           "Formal.Physics.OpticalStrobe.strobe_snr_boost",
           "Formal.Physics.OpticalStrobe.darkfield_contrast",
-          "Formal.Physics.OpticalStrobe.motion_blur_ceil"
+          "Formal.Physics.OpticalStrobe.motion_blur_ceil",
+          "Formal.Physics.OpticalStrobe.strobe_vs_cw_optimal"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Gaussian PSF bloom radius, guarded TDM disjointness, average-power strobe SNR boost, darkfield contrast dominance, and motion-blur exposure ceilings."
+        "statement_correspondence": "results/optical-bloom-strobe-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
+          "url": "https://doi.org/10.1109/PROC.1963.2383",
+          "recorded": "2026-12-06",
+          "title": "An Analysis of the factors which determine signal/noise discrimination in pulsed-carrier systems"
+        },
+        {
           "url": "https://doi.org/10.1002/0471213748",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Fundamentals of Photonics"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "tape-dag-pebble-memory-barriers",

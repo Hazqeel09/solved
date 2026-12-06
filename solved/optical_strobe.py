@@ -32,3 +32,41 @@ def max_exposure_for_blur(velocity: Fraction, blur_budget: Fraction) -> Fraction
     if velocity <= 0 or blur_budget <= 0:
         raise ValueError("velocity and blur_budget must be positive")
     return blur_budget / velocity
+
+
+def linear_snr_squared(
+    weights: list[Fraction], signal: list[Fraction], variance: list[Fraction]
+) -> Fraction:
+    """Squared output SNR (sum w s)^2 / (sum w^2 v) of a linear detector over bins."""
+    if not (len(weights) == len(signal) == len(variance)) or not weights:
+        raise ValueError("weights, signal and variance must be nonempty and equally long")
+    if any(v <= 0 for v in variance):
+        raise ValueError("variances must be positive")
+    den = sum(w * w * v for w, v in zip(weights, variance, strict=True))
+    if den == 0:
+        raise ValueError("detector has zero noise power (all weights zero)")
+    num = sum(w * s for w, s in zip(weights, signal, strict=True)) ** 2
+    return num / den
+
+
+def matched_filter_snr_squared(signal: list[Fraction], variance: list[Fraction]) -> Fraction:
+    """Best squared SNR over all linear detectors: sum s^2 / v (Cauchy-Schwarz bound)."""
+    if len(signal) != len(variance) or not signal:
+        raise ValueError("signal and variance must be nonempty and equally long")
+    if any(v <= 0 for v in variance):
+        raise ValueError("variances must be positive")
+    return sum(s * s / v for s, v in zip(signal, variance, strict=True))
+
+
+def strobe_best_snr_squared(gate_bins: int, amplitude: Fraction, background: Fraction) -> Fraction:
+    """Best squared SNR m a^2 / b of a signal of amplitude a on m gated bins."""
+    if gate_bins <= 0 or amplitude <= 0 or background <= 0:
+        raise ValueError("gate_bins, amplitude and background must be positive")
+    return Fraction(gate_bins) * amplitude**2 / background
+
+
+def strobe_vs_cw_ratio(n_bins: int, gate_bins: int) -> Fraction:
+    """Ratio n / m of best squared SNRs, pulsed (m of n bins) over uniform, at equal energy."""
+    if gate_bins <= 0 or gate_bins > n_bins:
+        raise ValueError("require 0 < gate_bins <= n_bins")
+    return Fraction(n_bins, gate_bins)

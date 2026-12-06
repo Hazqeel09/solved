@@ -6,7 +6,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Acoustic startle horizons, closing-speed stealth races, and dipole sixth-power scaling](results/acoustic-startle-stealth-barriers/PROOF.md) | proof-draft | complete |
+| [Spherical decay from power conservation, a critical approach speed, and the dipole sixth-power law](results/acoustic-startle-stealth-barriers/PROOF.md) | proof-draft | complete |
 
 ## Addition chains
 
@@ -252,7 +252,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Attention window truncation, softmax stability, iterated Dobrushin contraction, and the rank-d linear-attention wall](results/attention-geometry-barriers/PROOF.md) | proof-draft | complete |
 | [Generator/selector bookkeeping, Best-of-K thresholds, diminishing returns, and scorer-noise regret](results/generator-selector-barriers/PROOF.md) | proof-draft | complete |
 | [Bregman identity, Hoeffding's lemma, Hedge, Gibbs mirror step, and greedy submodular maximization with curvature](results/mirror-descent-barriers/PROOF.md) | proof-draft | supporting-lemmas |
-| [Event-stream spectral discrimination, Nyquist aliasing, frequency CRLB, and Wald stopping barriers](results/event-spectral-discrimination-barriers/PROOF.md) | proof-draft | complete |
+| [Aliasing, jitter attenuation, Poisson clutter, and Wald's identity with the SPRT sample-size lower bound](results/event-spectral-discrimination-barriers/PROOF.md) | proof-draft | complete |
 | [Distillation cross-entropy identity, corpus-coverage arithmetic, optimal blending, softmax temperature, pigeonhole quantisation floor](results/distillation-corpus-barriers/PROOF.md) | proof-draft | complete |
 | [Scalar Kalman filter: Joseph-form gain, Riccati fixed point and information-form fusion](results/kalman-fusion-barriers/PROOF.md) | proof-draft | complete |
 | [Bradley-Terry and Elo: transitivity, cycle impossibility, NLL curvature, Hoeffding sample size, and Elo update moments](results/bradley-terry-elo-barriers/PROOF.md) | proof-draft | complete |
@@ -313,7 +313,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Gaussian PSF halo bloom, time-division strobing SNR, and motion-blur ceilings](results/optical-bloom-strobe-barriers/PROOF.md) | proof-draft | complete |
+| [Optimal gated integration (matched filter), strobe gain, and elementary optics facts](results/optical-bloom-strobe-barriers/PROOF.md) | proof-draft | complete |
 
 ## Optimal transport and dynamical systems
 

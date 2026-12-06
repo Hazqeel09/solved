@@ -719,11 +719,12 @@
     {
       "file": "formal/Formal/Physics/AcousticStealth.lean",
       "theorems": [
-        "Formal.Physics.AcousticStealth.spherical_inv_dist",
+        "Formal.Physics.AcousticStealth.spherical_decay_from_power",
         "Formal.Physics.AcousticStealth.startle_horizon_eq",
-        "Formal.Physics.AcousticStealth.stealth_race_zero",
-        "Formal.Physics.AcousticStealth.evasive_disp_exact",
-        "Formal.Physics.AcousticStealth.dipole_sixth_power"
+        "Formal.Physics.AcousticStealth.reaction_window_zero",
+        "Formal.Physics.AcousticStealth.critical_approach_speed",
+        "Formal.Physics.AcousticStealth.dipole_power_sixth",
+        "Formal.Physics.AcousticStealth.dipole_power_scaling"
       ]
     },
     {
@@ -922,10 +923,14 @@
       "file": "formal/Formal/Physics/OpticalStrobe.lean",
       "theorems": [
         "Formal.Physics.OpticalStrobe.gaussian_bloom_rad",
-        "Formal.Physics.OpticalStrobe.tdm_zero_bloom",
         "Formal.Physics.OpticalStrobe.strobe_snr_boost",
         "Formal.Physics.OpticalStrobe.darkfield_contrast",
-        "Formal.Physics.OpticalStrobe.motion_blur_ceil"
+        "Formal.Physics.OpticalStrobe.motion_blur_ceil",
+        "Formal.Physics.OpticalStrobe.matched_filter_snr_le",
+        "Formal.Physics.OpticalStrobe.matched_filter_attained",
+        "Formal.Physics.OpticalStrobe.gated_snr_optimal",
+        "Formal.Physics.OpticalStrobe.strobe_vs_cw_optimum",
+        "Formal.Physics.OpticalStrobe.strobe_vs_cw_optimal"
       ]
     },
     {
@@ -1309,10 +1314,10 @@
       "file": "formal/Formal/Stats/EventSpectral.lean",
       "theorems": [
         "Formal.Stats.EventSpectral.nyquist_aliasing_wall",
+        "Formal.Stats.EventSpectral.dft_alias_iff",
+        "Formal.Stats.EventSpectral.jitter_phasor_gaussian",
         "Formal.Stats.EventSpectral.poisson_jitter_atten",
-        "Formal.Stats.EventSpectral.event_freq_crlb_bound",
-        "Formal.Stats.EventSpectral.wald_sprt_stopping_lb",
-        "Formal.Stats.EventSpectral.poisson_kl_rate_exact"
+        "Formal.Stats.EventSpectral.poisson_kl_clutter_degradation"
       ]
     },
     {
@@ -1913,6 +1918,15 @@
         "Solved.Stats.Screening.product_separable_cost_lower",
         "Solved.Stats.Screening.union_bound_equal_allocation",
         "Solved.Stats.Screening.symKL_star_lt_log_ratio"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/WaldSequential.lean",
+      "theorems": [
+        "Formal.Stats.WaldSequential.wald_identity",
+        "Formal.Stats.WaldSequential.sprt_asn_lower_bound",
+        "Formal.Stats.WaldSequential.binKL_floor",
+        "Formal.Stats.WaldSequential.sprt_asn_lower_bound_error_form"
       ]
     },
     {

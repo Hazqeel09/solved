@@ -3,30 +3,29 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Tactic
 
 /-!
-# Event-Stream Spectral Discrimination, Aliasing, Frequency CRLB, and Wald Stopping Barriers
+# Event-stream spectral discrimination: aliasing, jitter attenuation, clutter
 
-Five exact signal-processing and sequential-testing theorems comparing frame-based sampling
-against asynchronous event streams:
-1. `nyquist_aliasing_wall`: Exact discrete-time aliasing identity
-   `cos(2π (f + k f_s) n / f_s) = cos(2π f n / f_s)` and folding `cos(2π (k f_s - f) n / f_s) = cos(2π f n / f_s)`,
-   exhibiting strict Nyquist aliases whenever `f_s < 2 f_max`.
-2. `poisson_jitter_atten`: Gaussian timestamp-jitter phasor attenuation `exp(-2 π^2 f₀^2 σ_t^2)`
-   strictly decreasing in `f₀ σ_t` with exact preservation condition `σ_t ≤ √(-ln(1 - δ)) / (√2 π f₀)`.
-3. `event_freq_crlb_bound`: Exact Poisson event-stream frequency CRLB scaling `∝ T^(-3)` and exact
-   clutter inflation factor `1 + 2 λ_bg / λ_sig`.
-4. `wald_sprt_stopping_lb`: Positivity of binary KL `d_bin(1 - β, α)` and Wald stopping-time lower
-   bound `E[T_stop] ≥ d_bin(1 - β, α) / D_KL ≥ ((1 - β) ln(1 / α) - ln 2) / D_KL`.
-5. `poisson_kl_rate_exact`: Nonnegativity and rigidity of Poisson KL rate `D_Pois(λ₁ ‖ λ₀)` and
-   strict degradation under additive background clutter `D_Pois(λ₁ + c ‖ λ₀ + c) < D_Pois(λ₁ ‖ λ₀)`.
+Signal-processing results on frame-based versus event-stream frequency measurement.
+The sequential-testing (Wald) part of this entry lives in `Formal.Stats.WaldSequential`.
+1. `nyquist_aliasing_wall`: real-cosine aliasing and folding identities for uniform sampling at
+   rate `f_s`, with the strict lower alias `f_s - f_max` when `f_s / 2 < f_max < f_s`.
+   `dft_alias_iff`: complex exponentials of integer frequencies `k, k'` agree on all sample
+   indices iff `k ≡ k' (mod N)`.
+2. `jitter_phasor_gaussian`: `E[exp(2π i f ε)] = exp(-2π² f² σ²)` for `ε ~ N(0, σ²)`;
+   `poisson_jitter_atten`: monotonicity/threshold algebra for that factor.
+3. `poisson_kl_clutter_degradation`: Poisson KL rate nonnegativity, rigidity, and strict
+   degradation under shared additive background.
 -/
 
 namespace Formal.Stats.EventSpectral
 
-/-- **Theorem 1 (Discrete Frame-Rate Nyquist Aliasing Obstruction).**
+/-- **Theorem 1 (Discrete aliasing and folding identities).**
 For any uniform sampling rate `f_s > 0`, any frequency `f`, and any integers `k, n : ℤ`:
 (a) Frequency shift invariance: `cos(2π (f + k f_s) n / f_s) = cos(2π f n / f_s)`;
 (b) Nyquist folding invariance: `cos(2π (k f_s - f) n / f_s) = cos(2π f n / f_s)`;
@@ -62,6 +61,48 @@ theorem nyquist_aliasing_wall {fs f fmax : ℝ} (hfs : 0 < fs) :
         -(2 * Real.pi * fmax * (n : ℝ) / fs) + (n : ℝ) * (2 * Real.pi) := by
       dsimp [falias]; field_simp [hfs_ne]; ring
     rw [harg, Real.cos_add_int_mul_two_pi, Real.cos_neg]
+
+/-- **Theorem 1b (Aliasing of discrete frequencies on `N` uniform samples: exact characterisation).**
+For `N > 0` and integers `k, k'`, the complex exponentials `n ↦ exp(2π i k n / N)` and
+`n ↦ exp(2π i k' n / N)` agree at every sample index `n : ℤ` if and only if `k ≡ k' (mod N)`.
+Remark: the sample vectors of `k` and `k + N` therefore coincide (aliasing); the statement
+quantifies over all integer sample indices `n`. -/
+theorem dft_alias_iff (N : ℕ) (hN : 0 < N) (k k' : ℤ) :
+    (∀ n : ℤ, Complex.exp (2 * Real.pi * Complex.I * (k : ℂ) * (n : ℂ) / (N : ℂ)) =
+        Complex.exp (2 * Real.pi * Complex.I * (k' : ℂ) * (n : ℂ) / (N : ℂ))) ↔
+      k ≡ k' [ZMOD (N : ℤ)] := by
+  have hN' : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
+  have hpi : (2 * (Real.pi : ℂ) * Complex.I) ≠ 0 := by
+    simp [Real.pi_ne_zero, Complex.I_ne_zero]
+  constructor
+  · intro h
+    obtain ⟨m, hm⟩ := Complex.exp_eq_exp_iff_exists_int.mp (h 1)
+    have h2 : (k : ℂ) = (k' : ℂ) + (m : ℂ) * (N : ℂ) := by
+      field_simp at hm
+      push_cast at hm
+      linear_combination hm
+    have h3 : k = k' + m * (N : ℤ) := by exact_mod_cast h2
+    exact Int.modEq_iff_dvd.mpr ⟨-m, by linarith⟩
+  · intro h n
+    obtain ⟨m, hm⟩ := Int.modEq_iff_dvd.mp h.symm
+    have h2 : (k : ℂ) = (k' : ℂ) + (N : ℂ) * (m : ℂ) := by
+      have : k = k' + (N : ℤ) * m := by linarith
+      exact_mod_cast this
+    refine Complex.exp_eq_exp_iff_exists_int.mpr ⟨m * n, ?_⟩
+    rw [h2]; push_cast; field_simp
+
+/-- **Theorem 2a (Origin of the jitter attenuation factor).**
+If the event timestamp error is `ε ~ N(0, σ²)` then the phasor `E[exp(2π i f ε)]`
+(the characteristic function at `2π f`) equals the real number `exp(-2 π² f² σ²)`.
+This is the factor `A` used in `poisson_jitter_atten`; it follows from Mathlib's Gaussian
+characteristic function. -/
+theorem jitter_phasor_gaussian (f : ℝ) (σ : NNReal) :
+    MeasureTheory.charFun (ProbabilityTheory.gaussianReal 0 (σ ^ 2)) (2 * Real.pi * f) =
+      ((Real.exp (-2 * Real.pi ^ 2 * f ^ 2 * (σ : ℝ) ^ 2) : ℝ) : ℂ) := by
+  rw [ProbabilityTheory.charFun_gaussianReal]
+  push_cast
+  congr 1
+  ring
 
 /-- **Theorem 2 (Timestamp-Jitter Spectral Attenuation & Precision Tolerance).**
 For frequency `f₀ > 0`, Gaussian timestamp jitter `σ_t > 0`, and attenuation tolerance `δ ∈ (0, 1)`:
@@ -105,115 +146,12 @@ theorem poisson_jitter_atten {f₀ σt δ : ℝ} (hf₀ : 0 < f₀) (hσ : 0 < �
     rw [Real.sq_sqrt (le_of_lt hmlog), hsq_eq] at h2
     exact h2
 
-/-- **Theorem 3 (Poisson Event-Stream Frequency CRLB Cubic Window & Clutter Scaling).**
-Define the inhomogeneous Poisson event-stream frequency CRLB
-`CRLB(T, λ_sig, λ_bg, f₀, σ_t) = 6 * (λ_sig + 2 * λ_bg) * exp(4 π^2 f₀^2 σ_t^2) / (π^2 * T^3 * λ_sig^2)`.
-For `T, λ_sig, k > 0` and `λ_bg ≥ 0`:
-(a) Exact cubic window scaling: `CRLB(k * T, ...) = CRLB(T, ...) / k^3`;
-(b) Exact clutter inflation factor: `CRLB(T, λ_sig, λ_bg, ...) = (1 + 2 * (λ_bg / λ_sig)) * CRLB(T, λ_sig, 0, ...)`. -/
-theorem event_freq_crlb_bound {T lsig lbg f₀ σt k : ℝ}
-    (hT : 0 < T) (hls : 0 < lsig) (hlb : 0 ≤ lbg) (hk : 0 < k) :
-    let crlb : ℝ → ℝ → ℝ := fun Tw lb =>
-      6 * (lsig + 2 * lb) * Real.exp (4 * Real.pi ^ 2 * f₀ ^ 2 * σt ^ 2) /
-        (Real.pi ^ 2 * Tw ^ 3 * lsig ^ 2)
-    0 < crlb T lbg ∧
-      crlb (k * T) lbg = crlb T lbg / k ^ 3 ∧
-      crlb T lbg = (1 + 2 * (lbg / lsig)) * crlb T 0 := by
-  intro crlb
-  have hpi : 0 < Real.pi := Real.pi_pos
-  refine ⟨by dsimp [crlb]; positivity, ?_, ?_⟩
-  · dsimp [crlb]
-    field_simp [ne_of_gt hpi, ne_of_gt hT, ne_of_gt hls, ne_of_gt hk]
-  · dsimp [crlb]
-    field_simp [ne_of_gt hpi, ne_of_gt hT, ne_of_gt hls]
-    ring
-
-/-- **Theorem 4 (Wald SPRT / Anytime Stopping-Time KL Lower Bound).**
-For Type-I error `α ∈ (0, 1)`, Type-II error `β ∈ (0, 1)` with `α + β < 1`, and per-unit-time
-KL discrimination rate `D_KL > 0`, define the binary KL divergence
-`d_bin = (1 - β) * log((1 - β) / α) + β * log(β / (1 - α))`.
-(a) `0 < d_bin`;
-(b) `(1 - β) * log(1 / α) - log 2 ≤ d_bin`;
-(c) Any sequential stopping time satisfying Wald's inequality `E_T * D_KL ≥ d_bin` obeys
-    `((1 - β) * log(1 / α) - log 2) / D_KL ≤ d_bin / D_KL ≤ E_T`. -/
-theorem wald_sprt_stopping_lb {α β Dkl ET : ℝ}
-    (hα0 : 0 < α) (hα1 : α < 1) (hβ0 : 0 < β) (hβ1 : β < 1)
-    (hsum : α + β < 1) (hD : 0 < Dkl)
-    (hwald : (1 - β) * Real.log ((1 - β) / α) + β * Real.log (β / (1 - α)) ≤ ET * Dkl) :
-    let dbin : ℝ := (1 - β) * Real.log ((1 - β) / α) + β * Real.log (β / (1 - α))
-    0 < dbin ∧
-      (1 - β) * Real.log (1 / α) - Real.log 2 ≤ dbin ∧
-      ((1 - β) * Real.log (1 / α) - Real.log 2) / Dkl ≤ dbin / Dkl ∧
-      dbin / Dkl ≤ ET := by
-  intro dbin
-  have h1α : 0 < 1 - α := sub_pos.mpr hα1
-  have h1β : 0 < 1 - β := sub_pos.mpr hβ1
-  have hne1 : α / (1 - β) ≠ 1 := by
-    intro h
-    have := (div_eq_one_iff_eq (ne_of_gt h1β)).mp h
-    linarith
-  have hne2 : (1 - α) / β ≠ 1 := by
-    intro h
-    have := (div_eq_one_iff_eq (ne_of_gt hβ0)).mp h
-    linarith
-  have hpos : 0 < dbin := by
-    dsimp [dbin]
-    have h1 : Real.log (α / (1 - β)) < α / (1 - β) - 1 :=
-      Real.log_lt_sub_one_of_pos (div_pos hα0 h1β) hne1
-    have h2 : Real.log ((1 - α) / β) < (1 - α) / β - 1 :=
-      Real.log_lt_sub_one_of_pos (div_pos h1α hβ0) hne2
-    have hinv1 : Real.log (α / (1 - β)) = -Real.log ((1 - β) / α) := by
-      rw [← Real.log_inv, inv_div]
-    have hinv2 : Real.log ((1 - α) / β) = -Real.log (β / (1 - α)) := by
-      rw [← Real.log_inv, inv_div]
-    have hm1 : (1 - β) * (-Real.log ((1 - β) / α)) < α - (1 - β) := by
-      have hm := mul_lt_mul_of_pos_left (by linarith : -Real.log ((1 - β) / α) < α / (1 - β) - 1) h1β
-      have hc : (1 - β) * (α / (1 - β) - 1) = α - (1 - β) := by field_simp [ne_of_gt h1β]
-      linarith
-    have hm2 : β * (-Real.log (β / (1 - α))) < (1 - α) - β := by
-      have hm := mul_lt_mul_of_pos_left (by linarith : -Real.log (β / (1 - α)) < (1 - α) / β - 1) hβ0
-      have hc : β * ((1 - α) / β - 1) = (1 - α) - β := by field_simp [ne_of_gt hβ0]
-      linarith
-    linarith
-  have hbin_ent : -Real.log 2 ≤ (1 - β) * Real.log (1 - β) + β * Real.log β := by
-    have h1 : Real.log (1 / (2 * (1 - β))) ≤ 1 / (2 * (1 - β)) - 1 :=
-      Real.log_le_sub_one_of_pos (by positivity)
-    have h2 : Real.log (1 / (2 * β)) ≤ 1 / (2 * β) - 1 :=
-      Real.log_le_sub_one_of_pos (by positivity)
-    have hlog1 : Real.log (1 / (2 * (1 - β))) = -Real.log 2 - Real.log (1 - β) := by
-      rw [one_div, Real.log_inv, Real.log_mul (by norm_num) (ne_of_gt h1β)]; ring
-    have hlog2 : Real.log (1 / (2 * β)) = -Real.log 2 - Real.log β := by
-      rw [one_div, Real.log_inv, Real.log_mul (by norm_num) (ne_of_gt hβ0)]; ring
-    have hm1 : (1 - β) * (-Real.log 2 - Real.log (1 - β)) ≤ 1 / 2 - (1 - β) := by
-      have hm := mul_le_mul_of_nonneg_left (by linarith : -Real.log 2 - Real.log (1 - β) ≤
-        1 / (2 * (1 - β)) - 1) (le_of_lt h1β)
-      have hc : (1 - β) * (1 / (2 * (1 - β)) - 1) = 1 / 2 - (1 - β) := by
-        field_simp [ne_of_gt h1β]
-      linarith
-    have hm2 : β * (-Real.log 2 - Real.log β) ≤ 1 / 2 - β := by
-      have hm := mul_le_mul_of_nonneg_left (by linarith : -Real.log 2 - Real.log β ≤
-        1 / (2 * β) - 1) (le_of_lt hβ0)
-      have hc : β * (1 / (2 * β) - 1) = 1 / 2 - β := by field_simp [ne_of_gt hβ0]
-      linarith
-    linarith
-  have hlo : (1 - β) * Real.log (1 / α) - Real.log 2 ≤ dbin := by
-    dsimp [dbin]
-    rw [Real.log_div (ne_of_gt h1β) (ne_of_gt hα0), Real.log_div (ne_of_gt hβ0) (ne_of_gt h1α),
-      one_div, Real.log_inv]
-    have hneg_log : 0 < -Real.log (1 - α) := neg_pos.mpr (Real.log_neg h1α (by linarith))
-    have hβterm : 0 ≤ β * (-Real.log (1 - α)) := mul_nonneg (le_of_lt hβ0) (le_of_lt hneg_log)
-    linarith
-  have hdiv1 : ((1 - β) * Real.log (1 / α) - Real.log 2) / Dkl ≤ dbin / Dkl :=
-    div_le_div_of_nonneg_right hlo (le_of_lt hD)
-  have hdiv2 : dbin / Dkl ≤ ET := (div_le_iff₀ hD).mpr hwald
-  exact ⟨hpos, hlo, hdiv1, hdiv2⟩
-
-/-- **Theorem 5 (Poisson KL Divergence Rate & Strict Background-Clutter Degradation).**
+/-- **Theorem 3 (Poisson KL Divergence Rate & Strict Background-Clutter Degradation).**
 For positive Poisson rates `λ₁, λ₀ > 0`, define `D_Pois(a, b) = a * log(a / b) - a + b`.
 (a) `0 ≤ D_Pois(λ₁, λ₀)` with equality iff `λ₁ = λ₀`;
 (b) Adding any positive shared background clutter `c > 0` strictly degrades discrimination:
     `λ₁ ≠ λ₀ → D_Pois(λ₁ + c, λ₀ + c) < D_Pois(λ₁, λ₀)`. -/
-theorem poisson_kl_rate_exact {l1 l0 c : ℝ} (h1 : 0 < l1) (h0 : 0 < l0) (hc : 0 < c) :
+theorem poisson_kl_clutter_degradation {l1 l0 c : ℝ} (h1 : 0 < l1) (h0 : 0 < l0) (hc : 0 < c) :
     let D : ℝ → ℝ → ℝ := fun a b => a * Real.log (a / b) - a + b
     0 ≤ D l1 l0 ∧ (D l1 l0 = 0 ↔ l1 = l0) ∧
       (l1 ≠ l0 → D (l1 + c) (l0 + c) < D l1 l0) := by
