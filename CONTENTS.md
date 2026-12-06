@@ -175,12 +175,6 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Velocity-Verlet and explicit Euler for the harmonic oscillator, and the variance fixed point of a discrete Ornstein-Uhlenbeck step](results/symplectic-verlet-md-barriers/PROOF.md) | proof-draft | complete |
 
-## Geometric optics
-
-| Result | Status | Formalization |
-|---|---|---|
-| [Multi-beam converging Gaussian optics, voxel fluence contrast, and pointing-jitter bounds](results/multi-beam-voxel-safety-bounds/PROOF.md) | proof-draft | complete |
-
 ## Geometry of numbers
 
 | Result | Status | Formalization |
@@ -263,9 +257,9 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Speculative sampling over a finite vocabulary: losslessness, acceptance rate, tokens per round, and a speedup cost model](results/speculative-decoding-barriers/PROOF.md) | proof-draft | complete |
 | [UCB1 pull counts on the good event, alpha-beta correctness on finite game trees, and elementary rollout and verifier bounds](results/mcts-uct-search-barriers/PROOF.md) | proof-draft | complete |
 | [Zero partial correlation along a linear (wide-sense Markov) chain, 2x2 precision inverse, and MSA reweighting arithmetic](results/msa-covariation-precision-barriers/PROOF.md) | proof-draft | complete |
-| [Three-axis data-parameter-noise risk floors, ridge DoF, and Mallows Cp identities](results/three-axis-noise-scaling-barriers/PROOF.md) | proof-draft | complete |
+| [Exact ridge risk and Mallows C_p unbiasedness for diagonal smoothers, a per-coordinate ridge-versus-OLS criterion, and elementary scaling-law facts](results/three-axis-noise-scaling-barriers/PROOF.md) | proof-draft | complete |
 | [Noiseless search, betting test martingales on finite spaces, growth-rate sample sizes and e-value peeking costs](results/noisy-bisect-eprocess-power/PROOF.md) | proof-draft | complete |
-| [Common random numbers variance reduction, antithetic coupling, seat swapping, and stratification](results/crn-paired-seed-variance-barriers/PROOF.md) | proof-draft | complete |
+| [Common random numbers, antithetic variates for monotone functions, and law-of-total-variance stratification on finite probability spaces](results/crn-paired-seed-variance-barriers/PROOF.md) | proof-draft | complete |
 | [Ledoit-Wolf oracle shrinkage intensity and elementary conditioning facts](results/ledoit-wolf-shrinkage-barriers/PROOF.md) | proof-draft | complete |
 | [Neyman-Pearson lemma, Chernoff bound for i.i.d. tests, and a finite-n Stein converse](results/chernoff-stein-attribution-barriers/PROOF.md) | proof-draft | complete |
 | [Gaussian shrinkage: Stein lemma, the James-Stein risk identity (conditional) and scalar empirical-Bayes closed forms](results/james-stein-shrinkage-dominance/PROOF.md) | proof-draft | supporting-lemmas |
@@ -313,6 +307,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
+| [Superposed Gaussian beams through a common focus: power conservation, unique focal maximum, contrast bound and exact jitter average](results/multi-beam-voxel-safety-bounds/PROOF.md) | proof-draft | complete |
 | [Optimal gated integration (matched filter), strobe gain, and elementary optics facts](results/optical-bloom-strobe-barriers/PROOF.md) | proof-draft | complete |
 
 ## Optimal transport and dynamical systems

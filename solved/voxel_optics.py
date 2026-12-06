@@ -51,3 +51,63 @@ def max_pointing_offset_for_retention(spot_w: float, retention_eta: float) -> fl
     if spot_w <= 0.0 or not (0.0 < retention_eta < 1.0):
         raise ValueError("spot_w must be positive and retention_eta in (0, 1)")
     return spot_w * math.sqrt(-math.log(retention_eta) / 2.0)
+
+
+# --- interval-arithmetic oracles for the superposed-beam results ------------------------------
+
+from mpmath import iv  # noqa: E402  (kept next to its users)
+
+from .mpmath_scope import iv_workdps  # noqa: E402
+
+
+def beam_w2(w0: Fraction, zr: Fraction, z: Fraction) -> Fraction:
+    """w(z)^2 = w0^2 (1 + (z/zR)^2), exact."""
+    if w0 <= 0 or zr <= 0:
+        raise ValueError("w0 and zr must be positive")
+    return w0 * w0 * (1 + (z / zr) ** 2)
+
+
+def _q(x: Fraction):  # exact rational as an interval
+    return iv.mpf(x.numerator) / iv.mpf(x.denominator)
+
+
+@iv_workdps(40)
+def beam_fluence_iv(power: Fraction, w0: Fraction, zr: Fraction, z: Fraction, rho2: Fraction):
+    """Interval enclosing (2P/(pi w^2)) exp(-2 rho2 / w^2); `rho2` is the squared axis distance."""
+    if power <= 0 or rho2 < 0:
+        raise ValueError("power must be positive and rho2 nonnegative")
+    w2 = beam_w2(w0, zr, z)
+    return 2 * _q(power) / (iv.pi * _q(w2)) * iv.exp(-2 * _q(rho2) / _q(w2))
+
+
+@iv_workdps(40)
+def total_fluence_iv(
+    power: Fraction,
+    w0: Fraction,
+    zr: Fraction,
+    directions: Sequence[Sequence[Fraction]],
+    r: Sequence[Fraction],
+):
+    """Interval enclosure of the incoherent sum over beams with unit `directions` through 0."""
+    r2 = sum((x * x for x in r), Fraction(0))
+    total = iv.mpf(0)
+    for u in directions:
+        if sum((x * x for x in u), Fraction(0)) != 1 or len(u) != len(r):
+            raise ValueError("directions must be exact unit vectors of the dimension of r")
+        z = sum((a * b for a, b in zip(r, u)), Fraction(0))
+        total += beam_fluence_iv(power, w0, zr, z, r2 - z * z)
+    return total
+
+
+def contrast_constant(w0: Fraction, zr: Fraction) -> Fraction:
+    """c = min(1/zR^2, 2/w0^2) in F(r) <= F(0) / (1 + c |r|^2)."""
+    if w0 <= 0 or zr <= 0:
+        raise ValueError("w0 and zr must be positive")
+    return min(1 / (zr * zr), 2 / (w0 * w0))
+
+
+def jitter_mean_retention_2d(s: Fraction, w: Fraction) -> Fraction:
+    """Exact mean on-axis retention 1 / (1 + 4 s^2 / w^2) under isotropic Gaussian jitter."""
+    if s <= 0 or w <= 0:
+        raise ValueError("s and w must be positive")
+    return 1 / (1 + 4 * s * s / (w * w))

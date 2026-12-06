@@ -1074,7 +1074,16 @@
         "Formal.Physics.VoxelOptics.multibeam_voxel_ratio",
         "Formal.Physics.VoxelOptics.aperture_separation_rad",
         "Formal.Physics.VoxelOptics.pointing_jitter_strehl",
-        "Formal.Physics.VoxelOptics.eye_safe_fluence_budget"
+        "Formal.Physics.VoxelOptics.total_power_budget_invariant",
+        "Formal.Physics.VoxelOptics.beam_power_conservation",
+        "Formal.Physics.VoxelOptics.beam_fluence_le_peak",
+        "Formal.Physics.VoxelOptics.beam_fluence_decay",
+        "Formal.Physics.VoxelOptics.total_fluence_focus",
+        "Formal.Physics.VoxelOptics.total_fluence_le_focus",
+        "Formal.Physics.VoxelOptics.total_fluence_contrast",
+        "Formal.Physics.VoxelOptics.total_fluence_contrast_attained",
+        "Formal.Physics.VoxelOptics.jitter_mean_1d",
+        "Formal.Physics.VoxelOptics.jitter_mean_2d"
       ]
     },
     {
@@ -1155,8 +1164,22 @@
         "Formal.Stats.CRNVariance.crn_paired_variance",
         "Formal.Stats.CRNVariance.antithetic_var_drop",
         "Formal.Stats.CRNVariance.seat_swap_unbiased",
-        "Formal.Stats.CRNVariance.stratified_var_drop",
-        "Formal.Stats.CRNVariance.rng_desync_penalty"
+        "Formal.Stats.CRNVariance.rng_desync_penalty",
+        "Formal.Stats.CRNVariance.variance_lin",
+        "Formal.Stats.CRNVariance.variance_sub",
+        "Formal.Stats.CRNVariance.crn_variance_lt_iff",
+        "Formal.Stats.CRNVariance.cov_sq_le",
+        "Formal.Stats.CRNVariance.cov_self_neg",
+        "Formal.Stats.CRNVariance.variance_sub_corr",
+        "Formal.Stats.CRNVariance.cov_nonpos_of_monotone_antitone",
+        "Formal.Stats.CRNVariance.antithetic_variance_le",
+        "Formal.Stats.CRNVariance.antithetic_zero_variance",
+        "Formal.Stats.CRNVariance.antithetic_strict_example",
+        "Formal.Stats.CRNVariance.antithetic_can_hurt",
+        "Formal.Stats.CRNVariance.seat_swap_cancels_bias",
+        "Formal.Stats.CRNVariance.total_variance_decomposition",
+        "Formal.Stats.CRNVariance.stratified_within_le",
+        "Formal.Stats.CRNVariance.stratified_within_eq_iff"
       ]
     },
     {
@@ -1641,9 +1664,19 @@
       "theorems": [
         "Formal.Stats.NoiseScaling.three_axis_err_floor",
         "Formal.Stats.NoiseScaling.ridge_df_monotone",
-        "Formal.Stats.NoiseScaling.mallows_cp_identity",
         "Formal.Stats.NoiseScaling.chinchilla_amgm_opt",
-        "Formal.Stats.NoiseScaling.noise_overfit_regime"
+        "Formal.Stats.NoiseScaling.chinchilla_amgm_attained",
+        "Formal.Stats.NoiseScaling.noise_overfit_regime",
+        "Formal.Stats.NoiseScaling.smoother_risk",
+        "Formal.Stats.NoiseScaling.smoother_rss",
+        "Formal.Stats.NoiseScaling.mallows_cp_unbiased",
+        "Formal.Stats.NoiseScaling.mallows_cp_projection",
+        "Formal.Stats.NoiseScaling.ridge_coord_risk_closed",
+        "Formal.Stats.NoiseScaling.ridge_coord_lt_ols_iff",
+        "Formal.Stats.NoiseScaling.ridge_beats_ols",
+        "Formal.Stats.NoiseScaling.ridge_coord_not_lt_ols",
+        "Formal.Stats.NoiseScaling.ridge_variance_bias_monotone",
+        "Formal.Stats.NoiseScaling.ridge_insample_risk"
       ]
     },
     {

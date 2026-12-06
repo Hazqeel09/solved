@@ -5762,11 +5762,11 @@
     },
     {
       "id": "multi-beam-voxel-safety-bounds",
-      "title": "Multi-beam converging Gaussian optics, voxel fluence contrast, and pointing-jitter bounds",
-      "subject": "Geometric optics",
+      "title": "Superposed Gaussian beams through a common focus: power conservation, unique focal maximum, contrast bound and exact jitter average",
+      "subject": "Optics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact geometric and Gaussian-optics theorems for converging multi-beam voxels: (1) exact axial peak irradiance decay I_0(z) = I_0(0) / (1 + (z/z_R)^2), unique half-peak characterization |z| = z_R, and far-field spot divergence w(z) > lambda |z| / (pi w_0); (2) M-beam converging voxel peak-to-off-focus contrast M(1 + (z/z_R)^2) >= M and exact feasibility M >= Phi_target / Phi_MPE; (3) exact aperture beam-separation clearance |z| >= 2 w_0 L / D; (4) angular pointing-jitter focal fluence floor M Phi_0 exp(-2 L^2 sigma_alpha^2 / w^2) and retention tolerance; and (5) M-invariant total optical power floor (pi w_0^2 / 2) Phi_target with P_0 = P_tot / M per-beam scaling.",
+      "statement": "In the paraxial incoherent Gaussian-beam model (fluence (2P/(pi w(z)^2)) exp(-2 rho^2/w(z)^2), w(z)^2 = w0^2 (1+(z/zR)^2)): (1) the profile integrates to P over any transverse plane; (2) one beam has its unique maximum at the focus; (3) on the axis the decay is exactly Lorentzian and off axis fluence <= peak/(1 + z^2/zR^2 + 2 rho^2/w0^2); (4) for M unit-direction beams through the origin in any real inner product space the focus is the unique global maximum of the summed fluence; (5) F(r) <= F(0)/(1 + c|r|^2), c = min(1/zR^2, 2/w0^2), with equality for M beams of identical direction e at r = t e when 1/zR^2 <= 2/w0^2; (6) the mean on-axis retention under isotropic Gaussian pointing jitter is exactly 1/(1 + 4 s^2/w^2) (1/sqrt(1+4s^2/w^2) per axis). Elementary closed-form algebra (Rayleigh-range decay, aperture clearance, worst-case jitter, power budget) is retained and labelled as such. Application context is motivation only; no safety claim is made.",
       "proof": "results/multi-beam-voxel-safety-bounds/PROOF.md",
       "tests": [
         "test_voxel_optics.py"
@@ -5779,23 +5779,44 @@
         "files": [
           "formal/Formal/Physics/VoxelOptics.lean"
         ],
-        "statement_correspondence": "results/multi-beam-voxel-safety-bounds/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: exact Gaussian integrals (power conservation over R^2, jitter average), unique focal maximum and quantitative contrast bound with attainment for incoherent superposition of beams through a common point in a real inner product space, plus elementary closed-form algebra of the Gaussian-beam envelope. The beam fluence formula is the definition (paraxial model); derivation from wave optics and any exposure limit are not formalized.",
         "theorems": [
+          "Formal.Physics.VoxelOptics.beam_power_conservation",
+          "Formal.Physics.VoxelOptics.beam_fluence_le_peak",
+          "Formal.Physics.VoxelOptics.beam_fluence_decay",
+          "Formal.Physics.VoxelOptics.total_fluence_focus",
+          "Formal.Physics.VoxelOptics.total_fluence_le_focus",
+          "Formal.Physics.VoxelOptics.total_fluence_contrast",
+          "Formal.Physics.VoxelOptics.total_fluence_contrast_attained",
+          "Formal.Physics.VoxelOptics.jitter_mean_1d",
+          "Formal.Physics.VoxelOptics.jitter_mean_2d",
           "Formal.Physics.VoxelOptics.gaussian_beam_envelope",
           "Formal.Physics.VoxelOptics.multibeam_voxel_ratio",
           "Formal.Physics.VoxelOptics.aperture_separation_rad",
           "Formal.Physics.VoxelOptics.pointing_jitter_strehl",
-          "Formal.Physics.VoxelOptics.eye_safe_fluence_budget"
+          "Formal.Physics.VoxelOptics.total_power_budget_invariant"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Gaussian beam axial decay and far-field divergence, M-beam converging voxel contrast and MPE threshold, aperture beam-separation clearance, pointing-jitter fluence attenuation, and total-vs-per-beam power conservation."
+        "statement_correspondence": "results/multi-beam-voxel-safety-bounds/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1002/0471213748.ch3",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Beam Optics"
+        },
+        {
+          "url": "https://doi.org/10.1002/0471213748",
+          "recorded": "2026-12-06",
+          "title": "Fundamentals of Photonics"
+        },
+        {
+          "url": "https://doi.org/10.1109/JLT.2007.899174",
+          "recorded": "2026-12-06",
+          "title": "Outage Capacity Optimization for Free-Space Optical Links With Pointing Errors"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "bubble-resonance-stage-leverage",
@@ -7939,11 +7960,11 @@
     },
     {
       "id": "three-axis-noise-scaling-barriers",
-      "title": "Three-axis data-parameter-noise risk floors, ridge DoF, and Mallows Cp identities",
+      "title": "Exact ridge risk and Mallows C_p unbiasedness for diagonal smoothers, a per-coordinate ridge-versus-OLS criterion, and elementary scaling-law facts",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact statistical scaling theorems: (1) three-axis risk E0 + A N^(-alpha) + B P^(-beta) + sigma^2 df / N strictly exceeds E0 + sigma^2 df / N and decreases in P; (2) ridge effective degrees of freedom sum s_i^2/(s_i^2 + lambda) lies in [0, |I|] and strictly decreases in lambda whenever some s_i != 0; (3) exact Mallows Cp identity E[RSS]/sigma^2 - n + 2p = p + B^2/sigma^2 >= p with equality iff B = 0; (4) compute-constrained 6NP = C symmetric scaling loss >= 2 sqrt(AB) (C/6)^(-alpha/2); and (5) noise-dominated capacity overfitting raises risk by exact excess sigma^2 (df2 - df1) / N > 0.",
+      "statement": "In the singular-coordinate model y_i = mu_i + eps_i with E eps_i = 0, E eps_i^2 = sigma^2 on a finite probability space and diagonal smoother yhat_i = h_i y_i: (1) E||yhat - mu||^2 = sum sigma^2 h_i^2 + (1-h_i)^2 mu_i^2; (2) E RSS = sum (1-h_i)^2 (sigma^2 + mu_i^2); (3) Mallows C_p, RSS + 2 sigma^2 tr H - n sigma^2, is unbiased for the in-sample risk; (4) for projections E RSS = (n-q) sigma^2 + B^2 (derived, not assumed). For ridge (h_i = s_i^2/(s_i^2+lambda)): closed-form coordinate risk, the exact per-coordinate ridge-versus-OLS criterion (Hoerl-Kennard canonical form; the iff is derived here, Hoerl and Kennard 1970 Thm 4.3 give only existence) lambda (s^2 theta^2 - sigma^2) < 2 sigma^2 s^2 for beating least squares, a sufficient global condition, strict monotonicity of variance (down), squared bias (up) and effective degrees of freedom (down) in lambda. The AM-GM compute-allocation floor 2 sqrt(AB)(C/6)^(-alpha/2) is attained. Elementary monotonicity of assumed parametric scaling forms is retained and labelled as such.",
       "proof": "results/three-axis-noise-scaling-barriers/PROOF.md",
       "tests": [
         "test_noise_scaling.py"
@@ -7956,23 +7977,60 @@
         "files": [
           "formal/Formal/Stats/NoiseScaling.lean"
         ],
-        "statement_correspondence": "results/three-axis-noise-scaling-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: exact risk, expected RSS and C_p unbiasedness of diagonal linear smoothers over a finite probability space with moment-only noise assumptions; ridge in singular coordinates (closed form, exact per-coordinate ridge-vs-OLS criterion, monotonicity); AM-GM allocation with attainment. The SVD reduction of ridge regression, out-of-sample risk and the parametric scaling forms (assumed) are not formalized.",
         "theorems": [
-          "Formal.Stats.NoiseScaling.three_axis_err_floor",
+          "Formal.Stats.NoiseScaling.smoother_risk",
+          "Formal.Stats.NoiseScaling.smoother_rss",
+          "Formal.Stats.NoiseScaling.mallows_cp_unbiased",
+          "Formal.Stats.NoiseScaling.mallows_cp_projection",
+          "Formal.Stats.NoiseScaling.ridge_coord_risk_closed",
+          "Formal.Stats.NoiseScaling.ridge_insample_risk",
+          "Formal.Stats.NoiseScaling.ridge_coord_lt_ols_iff",
+          "Formal.Stats.NoiseScaling.ridge_coord_not_lt_ols",
+          "Formal.Stats.NoiseScaling.ridge_beats_ols",
+          "Formal.Stats.NoiseScaling.ridge_variance_bias_monotone",
           "Formal.Stats.NoiseScaling.ridge_df_monotone",
-          "Formal.Stats.NoiseScaling.mallows_cp_identity",
           "Formal.Stats.NoiseScaling.chinchilla_amgm_opt",
+          "Formal.Stats.NoiseScaling.chinchilla_amgm_attained",
+          "Formal.Stats.NoiseScaling.three_axis_err_floor",
           "Formal.Stats.NoiseScaling.noise_overfit_regime"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of three-axis scaling risk floors, ridge effective DoF monotonicity, exact Mallows Cp identity, symmetric AM-GM compute allocation, and noise-dominated overfitting."
+        "statement_correspondence": "results/three-axis-noise-scaling-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1080/00401706.1973.10489103",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Some Comments on C_p"
+        },
+        {
+          "url": "https://doi.org/10.1080/00401706.1970.10488634",
+          "recorded": "2026-12-06",
+          "title": "Ridge Regression: Biased Estimation for Nonorthogonal Problems"
+        },
+        {
+          "url": "https://doi.org/10.1198/016214504000000692",
+          "recorded": "2026-12-06",
+          "title": "The Estimation of Prediction Error: Covariance Penalties and Cross-Validation"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-0-387-84858-7",
+          "recorded": "2026-12-06",
+          "title": "The Elements of Statistical Learning"
+        },
+        {
+          "url": "https://arxiv.org/abs/2203.15556",
+          "recorded": "2026-12-06",
+          "title": "Training Compute-Optimal Large Language Models"
+        },
+        {
+          "url": "https://arxiv.org/abs/2001.08361",
+          "recorded": "2026-12-06",
+          "title": "Scaling Laws for Neural Language Models"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "ieee-round-to-odd-sterbenz",
@@ -8410,11 +8468,11 @@
     },
     {
       "id": "crn-paired-seed-variance-barriers",
-      "title": "Common random numbers variance reduction, antithetic coupling, seat swapping, and stratification",
+      "title": "Common random numbers, antithetic variates for monotone functions, and law-of-total-variance stratification on finite probability spaces",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact simulation variance-reduction theorems: (1) CRN paired variance sigma_X^2 + sigma_Y^2 - 2 rho sigma_X sigma_Y beats independent variance iff rho > 0 with 1/(1 - rho) equal-variance speedup; (2) antithetic mean variance (1 + rho) sigma^2 / 2 beats independent averaging iff rho < 0 and vanishes at rho = -1; (3) mirrored seat-swapping cancels arbitrary first-player bias b identically; (4) Law-of-Total-Variance stratification eliminates nonnegative between-stratum variance; and (5) RNG desynchronization inflates variance by exact jump 2(rho_sync - rho_desync) sigma_X sigma_Y.",
+      "statement": "On a finite probability space with covariance and variance defined from first principles: Var(X-Y) = Var X + Var Y - 2 Cov(X,Y), so common random numbers beat independent coupling iff Cov > 0, with Cauchy-Schwarz Cov^2 <= Var X Var Y, with Cov(f,f) = Var f and Cov(f,-f) = -Var f proved. For a linearly ordered space and an order-reversing, weight-preserving involution sigma, the weighted Chebyshev association inequality gives Cov(f, f o sigma) <= 0 for monotone f, hence Var((f + f o sigma)/2) <= Var f / 2 (the independent-average value), with a zero-variance case, a strict instance and a non-monotone counterexample in which antithetic coupling hurts. The law of total variance Var f = sum w_i V_i + sum w_i (m_i - E f)^2 holds for any partition, so proportional stratification never increases per-draw variance, with equality iff all positive-weight stratum means equal E f. Elementary scalar (sigma, rho) forms, seat-swap bias cancellation and the desynchronization jump are retained and labelled as such.",
       "proof": "results/crn-paired-seed-variance-barriers/PROOF.md",
       "tests": [
         "test_crn_variance.py"
@@ -8427,23 +8485,54 @@
         "files": [
           "formal/Formal/Stats/CRNVariance.lean"
         ],
-        "statement_correspondence": "results/crn-paired-seed-variance-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib: finite probability spaces; variance of differences, Cauchy-Schwarz, weighted Chebyshev covariance inequality and antithetic variance reduction for monotone functions with equality, strict and counterexample cases; law of total variance and proportional-stratification gain. The 1/n scaling of means of independent draws, multivariate monotone functions and Neyman allocation are not formalized.",
         "theorems": [
+          "Formal.Stats.CRNVariance.variance_lin",
+          "Formal.Stats.CRNVariance.variance_sub",
+          "Formal.Stats.CRNVariance.crn_variance_lt_iff",
+          "Formal.Stats.CRNVariance.cov_sq_le",
+          "Formal.Stats.CRNVariance.cov_self_neg",
+          "Formal.Stats.CRNVariance.variance_sub_corr",
           "Formal.Stats.CRNVariance.crn_paired_variance",
+          "Formal.Stats.CRNVariance.rng_desync_penalty",
+          "Formal.Stats.CRNVariance.cov_nonpos_of_monotone_antitone",
+          "Formal.Stats.CRNVariance.antithetic_variance_le",
+          "Formal.Stats.CRNVariance.antithetic_zero_variance",
+          "Formal.Stats.CRNVariance.antithetic_strict_example",
+          "Formal.Stats.CRNVariance.antithetic_can_hurt",
           "Formal.Stats.CRNVariance.antithetic_var_drop",
           "Formal.Stats.CRNVariance.seat_swap_unbiased",
-          "Formal.Stats.CRNVariance.stratified_var_drop",
-          "Formal.Stats.CRNVariance.rng_desync_penalty"
+          "Formal.Stats.CRNVariance.seat_swap_cancels_bias",
+          "Formal.Stats.CRNVariance.total_variance_decomposition",
+          "Formal.Stats.CRNVariance.stratified_within_le",
+          "Formal.Stats.CRNVariance.stratified_within_eq_iff"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of CRN paired variance reduction, antithetic variates, seat-swapped bias cancellation, stratified variance decomposition, and RNG desynchronization penalty."
+        "statement_correspondence": "results/crn-paired-seed-variance-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1287/mnsc.38.6.884",
-          "recorded": "2026-12-04"
+          "recorded": "2026-12-06",
+          "title": "Some Guidelines and Guarantees for Common Random Numbers"
+        },
+        {
+          "url": "https://doi.org/10.1017/s0305004100031455",
+          "recorded": "2026-12-06",
+          "title": "A new Monte Carlo technique: antithetic variates"
+        },
+        {
+          "url": "https://doi.org/10.1287/mnsc.31.1.66",
+          "recorded": "2026-12-06",
+          "title": "Antithetic Variates, Multivariate Dependence and Simulation of Stochastic Systems"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-0-387-21617-1",
+          "recorded": "2026-12-06",
+          "title": "Monte Carlo Methods in Financial Engineering"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "realtime-anytime-lockstep-barriers",
