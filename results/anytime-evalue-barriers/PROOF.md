@@ -1,27 +1,47 @@
-# Anytime-Valid e-Values, Arbitrary-Dependence e-BH FDR, and Winner's-Curse Ceilings
+# e-value validity, self-consistent e-BH FDR control, test-supermartingale anytime validity, and selection ceilings
 
-## 1. Statement of the Problem
+## Setting
 
-Sequential evaluation and multi-candidate selection suffer from optional-stopping inflation, multiplicity bias under arbitrary dependence, and selection-induced optimism (the winner's curse). On a finite probability space $(\Omega, p)$ with $p(\omega) \ge 0$ and $\sum_\omega p(\omega) = 1$, we establish five exact finite-sample guarantees:
+- A finite measure space `(Ω,p)`, `p ≥ 0` (a probability space when `Σp = 1`, stated per result).
+- An e-value for a null hypothesis is `E ≥ 0` with `Σ p E ≤ 1`. For `K` hypotheses with null set `H₀ ⊆ {1..K}`, e-values `E_k ≥ 0` with `Σ p E_k ≤ 1` for `k ∈ H₀`; no other assumption on their joint law (arbitrary dependence).
+- A rejection rule `R(ω) ⊆ {1..K}` is self-consistent at level `α > 0` if `k ∈ R(ω) ⇒ E_k(ω) ≥ K/(α|R(ω)|)` (Wang–Ramdas 2022, Section 5). The base e-BH set `ebhSet` (Section 4.1, display (5)) is the set `{k : E_k ≥ K/(α k*)}` with `k* = max{i : i ≤ #{k : E_k ≥ K/(αi)}}`. FDR is `E[|R∩H₀|/max(1,|R|)]`.
+- Test supermartingale: a nonnegative supermartingale `M_0..M_T` for its natural filtration (events measurable at time `t` depend only on `M_0..M_t`) with `E[M_0] ≤ 1`.
+- Selection: zero-mean variables `Z_1..Z_K` on a probability space with `E Z_k² ≤ σ²`, arbitrary dependence.
 
-1. **e-Value Validity and Closure:** Any nonnegative $E$ with $\mathbb{E}[E] \le 1$ obeys $\mathbb{P}(E \ge 1/\alpha) \le \alpha$ for all $\alpha > 0$. Convex mixtures of e-values and products of independent e-values remain valid e-values.
-2. **Arbitrary-Dependence e-BH FDR Control:** For $K \ge 1$ hypotheses, null set $H_0$, and arbitrarily dependent nonnegative e-values $E_1, \dots, E_K$ with $\mathbb{E}[E_k] \le 1$ for $k \in H_0$, any self-consistent rejection rule $R(\omega)$ satisfying $k \in R(\omega) \implies E_k(\omega) \ge K / (\alpha |R(\omega)|)$ controls the false discovery rate unconditionally:
-   $$\mathbb{E}\!\left[\frac{|R \cap H_0|}{\max(1, |R|)}\right] \le \alpha \frac{|H_0|}{K} \le \alpha.$$
-3. **e-Bonferroni Arbitrary-Dependence FWER Control, e-BH Power Dominance, and Correlated-Product Failure:** Rejecting $\{k : E_k \ge K/\alpha\}$ controls the family-wise error rate $\mathbb{P}(\exists k \in H_0,\; E_k \ge K/\alpha) \le \alpha |H_0|/K \le \alpha$ under arbitrary dependence; every e-Bonferroni rejection set satisfies the e-BH self-consistency threshold (so e-BH is at least as powerful); whereas unlike convex mixtures, naive multiplication of two dependent e-values can violate validity (explicit 2-outcome witness with $\mathbb{E}[E_1] = \mathbb{E}[E_2] = 1$ and $\mathbb{E}[E_1 E_2] = 2 > 1$).
-4. **Sharp Distribution-Free Winner's-Curse Ceiling (Arnold–Groeneveld):** For any $K \ge 1$ arbitrarily correlated zero-mean random variables $Z_1, \dots, Z_K$ with $\mathbb{E}[Z_k^2] \le \sigma^2$,
-   $$\mathbb{E}\!\left[\max_{1 \le k \le K} Z_k\right] \le \sigma \sqrt{K - 1},$$
-   attained sharply for every $K \ge 1$.
-5. **Sub-Gaussian Selection-Deflation Ceiling (Pisier–Massart):** If $\mathbb{E}[e^{t Z_k}] \le e^{t^2 \sigma^2 / 2}$ for all $t > 0$ and $k \in \{1, \dots, K\}$ ($\sigma > 0$), then
-   $$\mathbb{E}\!\left[\max_{1 \le k \le K} Z_k\right] \le \sigma \sqrt{2 \ln K}.$$
+## Results
 
-## 2. Proofs
+1. (Markov; Vovk–Wang 2021 for closure.) `Formal.Stats.AnytimeEValue.evalue_markov_and_mixture`. An e-value satisfies `P(E ≥ 1/α) ≤ α`; convex mixtures of e-values are e-values; products of e-values on a product space with product law are e-values.
+2. (Wang–Ramdas 2022, Proposition 2.) `Formal.Stats.AnytimeEValue.ebh_fdr_arbitrary_dep`. Every self-consistent rule has `FDR ≤ α|H₀|/K ≤ α` under arbitrary dependence of the e-values.
+3. (Wang–Ramdas 2022, Theorem 2, base case, via Proposition 2.) `Formal.Stats.AnytimeEValue.ebh_selfconsistent` and `Formal.Stats.AnytimeEValue.ebh_fdr_base`. The base e-BH set is self-consistent, hence has `FDR ≤ α|H₀|/K`.
+4. (Wang–Ramdas 2022; Vovk–Wang 2021.) `Formal.Stats.AnytimeEValue.ebonf_fwer_and_ebh_power`. The e-Bonferroni set `{k : E_k ≥ K/α}` has `P(∃ k ∈ H₀ rejected) ≤ α|H₀|/K`; it is self-consistent, and (`Formal.Stats.AnytimeEValue.selfconsistent_subset_ebh`, `ebonf_subset_ebh`) every nonempty self-consistent set, in particular every e-Bonferroni set, is contained in the base e-BH set; and (existence statement) there is a two-point probability space with e-values `E₁, E₂` (`E[E₁]=E[E₂]=1`) and `E[E₁E₂] > 1`, so products of dependent e-values need not be e-values (the Lean proof uses `E₁ = E₂ = (2,0)` on the uniform space, but the theorem states existence only).
+5. (Ville 1939; Doob 1953.) `Formal.Stats.AnytimeEValue.anytime_valid_test_martingale`. For a test supermartingale with horizon `T` and `α > 0`: `P(∃ t ≤ T, M_t ≥ 1/α) ≤ α`; and for EVERY stopping time `τ` of the natural filtration, `E[M_τ] ≤ 1` and `P(M_τ ≥ 1/α) ≤ α`. The stopping-time part is also proved for any filtration generated by an observed process (`Formal.Stats.AnytimeEValue.anytime_valid_general_filtration`: supermartingale and stopping time for the same observed filtration). Proved via `Formal.Stats.Reliability.ville_maximal_inequality` and `optional_stopping_bounded`.
+6. (Arnold–Groeneveld 1979, special case of their linear-systematic-statistics bound; Aven 1985.) `Formal.Stats.AnytimeEValue.selection_variance_ceiling`: `E[max_k Z_k] ≤ σ√(K−1)`.
+7. `Formal.Stats.AnytimeEValue.winners_curse_ceiling_attained`. For every `K ≥ 1` and `σ ≥ 0` the uniform probability space `Fin K` with the variables `Z = extremalZ K σ` (fixed in Lean) has `E Z_k = 0`, `E Z_k² ≤ σ²` (`= σ²` for `K ≥ 2`) and `E[max_k Z_k] = σ√(K−1)`: `Z_k(ω) = σ√(K−1)` if `ω = k`, else `−σ√(K−1)/(K−1)`.
+8. (Massart 2007, Lemma 2.3; Boucheron–Lugosi–Massart 2013, Thm 2.5 — the standard sub-Gaussian maximal inequality; "Pisier" is a traditional attribution not verified here.) `Formal.Stats.AnytimeEValue.subgaussian_max_ceiling`. If `E e^{tZ_k} ≤ e^{t²σ²/2}` for all `t > 0` and `k`, then `E[max_k Z_k] ≤ σ√(2 ln K)`.
 
-### 2.1 e-Value Closure, e-BH, and e-Bonferroni FWER
-Markov's inequality gives $\frac{1}{\alpha}\mathbb{P}(E \ge 1/\alpha) \le \mathbb{E}[E] \le 1$; mixture and product closure follow by swapping finite sums. For e-BH, on any outcome $\omega$ with $|R(\omega)| \ge 1$, summing the self-consistency condition $1/|R(\omega)| \le (\alpha/K) E_k(\omega)$ over $k \in R(\omega) \cap H_0$ yields the pointwise bound $\mathrm{FDP}(\omega) \le (\alpha/K)\sum_{k \in H_0} E_k(\omega)$; taking expectations yields $\mathrm{FDR} \le \alpha |H_0|/K \le \alpha$ regardless of dependence. For e-Bonferroni, whenever some $k_0 \in H_0$ satisfies $E_{k_0}(\omega) \ge K/\alpha$, nonnegativity yields $1 \le (\alpha/K)\sum_{k \in H_0} E_k(\omega)$, bounding FWER by $\alpha |H_0|/K$; since $|R_{\mathrm{eBonf}}| \ge 1$ whenever $k \in R_{\mathrm{eBonf}}$, we have $K/(\alpha |R_{\mathrm{eBonf}}|) \le K/\alpha \le E_k$. On a uniform 2-outcome space, $E_1 = E_2 = (2, 0)$ satisfies $\mathbb{E}[E_1] = \mathbb{E}[E_2] = 1$ yet $\mathbb{E}[E_1 E_2] = 2 > 1$.
+## Proofs
 
-### 2.2 Sharp Distribution-Free and Sub-Gaussian Selection Ceilings
-Let $M(\omega) = \max_k Z_k(\omega)$ and $\bar{Z}(\omega) = \frac{1}{K}\sum_k Z_k(\omega)$. Picking a maximizer $k^*$, Cauchy–Schwarz on the remaining $K - 1$ centered coordinates gives $(M - \bar{Z})^2 = (\sum_{k \ne k^*} (Z_k - \bar{Z}))^2 \le (K - 1)\sum_{k \ne k^*}(Z_k - \bar{Z})^2$, whence $K(M - \bar{Z})^2 \le (K - 1)\sum_k (Z_k - \bar{Z})^2 \le (K - 1)\sum_k Z_k^2$. Since $\mathbb{E}[\bar{Z}] = 0$, Cauchy–Schwarz gives $(\mathbb{E}[M])^2 = (\mathbb{E}[M - \bar{Z}])^2 \le \mathbb{E}[(M - \bar{Z})^2] \le (K - 1)\sigma^2$. For the sub-Gaussian ceiling, $1 + u \le e^u$ applied to $u = t(M - \mathbb{E}[M])$ yields $e^{t\mathbb{E}[M]} \le \mathbb{E}[e^{tM}] \le \sum_k \mathbb{E}[e^{t Z_k}] \le K e^{t^2 \sigma^2 / 2}$, and optimizing $t = \sqrt{2\ln K}/\sigma$ (for $K \ge 2$, or sending $t \to 0^+$ for $K = 1$) gives $\mathbb{E}[M] \le \sigma\sqrt{2\ln K}$.
+1. `(1/α) P(E ≥ 1/α) ≤ E[E] ≤ 1`. Mixture: swap sums. Product: `Σ p₁p₂E₁E₂` factorizes.
+2. (Wang–Ramdas, proof of Prop. 2.) For `ω` with `R ≠ ∅`, self-consistency gives `1/|R| ≤ (α/K)E_k` for `k ∈ R`. Summing over `R ∩ H₀`, `|R∩H₀|/|R| ≤ (α/K) Σ_{k∈H₀} E_k`. Take expectations: `≤ α|H₀|/K`.
+3. If `i = k*` then `|R| = #{k : E_k ≥ K/(αk*)} ≥ k*`, so `K/(α|R|) ≤ K/(αk*) ≤ E_k` for every `k ∈ R`. Apply Result 2.
+4. Dominance: if `S` is a nonempty self-consistent set with `|S| = i`, then `S ⊆ {k : E_k ≥ K/(αi)}` so `i ∈ ebhGood`, hence `k* ≥ i` and `K/(αk*) ≤ K/(αi) ≤ E_k` for `k ∈ S`, i.e. `S ⊆ ebhSet`. If some null `k₀` has `E_{k₀} ≥ K/α` then `1 ≤ (α/K) Σ_{k∈H₀} E_k`; take expectations. Self-consistency: `|R| ≥ 1` gives `K/(α|R|) ≤ K/α ≤ E_k`. The witness is a direct computation.
+5. Result 4 of `Formal.Stats.Reliability` with `c = 1/α` gives `P ≤ E[M_0]/c ≤ α`. Optional stopping gives `E[M_τ] ≤ E[M_0] ≤ 1`; `M_τ ≥ 0` is an e-value; apply Markov (Result 1).
+6. With `M = max_k Z_k`, `Z̄ = (1/K)Σ Z_k`: `(M−Z̄)² ≤ ((K−1)/K) Σ_k (Z_k−Z̄)²` by Cauchy–Schwarz on the other `K−1` coordinates; so `(E M)² = (E(M−Z̄))² ≤ E(M−Z̄)² ≤ ((K−1)/K) Σ E Z_k² ≤ (K−1)σ²`.
+7. Direct computation: the sum over `ω` of `Z_k(ω)` is `σ√(K−1) + (K−1)·(−σ√(K−1)/(K−1)) = 0`; `E Z_k² = (1/K)[σ²(K−1) + (K−1)·σ²(K−1)/(K−1)²] = (1/K)[σ²(K−1) + σ²] = σ²` for `K ≥ 2`; `max_k Z_k(ω) = σ√(K−1)` since the other values are `≤ 0`.
+8. `e^{tE M} ≤ E e^{tM} ≤ Σ_k E e^{tZ_k} ≤ K e^{t²σ²/2}` (Jensen), so `E M ≤ ln K/t + tσ²/2`; choose `t = √(2 ln K)/σ`.
 
-## 3. Literature Context
+## Novelty and prior work
 
-The e-BH procedure and its arbitrary-dependence FDR guarantee are due to Wang and Ramdas (2022, *J. R. Stat. Soc. B* 84:822–852, [doi:10.1111/rssb.12489](https://doi.org/10.1111/rssb.12489)). E-value merging and calibration under arbitrary dependence are established in Vovk and Wang (2021, *Ann. Stat.* 49:1736–1754, [doi:10.1214/20-AOS2020](https://doi.org/10.1214/20-AOS2020)). The sharp distribution-free $\sigma\sqrt{K - 1}$ ceiling for maxima of dependent variables is due to Arnold and Groeneveld (1979, *Ann. Stat.* 7:220–223, [doi:10.1214/aos/1176344567](https://doi.org/10.1214/aos/1176344567)).
+Known. The entry formalizes standard results on finite probability spaces; the only additions are the explicit extremal distribution in Result 7 (a direct verification that the Arnold–Groeneveld bound is attained for each `K`; the equality case of such bounds is known in the literature, see Arnold–Groeneveld 1979 and Papadatos 2014, arXiv:1405.6884) and the connection of Results 5 and 3. Web search on 2026-12-06 found no contradicting treatment. Earlier text called the entry "anytime-valid" without a Ville theorem; Result 5 supplies the finite-horizon one. The hypotheses of Result 2 are exactly those of Wang–Ramdas Proposition 2 (self-consistent e-testing procedure, arbitrary dependence, `E[E_k] ≤ 1` for nulls); Theorem 2 of that paper additionally covers boosted and other e-BH variants, which are not formalized here.
+Novelty: known.
+
+## Verification
+
+- Lean: `Formal.Stats.AnytimeEValue` (imports `Formal.Stats.Reliability`).
+- Python (`solved/anytime_evalue.py`, `tests/test_anytime_evalue.py`): an independent brute-force e-BH set (largest self-consistent subset, by subset enumeration) compared with the sorted-threshold implementation on random inputs; exhaustive enumeration over all e-value matrices with entries in `{0,2,6}` on three equiprobable outcomes with exact FDR (bound holds in every configuration and is attained); every self-consistent rule (not only e-BH) on a fixed instance; exact test-supermartingale audits on binary trees with ALL stopping times enumerated; the extremal distribution for `K = 1..8`.
+
+## Scope and limitations
+
+- Finite probability spaces and finite horizon. The infinite-horizon Ville inequality is not formalized.
+- FDR control is for self-consistent rules; the structured, boosted or conditional e-BH variants of Wang–Ramdas are not formalized.
+- The sub-Gaussian ceiling is not claimed tight.

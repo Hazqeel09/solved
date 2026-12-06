@@ -5,7 +5,8 @@ Matches the Lean 4 formalization in ``Formal.Stats.Consensus``:
 - Logarithmic (log-odds) pooling exact Chernoff ambiguity decomposition and forward-KL centroid
 - Exact linear-pool vs. log-pool comparison gap KL(Q||P_lin) - KL(Q||P_log) = C_w - E_Q[delta]
   and Jeffreys disagreement symmetry
-- Linear-pool Jensen-Shannon centroid optimality and weight-entropy ceiling JSD_w <= H(w)
+- Linear-pool Jensen-Shannon centroid optimality (unique reverse-KL centroid) and the
+  weight-entropy ceiling JSD_w <= H(w) (a supremum approached, not attained, for positive P_m)
 - Exact Bayes prior-shift log-odds recalibration and strict ranking invariance
 """
 
@@ -130,3 +131,15 @@ def bayes_prior_shift_recalibrate(p0: float, pi0: float, pi1: float) -> float:
     shift = math.log((pi1 * (1.0 - pi0)) / (pi0 * (1.0 - pi1)))
     logit1 = logit0 + shift
     return 1.0 / (1.0 + math.exp(-logit1))
+
+
+def bayes_prior_shift_exact(p0: Fraction, pi0: Fraction, pi1: Fraction) -> Fraction:
+    """Exact rational prior-shift recalibration: posterior odds are multiplied by the prior-odds ratio.
+
+    ``odds(p1) = odds(p0) * [pi1 / (1 - pi1)] / [pi0 / (1 - pi0)]`` (Saerens et al. 2002),
+    equivalently ``logit(p1) = logit(p0) + ln(pi1 (1 - pi0) / (pi0 (1 - pi1)))``.
+    """
+    if not (0 < p0 < 1 and 0 < pi0 < 1 and 0 < pi1 < 1):
+        raise ValueError("p0, pi0, and pi1 must lie in (0, 1)")
+    odds = p0 / (1 - p0) * (pi1 / (1 - pi1)) / (pi0 / (1 - pi0))
+    return odds / (1 + odds)

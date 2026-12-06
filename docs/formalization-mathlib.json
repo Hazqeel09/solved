@@ -887,7 +887,14 @@
         "Formal.Stats.AnytimeEValue.ebh_fdr_arbitrary_dep",
         "Formal.Stats.AnytimeEValue.ebonf_fwer_and_ebh_power",
         "Formal.Stats.AnytimeEValue.selection_variance_ceiling",
-        "Formal.Stats.AnytimeEValue.subgaussian_max_ceiling"
+        "Formal.Stats.AnytimeEValue.subgaussian_max_ceiling",
+        "Formal.Stats.AnytimeEValue.ebh_selfconsistent",
+        "Formal.Stats.AnytimeEValue.ebh_fdr_base",
+        "Formal.Stats.AnytimeEValue.selfconsistent_subset_ebh",
+        "Formal.Stats.AnytimeEValue.ebonf_subset_ebh",
+        "Formal.Stats.AnytimeEValue.anytime_valid_general_filtration",
+        "Formal.Stats.AnytimeEValue.anytime_valid_test_martingale",
+        "Formal.Stats.AnytimeEValue.winners_curse_ceiling_attained"
       ]
     },
     {
@@ -971,6 +978,7 @@
         "Formal.Stats.ConformalShift.wcp_coverage_sandwich",
         "Formal.Stats.ConformalShift.wcp_triviality_iff",
         "Formal.Stats.ConformalShift.wcp_ess_triviality_barrier",
+        "Formal.Stats.ConformalShift.wcp_triviality_floor_attained",
         "Formal.Stats.ConformalShift.wcp_weight_misspec_tv_kl",
         "Formal.Stats.ConformalShift.wcp_ess_chi2_identity"
       ]
@@ -982,7 +990,8 @@
         "Formal.Stats.Consensus.logpool_chernoff_ambiguity",
         "Formal.Stats.Consensus.linpool_vs_logpool_exact_gap",
         "Formal.Stats.Consensus.linpool_jsd_centroid_ceiling",
-        "Formal.Stats.Consensus.bayes_prior_shift_logit_law"
+        "Formal.Stats.Consensus.bayes_prior_shift_logit_law",
+        "Formal.Stats.Consensus.pool_centroid_unique"
       ]
     },
     {
@@ -1439,6 +1448,7 @@
         "Formal.Stats.Reliability.spearman_brown_icc_inversion",
         "Formal.Stats.Reliability.assay_noise_r2_ceiling",
         "Formal.Stats.Reliability.ville_maximal_inequality",
+        "Formal.Stats.Reliability.optional_stopping_bounded",
         "Formal.Stats.Reliability.evalue_gro_and_mixture_regret",
         "Formal.Stats.Reliability.peeking_pvalue_inflation"
       ]

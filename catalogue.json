@@ -2937,11 +2937,11 @@
     },
     {
       "id": "conformal-shift-barriers",
-      "title": "Weighted conformal prediction under covariate shift: coverage sandwiches and ESS barriers",
+      "title": "Weighted conformal prediction under covariate shift: pooled coverage sandwich, triviality, and effective-sample-size floors",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For finite scores s : Fin (n+1) -> R, normalized nonnegative weights p (sum p_i = 1), miscoverage level alpha in (0, 1), and Kish effective sample size n_eff = 1 / sum p_i^2: (1) the weighted quantile t* satisfies leave-one-out equivalence s_k <= t* <-> sum_{j != k, s_j < s_k} p_j < 1 - alpha (even with ties), validity 1 - alpha <= Cov_p(t*), distinct-score upper sandwich Cov_p(t*) < 1 - alpha + max_i p_i, and exchangeable specialization Cov < 1 - alpha + 1/(n+1); (2) WCP outputs the trivial full set R on test index k iff p_k > alpha; (3) 1 / n_eff <= max_i p_i <= 1 / sqrt(n_eff), whenever n_eff < 1 / alpha the target probability of trivial infinite sets obeys sum_{p_i > alpha} p_i >= (1 - alpha n_eff) / ((1 - alpha) n_eff) > 0, and whenever n_eff >= 1 / alpha^2 zero indices trigger trivial sets; (4) under misspecified weights p_hat, true coverage obeys Cov_p(t_hat*) >= 1 - alpha - TV(p, p_hat) >= max(1 - alpha - sqrt(KL(p || p_hat) / 2), 1 - alpha - sqrt(1 - exp(-KL(p || p_hat)))); and (5) n_eff(p) = (n+1) / (1 + chi^2(p || u)) in [1, n+1] with equality at n+1 iff p is uniform.",
+      "statement": "For finite scores s : Fin (n+1) -> R, weights p >= 0 with sum p = 1, and alpha in (0,1), with weighted quantile t* and pooled coverage Cov_p(t*) = sum_{s_k <= t*} p_k: (1) s_k <= t* iff sum_{j != k, s_j < s_k} p_j < 1 - alpha (ties allowed), Cov_p(t*) >= 1 - alpha, and for injective s Cov_p(t*) < 1 - alpha + max p_i (< 1 - alpha + 1/(n+1) for uniform p); (2) every candidate test score is accepted at test index k iff p_k > alpha; (3) with Kish n_eff = 1/sum p_i^2: 1/n_eff <= max p_i <= 1/sqrt(n_eff); if n_eff < 1/alpha then the trivial mass m = sum_{p_i > alpha} p_i satisfies m >= (alpha + sqrt(alpha^2 - 4 alpha + 4/n_eff))/2, which is at least the weaker linear bound (1 - alpha n_eff)/((1 - alpha) n_eff), and strictly larger when n_eff > 1 (equal for a point mass); if n_eff >= 1/alpha^2 then p_i <= alpha for all i; (4) the quadratic floor is attained by the weights (1 - j alpha, alpha, ..., alpha) whenever alpha < 1 - j alpha; (5) for the quantile computed from weights p_hat, Cov_p >= 1 - alpha - TV(p, p_hat) >= 1 - alpha - sqrt(KL(p||p_hat)/2) and >= 1 - alpha - sqrt(1 - exp(-KL(p||p_hat))); (6) n_eff = (n+1)/(1 + chi^2(p||u)) in [1, n+1], with equality n+1 iff p is uniform. The identification of E[Cov_p(t*)] with the coverage probability under weighted exchangeability is not formalized.",
       "proof": "results/conformal-shift-barriers/PROOF.md",
       "tests": [
         "test_conformal_shift.py"
@@ -2955,38 +2955,62 @@
           "formal/Formal/Stats/Divergence.lean",
           "formal/Formal/Stats/ConformalShift.lean"
         ],
-        "statement_correspondence": "results/conformal-shift-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib, pooled finite setting: leave-one-out quantile equivalence and pooled coverage sandwich, triviality iff, Kish-ESS quadratic triviality-mass floor with attainment on an explicit family (the earlier linear floor is strictly weaker and was wrongly called sharp), TV/Pinsker/Bretagnolle-Huber weight-misspecification floors, Kish-ESS vs chi^2 identity. Weighted exchangeability argument not formalized.",
         "theorems": [
           "Formal.Stats.ConformalShift.wcp_coverage_sandwich",
           "Formal.Stats.ConformalShift.wcp_triviality_iff",
           "Formal.Stats.ConformalShift.wcp_ess_triviality_barrier",
+          "Formal.Stats.ConformalShift.wcp_triviality_floor_attained",
           "Formal.Stats.ConformalShift.wcp_weight_misspec_tv_kl",
           "Formal.Stats.ConformalShift.wcp_ess_chi2_identity"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the finite-sample weighted and exchangeable conformal coverage sandwich, exact trivial-set characterization, sharp Kish-ESS triviality-mass impossibility lower bound and 1/alpha^2 sufficiency threshold, TV/Pinsker/Bretagnolle-Huber weight-misspecification coverage floors, and exact Kish-ESS vs. Pearson chi^2 identity."
+        "statement_correspondence": "results/conformal-shift-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/1904.06019",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Conformal Prediction Under Covariate Shift"
         },
         {
-          "url": "https://doi.org/10.1214/22-AOS2264",
-          "recorded": "2026-11-29"
+          "url": "https://doi.org/10.1214/23-AOS2276",
+          "recorded": "2026-12-06",
+          "title": "Conformal prediction beyond exchangeability"
+        },
+        {
+          "url": "https://doi.org/10.1080/01621459.2017.1307116",
+          "recorded": "2026-12-06",
+          "title": "Distribution-Free Predictive Inference for Regression"
+        },
+        {
+          "url": "https://openlibrary.org/works/OL2512606W",
+          "recorded": "2026-12-06",
+          "title": "Survey sampling"
+        },
+        {
+          "url": "https://openlibrary.org/works/OL160665W",
+          "recorded": "2026-12-06",
+          "title": "Information and information stability of random variables and processes"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF00535278",
+          "recorded": "2026-12-06",
+          "title": "Estimation des densités: Risque minimax"
         }
       ],
       "dependencies": [
         "certification-samples",
         "distribution-shift-barriers"
-      ]
+      ],
+      "novelty": "mixed"
     },
     {
       "id": "consensus-scoring-barriers",
-      "title": "Probabilistic consensus scoring, log-odds ambiguity, and prior-shift calibration",
+      "title": "Opinion pools over finite outcomes: Brier ambiguity, logarithmic and linear pool KL identities, prior-shift recalibration",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For finite-outcome probabilistic ensembles P_1,...,P_M > 0 with weights w_m > 0 (sum w_m = 1), linear pool P_lin = sum w_m P_m, logarithmic pool P_log proportional to prod P_m^{w_m} with generalized Chernoff affinity Z_w = sum_x prod_m P_m(x)^{w_m} <= 1 and disagreement C_w(P) = -ln Z_w >= 0, and pointwise AM-GM log-ratio delta(x) = ln(P_lin(x) / prod_m P_m(x)^{w_m}) >= 0: (1) Brier score satisfies strict propriety B(Q, R) - B(Q, Q) = sum (Q - R)^2 and exact Krogh-Vedelsby ambiguity decomposition B(Q, P_lin) = sum w_m B(Q, P_m) - sum w_m ||P_m - P_lin||_2^2; (2) logarithmic pooling satisfies the exact KL ambiguity decomposition KL(Q || P_log) = sum w_m KL(Q || P_m) - C_w(P) and unique forward-KL centroid optimality; (3) linear and logarithmic pools satisfy KL(Q || P_lin) - KL(Q || P_log) = C_w(P) - E_Q[delta], yielding KL(P_log || P_lin) <= C_w(P) <= E_{P_lin}[delta] and the exact Jeffreys symmetry KL(P_log || P_lin) + KL(P_lin || P_log) = E_{P_lin}[delta] - E_{P_log}[delta]; (4) linear pooling is the unique reverse-KL centroid with JSD_w(P) = H(P_lin) - sum w_m H(P_m) <= H(w); and (5) Bayes posterior recalibration under class-prevalence shift pi_0 -> pi_1 obeys logit(p_1) = logit(p_0) + ln((pi_1(1 - pi_0))/(pi_0(1 - pi_1))) with strict ranking invariance.",
+      "statement": "For finite-outcome strictly positive probability vectors P_1..P_M, weights w_m (sum 1), linear pool P_lin, logarithmic pool P_log proportional to prod P_m^{w_m} with Chernoff affinity Z_w <= 1, C_w = -ln Z_w, and delta = ln(P_lin / prod P_m^{w_m}) >= 0: (1) B(Q,R) - B(Q,Q) = sum (Q-R)^2 and B(Q,P_lin) = sum w_m B(Q,P_m) - sum w_m ||P_m - P_lin||^2; (2) KL(Q||P_log) = sum w_m KL(Q||P_m) - C_w and sum w_m KL(P_log||P_m) = C_w; (3) KL(Q||P_lin) - KL(Q||P_log) = C_w - E_Q[delta], KL(P_log||P_lin) <= C_w <= E_{P_lin}[delta], and KL(P_log||P_lin) + KL(P_lin||P_log) = E_{P_lin}[delta] - E_{P_log}[delta]; (4) sum w_m KL(P_m||R) = JSD_w + KL(P_lin||R), JSD_w = H(P_lin) - sum w_m H(P_m) <= H(w); (5) P_log is the unique minimiser of Q -> sum w_m KL(Q||P_m) (minimum C_w) and P_lin the unique minimiser of R -> sum w_m KL(P_m||R) (minimum JSD_w); (6) under label shift pi_0 -> pi_1 with fixed likelihood ratio, logit(p_1) = logit(p_0) + ln(pi_1(1-pi_0)/(pi_0(1-pi_1))) with strict ranking invariance. All results are classical or elementary consequences of classical identities.",
       "proof": "results/consensus-scoring-barriers/PROOF.md",
       "tests": [
         "test_consensus_scoring.py"
@@ -3000,41 +3024,66 @@
           "formal/Formal/Stats/Divergence.lean",
           "formal/Formal/Stats/Consensus.lean"
         ],
-        "statement_correspondence": "results/consensus-scoring-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib, finite outcome sets with strictly positive predictors: Brier propriety and Krogh-Vedelsby ambiguity, logarithmic-pool Chernoff ambiguity, linear-vs-log pool KL gap and Jeffreys identity, JSD identities and weight-entropy ceiling (attainment not claimed), uniqueness of the forward-KL and reverse-KL centroids, Bayes prior-shift logit law.",
         "theorems": [
           "Formal.Stats.Consensus.brier_ambiguity_and_propriety",
           "Formal.Stats.Consensus.logpool_chernoff_ambiguity",
           "Formal.Stats.Consensus.linpool_vs_logpool_exact_gap",
           "Formal.Stats.Consensus.linpool_jsd_centroid_ceiling",
+          "Formal.Stats.Consensus.pool_centroid_unique",
           "Formal.Stats.Consensus.bayes_prior_shift_logit_law"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Brier strict propriety and Krogh-Vedelsby ambiguity, logarithmic-pool Chernoff ambiguity and forward-KL centroid optimality, exact linear-vs-log-pool comparison and Jeffreys disagreement symmetry, linear-pool Jensen-Shannon centroid and weight-entropy ceiling, and Bayes prior-shift log-odds recalibration."
+        "statement_correspondence": "results/consensus-scoring-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1198/016214506000001437",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Strictly Proper Scoring Rules, Prediction, and Estimation"
         },
         {
           "url": "https://doi.org/10.1287/deca.1080.0133",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "A Kullback-Leibler View of Linear and Log-Linear Pools"
         },
         {
           "url": "https://doi.org/10.1162/089976602753284446",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Adjusting the Outputs of a Classifier to New a Priori Probabilities: A Simple Procedure"
+        },
+        {
+          "url": "https://papers.nips.cc/paper/1994/hash/b8c37e33defde51cf91e1e03e51657da-Abstract.html",
+          "recorded": "2026-12-06",
+          "title": "Neural Network Ensembles, Cross Validation, and Active Learning"
+        },
+        {
+          "url": "https://papers.nips.cc/paper_files/paper/1997/hash/59f51fd6937412b7e56ded1ea2470c25-Abstract.html",
+          "recorded": "2026-12-06",
+          "title": "Selecting Weighting Factors in Logarithmic Opinion Pools"
+        },
+        {
+          "url": "https://doi.org/10.1109/18.61115",
+          "recorded": "2026-12-06",
+          "title": "Divergence measures based on the Shannon entropy"
+        },
+        {
+          "url": "https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2",
+          "recorded": "2026-12-06",
+          "title": "VERIFICATION OF FORECASTS EXPRESSED IN TERMS OF PROBABILITY"
         }
       ],
       "dependencies": [
         "certification-samples"
-      ]
+      ],
+      "novelty": "known"
     },
     {
       "id": "reliability-attenuation-barriers",
-      "title": "Assay reproducibility attenuation, optional stopping, and anytime-valid e-value barriers",
+      "title": "Reliability attenuation, optional stopping for finite filtrations, and e-value inequalities",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five quantitative laws for experimental reliability and anytime-valid sequential inference: (1) Shrout-Fleiss ICC(1, k) obeys the Spearman-Brown prophecy formula k rho / (1 + (k - 1) rho), satisfies exact minimum-replicate inversion ICC(1, k) >= rho* <-> k >= rho*(1 - rho)/(rho(1 - rho*)), and exhibits strictly decreasing positive marginal returns; (2) for noisy targets Y_obs = Y_true + eps uncorrelated with Y_true and any predictor Y_hat, R^2(Y_hat, Y_obs) = rho_Y * R^2(Y_hat, Y_true) <= rho_Y (attained by the oracle Y_hat = Y_true) with exact MSE floor E[(Y_hat - Y_obs)^2] = E[(Y_hat - Y_true)^2] + Var(eps) >= Var(eps); (3) any nonnegative supermartingale M_0,...,M_T on a finite discrete-time filtration obeys Doob's optional stopping bound E[M_tau] <= E[M_0] and Ville's maximal inequality P(exists t <= T, M_t >= c) <= E[M_0] / c; (4) convex mixtures of positive e-values remain valid e-values, every e-value obeys the Growth-Rate Optimal ceiling E_Q[ln E] <= KL(Q || P) (saturated by Q / P), and mixtures satisfy the exact logarithmic regret floor E_Q[ln E_m] + ln w_m <= E_Q[ln(sum w_k E_k)] <= KL(Q || P); and (5) 2-step sequential peeking inflates fixed-horizon level-alpha Type-I error from alpha to 2 alpha - alpha^2 > alpha.",
+      "statement": "(1) Shrout-Fleiss ICC(1,k) = k rho/(1+(k-1) rho) (Spearman-Brown), ICC(1,k) >= rho* iff k >= rho*(1-rho)/(rho(1-rho*)), strictly decreasing positive increments; (2) for Y_obs = Y_true + eps with eps uncorrelated with Y_true and the predictor, R^2(Y_hat,Y_obs) = rho_Y R^2(Y_hat,Y_true) <= rho_Y with equality at Y_hat = Y_true, and MSE >= Var(eps) when E eps = 0; (3) on a finite space, for a supermartingale M for the filtration generated by an observed process and ANY stopping time tau with values in {0..T}, E[M_tau] <= E[M_0]; (4) for a nonnegative supermartingale of its natural filtration and c > 0: E[M at first passage of c] <= E[M_0] and P(exists t <= T, M_t >= c) <= E[M_0]/c (finite horizon); (5) convex mixtures and independent products of e-values are e-values, E_Q[ln E] <= KL(Q||P) for every positive e-value E (attained at Q/P), and E_Q[ln E_m] + ln w_m <= E_Q[ln sum w_k E_k] <= KL(Q||P); (6) for two independent level-alpha stages the probability that at least one rejects is 2 alpha - alpha^2 > alpha (arithmetic on independent stages).",
       "proof": "results/reliability-attenuation-barriers/PROOF.md",
       "tests": [
         "test_reliability.py"
@@ -3048,33 +3097,58 @@
           "formal/Formal/Stats/Divergence.lean",
           "formal/Formal/Stats/Reliability.lean"
         ],
-        "statement_correspondence": "results/reliability-attenuation-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib, finite probability spaces and finite horizon: Spearman-Brown inversion, assay-noise R^2 ceiling, Doob optional stopping for arbitrary stopping times, first-passage optional stopping with Ville's maximal inequality, GRO and mixture regret for e-values, two-independent-stage peeking arithmetic.",
         "theorems": [
           "Formal.Stats.Reliability.spearman_brown_icc_inversion",
           "Formal.Stats.Reliability.assay_noise_r2_ceiling",
+          "Formal.Stats.Reliability.optional_stopping_bounded",
           "Formal.Stats.Reliability.ville_maximal_inequality",
           "Formal.Stats.Reliability.evalue_gro_and_mixture_regret",
           "Formal.Stats.Reliability.peeking_pvalue_inflation"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Shrout-Fleiss Spearman-Brown ICC inversion and diminishing returns, exact assay-noise R^2 attenuation ceiling and MSE floor, first-principles finite-filtration optional stopping and Ville's maximal inequality, GRO e-value optimality and logarithmic mixture regret, and 2-step peeking Type-I error inflation."
+        "statement_correspondence": "results/reliability-attenuation-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1037/0033-2909.86.2.420",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Intraclass correlations: Uses in assessing rater reliability."
         },
         {
-          "url": "https://doi.org/10.1093/jrsssb/qkae036",
-          "recorded": "2026-11-29"
+          "url": "https://doi.org/10.1093/jrsssb/qkae011",
+          "recorded": "2026-12-06",
+          "title": "Safe testing"
         },
         {
           "url": "https://doi.org/10.1214/23-STS894",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Game-Theoretic Statistics and Safe Anytime-Valid Inference"
+        },
+        {
+          "url": "https://doi.org/10.1111/j.2044-8295.1910.tb00207.x",
+          "recorded": "2026-12-06",
+          "title": "SOME EXPERIMENTAL RESULTS IN THE CORRELATION OF MENTAL ABILITIES"
+        },
+        {
+          "url": "https://doi.org/10.2307/1412159",
+          "recorded": "2026-12-06",
+          "title": "The Proof and Measurement of Association between Two Things"
+        },
+        {
+          "url": "https://doi.org/10.2307/2343787",
+          "recorded": "2026-12-06",
+          "title": "Repeated Significance Tests on Accumulating Data"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9780511813658",
+          "recorded": "2026-12-06",
+          "title": "Probability with Martingales"
         }
       ],
       "dependencies": [
         "certification-samples"
-      ]
+      ],
+      "novelty": "known"
     },
     {
       "id": "pareto-procrustes-geometry",
@@ -3631,11 +3705,11 @@
     },
     {
       "id": "anytime-evalue-barriers",
-      "title": "Arbitrary-dependence e-BH false discovery control, e-Bonferroni FWER, and winner's-curse ceilings",
+      "title": "e-value validity, self-consistent e-BH FDR control, test-supermartingale anytime validity, and selection ceilings",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact finite-sample guarantees for e-value multiple testing and adaptive selection: (1) e-value Markov validity P(E >= 1/alpha) <= alpha and closure under convex mixtures and independent products; (2) Wang-Ramdas e-BH false-discovery-rate bound FDR <= alpha |H_0| / K <= alpha under completely arbitrary dependence; (3) e-Bonferroni arbitrary-dependence FWER bound <= alpha |H_0| / K, e-BH self-consistency power dominance over e-Bonferroni, and an explicit 2-outcome witness showing correlated e-value products violate validity; (4) sharp Arnold-Groeneveld distribution-free winner's-curse ceiling E[max_k Z_k] <= sigma sqrt(K - 1) under arbitrary correlation; and (5) Pisier-Massart sub-Gaussian finite-class selection ceiling E[max_k Z_k] <= sigma sqrt(2 log K).",
+      "statement": "On finite probability spaces: (1) an e-value E satisfies P(E >= 1/alpha) <= alpha; convex mixtures and independent products of e-values are e-values; (2) every self-consistent e-testing procedure (k in R implies E_k >= K/(alpha |R|)) has FDR <= alpha |H_0|/K <= alpha under arbitrary dependence of the e-values (Wang-Ramdas 2022, Proposition 2), and the base e-BH set is self-consistent; (3) the e-Bonferroni set has FWER <= alpha |H_0|/K, is self-consistent and is contained in the base e-BH set (as is every nonempty self-consistent set), and dependent e-values can have a product that is not an e-value; (4) for a nonnegative supermartingale M_0..M_T of its natural filtration with E[M_0] <= 1: P(exists t <= T, M_t >= 1/alpha) <= alpha, and for every stopping time tau of that filtration (more generally of any filtration generated by an observed process for which M is a supermartingale), E[M_tau] <= 1 and P(M_tau >= 1/alpha) <= alpha (finite horizon); (5) for zero-mean Z_1..Z_K with E Z_k^2 <= sigma^2 under arbitrary dependence, E[max Z_k] <= sigma sqrt(K-1), attained for every K >= 1 by an explicit distribution; (6) under a one-sided sub-Gaussian MGF bound, E[max Z_k] <= sigma sqrt(2 ln K).",
       "proof": "results/anytime-evalue-barriers/PROOF.md",
       "tests": [
         "test_anytime_evalue.py"
@@ -3646,33 +3720,57 @@
       "formalization": {
         "status": "complete",
         "files": [
+          "formal/Formal/Stats/Reliability.lean",
           "formal/Formal/Stats/AnytimeEValue.lean"
         ],
-        "statement_correspondence": "results/anytime-evalue-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib, finite probability spaces: e-value Markov validity and closure, FDR control of self-consistent procedures including the base e-BH set, e-Bonferroni FWER, finite-horizon Ville and optional-stopping anytime validity for test supermartingales, Arnold-Groeneveld selection ceiling with an explicit attaining distribution, sub-Gaussian maximal inequality. Boosted/conditional e-BH variants and infinite-horizon Ville not formalized.",
         "theorems": [
           "Formal.Stats.AnytimeEValue.evalue_markov_and_mixture",
           "Formal.Stats.AnytimeEValue.ebh_fdr_arbitrary_dep",
+          "Formal.Stats.AnytimeEValue.ebh_selfconsistent",
+          "Formal.Stats.AnytimeEValue.ebh_fdr_base",
           "Formal.Stats.AnytimeEValue.ebonf_fwer_and_ebh_power",
+          "Formal.Stats.AnytimeEValue.selfconsistent_subset_ebh",
+          "Formal.Stats.AnytimeEValue.ebonf_subset_ebh",
+          "Formal.Stats.AnytimeEValue.anytime_valid_test_martingale",
+          "Formal.Stats.AnytimeEValue.anytime_valid_general_filtration",
           "Formal.Stats.AnytimeEValue.selection_variance_ceiling",
+          "Formal.Stats.AnytimeEValue.winners_curse_ceiling_attained",
           "Formal.Stats.AnytimeEValue.subgaussian_max_ceiling"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of e-value Markov validity and mixture/product closure, arbitrary-dependence Wang-Ramdas e-BH FDR control, e-Bonferroni FWER and e-BH power dominance with correlated-product counterexample, Arnold-Groeneveld distribution-free winner's-curse ceiling, and Pisier-Massart sub-Gaussian selection ceiling."
+        "statement_correspondence": "results/anytime-evalue-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1111/rssb.12489",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "False Discovery Rate Control with E-values"
         },
         {
           "url": "https://doi.org/10.1214/20-AOS2020",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "E-values: Calibration, combination and applications"
         },
         {
           "url": "https://doi.org/10.1214/aos/1176344567",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Bounds on Expectations of Linear Systematic Statistics Based on Dependent Samples"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-3-540-48503-2",
+          "recorded": "2026-12-06",
+          "title": "Concentration Inequalities and Model Selection"
+        },
+        {
+          "url": "https://doi.org/10.1093/acprof:oso/9780199535255.001.0001",
+          "recorded": "2026-12-06",
+          "title": "Concentration Inequalities"
         }
       ],
-      "dependencies": []
+      "dependencies": [
+        "reliability-attenuation-barriers"
+      ],
+      "novelty": "known"
     },
     {
       "id": "weight-perturbation-barriers",

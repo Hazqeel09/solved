@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import itertools
 import unittest
 from fractions import Fraction
 
+from solved.anytime_evalue import ville_and_stopping_audit
 from solved.reliability import (
     assay_attenuation_exact,
     evalue_mixture_growth,
     min_replicates_for_icc,
+    peeking_type1_independent_stages,
     spearman_brown_exact,
     ville_stopped_check_exact,
 )
@@ -73,6 +76,69 @@ class ReliabilityTests(unittest.TestCase):
         peeking_err = 2 * alpha - alpha**2
         self.assertEqual(peeking_err, Fraction(39, 400))
         self.assertGreater(peeking_err, alpha)
+
+    def test_optional_stopping_for_all_stopping_times_on_small_trees(self) -> None:
+        # Exhaustive oracle: enumerate EVERY stopping time of the natural filtration (any
+        # choice of stop/continue per history atom), not only first-passage times.
+        probs = [Fraction(1, 8)] * 8
+        for up, terminal in ((Fraction(2), Fraction(1)), (Fraction(3, 2), Fraction(27, 64))):
+            paths = []
+            for bits in itertools.product((0, 1), repeat=3):
+                m = [Fraction(1)]
+                for b in bits:
+                    m.append(m[-1] * (up if b else 0))
+                paths.append(m)
+            _, _, best_e, _ = ville_and_stopping_audit(probs, paths, Fraction(1, 2))
+            # E[M_tau] <= E[M_0] = 1 for every stopping time, with equality at tau = 0
+            self.assertEqual(best_e, 1)
+            expected_terminal = sum((p * path[-1] for p, path in zip(probs, paths, strict=True)))
+            self.assertEqual(expected_terminal, terminal)  # martingale: 1; supermartingale: <1
+        # a supermartingale with a non-monotone path (3 then ... ) and a lower threshold
+        probs4 = [Fraction(1, 4)] * 4
+        paths4 = [
+            [Fraction(1), Fraction(2), Fraction(3)],
+            [Fraction(1), Fraction(2), Fraction(1)],
+            [Fraction(1), Fraction(0), Fraction(0)],
+            [Fraction(1), Fraction(0), Fraction(0)],
+        ]
+        _, _, best_e, _ = ville_and_stopping_audit(probs4, paths4, Fraction(1, 3))
+        self.assertEqual(best_e, 1)
+
+    def test_first_passage_time_matches_exhaustive_bound(self) -> None:
+        probs = [Fraction(1, 8)] * 8
+        paths = []
+        for bits in itertools.product((0, 1), repeat=3):
+            m = [Fraction(1)]
+            for b in bits:
+                m.append(m[-1] * (Fraction(3, 2) if b else Fraction(1, 2)))
+            paths.append(m)
+        process = [[paths[w][t] for w in range(8)] for t in range(4)]
+        for c in (Fraction(1, 2), Fraction(3, 2), Fraction(9, 4), Fraction(4)):
+            hit_p, e_tau, ville_ub = ville_stopped_check_exact(probs, process, c)
+            self.assertLessEqual(e_tau, 1)
+            self.assertLessEqual(hit_p, ville_ub)
+
+    def test_peeking_inflation_by_enumeration(self) -> None:
+        # independent stages: enumerate all 2^k rejection patterns
+        for alpha in (Fraction(1, 20), Fraction(1, 10), Fraction(1, 3), Fraction(9, 10)):
+            for stages in range(1, 7):
+                total = Fraction(0)
+                for pattern in itertools.product((False, True), repeat=stages):
+                    if any(pattern):
+                        prob = Fraction(1)
+                        for rejected in pattern:
+                            prob *= alpha if rejected else 1 - alpha
+                        total += prob
+                self.assertEqual(total, peeking_type1_independent_stages(alpha, stages))
+                self.assertLessEqual(total, stages * alpha)  # Bonferroni
+                if stages >= 2:
+                    self.assertGreater(total, alpha)
+                else:
+                    self.assertEqual(total, alpha)
+        with self.assertRaises(ValueError):
+            peeking_type1_independent_stages(Fraction(0), 2)
+        with self.assertRaises(ValueError):
+            peeking_type1_independent_stages(Fraction(1, 2), 0)
 
     def test_evalue_gro_optimality_and_logarithmic_mixture_regret(self) -> None:
         p = [0.5, 0.3, 0.2]

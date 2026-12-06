@@ -3,9 +3,11 @@
 Matches the Lean 4 formalization in ``Formal.Stats.Reliability``:
 - Shrout-Fleiss ICC(1, k) Spearman-Brown prophecy formula, inversion, and diminishing returns
 - Exact assay-noise R^2 attenuation ceiling R^2(Y_hat, Y_obs) = rho_Y * R^2(Y_hat, Y_true)
-- Finite-filtration Optional Stopping and Ville's maximal inequality
+- Finite-filtration optional stopping (first-passage time, and arbitrary stopping times via
+  exhaustive enumeration in ``solved.anytime_evalue``) and Ville's maximal inequality
 - e-value convex-mixture merging, GRO Kelly optimality, and logarithmic mixture regret
-- 2-step sequential peeking p-value inflation (alpha -> 2 alpha - alpha^2)
+- Peeking at k independent level-alpha stages: rejection probability 1 - (1 - alpha)^k
+  (k = 2: alpha -> 2 alpha - alpha^2); plain arithmetic on independent stages
 """
 
 from __future__ import annotations
@@ -140,3 +142,14 @@ def evalue_mixture_growth(
         for w, ev in zip(weights, e_values, strict=True)
     ]
     return kl, g_mix, member_lb
+
+
+def peeking_type1_independent_stages(alpha: Fraction, stages: int) -> Fraction:
+    """P(reject at some stage) = 1 - (1 - alpha)^stages for independent level-alpha stages.
+
+    This is arithmetic on independent stages (Armitage-McPherson-Rowe 1969), not a statement
+    about general sequential designs with dependent stages.
+    """
+    if not (0 < alpha < 1) or stages < 1:
+        raise ValueError("need 0 < alpha < 1 and stages >= 1")
+    return 1 - (1 - alpha) ** stages
