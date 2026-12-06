@@ -1,9 +1,10 @@
-"""Exact rational and numerical certificates for Wyman protonation-linkage pH switches.
+"""Exact rational and numerical checks for Wyman proton-linkage pH switches.
 
-Implements the exact identities, optimal pKa placement formulas, multi-site
-Pareto conservation laws, and Henderson--Hasselbalch solubility--permeability
-complementarity corresponding to ``results/wyman-ph-switch-barriers`` and
-``formal/Formal/Biophysics/WymanLinkage.lean``.
+Implements the identities, the single-site optimal pKa placement, the multi-site
+switch-versus-retention bound, and elementary weak-base solubility algebra corresponding to
+``results/wyman-ph-switch-barriers`` and ``formal/Formal/Biophysics/WymanLinkage.lean``.
+Functions taking ``Fraction`` arguments are exact; functions with ``float`` arguments are
+numerical sanity helpers, not certificates.
 """
 
 from __future__ import annotations
@@ -130,7 +131,11 @@ def max_multisite_switch_at_retention(
     delta_ph: float,
     min_retention: float,
 ) -> float:
-    """Sharp multi-site Pareto ceiling ``S_max = (r - (r - 1) R^(1/k))^k``."""
+    """Upper bound ``(r - (r - 1) R^(1/k))^k`` on the k-site switch at total retention ``R``.
+
+    This is the bound implied by ``S^(1/k) + (r-1) R^(1/k) <= r``; it is not claimed to be attained
+    (float helper, not a certificate).
+    """
     if k_sites < 1:
         raise ValueError("k_sites must be >= 1")
     if delta_ph < 0.0:
@@ -143,7 +148,7 @@ def max_multisite_switch_at_retention(
 
 
 def min_sites_for_switch(target_switch: float, delta_ph: float) -> int:
-    """Exact minimum number of ionizable sites ``ceil(log10(S) / Delta pH)``."""
+    """Smallest k with ``10^(k Delta pH) >= S`` (float helper), i.e. ``ceil(log10(S)/Delta pH)``."""
     if target_switch < 1.0:
         raise ValueError("target_switch must be >= 1")
     if delta_ph <= 0.0:
@@ -168,3 +173,59 @@ def solubility_permeability_exact(
     f1 = kaf / (kaf + h1f)
     f2 = kaf / (kaf + h2f)
     return s1, f1, s2 / s1, f2 / f1
+
+
+def independent_sites_poly(site_constants: Sequence[Number]) -> list[Fraction]:
+    """Binding polynomial of independent sites with proton association constants ``1/K_i``.
+
+    Each site contributes the factor ``1 + h / K_i``; the product is expanded exactly.
+    """
+    coeffs = [Fraction(1)]
+    for k_i in site_constants:
+        kf = _to_frac(k_i)
+        if kf <= 0:
+            raise ValueError("site dissociation constants must be > 0")
+        new = [Fraction(0)] * (len(coeffs) + 1)
+        for j, c in enumerate(coeffs):
+            new[j] += c
+            new[j + 1] += c / kf
+        coeffs = new
+    return coeffs
+
+
+def enumerate_site_states_poly(site_constants: Sequence[Number], h: Number) -> Fraction:
+    """Brute-force partition sum over all 2^k protonation microstates at activity ``h``."""
+    hf = _to_frac(h)
+    if hf <= 0:
+        raise ValueError("proton activity h must be > 0")
+    total = Fraction(0)
+    n = len(site_constants)
+    for mask in range(1 << n):
+        weight = Fraction(1)
+        for i in range(n):
+            if mask >> i & 1:
+                weight *= hf / _to_frac(site_constants[i])
+        total += weight
+    return total
+
+
+def cooperative_unbound_coeffs(k: int, a: Number) -> list[Fraction]:
+    """Unbound polynomial ``1 + A h^k`` (all-or-none k-proton site) as coefficients."""
+    if k < 1:
+        raise ValueError("k must be >= 1")
+    af = _to_frac(a)
+    if af <= 0:
+        raise ValueError("A must be > 0")
+    return [Fraction(1)] + [Fraction(0)] * (k - 1) + [af]
+
+
+def switch_ratio_gap_cooperative(k: int, a: Number, h1: Number, h2: Number) -> Fraction:
+    """Exact ``(h2/h1)^k - K_app(h1)/K_app(h2)`` for ``P_B = 1``, ``P_U = 1 + A h^k``.
+
+    Equals ``((h2/h1)^k - 1) / (1 + A h1^k)`` (tends to 0 as A grows; positive when h1 < h2).
+    """
+    h1f, h2f = _to_frac(h1), _to_frac(h2)
+    bound = [Fraction(1)] + [Fraction(0)] * k
+    unbound = cooperative_unbound_coeffs(k, a)
+    ratio = apparent_ka_ratio_exact(bound, unbound, h1f, h2f)
+    return (h2f / h1f) ** k - ratio

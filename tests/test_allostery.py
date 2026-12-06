@@ -3,13 +3,18 @@
 from __future__ import annotations
 
 import math
+import random
 import unittest
 from fractions import Fraction
+
+import sympy
 
 from solved.allostery import (
     cascade_budget_bounds,
     cascade_shift_exact,
+    chain_end_shift_enumerated,
     eam_shift_exact,
+    eam_states_enumerated,
     knf2_extremum_rational,
     knf2_hill_exact,
     link_shift_ceiling_rational,
@@ -116,7 +121,101 @@ class AllosteryTests(unittest.TestCase):
         eq_non_unif, eq_unif = cascade_budget_bounds([3.0, 3.0, 3.0])
         self.assertAlmostEqual(eq_non_unif, eq_unif, places=15)
 
+    def test_mwc_hill_slope_matches_symbolic_derivative(self) -> None:
+        """Oracle: n_H = x Y' / (Y (1 - Y)) from the saturation function, via sympy."""
+        x = sympy.symbols("x", positive=True)
+        for n, lv, cv in (
+            (1, 7, sympy.Rational(1, 3)),
+            (2, 5, sympy.Rational(1, 9)),
+            (4, 81, sympy.Rational(1, 9)),
+            (3, sympy.Rational(1, 2), 4),
+        ):
+            num = x * (1 + x) ** (n - 1) + lv * cv * x * (1 + cv * x) ** (n - 1)
+            z = (1 + x) ** n + lv * (1 + cv * x) ** n
+            y = num / z
+            nh = sympy.simplify(x * sympy.diff(y, x) / (y * (1 - y)))
+            for xv in (Fraction(1, 7), Fraction(1), Fraction(3), Fraction(25)):
+                exact = mwc_hill_exact(
+                    n,
+                    Fraction(int(sympy.numer(lv)), int(sympy.denom(lv))),
+                    Fraction(int(sympy.numer(cv)), int(sympy.denom(cv))),
+                    xv,
+                ).hill_slope
+                sym = nh.subs(x, sympy.Rational(xv.numerator, xv.denominator))
+                self.assertEqual(
+                    sympy.Rational(exact.numerator, exact.denominator), sympy.nsimplify(sym)
+                )
+
+    def test_mwc_ceiling_never_exceeded_on_grid_and_n1_degenerate(self) -> None:
+        for sqrt_c in (Fraction(1, 2), Fraction(1, 3), Fraction(3), Fraction(2, 5)):
+            c = sqrt_c**2
+            for n in (1, 2, 5):
+                ceil = mwc_hill_ceiling_rational(n, sqrt_c)
+                for lv in (Fraction(1, 100), Fraction(1), Fraction(10), Fraction(10**4)):
+                    for xv in (
+                        Fraction(1, 50),
+                        Fraction(1, 2),
+                        Fraction(1),
+                        Fraction(5),
+                        Fraction(50),
+                    ):
+                        nh = mwc_hill_exact(n, lv, c, xv).hill_slope
+                        self.assertLessEqual(nh, ceil)
+                        self.assertGreaterEqual(nh, 1)
+                if n == 1:
+                    self.assertEqual(ceil, 1)
+
+    def test_knf_hill_slope_matches_symbolic_derivative(self) -> None:
+        x = sympy.symbols("x", positive=True)
+        for om in (sympy.Rational(1, 9), sympy.Integer(1), sympy.Integer(9)):
+            y = (x + om * x**2) / (1 + 2 * x + om * x**2)
+            nh = sympy.simplify(x * sympy.diff(y, x) / (y * (1 - y)))
+            for xv in (Fraction(1, 5), Fraction(2), Fraction(7)):
+                got = knf2_hill_exact(Fraction(int(om.p), int(om.q)), xv)
+                self.assertEqual(
+                    sympy.Rational(got.numerator, got.denominator),
+                    sympy.nsimplify(nh.subs(x, sympy.Rational(xv.numerator, xv.denominator))),
+                )
+
+    def test_eam_and_cascade_against_state_enumeration(self) -> None:
+        rng = random.Random(41)
+        for _ in range(60):
+            ka, kb, g = (Fraction(rng.randint(1, 20), rng.randint(1, 9)) for _ in range(3))
+            a = Fraction(rng.randint(0, 30), rng.randint(1, 5))
+            res = eam_shift_exact(ka, kb, g, a)
+            pa, pb = eam_states_enumerated(ka, kb, g, a)
+            self.assertEqual((pa, pb), (res.pa_alpha, res.pb_alpha))
+            pa0, pb0 = eam_states_enumerated(ka, kb, g, Fraction(0))
+            self.assertEqual(pb - pb0, (pa - pa0) * res.link_shift)
+        for m in range(0, 6):
+            ks = [Fraction(rng.randint(1, 9), rng.randint(1, 9)) for _ in range(m)]
+            gs = [Fraction(rng.randint(1, 9), rng.randint(1, 9)) for _ in range(m)]
+            self.assertEqual(chain_end_shift_enumerated(ks, gs), cascade_shift_exact(ks, gs))
+
+    def test_uniform_allocation_is_unique_maximizer_on_grid(self) -> None:
+        """Brute force over integer allocations with fixed sum: only the uniform one attains the bound."""
+        total = 12.0
+        m = 3
+        bound = math.tanh(total / m) ** m
+        best_other = 0.0
+        for i in range(1, 12):
+            for j in range(1, 12):
+                k = 12 - i - j
+                if k < 1:
+                    continue
+                prod = math.tanh(i) * math.tanh(j) * math.tanh(k)
+                if (i, j, k) == (4, 4, 4):
+                    self.assertAlmostEqual(prod, bound, places=14)
+                else:
+                    best_other = max(best_other, prod)
+                    self.assertLess(prod, bound)
+        self.assertLess(best_other, bound)
+
     def test_input_validation(self) -> None:
+        with self.assertRaises(ValueError):
+            chain_end_shift_enumerated([Fraction(1)], [])
+        with self.assertRaises(ValueError):
+            eam_states_enumerated(Fraction(1), Fraction(0), Fraction(1), Fraction(0))
         with self.assertRaises(ValueError):
             mwc_hill_exact(0, Fraction(1), Fraction(1), Fraction(1))
         with self.assertRaises(ValueError):

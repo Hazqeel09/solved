@@ -2538,11 +2538,11 @@
     },
     {
       "id": "wyman-ph-switch-barriers",
-      "title": "Wyman protonation-linkage thermodynamics and sharp recycling-antibody pH-switch ceilings",
+      "title": "Wyman proton linkage: pH-switch ceilings and single-site trade-offs",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For coupled degree-k proton-binding polynomials P_B, P_U and K_app(h) = K_0 P_B(h)/P_U(h): (1) (d/dx) ln K_app(e^x) = nu_B(e^x) - nu_U(e^x) in [-k, k] and (d/dx) nu_B(e^x) = Var_B(J) >= 0; (2) for 0 < h_1 <= h_2, |ln(K_app(h_1)/K_app(h_2))| <= k ln(h_2/h_1); (3) for a single ionizable site with fixed electrostatic shift budget rho = K_B/K_U >= 1 across 0 < h_1 < h_2, S(K_U, rho K_U) <= ((sqrt(h_1) + sqrt(rho h_2))/(sqrt(h_2) + sqrt(rho h_1)))^2 < min(h_2/h_1, rho) (for rho > 1), uniquely attained iff K_U = sqrt(h_1 h_2 / rho); (4) every single site obeys the exact linear Pareto conservation law S + (r - 1) R(h_1) <= r (r = h_2/h_1); (5) k >= 1 independent sites obey S_tot^(1/k) + (r - 1) R_tot(h_1)^(1/k) <= r; and (6) monoprotic weak-base solubility and neutral fraction obey (S_tot(h)/S_0) f_0(h) = 1 and 1 <= S_tot(h_2)/S_tot(h_1) <= h_2/h_1.",
+      "statement": "For nonnegative-coefficient proton-binding polynomials P_B, P_U of degree k and K_app(h) = K_0 P_B(h)/P_U(h) (a modelling assumption): (1) (d/dx) ln K_app(e^x) = nu_B - nu_U in [-k, k] and (d/dx) nu_B(e^x) = Var_B(J) >= 0; (2) for 0 < h_1 <= h_2, |ln(K_app(h_1)/K_app(h_2))| <= k ln(h_2/h_1); (3) the constant in (2) is attained: the monomial model P_B = 1, P_U = h^k has ratio exactly (h_2/h_1)^k (models P_U = 1 + A h^k approach it from below); (4) for one site with rho = K_B/K_U >= 1 across 0 < h_1 < h_2, S <= ((sqrt(h_1) + sqrt(rho h_2))/(sqrt(h_2) + sqrt(rho h_1)))^2 < min(h_2/h_1, rho) (rho > 1), with equality iff K_U = sqrt(h_1 h_2/rho); (5) every single site satisfies S + (r-1) R(h_1) <= r with an explicit nonnegative deficit; (6) k independent sites satisfy S_tot^(1/k) + (r-1) R_tot(h_1)^(1/k) <= r; (7) elementary weak-base algebra: (S_tot(h)/S_0) f_0(h) = 1 and 1 <= S_tot(h_2)/S_tot(h_1) <= h_2/h_1.",
       "proof": "results/wyman-ph-switch-barriers/PROOF.md",
       "tests": [
         "test_wyman_linkage.py"
@@ -2555,42 +2555,53 @@
         "files": [
           "formal/Formal/Biophysics/WymanLinkage.lean"
         ],
-        "statement_correspondence": "results/wyman-ph-switch-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib statements of: the Wyman linkage derivative and uptake monotonicity; the k-site ceiling k ln(h_2/h_1) with exact attainment by the monomial model and approach by a positive-constant-term family; the single-site optimum with unique maximizer; the single-site inequality with explicit deficit; its k-site product form; and elementary weak-base algebra. Equilibrium polynomial binding models only; no claim about any antibody or drug design.",
         "theorems": [
           "Solved.Biophysics.Wyman.wyman_linkage_deriv",
           "Solved.Biophysics.Wyman.ph_switch_global_ceiling",
+          "Solved.Biophysics.Wyman.ph_switch_global_ceiling_attained",
+          "Solved.Biophysics.Wyman.ph_switch_global_ceiling_supremum",
           "Solved.Biophysics.Wyman.single_site_optimal_pka_ceiling",
-          "Solved.Biophysics.Wyman.ph_switch_affinity_pareto_law",
-          "Solved.Biophysics.Wyman.multisite_ph_pareto_conservation",
-          "Solved.Biophysics.Wyman.solubility_permeability_law"
+          "Solved.Biophysics.Wyman.ph_switch_affinity_inequality",
+          "Solved.Biophysics.Wyman.multisite_ph_affinity_inequality",
+          "Solved.Biophysics.Wyman.weak_base_solubility_identities"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Wyman proton-linkage differentiation and proton-uptake monotonicity, the universal coupled k-site pH-switch ceiling, the exact finite-Delta-pKa optimal switch ceiling and geometric-midpoint rigidity, the single-site and k-site switch-vs-neutral-affinity Pareto conservation laws, and Henderson-Hasselbalch solubility-permeability complementarity."
+        "statement_correspondence": "results/wyman-ph-switch-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1016/S0065-3233(08)60190-4",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Linked Functions and Reciprocal Effects in Hemoglobin: A Second Look"
         },
         {
           "url": "https://doi.org/10.1038/nbt.1691",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Antibody recycling by engineered pH-dependent antigen binding improves the duration of antigen neutralization"
         },
         {
           "url": "https://doi.org/10.1073/pnas.1313605111",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Computational design of a pH-sensitive IgG binding protein"
+        },
+        {
+          "url": "https://doi.org/10.1002/pro.696",
+          "recorded": "2026-12-06",
+          "title": "A combinatorial histidine scanning library approach to engineer highly pH‐dependent protein switches"
         }
       ],
       "dependencies": [
         "equilibrium-hopfield-barrier"
-      ]
+      ],
+      "novelty": "known"
     },
     {
       "id": "preorganization-binding-barriers",
-      "title": "Conformational pre-organization, subspace rigidification laws, and CS/IF kinetic reversal",
+      "title": "Conformational pre-organization, rigidification and conformational-selection kinetics (re-derivations)",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For a finite conformational Boltzmann landscape with unbound energy E_0, binding interaction V, and beta > 0: (1) binding free energy obeys Delta F_bind = E_{P_1}[V] + beta^(-1) KL(P_1 || P_0) with strain-entropy conservation beta^(-1) KL(P_1 || P_0) = (E_{P_1}[E_0] - E_{P_0}[E_0]) + beta^(-1)(H(P_0) - H(P_1)) >= 0; (2) restricting to a nonempty subspace A with unbound mass p_A and bound mass q_A shifts binding free energy by exactly Delta F_bind(A) - Delta F_bind(alpha) = beta^(-1) ln(p_A / q_A) (strict improvement iff p_A < q_A, over-rigidification penalty iff q_A < p_A), obeys exact additive residual reorganization conservation when P_1 is supported on A, and obeys binKL(q_A || p_A) <= KL(P_1 || P_0); (3) the exact 3-state Conformational Selection slow relaxation eigenvalue k_obs(c) obeys a global tricotomy over all c >= 0: identically k_1 iff k_off = k_1, strictly increasing in [k_off, k_1) (kinetic reversal mimicking Induced Fit) iff k_off < k_1, and strictly decreasing above k_1 iff k_1 < k_off; (4) the 4-state CS/IF flux ratio crosses parity at the unique positive concentration c* = k_1 k_2* (k_on2 - k_on1) / (k_on1 k_on2 (k_2* - k_1)); and (5) if Var_{P_lambda}(V) <= sigma_V^2 along P_lambda propto P_0 e^{-beta lambda V}, then Delta F_reorg <= (1/2) beta sigma_V^2.",
+      "statement": "For a finite conformational Boltzmann landscape with unbound energy E_0, interaction V and beta > 0: (1) Delta F_bind = E_{P_1}[V] + beta^(-1) KL(P_1||P_0) with the strain-entropy identity and KL >= 0; (2) restricting to a subset A shifts the binding free energy by beta^(-1) ln(p_A/q_A), KL(P_1||P_0) = ln(1/p_A) + KL(P_1||P_0^A) when P_1 is supported on A, and binKL(q_A||p_A) <= KL(P_1||P_0); (3) for the explicit 3-state CS rate matrix, det(lambda I + Q) = lambda(lambda^2 - Sigma lambda + Delta), the closed form k_obs(c) is the smaller root, and k_obs is constant if k_off = k_1, strictly increasing in [k_off, k_1) if k_off < k_1, strictly decreasing above k_1 if k_1 < k_off (known qualitatively from Vogt and Di Cera 2012); (4) in a simplified series-pathway model the ratio J_CS/J_IF equals 1 at the unique c* = k_1 k_2* (k_on2 - k_on1)/(k_on1 k_on2 (k_2* - k_1)); (5) if Var_{P_lambda}(V) <= sigma_V^2 along P_lambda propto P_0 e^{-beta lambda V} then beta^(-1) KL(P_1||P_0) <= beta sigma_V^2/2.",
       "proof": "results/preorganization-binding-barriers/PROOF.md",
       "tests": [
         "test_preorganization.py"
@@ -2605,42 +2616,48 @@
           "formal/Formal/Stats/GoodhartBounds.lean",
           "formal/Formal/Biophysics/Preorganization.lean"
         ],
-        "statement_correspondence": "results/preorganization-binding-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib statements of known results: the Boltzmann reorganization identity, the subspace-restriction shift, the characteristic polynomial and slow root of an explicit 3-state CS rate matrix with its dependence on ligand concentration, the crossover of a simplified series-pathway ratio (not the Hammes-Chang-Oas flux), and the thermodynamic-integration variance bound.",
         "theorems": [
           "Solved.Biophysics.Preorg.reorganization_kl_decomp",
           "Solved.Biophysics.Preorg.rigidification_gain_and_penalty",
+          "Solved.Biophysics.Preorg.cs_generator_charpoly",
+          "Solved.Biophysics.Preorg.csSlowRate_isRoot",
           "Solved.Biophysics.Preorg.cs_relaxation_tricotomy",
-          "Solved.Biophysics.Preorg.cs_if_flux_crossover_law",
+          "Solved.Biophysics.Preorg.series_pathway_ratio_crossover",
           "Solved.Biophysics.Preorg.reorganization_variance_ceiling"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Boltzmann conformational reorganization strain-entropy identity, the exact subspace rigidification shift beta^(-1) ln(p_A / q_A) with over-rigidification penalty and additive residual-reorganization conservation, the global tricotomy for 3-state Conformational Selection slow relaxation kinetic reversal, the unique 4-state CS/IF flux crossover concentration, and the quadratic interaction-variance reorganization ceiling."
+        "statement_correspondence": "results/preorganization-binding-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1073/pnas.0907195106",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Conformational selection or induced fit: A flux description of reaction mechanism"
         },
         {
           "url": "https://doi.org/10.1021/bi3006913",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Conformational Selection or Induced Fit? A Critical Appraisal of the Kinetic Mechanism"
         },
         {
           "url": "https://doi.org/10.1016/j.str.2009.02.010",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Binding of Small-Molecule Ligands to Proteins: “What You See” Is Not Always “What You Get”"
         }
       ],
       "dependencies": [
         "certification-samples",
         "variational-goodhart-bounds"
-      ]
+      ],
+      "novelty": "known"
     },
     {
       "id": "allosteric-coupling-barriers",
-      "title": "Quantitative barriers in allosteric cooperativity and multi-domain coupling",
+      "title": "Allosteric cooperativity and coupling bounds: MWC Hill-slope ceiling, KNF separation, EAM link shift, serial chains",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For concerted (MWC), sequential (KNF), and multi-domain Ensemble Allosteric Models (EAM): (1) the exact n-site MWC logarithmic Hill slope decomposes as n_H(x) = 1 + (n - 1) B / (W + B) with W > 0, B >= 0, obeys strict positive-cooperativity rigidity 1 <= n_H(x) < n (strictly > 1 for n >= 2, c != 1), and satisfies the exact universal ceiling n_H(x) <= 1 + (n - 1)((1 - sqrt(c))/(1 + sqrt(c)))^2 with exact two-defect remainder and unique attainment at x = c^(-1/2), L = c^(-n/2); (2) the 2-site KNF Hill slope equals 1 + (omega - 1)x / ((1 + x)(1 + omega x)) with global extremum 2 sqrt(omega) / (1 + sqrt(omega)) at x = omega^(-1/2), achieving strict negative cooperativity n_H < 1 for omega < 1 and thereby separating sequential KNF from the entire concerted MWC family; (3) in the 4-state EAM, effector population shift factorizes as Delta P_B(alpha) = (P_A(alpha) - P_A(0)) linkShift(K_B, gamma) with sharp ceiling |Delta P_B| <= |linkShift(K_B, gamma)| <= tanh(|ln gamma| / 4), uniquely attained at K_B = gamma^(-1/2); (4) an m-link serial binary allosteric chain obeys |Delta P_out| <= prod_j tanh(|J_j| / 4) with simultaneous attainment at K_j* = exp(-J_j / 2); and (5) strict concavity of u -> ln(tanh u) on (0, infinity) implies prod_j tanh(u_j) <= tanh(u_bar)^m, so uniform inter-domain coupling allocation maximizes long-range allosteric signal transmission under a fixed total coupling free-energy budget.",
+      "statement": "(1) For the n-site MWC model, n_H(x) = 1 + (n-1)B/(W+B) with W > 0, B >= 0, 1 <= n_H, n_H <= 1 + (n-1)((1-sqrt(c))/(1+sqrt(c)))^2 and for n >= 2, c != 1: 1 < n_H < n and equality iff x = c^(-1/2) and L = c^(-n/2); (2) the 2-site KNF Hill slope is 1 + (omega-1)x/((1+x)(1+omega x)) with extremum 2 sqrt(omega)/(1+sqrt(omega)), below 1 for omega < 1, impossible in MWC; (3) in the 4-state EAM, Delta P_B = (Delta P_A) linkShift(K_B, gamma) with |Delta P_B| <= |linkShift| <= tanh(|ln gamma|/4), the second with equality iff K_B = gamma^(-1/2) (gamma != 1); (4) for a serial binary Markov chain with EAM-type links (modelling assumption) the end-to-end shift P(s_m=1|s_0=1) - P(s_m=1|s_0=0) equals the product of link shifts and is bounded by prod tanh(|J_j|/4), with equality at K_j = exp(-J_j/2); (5) prod tanh(u_j) <= tanh(u_bar)^m with equality iff all u_j are equal.",
       "proof": "results/allosteric-coupling-barriers/PROOF.md",
       "tests": [
         "test_allostery.py"
@@ -2653,31 +2670,48 @@
         "files": [
           "formal/Formal/Biophysics/Allostery.lean"
         ],
-        "statement_correspondence": "results/allosteric-coupling-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib statements of the MWC Hill-slope decomposition, ceiling and equality case; the 2-site KNF slope and its separation from MWC; the 4-state EAM link factorization and tanh ceiling with equality case; the product formula for a serial binary Markov chain (derived by induction) with its tanh ceiling; and the Jensen inequality for prod tanh with its equality case. The Markov-chain/EAM-link structure of a multi-domain protein is a modelling assumption.",
         "theorems": [
           "Formal.Biophysics.Allostery.mwc_hill_ceiling_and_rigidity",
           "Formal.Biophysics.Allostery.knf_mwc_cooperativity_sep",
           "Formal.Biophysics.Allostery.eam_coupling_shift_ceiling",
+          "Formal.Biophysics.Allostery.chainProb_diff",
+          "Formal.Biophysics.Allostery.cascade_shift_markov",
           "Formal.Biophysics.Allostery.cascade_attenuation_bound",
-          "Formal.Biophysics.Allostery.cascade_uniform_budget_opt"
+          "Formal.Biophysics.Allostery.cascade_uniform_budget_opt",
+          "Formal.Biophysics.Allostery.cascade_uniform_budget_unique"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the exact n-site MWC Hill-slope variance decomposition, universal ceiling, and unique rigidity; 2-site KNF vs. MWC negative-cooperativity separation; 4-state EAM quarter-tanh coupling ceiling; m-link serial allosteric cascade attenuation; and uniform coupling-budget optimality."
+        "statement_correspondence": "results/allosteric-coupling-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1016/S0022-2836(65)80285-6",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "On the nature of allosteric transitions: A plausible model"
         },
         {
           "url": "https://doi.org/10.1021/bi00865a047",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Comparison of Experimental Binding Data and Theoretical Models in Proteins Containing Subunits"
         },
         {
           "url": "https://doi.org/10.1073/pnas.0700329104",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Intrinsic disorder as a mechanism to optimize allosteric coupling in proteins"
+        },
+        {
+          "url": "https://doi.org/10.1016/0022-2836(66)90097-0",
+          "recorded": "2026-12-06",
+          "title": "On the nature of allosteric transitions: Implications of non-exclusive ligand binding"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.bpj.2019.10.013",
+          "recorded": "2026-12-06",
+          "title": "GroEL Allostery Illuminated by a Relationship between the Hill Coefficient and the MWC Model"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "discrete-tur-barriers",
@@ -2835,11 +2869,11 @@
     },
     {
       "id": "drug-resistance-barriers",
-      "title": "Quantitative barriers in multi-drug synergy, resistance escape, and broad-spectrum pharmacology",
+      "title": "Combination pharmacology and resistance bounds: Bliss versus Loewe, escape probabilities, sharp-peak quasispecies, log-sum-exp potency, Hill windows",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact quantitative laws for combination pharmacology and resistance barriers: (1) for Hill curves E(d; h) = d^h / (1 + d^h) with positive normalized doses a, b and shared Hill slope h > 0, E_Bliss > E_Loewe strictly everywhere for 0 < h <= 1, whereas for every h > 1 along every dose-ratio ray (lambda, lambda t) the unique crossover dose lambda*(t, h) = ((1 + t)^h - 1 - t^h)^(1/h) / t separates E_Bliss < E_Loewe from E_Loewe < E_Bliss (collapsing to the exact hyperbola a b = 2 at h = 2); (2) in a population of size N under k drugs with mutation rate mu in (0, 1) and cross-resistance fraction rho in (0, 1], orthogonal escape obeys P_esc <= N mu^k while cross-resistant escape obeys P_esc >= 1 - (1 - rho mu)^N >= 1 - exp(-N rho mu) independently of k, with amplification p_cross / p_orth >= rho / mu^(k-1); (3) Eigen's sharp-peak quasispecies survives iff L < ln(sigma) / ln(1/q) with exact steady-state fixed point x_0 = (sigma q^L - 1)/(sigma - 1); (4) smooth broad-spectrum Log-Sum-Exp potency S_beta(s) obeys s_min <= S_beta(s) <= min(s_bar_w, s_min + beta^(-1) ln(1 / w_{j*})) and exact KL variational duality over adversarial variant reweightings; and (5) a nonempty Hill therapeutic window achieving efficacy >= 1 - eps and off-target toxicity <= delta exists iff IC50_tox / IC50_eff >= ((1 - eps)/eps)^(1/h_eff) * ((1 - delta)/delta)^(1/h_tox).",
+      "statement": "(1) For equal-slope unit-IC50 Hill curves, E_Bliss > E_Loewe for 0 < h <= 1, and for h > 1 along each ray (lambda, lambda t) the crossover dose is lambda* = ((1+t)^h - 1 - t^h)^(1/h)/t (at h = 2: equality iff ab = 2); (2) for N lineages, k drugs, mutation rate mu and cross-resistance fraction rho: P_esc <= N mu^k for orthogonal drugs, P_esc >= 1 - (1 - rho mu)^N >= 1 - exp(-N rho mu) with a shared class, and p_cross/p_orth >= rho/mu^(k-1); (3) for the sharp-peak replicator equation dx/dt = x(sigma Q - 1 - (sigma-1)x), Q = q^L (back-mutation neglected, a modelling assumption), sigma Q > 1 iff L < ln(sigma)/ln(1/q); then the fixed points in [0,1] are exactly 0 and x* = (sigma Q - 1)/(sigma - 1), x* attracting and 0 repelling by sign pattern and derivative, while for sigma Q <= 1 only 0 is a fixed point and the field is negative; (4) the log-sum-exp score S_beta satisfies s_min <= S_beta <= min(sum w s, s_min + beta^(-1) ln(1/w_{j*})) and S_beta = min over positive probability q of sum q s + beta^(-1) KL(q||w); (5) that minimizer is unique, the tilted distribution; (6) a concentration with efficacy >= 1 - eps and toxicity <= delta exists iff IC50_tox/IC50_eff >= ((1-eps)/eps)^(1/h_eff) ((1-delta)/delta)^(1/h_tox).",
       "proof": "results/drug-resistance-barriers/PROOF.md",
       "tests": [
         "test_drug_resistance.py"
@@ -2853,33 +2887,53 @@
           "formal/Formal/Stats/Divergence.lean",
           "formal/Formal/Biophysics/DrugResist.lean"
         ],
-        "statement_correspondence": "results/drug-resistance-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib statements of: the Bliss-Loewe comparison for Hill curves; the orthogonal versus cross-resistant escape bounds; the fixed points, signs and derivatives of the sharp-peak replicator field with the log threshold (global trajectory convergence not formalized); the log-sum-exp sandwich, Gibbs variational inequality and uniqueness of its minimizer; and the Hill therapeutic-window criterion. Mathematical statements only; no therapeutic claim.",
         "theorems": [
           "Formal.Biophysics.DrugResist.bliss_loewe_hill_phase_diag",
           "Formal.Biophysics.DrugResist.cross_resistance_collapse",
           "Formal.Biophysics.DrugResist.eigen_error_threshold",
           "Formal.Biophysics.DrugResist.broad_spectrum_lse_duality",
+          "Formal.Biophysics.DrugResist.broad_spectrum_lse_minimizer_unique",
           "Formal.Biophysics.DrugResist.therapeutic_window_hill_law"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the global Bliss vs. Loewe Hill phase diagram and exact ray crossover curve, multi-drug orthogonal barrier vs. cross-resistance collapse, Eigen quasispecies error threshold, broad-spectrum Log-Sum-Exp minimax sandwich and KL duality, and exact necessary-and-sufficient Hill therapeutic-window selectivity ratio."
+        "statement_correspondence": "results/drug-resistance-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1016/j.cels.2019.01.003",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Quantifying Drug Combination Synergy along Potency and Efficacy Axes"
         },
         {
           "url": "https://doi.org/10.1007/BF00623322",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "Selforganization of matter and the evolution of biological macromolecules"
         },
         {
           "url": "https://doi.org/10.1111/j.1744-7348.1939.tb06990.x",
-          "recorded": "2026-11-29"
+          "recorded": "2026-12-06",
+          "title": "THE TOXICITY OF POISONS APPLIED JOINTLY"
+        },
+        {
+          "url": "https://doi.org/10.1002/cpa.3160280102",
+          "recorded": "2026-12-06",
+          "title": "Asymptotic evaluation of certain markov process expectations for large time, I"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/13081480/",
+          "recorded": "2026-12-06",
+          "title": "The problem of synergism and antagonism of combined drugs"
+        },
+        {
+          "url": "https://doi.org/10.1007/bf00450633",
+          "recorded": "2026-12-06",
+          "title": "A principle of natural self-organization"
         }
       ],
       "dependencies": [
         "certification-samples"
-      ]
+      ],
+      "novelty": "known"
     },
     {
       "id": "conformal-shift-barriers",

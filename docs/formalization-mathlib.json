@@ -10,8 +10,11 @@
         "Formal.Biophysics.Allostery.mwc_hill_ceiling_and_rigidity",
         "Formal.Biophysics.Allostery.knf_mwc_cooperativity_sep",
         "Formal.Biophysics.Allostery.eam_coupling_shift_ceiling",
+        "Formal.Biophysics.Allostery.chainProb_diff",
+        "Formal.Biophysics.Allostery.cascade_shift_markov",
         "Formal.Biophysics.Allostery.cascade_attenuation_bound",
-        "Formal.Biophysics.Allostery.cascade_uniform_budget_opt"
+        "Formal.Biophysics.Allostery.cascade_uniform_budget_opt",
+        "Formal.Biophysics.Allostery.cascade_uniform_budget_unique"
       ]
     },
     {
@@ -51,6 +54,7 @@
         "Formal.Biophysics.DrugResist.cross_resistance_collapse",
         "Formal.Biophysics.DrugResist.eigen_error_threshold",
         "Formal.Biophysics.DrugResist.broad_spectrum_lse_duality",
+        "Formal.Biophysics.DrugResist.broad_spectrum_lse_minimizer_unique",
         "Formal.Biophysics.DrugResist.therapeutic_window_hill_law"
       ]
     },
@@ -178,8 +182,10 @@
       "theorems": [
         "Solved.Biophysics.Preorg.reorganization_kl_decomp",
         "Solved.Biophysics.Preorg.rigidification_gain_and_penalty",
+        "Solved.Biophysics.Preorg.cs_generator_charpoly",
+        "Solved.Biophysics.Preorg.csSlowRate_isRoot",
         "Solved.Biophysics.Preorg.cs_relaxation_tricotomy",
-        "Solved.Biophysics.Preorg.cs_if_flux_crossover_law",
+        "Solved.Biophysics.Preorg.series_pathway_ratio_crossover",
         "Solved.Biophysics.Preorg.reorganization_variance_ceiling"
       ]
     },
@@ -209,9 +215,11 @@
         "Solved.Biophysics.Wyman.wyman_linkage_deriv",
         "Solved.Biophysics.Wyman.ph_switch_global_ceiling",
         "Solved.Biophysics.Wyman.single_site_optimal_pka_ceiling",
-        "Solved.Biophysics.Wyman.ph_switch_affinity_pareto_law",
-        "Solved.Biophysics.Wyman.multisite_ph_pareto_conservation",
-        "Solved.Biophysics.Wyman.solubility_permeability_law"
+        "Solved.Biophysics.Wyman.ph_switch_affinity_inequality",
+        "Solved.Biophysics.Wyman.multisite_ph_affinity_inequality",
+        "Solved.Biophysics.Wyman.ph_switch_global_ceiling_attained",
+        "Solved.Biophysics.Wyman.ph_switch_global_ceiling_supremum",
+        "Solved.Biophysics.Wyman.weak_base_solubility_identities"
       ]
     },
     {

@@ -212,11 +212,11 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Equilibrium binding responses: pointwise occupancy bound (Owen-Horowitz), finite-fold odds-ratio and tanh ceilings](results/equilibrium-hopfield-barrier/PROOF.md) | proof-draft | complete |
 | [Finite-perturbation response bounds for rank-1 tree-partitioned steady states, with a Markov-ring instance](results/nonequilibrium-nonlinear-response/PROOF.md) | proof-draft | complete |
 | [Error floor of the reversible one-stage Hopfield-Ninio scheme and yield-error inequalities for irreversible proofreading cascades](results/kinetic-proofreading-barriers/PROOF.md) | proof-draft | complete |
-| [Wyman protonation-linkage thermodynamics and sharp recycling-antibody pH-switch ceilings](results/wyman-ph-switch-barriers/PROOF.md) | proof-draft | complete |
-| [Conformational pre-organization, subspace rigidification laws, and CS/IF kinetic reversal](results/preorganization-binding-barriers/PROOF.md) | proof-draft | complete |
-| [Quantitative barriers in allosteric cooperativity and multi-domain coupling](results/allosteric-coupling-barriers/PROOF.md) | proof-draft | complete |
+| [Wyman proton linkage: pH-switch ceilings and single-site trade-offs](results/wyman-ph-switch-barriers/PROOF.md) | proof-draft | complete |
+| [Conformational pre-organization, rigidification and conformational-selection kinetics (re-derivations)](results/preorganization-binding-barriers/PROOF.md) | proof-draft | complete |
+| [Allosteric cooperativity and coupling bounds: MWC Hill-slope ceiling, KNF separation, EAM link shift, serial chains](results/allosteric-coupling-barriers/PROOF.md) | proof-draft | complete |
 | [Walsh-Hadamard epistasis: additive approximation, wild-type extrapolation error, Dirichlet energy, and peaks versus sign epistasis](results/epistasis-fourier-barriers/PROOF.md) | proof-draft | complete |
-| [Quantitative barriers in multi-drug synergy, resistance escape, and broad-spectrum pharmacology](results/drug-resistance-barriers/PROOF.md) | proof-draft | complete |
+| [Combination pharmacology and resistance bounds: Bliss versus Loewe, escape probabilities, sharp-peak quasispecies, log-sum-exp potency, Hill windows](results/drug-resistance-barriers/PROOF.md) | proof-draft | complete |
 | [Ternary complex hook-effect and multivalent avidity barriers](results/avidity-hook-barriers/PROOF.md) | proof-draft | complete |
 | [Tight-binding Morrison kinetics, residence-time conservation, and dosing-horizon barriers](results/kinetics-residence-barriers/PROOF.md) | proof-draft | complete |
 | [Chemical reaction network Horn-Jackson Lyapunov dissipation and Birch equilibrium uniqueness](results/crn-lyapunov-barriers/PROOF.md) | proof-draft | complete |

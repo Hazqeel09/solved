@@ -1,69 +1,69 @@
-# Quantitative Barriers in Allosteric Cooperativity and Multi-Domain Coupling
+# Allosteric cooperativity and coupling bounds: MWC Hill-slope ceiling, KNF separation, EAM link shift, serial chains
 
-## Problem Statement
+**Status:** `proof-draft`, independent review pending. Lean statements are in
+`formal/Formal/Biophysics/Allostery.lean`.
 
-Establish sharp, parameter-exact thermodynamic and algebraic laws governing cooperative ligand binding and long-range allosteric signal transmission across concerted (Monod–Wyman–Changeux, MWC), sequential (Koshland–Némethy–Filmer, KNF), and multi-domain Ensemble Allosteric Models (EAM):
+## Setting
 
-1. Decompose the exact $n$-site MWC logarithmic Hill slope $n_H(x) = x\bar{Y}'(x)/(\bar{Y}(x)(1-\bar{Y}(x)))$ into within-state and between-state variance, establish strict positive-cooperativity rigidity, and prove the exact global ceiling over all $(L, x) \in (0, \infty)^2$ together with its exact two-defect remainder and unique maximizer.
-2. Prove the exact structural separation between 2-site KNF and MWC models via negative cooperativity ($n_H < 1$).
-3. Prove the exact 4-state EAM effector population-shift factorization and sharp thermodynamic ceiling in terms of coupling free energy $\Delta G_{\mathrm{int}} = -RT \ln \gamma$, including the exact factor $1/4$ and unique symmetric-poising attainment condition.
-4. Generalize to an $m$-link serial allosteric domain chain, proving multiplicative cascade attenuation and proving that uniform coupling free-energy allocation maximizes long-range signal transmission under a fixed total interface energy budget.
+- **MWC (Monod, Wyman, Changeux 1965).** `n >= 1` identical sites, `L > 0` allosteric constant, `c > 0` the ratio of T- to R-state
+  affinity, `x > 0` reduced ligand concentration. `Z = (1+x)^n + L(1+cx)^n`, `R = (1+x)^n/Z`, `T = 1 - R`,
+  `p_R = x/(1+x)`, `p_T = cx/(1+cx)`, `Y = R p_R + T p_T`. The Hill slope is `n_H = x Y'/(Y(1-Y))`. `W = R p_R(1-p_R) + T p_T(1-p_T)`,
+  `B = R T (p_R - p_T)^2`.
+- **KNF, 2 sites (Koshland, Nemethy, Filmer 1966).** Partition function `1 + 2x + omega x^2`, `omega > 0`.
+- **EAM, 4 states (Hilser and Thompson 2007 style).** Two domains `A, B`; weights `(0,0): 1`, `(0,1): K_B`, `(1,0): K_A(1+alpha)`,
+  `(1,1): K_A(1+alpha) K_B gamma`; `K_A, K_B, gamma > 0`, effector activity `alpha >= 0`. `P_A, P_B` are the probabilities that A, B are on.
+  `linkShift(K, gamma) = K gamma/(1+K gamma) - K/(1+K)`.
+- **Serial chain (modelling assumption).** `m` binary domains `s_0, ..., s_m` form a Markov chain in which link `j` has
+  `P(s_j=1 | s_{j-1}=1) = K_j gamma_j/(1 + K_j gamma_j)` and `P(s_j=1 | s_{j-1}=0) = K_j/(1 + K_j)`, `gamma_j = exp(J_j)`. That each link has
+  the two-domain conditional probabilities of the EAM link, and that the chain is Markov, are assumptions of the model; they are not derived
+  from a microscopic model of a protein.
 
-## Literature Context and Novelty Boundaries
+## Results
 
-- Concerted MWC cooperativity (Monod, Wyman, and Changeux, *J. Mol. Biol.* **12** (1965), 88–118; Rubin and Changeux, *J. Mol. Biol.* **21** (1966), 265–274) and sequential KNF negative cooperativity (Koshland, Némethy, and Filmer, *Biochemistry* **5** (1966), 365–385) are classical foundations, as is the Ensemble Allosteric Model (Hilser and Thompson, *PNAS* **104** (2007), 8311–8315).
-- What this entry proves with complete machine-checked algebraic precision (beyond standard asymptotic or numerical textbook treatments) are:
-  1. The **exact two-defect polynomial remainder** for the MWC Hill slope showing $W(1-\sqrt{c})^2 - 4\sqrt{c}B = (1-\sqrt{c})^2(Ra - Tb)^2 + RT((1-c)(1-\sqrt{c}x))^2 x / ((1+x)^2(1+cx)^2)$, which simultaneously yields the sharp closed-form universal ceiling $n_H(x) \le 1 + (n-1)\bigl(\frac{1-\sqrt{c}}{1+\sqrt{c}}\bigr)^2$ and its **unique global rigidity** at $(x^*, L^*) = (c^{-1/2}, c^{-n/2})$.
-  2. The **exact factor-$1/4$ EAM thermodynamic ceiling** $|\Delta P_B| \le \tanh(|\Delta G_{\mathrm{int}}|/(4RT))$ (sharpening common informal factor-$1/2$ heuristics by a factor of $2$) with unique attainment at symmetric intrinsic poising $K_B^* = \gamma^{-1/2}$.
-  3. The **serial multi-domain cascade attenuation law** $|\Delta P_{\mathrm{out}}| \le \prod_{j=1}^m \tanh(|J_j|/4)$ with simultaneous exact attainment at $K_j^* = e^{-J_j/2}$, coupled with the **uniform inter-domain coupling budget optimality theorem** $\prod_{j=1}^m \tanh(u_j) \le (\tanh \bar{u})^m$ proved via strict convexity of $-\ln\tanh(u)$ on $(0, \infty)$.
+1. (MWC; the closed-form ceiling was not found in the literature searched, see Novelty) For `n >= 1`, `L, c, x > 0`:
+   `n_H = 1 + (n-1) B/(W+B)`, `1 <= n_H`, `n_H <= 1 + (n-1)((1 - sqrt c)/(1 + sqrt c))^2`; for `n >= 2`, `c != 1`: `1 < n_H < n`, and the ceiling is
+   attained iff `x = c^{-1/2}` and `L = c^{-n/2}` (for `n = 1` or `c = 1` the ceiling is 1 and `n_H = 1` everywhere, so no such iff holds). Lean: `Formal.Biophysics.Allostery.mwc_hill_ceiling_and_rigidity`.
+2. (KNF/MWC contrast; elementary) The 2-site KNF Hill slope is `1 + (omega-1)x/((1+x)(1+omega x))`, with extremum `2 sqrt(omega)/(1+sqrt(omega))`
+   at `x = omega^{-1/2}`; for `omega < 1` it is `< 1` everywhere, which no MWC model of any size attains. Lean:
+   `Formal.Biophysics.Allostery.knf_mwc_cooperativity_sep`.
+3. (EAM link; elementary) `P_B(alpha) - P_B(0) = (P_A(alpha) - P_A(0)) linkShift(K_B, gamma)`, `|P_B(alpha) - P_B(0)| <= |linkShift(K_B, gamma)| <= tanh(|ln gamma|/4)`,
+   and for `gamma != 1` the second inequality is an equality iff `K_B = gamma^{-1/2}`. Lean: `Formal.Biophysics.Allostery.eam_coupling_shift_ceiling`.
+4. (serial chain, under the modelling assumption above) (a) `P(s_m=1 | s_0=1) - P(s_m=1 | s_0=0) = prod_j linkShift(K_j, gamma_j)`.
+   Lean: `Formal.Biophysics.Allostery.chainProb_diff`, `Formal.Biophysics.Allostery.cascade_shift_markov`. (b) For `K_j > 0`: `|prod_j linkShift| <= prod_j tanh(|J_j|/4)`,
+   with equality at `K_j = exp(-J_j/2)`. Lean: `Formal.Biophysics.Allostery.cascade_attenuation_bound`.
+5. (strict concavity of `ln tanh`) For `m >= 1` and `u_j > 0` with mean `u_bar`: `prod tanh(u_j) <= tanh(u_bar)^m`, with equality iff all `u_j` are equal.
+   Consequently, among coupling allocations `J_j` with fixed `sum |J_j|`, the product bound of 4(b) is maximized exactly by the uniform allocation. Lean:
+   `Formal.Biophysics.Allostery.cascade_uniform_budget_opt` (inequality), `Formal.Biophysics.Allostery.cascade_uniform_budget_unique` (equality case).
 
-## Main Theorems
+## Proofs
 
-### Theorem 16.1 (MWC Variance Decomposition, Universal Hill Ceiling & Rigidity)
+1. Law of total variance for the site occupancy under the R/T mixture gives `W + B` for the variance and `B` for the between-state part, hence the
+   decomposition; `1 <= n_H` and `n_H < n` follow from `0 < B/(W+B) < 1`. The ceiling follows from `W (1 - sqrt c)^2 - 4 sqrt c B` being a sum of squares with an
+   explicit remainder (machine-checked polynomial identity); the equality case is the vanishing of both squares.
+2. Direct differentiation of the KNF saturation; the extremum location and value follow from the sign of the derivative of `(omega-1)x/((1+x)(1+omega x))`, which changes sign at `x = omega^{-1/2}` (see the Lean proof). MWC slopes
+   are `>= 1` by 1.
+3. Clearing denominators gives the factorization. `|P_A(alpha) - P_A(0)| <= 1`. `linkShift(K, gamma)` has absolute value `<= (sqrt gamma - 1)/(sqrt gamma + 1) = tanh(|ln gamma|/4)`
+   with equality iff `K sqrt gamma = 1`.
+4. (a) Conditioning on the first state: with link slope `a_1 - a_0`, `P_end(1) - P_end(0)` equals `(a_1 - a_0)` times the same difference for the remaining chain (induction on the link list). (b) From 3, link by link.
+5. `ln tanh` has derivative `1/(sinh u cosh u)`, which is strictly decreasing on `(0, infinity)`, so it is strictly concave. Jensen gives the inequality; the equality case of Jensen for strictly concave functions
+   (Mathlib `StrictConcaveOn.map_sum_eq_iff_of_pos`) gives the iff.
 
-For any $n \ge 1$, $L > 0$, $c > 0$, and $x > 0$, let $R = \frac{(1+x)^n}{(1+x)^n + L(1+cx)^n}$, $T = 1 - R$, $p_R = \frac{x}{1+x}$, $p_T = \frac{cx}{1+cx}$, $W = R p_R(1-p_R) + T p_T(1-p_T)$, and $B = R T(p_R - p_T)^2$. Then:
+## Novelty and prior work
 
-$$n_H(x) = 1 + (n - 1)\frac{B}{W + B}, \qquad 1 \le n_H(x) \le 1 + (n - 1)\left(\frac{1 - \sqrt{c}}{1 + \sqrt{c}}\right)^2.$$
-
-When $n \ge 2$ and $c \neq 1$, $1 < n_H(x) < n$ strictly everywhere (so MWC can never display negative cooperativity), and the ceiling is attained **if and only if** $x = c^{-1/2}$ and $L = c^{-n/2}$.
-
-### Theorem 16.2 (2-Site KNF vs. MWC Structural Separation)
-
-For the 2-site KNF sequential model with interaction factor $\omega > 0$ and $Z(x) = 1 + 2x + \omega x^2$:
-
-$$n_H^{\mathrm{KNF}}(x) = 1 + \frac{(\omega - 1)x}{(1 + x)(1 + \omega x)}.$$
-
-Its unique global extremum occurs at $x^* = \omega^{-1/2}$ with value $\frac{2\sqrt{\omega}}{1+\sqrt{\omega}}$. For $0 < \omega < 1$, $\frac{2\sqrt{\omega}}{1+\sqrt{\omega}} \le n_H^{\mathrm{KNF}}(x) < 1$ everywhere, strictly separating sequential KNF from the entire concerted MWC family of any oligomer size $n \ge 1$.
-
-### Theorem 16.3 (4-State EAM Coupling-Energy Population-Shift Ceiling)
-
-In the 4-state EAM with $K_A, K_B, \gamma > 0$ and effector activity $\alpha \ge 0$,
-
-$$P_B(\alpha) - P_B(0) = \bigl(P_A(\alpha) - P_A(0)\bigr)\!\left(\frac{K_B \gamma}{1 + K_B \gamma} - \frac{K_B}{1 + K_B}\right),$$
-
-and
-
-$$\bigl|P_B(\alpha) - P_B(0)\bigr| \le \left|\frac{K_B \gamma}{1 + K_B \gamma} - \frac{K_B}{1 + K_B}\right| \le \tanh\!\left(\frac{|\ln \gamma|}{4}\right),$$
-
-with equality in the link ceiling (for $\gamma \neq 1$) if and only if $K_B = \gamma^{-1/2}$.
-
-### Theorem 16.4 (Multi-Domain Allosteric Cascade Attenuation)
-
-Across an $m$-link serial binary Markov allosteric chain with renormalized equilibria $K_j > 0$ and couplings $\gamma_j = e^{J_j}$, the end-to-end conditional shift $\Delta P_{\mathrm{out}} = \prod_{j=1}^m \mathrm{linkShift}(K_j, e^{J_j})$ obeys
-
-$$|\Delta P_{\mathrm{out}}| \le \prod_{j=1}^m \tanh\!\left(\frac{|J_j|}{4}\right),$$
-
-attained simultaneously at every interface by the symmetrically poised equilibria $K_j^* = e^{-J_j/2}$.
-
-### Theorem 16.5 (Uniform Coupling Budget Optimality)
-
-Because $u \mapsto -\ln\tanh(u)$ is convex on $(0, \infty)$ (with derivative $-1/(\sinh u \cosh u)$ strictly increasing), Jensen's inequality gives, for any $m \ge 1$ and positive coupling strengths $u_j = |J_j|/4 > 0$ with average $\bar{u} = \frac{1}{m}\sum_{j=1}^m u_j$:
-
-$$\prod_{j=1}^m \tanh(u_j) \le \bigl(\tanh(\bar{u})\bigr)^m.$$
-
-Hence uniform allocation of a fixed inter-domain coupling free-energy budget maximizes long-range allosteric signal transmission.
+- MWC, KNF, EAM models: classical (Monod, Wyman, Changeux 1965; Koshland, Nemethy, Filmer 1966; Hilser and Thompson 2007). That the Hill coefficient is at most the number of sites at equilibrium is known (arXiv 2112.07777, found by web search); Enciso and Ryerson (J. Math. Biol.) show for MWC that the maximal Hill coefficient is at identical sites (located, not read in full).
+- Search record (2026-12-06): web queries on closed-form maximal MWC Hill coefficient, on tanh-type EAM coupling bounds and on maximal Hill slope in MWC; an arXiv API query; a GitHub repository search (0 hits); Mathlib grep (none). Sources inspected: abstracts (Europe PMC) of Gruber, Mondal and Horovitz 2019 (DOI 10.1016/j.bpj.2019.10.013, "a general relationship between the Hill coefficient and the MWC parameters") and Rubin and Changeux 1966 (DOI 10.1016/0022-2836(66)90097-0); search snippets for Edelstein 2014 and PMC3898861 (Hill coefficient at half-saturation in terms of `L`, `c`). Wyman and Gill 1990 was not accessed. At the ceiling point `L = c^{-n/2}`, `x = c^{-1/2}` one has `R = T = 1/2`, `Y = 1/2` and `W + B = 1/4`, so the ceiling equals the half-saturation Hill coefficient under the classical symmetry `L c^{n/2} = 1`; the half-saturation Hill coefficient of MWC is therefore the relevant known quantity. I did not find a source stating that this value is the global maximum of `n_H` over all `(x, L)` or its equality case; that absence is not evidence of novelty (full texts were not read).
+- Results 2, 3 are elementary; 4(a) is the standard product of two-state Markov slopes (its use for EAM links is a modelling choice); 5 is a Jensen argument.
+- The earlier text claimed to "sharpen common informal factor-1/2 heuristics"; no such heuristic was identified, and the claim was removed.
+- Novelty recorded as `known`: no priority claim is made for any result; global maximality and the equality case of result 1 are stated without a located source.
 
 ## Verification
 
-- Formal Lean 4.34.1 / Mathlib proofs: [`Formal.Biophysics.Allostery`](../../formal/Formal/Biophysics/Allostery.lean) (audited against `[propext, Classical.choice, Quot.sound]` in [`FormalTests.Axioms`](../../formal/FormalTests/Axioms.lean)).
-- Exact rational certificates and tests: [`solved/allostery.py`](../../solved/allostery.py) and [`tests/test_allostery.py`](../../tests/test_allostery.py).
+- Lean: `formal/Formal/Biophysics/Allostery.lean`.
+- Python (`tests/test_allostery.py`): MWC and KNF Hill slopes against the symbolic derivative `x Y'/(Y(1-Y))` computed with sympy; the MWC ceiling on an exact grid with its equality
+  point; the EAM probabilities against a four-state enumeration; the serial-chain shift against enumeration of all `2^m` state paths; uniqueness of the uniform allocation by brute force over
+  integer allocations; input validation.
+
+## Scope and limitations
+
+- Equilibrium models with identical MWC sites; the serial chain is a modelling assumption (Markov, EAM-type links) and says nothing about real proteins.
+- "Signal transmission" means the stated conditional-probability shift. The uniform-allocation statement is about the product of per-link ceilings, each achieved only at the poised `K_j`.

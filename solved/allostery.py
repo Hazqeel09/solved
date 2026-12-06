@@ -1,10 +1,11 @@
-"""Exact certificates and evaluators for allosteric cooperativity and coupling barriers.
+"""Exact evaluators for allosteric cooperativity and coupling bounds.
 
-Matches the Lean 4 formalization in ``Formal.Biophysics.Allostery``:
-- MWC Hill-slope variance decomposition, universal ceiling, and two-defect remainder
+Corresponds to the Lean 4 statements in ``Formal.Biophysics.Allostery``:
+- MWC Hill-slope variance decomposition and ceiling
 - 2-site KNF vs. MWC cooperativity separation
 - 4-state Ensemble Allosteric Model (EAM) population-shift factorization and ceiling
-- Multi-domain serial allosteric cascade attenuation and uniform-budget optimality
+- serial binary Markov chain end-to-end shift (product of link shifts) and uniform-budget bound
+``Fraction`` functions are exact; ``float`` functions are numerical helpers.
 """
 
 from __future__ import annotations
@@ -61,7 +62,7 @@ def mwc_hill_exact(
 
 
 def mwc_hill_ceiling_rational(n: int, sqrt_c: Fraction) -> Fraction:
-    """Exact MWC Hill-slope ceiling 1 + (n - 1) * ((1 - sqrt_c)/(1 + sqrt_c))^2."""
+    """MWC Hill-slope ceiling 1 + (n - 1) * ((1 - sqrt_c)/(1 + sqrt_c))^2."""
     if n < 1:
         raise ValueError("n must be >= 1")
     if sqrt_c <= 0:
@@ -159,3 +160,55 @@ def cascade_budget_bounds(couplings_j: list[float]) -> tuple[float, float]:
     mean_j = sum(couplings_j) / len(couplings_j)
     uniform = math.tanh(mean_j / 4.0) ** len(couplings_j)
     return non_uniform, uniform
+
+
+def eam_states_enumerated(
+    k_a: Fraction, k_b: Fraction, gamma: Fraction, alpha: Fraction
+) -> tuple[Fraction, Fraction]:
+    """Brute-force ``(P_A, P_B)`` by enumerating the four Boltzmann states (A, B).
+
+    Weights: (0,0) -> 1, (0,1) -> K_B, (1,0) -> K_A (1 + alpha), (1,1) -> K_A (1 + alpha) K_B gamma.
+    """
+    if k_a <= 0 or k_b <= 0 or gamma <= 0 or alpha < 0:
+        raise ValueError("k_a, k_b, gamma must be > 0 and alpha >= 0")
+    w = {
+        (0, 0): Fraction(1),
+        (0, 1): k_b,
+        (1, 0): k_a * (1 + alpha),
+        (1, 1): k_a * (1 + alpha) * k_b * gamma,
+    }
+    z = sum(w.values())
+    p_a = sum(v for (a, _), v in w.items() if a) / z
+    p_b = sum(v for (_, b), v in w.items() if b) / z
+    return p_a, p_b
+
+
+def chain_end_shift_enumerated(ks: list[Fraction], gammas: list[Fraction]) -> Fraction:
+    """``P(s_m = 1 | s_0 = 1) - P(s_m = 1 | s_0 = 0)`` by summing over all 2^m state paths.
+
+    Link j: ``P(s_j = 1 | s_{j-1} = 1) = K_j g_j / (1 + K_j g_j)`` and
+    ``P(s_j = 1 | s_{j-1} = 0) = K_j / (1 + K_j)``.
+    """
+    if len(ks) != len(gammas):
+        raise ValueError("ks and gammas must have equal length")
+    m = len(ks)
+    if any(k <= 0 for k in ks) or any(g <= 0 for g in gammas):
+        raise ValueError("All K_j and gamma_j must be strictly positive")
+
+    def end_prob(start: int) -> Fraction:
+        total = Fraction(0)
+        for path in range(1 << m):
+            prob = Fraction(1)
+            prev = start
+            for j in range(m):
+                state = path >> j & 1
+                p_one = ks[j] * gammas[j] / (1 + ks[j] * gammas[j]) if prev else ks[j] / (1 + ks[j])
+                prob *= p_one if state else 1 - p_one
+                prev = state
+            if prev == 1:
+                total += prob
+        return total
+
+    if m == 0:
+        return Fraction(1)
+    return end_prob(1) - end_prob(0)

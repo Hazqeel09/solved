@@ -1,60 +1,70 @@
-# Quantitative Barriers in Multi-Drug Synergy, Resistance Escape, and Broad-Spectrum Pharmacology
+# Combination pharmacology and resistance bounds: Bliss versus Loewe, escape probabilities, sharp-peak quasispecies, log-sum-exp potency, Hill windows
 
-## Problem Statement
+**Status:** `proof-draft`, independent review pending. Most results are elementary or classical; the contribution
+is the explicit machine-checked statements. No therapeutic or clinical claim is made.
 
-Establish five sharp, parameter-exact quantitative barriers governing combination-therapy null models, genetic resistance barriers, quasispecies error catastrophe, broad-spectrum multi-variant optimization, and oral therapeutic windows:
+## Setting
 
-1. Determine the **complete global phase diagram** comparing Bliss independence and Loewe additivity across all normalized doses $(a, b) \in (0, \infty)^2$ and shared Hill slopes $h > 0$, including the exact crossover curve for $h > 1$.
-2. Quantify the **exponential-to-linear genetic-barrier collapse** when a $k$-drug combination suffers a shared cross-resistance mutation rate $\rho\mu$ relative to $k$ orthogonal drugs.
-3. Formalize Eigen's sharp-peak quasispecies steady-state fixed point and exact error-catastrophe phase boundary.
-4. Establish the exact **minimax sandwich and adversarial KL variational duality** for smooth Log-Sum-Exp broad-spectrum variant potency across $m$ serotypes or escape mutants.
-5. Prove the exact **necessary and sufficient biochemical selectivity ratio** $\mathrm{IC}_{50,\mathrm{tox}}/\mathrm{IC}_{50,\mathrm{eff}}$ required for a nonempty Hill therapeutic window.
+- Hill curve `E(d; h) = d^h/(1 + d^h)` for normalized dose `d = dose/IC50 > 0`, `h > 0`. For two drugs with the same slope and unit IC50:
+  Bliss effect `E_Bliss(a,b) = 1 - 1/((1+a^h)(1+b^h))`, Loewe effect `E_Loewe(a,b) = 1 - 1/(1+(a+b)^h)` (the solution `E` of the isobole equation
+  `a/D(E) + b/D(E) = 1`, `D(E) = (E/(1-E))^{1/h}`).
+- Population of `N` independent lineages. Per-lineage escape probability under `k` orthogonal drugs: `p_orth = mu^k`, `mu in (0,1)`. With a
+  shared cross-resistance mutation class of probability `rho mu`, `rho in (0,1]`: `p_cross = 1 - (1 - rho mu)(1 - mu^k)`. `P_esc(N,p) = 1 - (1-p)^N`.
+- **Sharp-peak quasispecies (modelling assumption).** Master sequence of length `L` with fitness `sigma > 1`, all other sequences fitness 1, per-site copying
+  fidelity `q in (0,1)`, `Q = q^L`. The master fraction `x in [0,1]` obeys the replicator equation with back-mutation into the master neglected:
+  `dx/dt = x (sigma Q - phi(x))`, `phi(x) = 1 + (sigma - 1) x` the mean fitness. This is the standard sharp-peak approximation behind Eigen's error threshold (Eigen 1971; Eigen and Schuster 1977; section numbers not checked).
+  With back-mutation (the full model) the master fraction is positive for every `q`, so there is no sharp threshold at finite `L`.
+- Variant potency: weights `w_j > 0`, `sum w_j = 1`, scores `s_j`, `beta > 0`, `S_beta(s) = -beta^{-1} ln sum_j w_j exp(-beta s_j)`.
+- Therapeutic window: efficacy `E_eff(C) = (C/IC50_eff)^{h_eff}/(1 + (C/IC50_eff)^{h_eff})`, toxicity likewise with `IC50_tox, h_tox`; `eps, delta in (0,1)`.
 
-## Literature Context and Novelty Boundaries
+## Results
 
-- Bliss independence (Bliss, *Ann. Appl. Biol.* **26** (1939), 585–615), Loewe additivity (Loewe, *Arzneimittelforschung* **3** (1953), 285–290), multi-dimensional synergy frameworks such as MuSyC (Meyer et al., *Cell Syst.* **8** (2019), 97–108), and Eigen's quasispecies error threshold (Eigen, *Naturwissenschaften* **58** (1971), 465–523) are foundational references.
-- **What is new and sharpened in this entry:**
-  1. **Theorem 19.1 (Exact Global Bliss vs. Loewe Phase Diagram & Ray Crossover Law):** Proves universally that $E_{\mathrm{Bliss}} > E_{\mathrm{Loewe}}$ **everywhere** on $(0, \infty)^2$ for ALL $0 < h \le 1$ (including exact Michaelis–Menten $h = 1$, refuting informal claims that Bliss and Loewe coincide at $h = 1$), and derives the **exact closed-form crossover dose** $\lambda^*(t, h) = \bigl((1+t)^h - 1 - t^h\bigr)^{1/h}/t$ along every dose-ratio ray $(\lambda, \lambda t)$ for every $h > 1$ (collapsing to the exact rectangular hyperbola $ab = 2$ at $h = 2$).
-  2. **Theorem 19.2 (Cross-Resistance Genetic-Barrier Collapse):** Proves exact $k$-independent collapse $P_{\mathrm{esc}}^{\mathrm{cross}} \ge 1 - (1-\rho\mu)^N \ge 1 - e^{-N\rho\mu}$ with single-lineage amplification $p_{\mathrm{cross}}/p_{\mathrm{orth}} \ge \rho/\mu^{k-1}$.
-  3. **Theorem 19.5 (Exact Necessary-and-Sufficient Hill Selectivity Ratio Law):** Proves the exact bi-implication characterizing therapeutic-window existence $\mathrm{IC}_{50,\mathrm{tox}}/\mathrm{IC}_{50,\mathrm{eff}} \ge \bigl(\frac{1-\varepsilon}{\varepsilon}\bigr)^{1/h_{\mathrm{eff}}}\bigl(\frac{1-\delta}{\delta}\bigr)^{1/h_{\mathrm{tox}}}$.
+1. (elementary) For `a, b, h > 0`: `E_Bliss - E_Loewe = (a^h + b^h + (ab)^h - (a+b)^h)/((1+a^h)(1+b^h)(1+(a+b)^h))`; for `0 < h <= 1`, `E_Bliss > E_Loewe` everywhere; for `h > 1`, along each ray
+   `(lambda, lambda t)`, `lambda* = ((1+t)^h - 1 - t^h)^{1/h}/t` separates `E_Bliss < E_Loewe` (`lambda < lambda*`) from `E_Bliss > E_Loewe` (`lambda > lambda*`); at `h = 2` equality holds iff `ab = 2`.
+   Lean: `Formal.Biophysics.DrugResist.bliss_loewe_hill_phase_diag`.
+2. (union bound and independence) For `N, k >= 1`, `mu in (0,1)`, `rho in (0,1]`: `P_esc(N, mu^k) <= N mu^k`; `P_esc(N, p_cross) >= 1 - (1 - rho mu)^N >= 1 - exp(-N rho mu)`; `p_cross/p_orth >= rho/mu^{k-1}`.
+   Lean: `Formal.Biophysics.DrugResist.cross_resistance_collapse`.
+3. (Eigen 1971, derived from the replicator equation in the setting above) For `sigma > 1`, `q in (0,1)`, `L >= 1`, `Q = q^L`, `f(x) = x(sigma Q - 1 - (sigma-1)x)`:
+   (i) `sigma Q > 1` iff `L < ln sigma / ln(1/q)`. (ii) If `sigma Q > 1`: `x* = (sigma Q - 1)/(sigma - 1) in (0,1)`; on `[0,1]` the zeros of `f` are exactly `0` and `x*`; `f > 0` on `(0, x*)`, `f < 0` on `(x*, 1]`;
+   `f'(x*) = -(sigma Q - 1) < 0` and `f'(0) = sigma Q - 1 > 0`. (iii) If `sigma Q <= 1`: `0` is the only zero of `f` in `[0,1]` and `f < 0` on `(0,1]`.
+   Lean: `Formal.Biophysics.DrugResist.eigen_error_threshold`. Together with the one-dimensional sign pattern, this gives that `x*` is the stable root when it exists and that the master fraction decays otherwise.
+   Global convergence of trajectories is not formalized.
+4. (Gibbs variational principle; Donsker and Varadhan 1975) With `s_{j*} = min_j s_j`: `s_{j*} <= S_beta(s) <= sum_j w_j s_j`; `S_beta(s) <= s_{j*} + beta^{-1} ln(1/w_{j*})`; for every positive probability vector `q`,
+   `S_beta(s) <= sum_j q_j s_j + beta^{-1} KL(q || w)`, with equality for `q*_j = w_j exp(-beta s_j)/sum_k w_k exp(-beta s_k)`.
+   Lean: `Formal.Biophysics.DrugResist.broad_spectrum_lse_duality`.
+5. (uniqueness of the minimizer in 4) For positive probability `q`, equality `S_beta(s) = sum_j q_j s_j + beta^{-1} KL(q || w)` holds iff `q = q*`.
+   Lean: `Formal.Biophysics.DrugResist.broad_spectrum_lse_minimizer_unique`.
+6. (elementary) A concentration `C > 0` with `E_eff(C) >= 1 - eps` and `E_tox(C) <= delta` exists iff `IC50_tox/IC50_eff >= ((1-eps)/eps)^{1/h_eff} ((1-delta)/delta)^{1/h_tox}`.
+   Lean: `Formal.Biophysics.DrugResist.therapeutic_window_hill_law`.
 
-## Main Theorems
+## Proofs
 
-### Theorem 19.1 (Global Bliss vs. Loewe Hill Phase Diagram)
+1. `E_Bliss - E_Loewe` is `1/(1+(a+b)^h) - 1/((1+a^h)(1+b^h))`; combine fractions. For `h <= 1`, `(a+b)^h <= a^h + b^h` (subadditivity of `x^h`) gives positivity of the numerator `a^h + b^h + (ab)^h - (a+b)^h`; for `h > 1`, along `(lambda, lambda t)` the numerator equals
+   `lambda^h(1 + t^h - (1+t)^h) + lambda^{2h} t^h`, which changes sign exactly at `lambda*`. At `h = 2` the numerator is `a^2 + b^2 + a^2 b^2 - (a+b)^2 = ab(ab - 2)`.
+2. Union bound; `1 - (1-p)^N` is increasing in `p` and `p_cross >= rho mu`; `1 - x <= e^{-x}`; `p_cross = rho mu + mu^k(1 - rho mu) >= rho mu`.
+3. `f(x) = (sigma - 1) x (x* - x)` after expanding. (i): take logarithms of `sigma q^L > 1`. Fixed points and signs are read off the factorization; the derivatives are computed from `f`.
+4. Gibbs gap identity: with `Z = sum w_j e^{-beta s_j}`, `sum_j q_j s_j + beta^{-1} KL(q||w) - S_beta(s) = beta^{-1} KL(q||q*)` (expand `ln(q/q*) = ln(q/w) + beta s + ln Z`). `KL >= 0` gives the variational inequality; `q = w` gives `S <= sum w s`.
+   `Z <= e^{-beta s_{j*}}` gives `s_{j*} <= S`; the single term `w_{j*} e^{-beta s_{j*}} <= Z` gives the last bound.
+5. By the gap identity equality means `KL(q||q*) = 0`; with positive probability vectors this forces `q = q*` (termwise `q ln(q/p) - q + p >= 0` with equality iff `q = p`).
+6. `E_eff >= 1-eps` iff `C >= IC50_eff ((1-eps)/eps)^{1/h_eff}`; `E_tox <= delta` iff `C <= IC50_tox (delta/(1-delta))^{1/h_tox}`; the interval is nonempty iff the stated inequality holds.
 
-For $a, b, h > 0$,
+## Novelty and prior work
 
-$$E_{\mathrm{Bliss}}(a, b; h) - E_{\mathrm{Loewe}}(a, b; h) = \frac{a^h + b^h + (ab)^h - (a + b)^h}{(1 + a^h)(1 + b^h)(1 + (a + b)^h)}.$$
-
-- For $0 < h \le 1$, $E_{\mathrm{Loewe}}(a, b; h) < E_{\mathrm{Bliss}}(a, b; h)$ strictly everywhere.
-- For $h > 1$, along every ray $(\lambda, \lambda t)$ ($t > 0$), $\lambda^*(t, h) = \bigl((1 + t)^h - 1 - t^h\bigr)^{1/h}/t > 0$ uniquely separates $E_{\mathrm{Bliss}} < E_{\mathrm{Loewe}}$ ($\lambda < \lambda^*$), equality ($\lambda = \lambda^*$), and $E_{\mathrm{Loewe}} < E_{\mathrm{Bliss}}$ ($\lambda > \lambda^*$).
-- At $h = 2$, $E_{\mathrm{Bliss}}(a, b; 2) = E_{\mathrm{Loewe}}(a, b; 2) \iff ab = 2$.
-
-### Theorem 19.2 (Orthogonal Barrier vs. Cross-Resistance Collapse)
-
-For $N, k \ge 1$, $\mu \in (0, 1)$, $\rho \in (0, 1]$, $p_{\mathrm{orth}} = \mu^k$, and $p_{\mathrm{cross}} = 1 - (1 - \rho\mu)(1 - \mu^k)$:
-
-$$P_{\mathrm{esc}}(N, p_{\mathrm{orth}}) \le N\mu^k, \qquad 1 - e^{-N\rho\mu} \le 1 - (1 - \rho\mu)^N \le P_{\mathrm{esc}}(N, p_{\mathrm{cross}}), \qquad \frac{p_{\mathrm{cross}}}{p_{\mathrm{orth}}} \ge \frac{\rho}{\mu^{k-1}}.$$
-
-### Theorem 19.3 (Eigen Quasispecies Error-Threshold Phase Transition)
-
-For $L \ge 1$, $\sigma > 1$, $q \in (0, 1)$, master survival holds iff $L < \ln(\sigma)/\ln(1/q)$; in the survival phase $x_0 = (\sigma q^L - 1)/(\sigma - 1) \in (0, 1)$ satisfies $\sigma q^L x_0 = (1 + (\sigma - 1)x_0)x_0$, and for $L \ge \ln(\sigma)/\ln(1/q)$, $x_0 = 0$.
-
-### Theorem 19.4 (Broad-Spectrum Multi-Serotype Log-Sum-Exp Minimax & KL Duality)
-
-For prevalence weights $w_j > 0$ ($\sum w_j = 1$), variant scores $s_j$, worst variant $j^*$, and $\beta > 0$:
-
-$$s_{j^*} \le S_\beta(s) \le \min\!\left(\sum_j w_j s_j,\; s_{j^*} + \frac{1}{\beta}\ln\frac{1}{w_{j^*}}\right), \qquad S_\beta(s) = \min_{q \in \Delta_m} \left(\sum_j q_j s_j + \frac{1}{\beta}\mathrm{KL}(q \| w)\right),$$
-
-uniquely attained at the adversarial tilted variant distribution $q^*_j \propto w_j e^{-\beta s_j}$.
-
-### Theorem 19.5 (Minimum Biochemical Selectivity Ratio Law)
-
-A concentration $C > 0$ achieving $E_{\mathrm{eff}}(C) \ge 1 - \varepsilon$ and $E_{\mathrm{tox}}(C) \le \delta$ ($\varepsilon, \delta \in (0, 1)$) exists **if and only if**
-
-$$\frac{\mathrm{IC}_{50,\mathrm{tox}}}{\mathrm{IC}_{50,\mathrm{eff}}} \ge \left(\frac{1 - \varepsilon}{\varepsilon}\right)^{1/h_{\mathrm{eff}}} \left(\frac{1 - \delta}{\delta}\right)^{1/h_{\mathrm{tox}}}.$$
+- Bliss 1939 (Ann. Appl. Biol. 26, 585-615) and Loewe 1953 (Arzneimittelforschung 3, 285-290, PubMed 13081480) (null models; page-level citations not checked); the comparison of Bliss and Loewe for Hill curves with equal slopes is standard in the synergy literature (e.g. the MuSyC framework of Meyer et al. 2019 discusses the two null models). Result 1 is an elementary computation.
+- Result 3: Eigen's error threshold (Eigen 1971) in the sharp-peak approximation is classical; the new content of this entry is only the Lean derivation from the replicator equation (replacing an earlier definition-by-cases).
+- Result 4: Gibbs variational principle (Donsker-Varadhan 1975 for the exponential-moment formula). Results 2 and 6: elementary.
+- Novelty recorded as `known`. The earlier text called the entry "new and sharpened"; this is withdrawn. Search record 2026-12-06: DOI titles of Bliss, Eigen, Meyer et al. and Donsker-Varadhan were verified through Crossref; no wider literature search was completed.
+- The earlier docstring promised a "variance-spread floor on escape loss"; it was never proved and has been removed.
 
 ## Verification
 
-- Formal Lean 4.34.1 / Mathlib proofs: [`Formal.Biophysics.DrugResist`](../../formal/Formal/Biophysics/DrugResist.lean) (audited strictly against `[propext, Classical.choice, Quot.sound]` in [`FormalTests.Axioms`](../../formal/FormalTests/Axioms.lean)).
-- Exact certificates and tests: [`solved/drug_resistance.py`](../../solved/drug_resistance.py) and [`tests/test_drug_resistance.py`](../../tests/test_drug_resistance.py).
+- Lean: `formal/Formal/Biophysics/DrugResist.lean`; imports `Formal.Stats.Divergence` for `finKL` and its nonnegativity.
+- Python (`tests/test_drug_resistance.py`): the closed-form Loewe effect against bisection on the isobole equation; the Bliss minus Loewe identity in 40-digit arithmetic and the `ab = 2` sign rule; the population escape probability against enumeration of all `2^N` lineage outcomes;
+  the replicator fixed point, sign pattern and RK4 trajectories started at several points; a float power-iteration oracle for the full Hamming-class quasispecies (with back-mutation) showing the master fraction is at least the neglected-back-mutation value
+  and positive beyond the threshold; random-distribution check of the uniqueness of the Gibbs minimizer; a high-precision grid scan of the Hill window; input validation.
+
+## Scope and limitations
+
+- Equilibrium Hill pharmacology and a one-dimensional replicator model; no pharmacokinetics, no pharmacodynamic validation, and no claim about any drug or therapy.
+- The Eigen threshold is a statement about the sharp-peak replicator equation without back-mutation; it is not a theorem about the full quasispecies model at finite length.
+- Global convergence of replicator trajectories is not formalized (only the fixed points and signs of the vector field).

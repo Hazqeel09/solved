@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+import random
 import unittest
 from fractions import Fraction
 
 from solved.wyman_linkage import (
     apparent_ka_ratio_exact,
+    bind_poly_exact,
+    cooperative_unbound_coeffs,
+    enumerate_site_states_poly,
+    independent_sites_poly,
     max_multisite_switch_at_retention,
     mean_protons_exact,
     min_sites_for_switch,
@@ -14,6 +19,7 @@ from solved.wyman_linkage import (
     site_retention_exact,
     site_switch_exact,
     solubility_permeability_exact,
+    switch_ratio_gap_cooperative,
 )
 
 
@@ -94,7 +100,90 @@ class WymanLinkageTests(unittest.TestCase):
         self.assertLessEqual(s_ratio, h2 / h1)
         self.assertEqual(s_ratio * f_ratio, Fraction(1))
 
+    def test_independent_sites_polynomial_matches_microstate_enumeration(self) -> None:
+        """Oracle: brute-force sum over 2^k protonation microstates equals the expanded product."""
+        rng = random.Random(20261206)
+        for _ in range(25):
+            k = rng.randint(1, 5)
+            consts = [Fraction(rng.randint(1, 50), rng.randint(1, 50)) for _ in range(k)]
+            h = Fraction(rng.randint(1, 30), rng.randint(1, 30))
+            self.assertEqual(
+                bind_poly_exact(independent_sites_poly(consts), h),
+                enumerate_site_states_poly(consts, h),
+            )
+
+    def test_global_ceiling_holds_for_random_coupled_polynomials_exactly(self) -> None:
+        rng = random.Random(7)
+        for _ in range(200):
+            k = rng.randint(1, 5)
+            b = [Fraction(rng.randint(0, 9), rng.randint(1, 5)) for _ in range(k + 1)]
+            u = [Fraction(rng.randint(0, 9), rng.randint(1, 5)) for _ in range(k + 1)]
+            if not any(b) or not any(u):
+                continue
+            h1 = Fraction(rng.randint(1, 40), rng.randint(1, 40))
+            h2 = h1 * (1 + Fraction(rng.randint(0, 30), rng.randint(1, 6)))
+            ratio = apparent_ka_ratio_exact(b, u, h1, h2)
+            r = h2 / h1
+            self.assertLessEqual(ratio, r**k)
+            self.assertGreaterEqual(ratio, r ** (-k))
+
+    def test_global_ceiling_constant_cannot_be_lowered(self) -> None:
+        """Supremum family P_B = 1, P_U = 1 + A h^k: gap = (r^k - 1) / (1 + A h1^k)."""
+        for k in (1, 2, 3, 6):
+            h1, h2 = Fraction(1, 10), Fraction(3, 5)
+            r = h2 / h1
+            for a in (Fraction(1, 3), Fraction(1), Fraction(10**3), Fraction(10**9)):
+                gap = switch_ratio_gap_cooperative(k, a, h1, h2)
+                self.assertEqual(gap, (r**k - 1) / (1 + a * h1**k))
+                self.assertGreater(gap, 0)  # the bound is not attained when h1 < h2
+            eps = Fraction(1, 10**6)
+            a_lean = r**k / (eps * h1**k)  # the choice used in the Lean proof
+            self.assertLess(switch_ratio_gap_cooperative(k, a_lean, h1, h2), eps)
+        # degenerate window h1 == h2: ratio is 1 = r^k and the gap is 0
+        self.assertEqual(switch_ratio_gap_cooperative(2, Fraction(5), Fraction(1), Fraction(1)), 0)
+        self.assertEqual(cooperative_unbound_coeffs(2, 4), [1, 0, 4])
+
+    def test_single_site_ceiling_against_grid_scan(self) -> None:
+        """Oracle: dense exact grid over K_U never exceeds the closed-form optimum."""
+        h1, h2, rho = Fraction(1), Fraction(16), Fraction(9)
+        opt = Fraction(169, 49)
+        best = max(
+            site_switch_exact(Fraction(i, 60), rho * Fraction(i, 60), h1, h2) for i in range(1, 600)
+        )
+        self.assertLessEqual(best, opt)
+        self.assertEqual(
+            site_switch_exact(Fraction(4, 3), 12, h1, h2), opt
+        )  # K_U = 4/3 is on the grid
+        # rho = 1: no shift budget, so no switch at all
+        self.assertEqual(site_switch_exact(Fraction(2), Fraction(2), h1, h2), 1)
+
+    def test_pareto_deficit_identity_exact(self) -> None:
+        rng = random.Random(11)
+        for _ in range(100):
+            ku = Fraction(rng.randint(1, 30), rng.randint(1, 10))
+            kb = ku * Fraction(rng.randint(1, 20), rng.randint(1, 5))
+            kb = max(kb, ku)
+            h1 = Fraction(rng.randint(1, 30), rng.randint(1, 10))
+            h2 = h1 * Fraction(rng.randint(1, 40), rng.randint(1, 5))
+            if h2 < h1:
+                h2 = h1
+            r = h2 / h1
+            u, v = h1 / ku, h1 / kb
+            lhs = (r - (r - 1) * site_retention_exact(ku, kb, h1)) - site_switch_exact(
+                ku, kb, h1, h2
+            )
+            self.assertEqual(lhs, r * (r - 1) * v * (u - v) / ((1 + u) * (1 + r * v)))
+            self.assertGreaterEqual(lhs, 0)
+        # deficit is zero when K_U == K_B (no switch, retention 1)
+        self.assertEqual(site_switch_exact(3, 3, 1, 9) + 8 * site_retention_exact(3, 3, 1), 9)
+
     def test_input_validation(self) -> None:
+        with self.assertRaises(ValueError):
+            independent_sites_poly([0])
+        with self.assertRaises(ValueError):
+            cooperative_unbound_coeffs(0, 1)
+        with self.assertRaises(ValueError):
+            enumerate_site_states_poly([1], 0)
         with self.assertRaises(ValueError):
             optimal_single_site_switch(6.0, 7.4, 1.0)
         with self.assertRaises(ValueError):
