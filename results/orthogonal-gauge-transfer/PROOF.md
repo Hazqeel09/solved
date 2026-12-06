@@ -1,22 +1,75 @@
-# Orthogonal Gauge Invariance, Scaled Procrustes Transport, GLU Morph Equivalence, and CKA Decoupling
+# RMSNorm orthogonal gauge invariance, optimal scalar rescaling, orthogonal-transport consistency, FFN-to-GLU identity, and linear CKA
 
-## 1. Statement of the Problem
+## Setting
 
-Representational alignment, computational invariance, and architecture-preserving weight transformations across neural models rely on orthogonal symmetries and inner-product geometry. We prove five exact algebraic results:
+Real matrices and vectors. `Q` is *orthogonal* when `Q^T Q = I` (square, hence also `Q Q^T = I`).
+`RMSNorm_eps(x) = x / sqrt(eps + ||x||^2/d)`. For data matrices `X : n x p`, `Y : n x q` (rows are the
+same `n` examples; columns are features, assumed **column-centred** for the intended use of CKA), linear
+CKA (Kornblith et al. 2019, eq. 4) is
+`CKA(X,Y) = ||X^T Y||_F^2 / (||X^T X||_F ||Y^T Y||_F)`.
+The *direct-transfer error* between representations of equal shape is `||X - Y||_F^2` (using one
+representation in place of the other with no fitted map). This is a definition chosen here to make the
+decoupling statement precise, not a quantity from the literature.
 
-1. **RMSNorm Orthogonal Equivariance & Residual-Stream Gauge Invariance:** For any left-orthogonal matrix $Q \in \mathbb{R}^{d \times d}$ ($Q^\top Q = I$), any $\varepsilon \in \mathbb{R}$, and any residual block $y = W_{\mathrm{out}} f(W_{\mathrm{in}} \mathrm{RMSNorm}_\varepsilon(x))$, rotating coordinates satisfies $\|Q x\|_2^2 = \|x\|_2^2$, $\mathrm{RMSNorm}_\varepsilon(Q x) = Q\,\mathrm{RMSNorm}_\varepsilon(x)$, and the gauge-transformed weights $(W_{\mathrm{in}} Q^\top, Q W_{\mathrm{out}})$ yield exact output equivalence
-   $$Q^\top (Q W_{\mathrm{out}}) f\bigl((W_{\mathrm{in}} Q^\top)\,\mathrm{RMSNorm}_\varepsilon(Q x)\bigr) = W_{\mathrm{out}} f\bigl(W_{\mathrm{in}}\,\mathrm{RMSNorm}_\varepsilon(x)\bigr)$$
-   for every nonlinearity $f$.
-2. **Exact Scaled Procrustes Global Optimal Scale & Pythagorean Excess:** In any real inner product space, for $u \ne 0$ and $y$, the unique globally optimal scalar $s^* = \langle u, y\rangle / \|u\|^2$ satisfies the exact Pythagorean identity
-   $$\|s u - y\|^2 = \|s^* u - y\|^2 + (s - s^*)^2 \|u\|^2 \ge \|s^* u - y\|^2 \qquad (\forall s \in \mathbb{R}).$$
-3. **$N$-Model Universe Cycle Consistency & Chained Transfer Triangle Bound:** If $N$ models align to a shared canonical space via orthogonal maps $\Omega_m$ ($\Omega_m^\top \Omega_m = \Omega_m \Omega_m^\top = I$), the induced pairwise transports $T_{m \to n} = \Omega_n \Omega_m^\top$ obey exact self-consistency $T_{m \to m} = I$ and cycle consistency $T_{b \to c} T_{a \to b} = T_{a \to c}$. Furthermore, for any $L$-Lipschitz map $T_{BC}$, chained transfer satisfies $\|T_{BC}(T_{AB} x_A) - x_C\| \le L \|T_{AB} x_A - x_B\| + \|T_{BC} x_B - x_C\|$.
-4. **Exact FFN-to-GLU Architecture Morph Equivalence:** For a gated linear unit $\mathrm{GLU}(x) = W_{\mathrm{down}}\bigl(\phi(W_{\mathrm{gate}} x) \odot (W_{\mathrm{up}} x + b_{\mathrm{up}})\bigr)$, setting $W_{\mathrm{up}} = 0$ and $b_{\mathrm{up}} = \mathbf{1}$ makes the GLU layer identically equal to the standard two-layer feedforward network $W_{\mathrm{down}} \phi(W_{\mathrm{gate}} x)$ at every input $x$.
-5. **Linear CKA Invariance vs. Direct-Transfer Decoupling:** Centered Kernel Alignment (CKA) is invariant under arbitrary positive isotropic scaling ($Y = c X$ with $c > 0$) and orthogonal rotation ($Y = Q X$), yet the exact direct-transfer MSE $\|c Q X - X\|_F^2$ grows unboundedly with $c$ (e.g., $(c - 1)^2 \|X\|_F^2$ when $Q = I$) and reaches $4\|X\|_F^2$ under sign flip $Q = -I$ while CKA remains identically $1$.
+## Results
 
-## 2. Proofs
+1. **RMSNorm equivariance and residual-stream gauge** (SliceGPT, Ashkboos et al. 2024, Sec. 3): for orthogonal
+   `Q`, `||Qx||^2 = ||x||^2`, `RMSNorm(Qx) = Q RMSNorm(x)`, and
+   `Q^T (Q W_out) f((W_in Q^T) RMSNorm(Qx)) = W_out f(W_in RMSNorm(x))` for every `f`.
+   Lean: `rmsnorm_orthogonal_equivar`. (Elementary.)
+2. **Optimal scalar rescaling** (one-parameter least squares; this is *not* the orthogonal Procrustes problem):
+   for `u != 0`, `s* = <u,y>/||u||^2` satisfies `||s u - y||^2 = ||s* u - y||^2 + (s - s*)^2 ||u||^2` for all `s`.
+   Lean: `optimal_scalar_scale_pythagoras` (renamed from `scaled_procrustes_opt_scale`).
+3. **Transport consistency** (elementary): for orthogonal `Omega_m`, `T_{m->n} = Omega_n Omega_m^T` has
+   `T_{m->m} = I` and `T_{b->c} T_{a->b} = T_{a->c}`; and if `T_BC` is `L`-Lipschitz,
+   `||T_BC(T_AB x) - z|| <= L ||T_AB x - y|| + ||T_BC y - z||`. Lean: `chained_transfer_triangle`.
+4. **FFN-to-GLU identity and block drop** (elementary): with gate `W_gate = 0`, `b_gate = c 1`, `sigma(c) != 0`
+   and value weights `W/sigma(c)`, `b/sigma(c)`, the GLU coordinate equals `W x + b`; and if `||u|| = ||u+f|| = r`,
+   `<u,u+f> = r^2 cos(theta)` then `||f||^2 = 2 r^2 (1 - cos theta)`. Lean: `glu_morph_exact_equivalence`.
+5. **Linear CKA: invariance** (Kornblith et al. 2019, Sec. 3): for orthogonal `Q`, `R` and `c, c' != 0`,
+   `CKA(c X Q, c' Y R) = CKA(X, Y)`. Lean: `cka_orthogonal_scale_invariant` (support: `frobSq_orth_mul_left`,
+   `frobSq_orth_mul_right`, `frobSq_smul`, `gram_transform`, `frobSq_gram_transform`, `frobSq_eq_trace`).
+6. **CKA does not control direct transfer:** if `X != 0` (`||X||_F^2 > 0`) then `CKA(X, X) = 1`
+   (`cka_self_eq_one`); for `Y = -X`: `CKA(X,Y) = 1` and `||X - Y||_F^2 = 4 ||X||_F^2`; and for every bound `B`
+   there is `c != 0` with `CKA(X, cX) = 1` and `||X - cX||_F^2 > B` (`||X - cX||_F^2 = (1-c)^2 ||X||_F^2`).
+   Lean: `cka_direct_transfer_decoupling`. Concrete instance (`n = 2`, one feature, `X = (1,-1)^T`, centred, `||X||_F^2 = 2`):
+   `CKA = 1`, direct-transfer error `8`: `cka_decoupling_instance`.
 
-Theorem 1 uses $(Q x)^\top (Q x) = x^\top (Q^\top Q) x = x^\top x$, linearity of $Q$, and matrix associativity $(W_{\mathrm{in}} Q^\top) Q = W_{\mathrm{in}}$, $Q^\top (Q W_{\mathrm{out}}) = W_{\mathrm{out}}$. Theorem 2 expands $\|t u - y\|^2 = t^2 \|u\|^2 - 2 t \langle u, y\rangle + \|y\|^2$ and completes the square at $s^* = \langle u, y\rangle / \|u\|^2$. Theorem 3 simplifies $\Omega_c \Omega_b^\top \Omega_b \Omega_a^\top = \Omega_c \Omega_a^\top$ and applies the triangle inequality together with the $L$-Lipschitz bound. Theorem 4 evaluates $0 \cdot x + 1 = 1$ coordinatewise in the Hadamard product. Theorem 5 computes the Frobenius inner products $\langle c^2 G, G\rangle_F / (\|c^2 G\|_F \|G\|_F) = 1$ directly while evaluating $\|c u - u\|^2 = (c - 1)^2 \|u\|^2$ and $\|-u - u\|^2 = 4\|u\|^2$.
+## Proofs
 
-## 3. Literature Context
+1. `||Qx||^2 = x^T Q^T Q x`; scalar factor commutes with `Q`; `(W_in Q^T) Q = W_in`, `Q^T Q W_out = W_out`.
+2. Expand `||t u - y||^2 = t^2||u||^2 - 2t<u,y> + ||y||^2` and complete the square.
+3. Associativity and `Omega^T Omega = I`; triangle inequality with the Lipschitz bound.
+4. Algebra `sigma(c) * (W x/sigma(c) + b/sigma(c)) = W x + b`; expand `||u+f||^2` and `<u,u+f>`.
+5. `(cXQ)^T (c'YR) = c c' Q^T (X^T Y) R`; `||Q^T M R||_F^2 = ||M||_F^2` for orthogonal `Q`, `R` (trace cyclicity,
+   `Q Q^T = I`); likewise for `X^T X`, `Y^T Y` with scalars `c^2`, `c'^2` (their norms square-root to `c^2`, `c'^2`); the factors cancel.
+6. `CKA(X,X) = ||X^T X||_F^2 / ||X^T X||_F^2 = 1` when `X^T X != 0`, which follows from `||X||_F^2 = tr(X^T X) > 0`;
+   then apply 5 with `Q = R = I`, `c = 1`, and compute `X - cX = (1-c) X`. If `X` is centred then so is `cX`, `-X`, so the examples
+   are legitimate CKA inputs; the Lean theorem itself does not require centring.
 
-Computational orthogonal invariance of RMSNorm-equipped residual networks was established in SliceGPT by Ashkboos et al. (2024, *ICLR 2024*, [https://arxiv.org/abs/2401.15024](https://arxiv.org/abs/2401.15024)). Linear CKA representational similarity and its scale/orthogonal invariances were analyzed by Kornblith et al. (2019, *ICML 2019*, [https://arxiv.org/abs/1905.00414](https://arxiv.org/abs/1905.00414)).
+## Novelty and prior work
+
+Known. Invariance of CKA to orthogonal transformations and isotropic scaling is stated and proved in
+Kornblith et al. 2019 (Sec. 3 and Appendix); RMSNorm/orthogonal gauge is the computational-invariance
+argument of SliceGPT (arXiv 2401.15024) and QuaRot (arXiv 2404.00456); items 2-4 are elementary. The
+observation that CKA `= 1` is compatible with arbitrarily large `||X - Y||_F` is immediate from the
+invariances. Novelty: **known**; no new research claim. No novelty search was performed.
+
+## Verification
+
+Lean: `formal/Formal/Stats/OrthoGauge.lean`. Python: `solved/ortho_gauge.py`, `tests/test_ortho_gauge.py`:
+exact rational CKA squared (`CKA^2` is rational) computed two independent ways (feature-space formula and
+the kernel formula `tr(KL)^2/(tr(K^2) tr(L^2))` with `K = XX^T`, `L = YY^T`), invariance checks with exact rational
+orthogonal matrices (Pythagorean rotations, permutation, reflection) and scalings including negative ones, the
+decoupling example with exact errors, CKA values `0` and `1/16` for hand-computed unrelated pairs,
+a property check `0 <= CKA^2 <= 1` on random centred data (not proved in Lean), input validation
+(non-centred, zero representation, non-orthogonal `Q`, shape mismatch).
+
+## Scope and limitations
+
+- `CKA <= 1` (a Cauchy-Schwarz fact, Kornblith et al.) is not formalized; only used as a Python property test.
+- CKA is defined by its formula for any pair of matrices; centring is a precondition of the intended use, not enforced in Lean.
+- Result 6 shows CKA does not control the *identity-map* transfer error; a fitted (e.g. linear regression) transfer map would
+  behave differently, and nothing is claimed about it.
+- Results 1, 3, 4 are elementary identities; nothing about trained models or quantization is claimed.
+- The orthogonal Procrustes problem (Schoenemann 1966) is not formalized.

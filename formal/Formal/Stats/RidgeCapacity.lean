@@ -3,15 +3,16 @@ import Mathlib
 /-!
 # Ridge Optimality, Sherman–Morrison Inversion, OBS Pruning, and Rank-Capacity Floors
 
-Formalizes exact closed-form linear/second-order weight-fitting and capacity-diagnosis
+Formalizes closed-form linear/second-order weight-fitting and capacity-diagnosis
 identities:
 1. Ridge regression normal-equation global optimality and exact quadratic excess;
 2. Exact Sherman–Morrison rank-one matrix inverse update `(A + s u vᵀ)⁻¹`;
-3. Exact spectral effective degrees-of-freedom monotonicity and ridge shrinkage monotonicity;
+3. Monotonicity of the (defined) spectral effective degrees of freedom and ridge shrinkage monotonicity;
 4. Optimal Brain Surgeon (Hassibi–Stork 1993) exact closed-form single-weight pruning loss
    `ΔL* = w_q² / (2 (H⁻¹)_{qq})`;
-5. Eckart–Young–Mirsky Frobenius rank-capacity residual floor `‖Y - Ŷ‖_F² ≥ ∑_{j ≥ r} σ_j²`
-   via Bessel's inequality and rearrangement.
+5. Rank-`r` residual floor `∑_{j ≥ r} σ_j² ≤ ∑_j ‖σ_j u_j - ŷ_j‖²` for SVD-form targets (the
+   Bessel and rearrangement lemma behind Eckart–Young–Mirsky; the theorem itself is in
+   `Formal.Stats.EckartYoung`).
 -/
 
 open scoped BigOperators
@@ -365,14 +366,18 @@ theorem obs_quadratic_pruning {p : ℕ}
   have hη_nn : 0 ≤ η ⬝ᵥ H.mulVec η := hpsd η
   linarith
 
-/-- **Theorem 5 (Eckart–Young–Mirsky Frobenius Rank-Capacity Residual Floor).**
+/-- **Lemma 5 (Rank-`r` residual floor for targets with orthonormal left singular directions).**
+This is the Bessel-plus-rearrangement step used in the proof of Eckart–Young–Mirsky; it is NOT the
+Eckart–Young–Mirsky theorem itself (that theorem, for an arbitrary matrix, is
+`Formal.Stats.EckartYoung.eym_lower_bound`, which reduces to this lemma via the SVD).
+Here the target is already given in SVD form `σ j • u j` with orthonormal `u`.
 Let `u : Fin m → E` be orthonormal singular directions in a real inner-product space `E`
 with non-increasing singular values `σ : Fin m → ℝ` (`σ j ≥ 0`, `j₁ ≤ j₂ → σ j₂ ≤ σ j₁`),
 and let `e : Fin r → E` be ANY orthonormal basis of a rank-`r` bottleneck subspace `U`
 (`r ≤ m`). Then for ANY approximations `yHat : Fin m → E` lying in `span(e)` (with
 coordinates `yHat j = ∑ l, c j l • e l`), the total Frobenius squared error obeys
 `∑_{j ≥ r} (σ j)² ≤ ∑_j ‖σ j • u j - yHat j‖²`. -/
-theorem rank_capacity_floor {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+theorem rank_floor_orthonormal_targets {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {m r : ℕ} (hrm : r ≤ m)
     (u : Fin m → E) (hu_norm : ∀ j, ‖u j‖ = 1)
     (hu_orth : ∀ i j, i ≠ j → @inner ℝ E _ (u i) (u j) = 0)

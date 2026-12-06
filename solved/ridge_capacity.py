@@ -2,7 +2,7 @@
 
 Covers ridge normal-equation global optimality, exact rank-one Sherman-Morrison
 matrix inversion, spectral effective degrees of freedom, Optimal Brain Surgeon
-single-weight pruning loss, and Eckart-Young-Mirsky Frobenius rank-capacity floors.
+single-weight pruning loss, and exact certificates for the Eckart-Young-Mirsky theorem.
 """
 
 from __future__ import annotations
@@ -143,10 +143,94 @@ def obs_pruning_certificate_exact(
 def rank_capacity_tail_floor_exact(
     singular_values: Sequence[int | Fraction], rank_limit: int
 ) -> Fraction:
-    """Return exact Eckart-Young-Mirsky squared Frobenius residual floor `sum_{j >= r} sigma_j^2`."""
+    """Return the tail energy `sum_{j >= r} sigma_j^2` of the given singular values.
+
+    This only sums a supplied list; it does not compute singular values of a matrix.  Use
+    `eym_certificate_exact` for a matrix built from an explicit SVD.
+    """
     if rank_limit < 0:
         raise ValueError("rank_limit must be non-negative")
     svs = sorted((_as_fraction(s) for s in singular_values), reverse=True)
     if any(s < 0 for s in svs):
         raise ValueError("singular values must be non-negative")
     return sum((s * s for s in svs[rank_limit:]), Fraction(0))
+
+
+def frobenius_sq_exact(matrix: Sequence[Sequence[int | Fraction]]) -> Fraction:
+    """Return the exact squared Frobenius norm `sum_ij M_ij^2`."""
+    if not matrix or not matrix[0]:
+        raise ValueError("matrix must be non-empty")
+    n = len(matrix[0])
+    if any(len(row) != n for row in matrix):
+        raise ValueError("matrix must be rectangular")
+    return sum((_as_fraction(x) ** 2 for row in matrix for x in row), Fraction(0))
+
+
+def matrix_rank_exact(matrix: Sequence[Sequence[int | Fraction]]) -> int:
+    """Return the exact rank over the rationals (Gaussian elimination in `Fraction`)."""
+    if not matrix or not matrix[0]:
+        raise ValueError("matrix must be non-empty")
+    n = len(matrix[0])
+    if any(len(row) != n for row in matrix):
+        raise ValueError("matrix must be rectangular")
+    rows = [[_as_fraction(x) for x in row] for row in matrix]
+    rank = 0
+    for col in range(n):
+        pivot = next((r for r in range(rank, len(rows)) if rows[r][col] != 0), None)
+        if pivot is None:
+            continue
+        rows[rank], rows[pivot] = rows[pivot], rows[rank]
+        for r in range(len(rows)):
+            if r != rank and rows[r][col] != 0:
+                factor = rows[r][col] / rows[rank][col]
+                rows[r] = [a - factor * b for a, b in zip(rows[r], rows[rank])]
+        rank += 1
+    return rank
+
+
+def eym_certificate_exact(
+    left_vectors: Sequence[Sequence[int | Fraction]],
+    singular_values: Sequence[int | Fraction],
+    right_vectors: Sequence[Sequence[int | Fraction]],
+    rank_limit: int,
+) -> tuple[list[list[Fraction]], list[list[Fraction]], Fraction]:
+    """Build `A = sum_j sigma_j u_j v_j^T` and its truncated SVD `B`, return `(A, B, tail)`.
+
+    `left_vectors` (in R^m) and `right_vectors` (in R^n) must each be exactly orthonormal and the
+    singular values non-negative and non-increasing.  The certificate checks, in exact rational
+    arithmetic, that `rank(B) <= r` and `||A - B||_F^2 = sum_{j >= r} sigma_j^2`
+    (attainment in the Eckart-Young-Mirsky theorem).
+    """
+    k = len(singular_values)
+    if k == 0 or len(left_vectors) != k or len(right_vectors) != k:
+        raise ValueError("need matching, non-empty lists of u_j, sigma_j, v_j")
+    if rank_limit < 0:
+        raise ValueError("rank_limit must be non-negative")
+    sig = [_as_fraction(s) for s in singular_values]
+    if any(s < 0 for s in sig) or any(sig[i] < sig[i + 1] for i in range(k - 1)):
+        raise ValueError("singular values must be non-negative and non-increasing")
+    us = [[_as_fraction(x) for x in u] for u in left_vectors]
+    vs = [[_as_fraction(x) for x in v] for v in right_vectors]
+    m, n = len(us[0]), len(vs[0])
+    for family, dim in ((us, m), (vs, n)):
+        if any(len(vec) != dim for vec in family):
+            raise ValueError("vectors in a family must share one length")
+        for i in range(k):
+            for j in range(k):
+                expected = Fraction(1 if i == j else 0)
+                if _dot(family[i], family[j]) != expected:
+                    raise ValueError("singular vector families must be exactly orthonormal")
+    a = [[Fraction(0)] * n for _ in range(m)]
+    b = [[Fraction(0)] * n for _ in range(m)]
+    for j in range(k):
+        for i in range(m):
+            for t in range(n):
+                term = sig[j] * us[j][i] * vs[j][t]
+                a[i][t] += term
+                if j < rank_limit:
+                    b[i][t] += term
+    tail = rank_capacity_tail_floor_exact(sig, rank_limit)
+    resid = frobenius_sq_exact([[a[i][t] - b[i][t] for t in range(n)] for i in range(m)])
+    if resid != tail or matrix_rank_exact(b) > rank_limit:
+        raise AssertionError("Eckart-Young-Mirsky attainment certificate failed")
+    return a, b, tail

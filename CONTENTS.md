@@ -245,10 +245,10 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Screening cascades, two-model control variates, right-censoring, and the Scarf/Lo expected-improvement bound](results/multifidelity-funnel-barriers/PROOF.md) | proof-draft | complete |
 | [Split leakage, Kish design effect, isotropic projection nulls, McShane-Whitney envelopes, and ridge leave-one-out](results/split-leakage-barriers/PROOF.md) | proof-draft | complete |
 | [e-value validity, self-consistent e-BH FDR control, test-supermartingale anytime validity, and selection ceilings](results/anytime-evalue-barriers/PROOF.md) | proof-draft | complete |
-| [Ridge optimality, Sherman-Morrison inversion, OBS pruning, and rank-capacity floors](results/ridge-loo-capacity-barriers/PROOF.md) | proof-draft | complete |
-| [RMSNorm orthogonal gauge invariance, scaled Procrustes transport, GLU morphs, and CKA decoupling](results/orthogonal-gauge-transfer/PROOF.md) | proof-draft | complete |
+| [Ridge optimality, Sherman-Morrison inversion, OBS pruning, and the Eckart-Young-Mirsky theorem (no leave-one-out result)](results/ridge-loo-capacity-barriers/PROOF.md) | proof-draft | complete |
+| [RMSNorm orthogonal gauge invariance, optimal scalar rescaling, transport consistency, FFN-to-GLU identity, and linear CKA invariance and decoupling](results/orthogonal-gauge-transfer/PROOF.md) | proof-draft | complete |
 | [Online e-LOND arbitrary-dependence FDR, Amdahl and Roofline ceilings, and successive halving budgets](results/online-elond-barriers/PROOF.md) | proof-draft | complete |
-| [Attention window truncation, softmax Lipschitz stability, Dobrushin collapse, and linear-attention rank walls](results/attention-geometry-barriers/PROOF.md) | proof-draft | complete |
+| [Attention window truncation, softmax stability, iterated Dobrushin contraction, and the rank-d linear-attention wall](results/attention-geometry-barriers/PROOF.md) | proof-draft | complete |
 | [Generator-vs-selector regret decomposition, Best-of-K sample walls, and scorer noise bounds](results/generator-selector-barriers/PROOF.md) | proof-draft | complete |
 | [Bregman mirror descent, Hoeffding MGF, Hedge regret, and curvature-sharpened submodular greedy](results/mirror-descent-barriers/PROOF.md) | proof-draft | complete |
 | [Event-stream spectral discrimination, Nyquist aliasing, frequency CRLB, and Wald stopping barriers](results/event-spectral-discrimination-barriers/PROOF.md) | proof-draft | complete |
@@ -299,7 +299,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Compositional weight-perturbation propagation, Schur spectral bounds, and quantization ceilings](results/weight-perturbation-barriers/PROOF.md) | proof-draft | complete |
+| [Weight-perturbation bounds: Schur norm certificate, layer and depth propagation, quantization ceiling, Net2WiderNet widening, and argmax margin stability](results/weight-perturbation-barriers/PROOF.md) | proof-draft | complete |
 | [Floating-point precision drift, hybrid trunk-denoiser bounds, sub-ULP walls, and double rounding](results/precision-diffusion-barriers/PROOF.md) | proof-draft | complete |
 | [Sterbenz exact subtraction, Boldo-Melquiond round-to-odd, and quantization margin barriers](results/ieee-round-to-odd-sterbenz/PROOF.md) | proof-draft | complete |
 

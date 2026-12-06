@@ -1,8 +1,8 @@
 """Exact rational and numerical certificates for orthogonal gauge invariance and transfer.
 
-Covers RMSNorm orthogonal equivariance, scaled Procrustes optimal global scale and
-Pythagorean excess, N-model universe cycle consistency, FFN-to-GLU exact morphism
-equivalence, and representation-similarity vs. functional-transfer decoupling.
+Covers RMSNorm orthogonal equivariance, least-squares optimal scalar rescaling with
+Pythagorean excess, N-model universe cycle consistency, FFN-to-GLU morphism equivalence,
+and exact linear CKA (Kornblith et al. 2019) with its invariances and direct-transfer error.
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ def rmsnorm_numeric(vec: Sequence[float], eps: float = 1e-6) -> list[float]:
     return [x * scale for x in vec]
 
 
-def scaled_procrustes_optimal_scale_exact(
+def optimal_scalar_scale_exact(
     u: Sequence[int | Fraction], y: Sequence[int | Fraction]
 ) -> tuple[Fraction, Fraction]:
     """Return `(s_star, min_sq_residual)` minimizing `||s * u - y||_2^2`."""
@@ -108,10 +108,83 @@ def glu_morph_output_exact(
     return ffn, glu
 
 
-def cka_transfer_decoupling_witness_exact(
-    shared_dim: int,
-) -> tuple[Fraction, Fraction]:
-    """Return `(cosine_similarity, task_readout_product)` for the exact `(d + 1)` witness."""
-    if shared_dim < 1:
-        raise ValueError("shared_dim must be at least 1")
-    return Fraction(shared_dim - 1, shared_dim + 1), Fraction(-1)
+Matrix = Sequence[Sequence[int | Fraction]]
+
+
+def _frac_matrix(mat: Matrix, name: str) -> list[list[Fraction]]:
+    if not mat or not mat[0]:
+        raise ValueError(f"{name} must be non-empty")
+    width = len(mat[0])
+    if any(len(r) != width for r in mat):
+        raise ValueError(f"{name} must be rectangular")
+    return [[_as_fraction(x) for x in r] for r in mat]
+
+
+def frobenius_sq_exact(mat: Matrix) -> Fraction:
+    """Return the exact squared Frobenius norm."""
+    m = _frac_matrix(mat, "matrix")
+    return sum((x * x for r in m for x in r), Fraction(0))
+
+
+def is_column_centered(x: Matrix) -> bool:
+    """Return True iff every column of `x` sums to exactly zero."""
+    m = _frac_matrix(x, "x")
+    return all(sum((m[i][j] for i in range(len(m))), Fraction(0)) == 0 for j in range(len(m[0])))
+
+
+def linear_cka_squared_exact(x: Matrix, y: Matrix) -> Fraction:
+    """Return `CKA(X, Y)^2` for linear CKA on column-centred `X (n x p)`, `Y (n x q)`.
+
+    CKA = ||X^T Y||_F^2 / (||X^T X||_F ||Y^T Y||_F), so its square is rational.  Raises if the
+    data are not column-centred or if either Gram matrix vanishes.
+    """
+    xf, yf = _frac_matrix(x, "x"), _frac_matrix(y, "y")
+    if len(xf) != len(yf):
+        raise ValueError("X and Y must have the same number of rows")
+    if not is_column_centered(xf) or not is_column_centered(yf):
+        raise ValueError("data matrices must be column-centred")
+    xtx = frobenius_sq_exact(_mat_mul(_transpose(xf), xf))
+    yty = frobenius_sq_exact(_mat_mul(_transpose(yf), yf))
+    if xtx == 0 or yty == 0:
+        raise ValueError("CKA is undefined for a zero representation")
+    xty = frobenius_sq_exact(_mat_mul(_transpose(xf), yf))
+    return xty * xty / (xtx * yty)
+
+
+def linear_cka_squared_via_kernels_exact(x: Matrix, y: Matrix) -> Fraction:
+    """Independent derivation: `tr(KL)^2 / (tr(K K) tr(L L))` with `K = X X^T`, `L = Y Y^T`."""
+    xf, yf = _frac_matrix(x, "x"), _frac_matrix(y, "y")
+    if len(xf) != len(yf):
+        raise ValueError("X and Y must have the same number of rows")
+    k = _mat_mul(xf, _transpose(xf))
+    l_mat = _mat_mul(yf, _transpose(yf))
+    n = len(k)
+    hsic = sum((k[i][j] * l_mat[i][j] for i in range(n) for j in range(n)), Fraction(0))
+    kk = sum((k[i][j] ** 2 for i in range(n) for j in range(n)), Fraction(0))
+    ll = sum((l_mat[i][j] ** 2 for i in range(n) for j in range(n)), Fraction(0))
+    if kk == 0 or ll == 0:
+        raise ValueError("CKA is undefined for a zero representation")
+    return hsic * hsic / (kk * ll)
+
+
+def direct_transfer_error_exact(x: Matrix, y: Matrix) -> Fraction:
+    """Return the direct-transfer squared error `||X - Y||_F^2` (same shape required)."""
+    xf, yf = _frac_matrix(x, "x"), _frac_matrix(y, "y")
+    if len(xf) != len(yf) or len(xf[0]) != len(yf[0]):
+        raise ValueError("direct transfer needs matrices of equal shape")
+    return sum(((a - b) ** 2 for ra, rb in zip(xf, yf) for a, b in zip(ra, rb)), Fraction(0))
+
+
+def transform_representation_exact(
+    x: Matrix, q: Matrix, scale: int | Fraction
+) -> list[list[Fraction]]:
+    """Return `scale * X Q` after checking `Q^T Q = I` exactly."""
+    xf, qf = _frac_matrix(x, "x"), _frac_matrix(q, "q")
+    p = len(qf)
+    if len(xf[0]) != p or any(len(r) != p for r in qf):
+        raise ValueError("q must be square with size equal to the feature dimension")
+    gram = _mat_mul(_transpose(qf), qf)
+    if gram != [[Fraction(int(i == j)) for j in range(p)] for i in range(p)]:
+        raise ValueError("q must be exactly orthogonal")
+    s = _as_fraction(scale)
+    return [[s * v for v in r] for r in _mat_mul(xf, qf)]

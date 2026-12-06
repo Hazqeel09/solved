@@ -1,23 +1,91 @@
-# Ridge Optimality, Sherman–Morrison Inversion, OBS Pruning, and Rank-Capacity Floors
+# Ridge optimality, Sherman-Morrison, spectral degrees of freedom, OBS pruning, and the Eckart-Young-Mirsky theorem
 
-## 1. Statement of the Problem
+Note on the identifier: the entry id contains "loo" for historical reasons. **This entry contains no
+leave-one-out theorem.** Ridge LOO identities (via Sherman-Morrison) are not proved here.
 
-Closed-form linear fitting, second-order weight pruning, and low-rank bottleneck diagnosis rely on exact quadratic and spectral identities. We prove five exact theorems:
+## Setting
 
-1. **Ridge Normal-Equation Global Optimality:** For $X \in \mathbb{R}^{n \times p}$, $y \in \mathbb{R}^n$, and $\lambda \ge 0$, any $\hat{w}$ solving $X^\top(X\hat{w} - y) + \lambda\hat{w} = 0$ globally minimizes $J(w) = \|Xw - y\|_2^2 + \lambda\|w\|_2^2$ with exact quadratic excess
-   $$J(w) - J(\hat{w}) = \|X(w - \hat{w})\|_2^2 + \lambda\|w - \hat{w}\|_2^2 \ge 0.$$
-2. **Exact Sherman–Morrison Rank-One Matrix Inverse:** For invertible $A \in \mathbb{R}^{p \times p}$ ($A A^{-1} = A^{-1} A = I$), vectors $u, v \in \mathbb{R}^p$, and scalar $s$ with $\mathrm{denom} = 1 + s v^\top A^{-1} u \ne 0$, the exact two-sided inverse of $B = A + s u v^\top$ is
-   $$B^{-1} = A^{-1} - \frac{s}{\mathrm{denom}} (A^{-1} u)(v^\top A^{-1}).$$
-3. **Spectral Effective Degrees of Freedom & Shrinkage Monotonicity:** For Gram eigenvalues $s_j^2 \ge 0$ and penalties $0 < \lambda_1 \le \lambda_2$, the effective degrees of freedom $\mathrm{df}(\lambda) = \sum_{j=1}^p \frac{s_j^2}{s_j^2 + \lambda}$ obeys $0 \le \mathrm{df}(\lambda_2) \le \mathrm{df}(\lambda_1) \le p$, and the ridge coefficient norm obeys $\|\hat{w}(\lambda_2)\|_2^2 \le \|\hat{w}(\lambda_1)\|_2^2$.
-4. **Optimal Brain Surgeon (OBS) Exact Pruning Loss:** For a symmetric positive-semidefinite Hessian $H$ with inverse $H^{-1}$ and $(H^{-1})_{qq} > 0$, minimizing $\frac{1}{2}\delta^\top H \delta$ subject to removing coordinate $q$ ($\delta_q = -w_q$) has the exact global minimizer $\delta^* = -\frac{w_q}{(H^{-1})_{qq}} H^{-1} e_q$ with minimum loss increase
-   $$\Delta L^* = \frac{w_q^2}{2 (H^{-1})_{qq}}.$$
-5. **Eckart–Young–Mirsky Frobenius Rank-Capacity Residual Floor:** For orthonormal singular directions $u_1, \dots, u_m$ in any real inner-product space with non-increasing singular values $\sigma_1 \ge \dots \ge \sigma_m \ge 0$ and any orthonormal basis $e_1, \dots, e_r$ of a rank-$r$ bottleneck subspace ($r \le m$), every approximation $\hat{y}_j \in \mathrm{span}(e_1, \dots, e_r)$ satisfies
-   $$\sum_{j=r+1}^m \sigma_j^2 \le \sum_{j=1}^m \|\sigma_j u_j - \hat{y}_j\|^2.$$
+Real scalars. `X : n x p`, `y in R^n`, `lam >= 0`. `J(w) = ||Xw - y||^2 + lam ||w||^2`.
+For the Eckart-Young-Mirsky (EYM) theorem: `E`, `F` finite-dimensional real inner-product spaces,
+`T : E -> F` linear, `sigma_0 >= sigma_1 >= ...` the singular values of `T` (square roots of the
+eigenvalues of `T*T`, Mathlib's `LinearMap.singularValues`), `n = dim E`. The Hilbert-Schmidt squared
+norm of `M : E -> F` is `||M||_HS^2 = sum_i ||M b_i||^2` for any orthonormal basis `(b_i)` of `E`
+(basis-independent); for matrices with the standard basis it is the squared Frobenius norm
+`sum_ij M_ij^2`. `df(lam)` in result 3 is **defined** as `sum_j s_j/(s_j + lam)` for given
+non-negative `s_j` (the Gram eigenvalues); its identification with `tr(X (X^T X + lam I)^{-1} X^T)` is not proved here.
 
-## 2. Proofs
+## Results
 
-Theorems 1 and 4 expand the quadratic forms around $\hat{w}$ and $\delta^*$ respectively; the normal equations and $H \delta^* = (-w_q / (H^{-1})_{qq}) e_q$ kill the linear cross terms identically. Theorem 2 expands $B B^{-1}$ and $B^{-1} B$ via rank-one associativity, collapsing all outer-product terms via the scalar identity $s - \frac{s}{1 + s\alpha} - \frac{s^2 \alpha}{1 + s\alpha} = 0$. Theorem 3 applies coordinatewise monotonicity in $\lambda$. For Theorem 5, orthogonal projection onto $U = \mathrm{span}(e_1, \dots, e_r)$ gives $\|\sigma_j u_j - \hat{y}_j\|^2 \ge \sigma_j^2 (1 - p_j)$ where $p_j = \sum_{\ell=1}^r \langle u_j, e_\ell\rangle^2 \in [0, 1]$ by Bessel's inequality. Applying Bessel's inequality to each $e_\ell$ in the orthonormal system $\{u_j\}$ yields $\sum_{j=1}^m p_j \le r$, so $a_j = 1 - p_j \in [0, 1]$ obeys $\sum_{j=1}^m a_j \ge m - r$. Comparing $\sigma_j^2$ against the threshold $\sigma_{r+1}^2$ on $j \le r$ versus $j > r$ immediately yields $\sum_{j=1}^m \sigma_j^2 a_j \ge \sum_{j=r+1}^m \sigma_j^2$.
+1. **Ridge optimality** (Hoerl-Kennard 1970): if `wHat` satisfies the normal equations
+   `X^T (X wHat - y) + lam wHat = 0` and `lam >= 0`, then for every `w`:
+   `J(w) = J(wHat) + ||X(w - wHat)||^2 + lam ||w - wHat||^2`, hence `J(wHat) <= J(w)`.
+   Lean: `ridge_normal_global_opt`. (Existence of `wHat` is not part of the statement.)
+2. **Sherman-Morrison** (Sherman-Morrison 1950; Bartlett 1951): if `A Ainv = Ainv A = I` and
+   `d = 1 + s v^T Ainv u != 0` then `(A + s u v^T)^{-1} = Ainv - (s/d) (Ainv u)(v^T Ainv)` (two-sided).
+   Lean: `sherman_morrison_inv_exact`.
+3. **Monotonicity of spectral df and shrinkage:** for `s_j >= 0`, `0 < lam1 <= lam2`:
+   `0 <= df(lam2) <= df(lam1) <= p` and `sum (c_j/(s_j+lam2))^2 <= sum (c_j/(s_j+lam1))^2`.
+   Lean: `hat_df_monotone_bounds`.
+4. **Optimal Brain Surgeon** (Hassibi-Stork 1993): for symmetric PSD `H` with inverse `Hinv`,
+   `Hinv_qq > 0`, the update `delta* = -(w_q/Hinv_qq) Hinv e_q` satisfies `delta*_q = -w_q`, has quadratic
+   cost `w_q^2/(2 Hinv_qq)`, and minimizes `(1/2) delta^T H delta` over all `delta` with `delta_q = -w_q`.
+   Lean: `obs_quadratic_pruning`. (The quadratic model of the loss is the modelling assumption of OBS, not derived here.)
+5. **Eckart-Young-Mirsky in the Frobenius/Hilbert-Schmidt norm** (Eckart-Young 1936; Mirsky 1960;
+   Horn-Johnson, *Matrix Analysis*, Thm 7.4.9.1):
+   (a) every linear `S` with `rank S <= r` satisfies `sum_{j >= r} sigma_j(T)^2 <= ||T - S||_HS^2`
+   (`eym_lower_bound`);
+   (b) there exists `S` with `rank S <= r` and `||T - S||_HS^2 = sum_{j >= r} sigma_j(T)^2` (`eym_attained`;
+   the proof exhibits the truncated SVD, but the Lean statement is the existential);
+   (c) hence `min { ||T-S||_HS^2 : rank S <= r } = sum_{j>=r} sigma_j^2` (`eym_min_value`), and for `r = 0`,
+   `||T||_HS^2 = sum_j sigma_j^2` (`hsSq_eq_sum_singularValues`);
+   (d) for real `m x n` matrices `A` (singular values of `toEuclideanLin A`): every `B` with
+   `rank B <= r` has `sum_{j>=r} sigma_j^2 <= sum_ij (A_ij - B_ij)^2`, and some `B` of rank `<= r` attains it
+   (`eym_matrix`).
+6. **Lemma (SVD-form floor)** `rank_floor_orthonormal_targets`: if `u_0..u_{m-1}` are orthonormal,
+   `sigma` is non-negative non-increasing and `yHat_j` lie in an `r`-dimensional subspace, then
+   `sum_{j>=r} sigma_j^2 <= sum_j ||sigma_j u_j - yHat_j||^2`. This is the Bessel-plus-rearrangement
+   step used in 5(a); on its own it is not the EYM theorem (the target is already in SVD form).
 
-## 3. Literature Context
+## Proofs
 
-Ridge regression and generalized cross-validation effective degrees of freedom are treated in Golub, Heath, and Wahba (1979, *Technometrics* 21:215–223, [doi:10.1080/00401706.1979.10489751](https://doi.org/10.1080/00401706.1979.10489751)). The rank-one inverse formula is due to Sherman and Morrison (1950, *Ann. Math. Stat.* 21:124–127, [doi:10.1214/aoms/1177729893](https://doi.org/10.1214/aoms/1177729893)). Optimal Brain Surgeon second-order pruning was introduced by Hassibi and Stork (1993, *NeurIPS* 5:164–171), and best low-rank Frobenius approximation is the theorem of Eckart and Young (1936, *Psychometrika* 1:211–218, [doi:10.1007/BF02288367](https://doi.org/10.1007/BF02288367)).
+1. Expand `J(wHat + d)`; the cross term is `2 d^T (X^T(X wHat - y) + lam wHat) = 0`.
+2. Multiply out `B * Binv`, using `A Ainv = I`; same on the other side.
+3. Termwise monotonicity of `t -> s/(s+t)` and `t -> (c/(s+t))^2`, and `s/(s+lam) <= 1`.
+4. Write `delta = delta* + eta` with `eta_q = 0`; `delta*` is `H`-orthogonal to `eta` because `H Hinv e_q = e_q`,
+   so the cost is `delta*^T H delta* + eta^T H eta >= delta*^T H delta*`.
+5. (a) Let `v_0..v_{n-1}` be the orthonormal eigenbasis of `T*T` (eigenvalues `sigma_j^2`, descending).
+   Then `<T v_i, T v_j> = sigma_i^2 [i = j]`, so `u_j = T v_j / sigma_j` (for `sigma_j > 0`, `j < K = rank T`)
+   are orthonormal. By basis independence, `||T - S||_HS^2 = sum_i ||T v_i - S v_i||^2`, and `S v_i` lies in
+   the range of `S`, of dimension `d <= r`. Apply result 6 on the `K` indices with `sigma_j > 0` (the remaining terms
+   are `>= 0` and `sigma_j = 0` for `j >= K`); if `K <= d` the tail is `0`. Basis independence:
+   `||M||_HS^2 = sum_k ||M^* f_k||^2` for any orthonormal basis `f` of `F`, by Parseval twice.
+   (b) Take `S = sum_{j<r} <v_j, .> T v_j`; then `(T - S) v_i = 0` for `i < r` and `= T v_i` otherwise, so
+   the cost is `sum_{i>=r} sigma_i^2`; the range is spanned by `<= r` vectors.
+   (d) specialise to `toEuclideanLin`, using `rank B = dim range`.
+   6. Orthogonal projection onto the span of an orthonormal basis `e` of the subspace gives
+   `||sigma_j u_j - yHat_j||^2 >= sigma_j^2 (1 - sum_l <u_j,e_l>^2)`; Bessel gives `sum_j sum_l <u_j,e_l>^2 <= r`,
+   and since `sigma_j^2` is non-increasing a bathtub (rearrangement) argument yields the tail bound.
+
+## Novelty and prior work
+
+All results are textbook: ridge (Hoerl-Kennard 1970), Sherman-Morrison (1950), OBS (Hassibi-Stork 1993),
+EYM (Eckart-Young 1936, Mirsky 1960). Novelty: **known**; the contribution is formalization. Mathlib
+(checked 2026-12-06 in the pinned version) contains the singular values and the spectral theorem but no
+Eckart-Young-Mirsky theorem (grep for "Eckart" returns nothing); this entry's `EckartYoung.lean` appears to be the
+first Lean statement of EYM here, but the search of external Lean libraries was not exhaustive.
+
+## Verification
+
+Lean: `formal/Formal/Stats/RidgeCapacity.lean`, `formal/Formal/Stats/EckartYoung.lean`. Python
+`solved/ridge_capacity.py`, `tests/test_ridge_capacity.py`: exact rational matrices built from explicit
+rational orthogonal factors; truncated SVD attains the tail exactly; brute-force search over all rank-1
+matrices `x y^T` on a rational grid for a `2 x 2` matrix (floor holds for every candidate and is attained);
+random rank-`r` factorizations never beat the floor; singular values cross-checked against `sympy`;
+rank computed by exact Gaussian elimination.
+
+## Scope and limitations
+
+- No LOO result. `df` is a defined formula (see Setting). Ridge result 1 assumes a solution of the normal equations.
+- EYM is stated for the Frobenius/Hilbert-Schmidt norm only (not the spectral norm, nor general unitarily invariant norms).
+- Uniqueness of the minimizer is not claimed (it fails when `sigma_{r-1} = sigma_r`).
+- Real scalars only.

@@ -3997,11 +3997,11 @@
     },
     {
       "id": "weight-perturbation-barriers",
-      "title": "Compositional weight-perturbation propagation, Schur spectral bounds, and quantization ceilings",
+      "title": "Weight-perturbation bounds: Schur norm certificate, layer and depth propagation, quantization ceiling, Net2WiderNet widening, and argmax margin stability",
       "subject": "Numerical analysis",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact perturbation and invariance certificates for layered affine-nonlinear maps: (1) Schur/Holder spectral-norm upper certificate ||A x||_2^2 <= ||A||_1 ||A||_inf ||x||_2^2 computable in exact rational arithmetic; (2) single-layer affine + ReLU perturbation decomposition ||ReLU(W'x' + b') - ReLU(Wx + b)||_2 <= L_{W'} ||x' - x||_2 + L_Delta ||x||_2 + ||b' - b||_2; (3) depth-N compositional telescoping e_N <= sum_l eps_l prod_{j > l} L_j and residual-block exponential ceiling prod_j (1 + alpha_j) <= exp(sum_j alpha_j); (4) uniform step-Delta quantization Frobenius^2 and Schur-product ceilings m n Delta^2 / 4 plus exact function-preserving k-copy neuron widening invariance; and (5) discrete argmax margin stability under l_inf perturbations <= delta whenever top-1 minus top-2 margin exceeds 2 delta, with exact sharpness witness at margin 2 delta.",
+      "statement": "Six standard inequalities and identities for layered affine-nonlinear maps, formalized in Lean: (1) Schur test ||A x||_2^2 <= ||A||_1 ||A||_inf ||x||_2^2; (2) affine + ReLU layer drift bound under operator-norm hypotheses; (3) for a recursion e_0 = 0, e_{k+1} <= L_k e_k + eps_k with L_k >= 0, e_N <= sum_l eps_l prod_{j>l} L_j, and for alpha_j >= 0, prod(1+alpha_j) <= exp(sum alpha_j); (4) if |DW_ij| <= D/2 for all entries (D >= 0), the entrywise quantization ceiling m n D^2/4 for the squared Frobenius norm and the Schur product; (5) function-preserving Net2WiderNet widening of a one-hidden-layer network by any surjective replication map (arbitrary activation, any input); (6) argmax stability under l_inf perturbations <= delta when the margin exceeds 2 delta, with a witness showing a perturbation of size delta can create a tie at margin 2 delta. All results are known; the entry is a formalization.",
       "proof": "results/weight-perturbation-barriers/PROOF.md",
       "tests": [
         "test_weight_perturbation.py"
@@ -4014,39 +4014,44 @@
         "files": [
           "formal/Formal/Stats/WeightPerturb.lean"
         ],
-        "statement_correspondence": "results/weight-perturbation-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of the six statements in PROOF.md, each with the hypotheses stated there (operator-norm bounds and the error recursion are hypotheses of results 2 and 3). Tightness of results 1-4 is not claimed.",
         "theorems": [
           "Formal.Stats.WeightPerturb.schur_spectral_bound",
           "Formal.Stats.WeightPerturb.relu_layer_error_bound",
           "Formal.Stats.WeightPerturb.deep_composition_error",
-          "Formal.Stats.WeightPerturb.quantization_and_widening",
+          "Formal.Stats.WeightPerturb.quantization_error_ceiling",
+          "Formal.Stats.WeightPerturb.net2wider_function_preserving",
           "Formal.Stats.WeightPerturb.argmax_margin_stability"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Schur spectral-norm bound, single-layer affine-ReLU perturbation bound, depth-N compositional telescoping and residual exponential ceiling, uniform quantization ceilings with function-preserving widening, and discrete argmax margin stability with sharpness witness."
+        "statement_correspondence": "results/weight-perturbation-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1017/CBO9781139020411",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Matrix Analysis"
         },
         {
           "url": "https://arxiv.org/abs/1706.08498",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Spectrally-normalized margin bounds for neural networks"
         },
         {
           "url": "https://arxiv.org/abs/1511.05641",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Net2Net: Accelerating Learning via Knowledge Transfer"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "ridge-loo-capacity-barriers",
-      "title": "Ridge optimality, Sherman-Morrison inversion, OBS pruning, and rank-capacity floors",
+      "title": "Ridge optimality, Sherman-Morrison inversion, OBS pruning, and the Eckart-Young-Mirsky theorem (no leave-one-out result)",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact quadratic and spectral theorems for closed-form fitting, second-order pruning, and rank bottlenecks: (1) ridge normal-equation global optimality with exact quadratic excess J(w) - J(wHat) = ||X(w - wHat)||_2^2 + lambda ||w - wHat||_2^2 >= 0; (2) exact two-sided Sherman-Morrison rank-one matrix inverse (A + s u v^T)^{-1}; (3) monotonicity and [0, p] bounds of spectral effective degrees of freedom df(lambda) and ridge coefficient norm shrinkage; (4) Optimal Brain Surgeon (Hassibi-Stork) exact single-weight pruning update and global minimum quadratic loss w_q^2 / (2 (H^{-1})_{qq}); and (5) Eckart-Young-Mirsky Frobenius rank-capacity residual floor sum_{j >= r} sigma_j^2 <= sum_j ||sigma_j u_j - yHat_j||^2 in any real inner-product space.",
+      "statement": "Formalized in Lean: (1) ridge normal-equation optimality with exact quadratic excess (given a solution of the normal equations); (2) the two-sided Sherman-Morrison inverse of a rank-one update; (3) monotonicity and [0,p] bounds of the defined spectral df(lambda) and of ridge coefficient shrinkage; (4) Optimal Brain Surgeon single-weight pruning with its global quadratic minimum w_q^2/(2 (H^-1)_qq); (5) the Eckart-Young-Mirsky theorem in the Frobenius/Hilbert-Schmidt norm: for a linear map T between finite-dimensional real inner-product spaces (and for real matrices), every competitor of rank <= r has squared error at least sum_{j>=r} sigma_j^2, and some rank <= r competitor attains it; (6) the Bessel-plus-rearrangement floor for SVD-form targets used in the proof. The identifier mentions LOO for historical reasons; no leave-one-out theorem is claimed. All results are known.",
       "proof": "results/ridge-loo-capacity-barriers/PROOF.md",
       "tests": [
         "test_ridge_capacity.py"
@@ -4057,33 +4062,65 @@
       "formalization": {
         "status": "complete",
         "files": [
-          "formal/Formal/Stats/RidgeCapacity.lean"
+          "formal/Formal/Stats/RidgeCapacity.lean",
+          "formal/Formal/Stats/EckartYoung.lean"
         ],
-        "statement_correspondence": "results/ridge-loo-capacity-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of PROOF.md results 1-6. Eckart-Young-Mirsky is proved for the Frobenius (Hilbert-Schmidt) norm only, with singular values from Mathlib's LinearMap.singularValues; attainment is an existential statement. effectiveDf is a defined formula. No leave-one-out statement is formalized.",
         "theorems": [
           "Formal.Stats.RidgeCapacity.ridge_normal_global_opt",
           "Formal.Stats.RidgeCapacity.sherman_morrison_inv_exact",
           "Formal.Stats.RidgeCapacity.hat_df_monotone_bounds",
           "Formal.Stats.RidgeCapacity.obs_quadratic_pruning",
-          "Formal.Stats.RidgeCapacity.rank_capacity_floor"
+          "Formal.Stats.RidgeCapacity.rank_floor_orthonormal_targets",
+          "Formal.Stats.EckartYoung.hsSq_basis_indep",
+          "Formal.Stats.EckartYoung.eym_lower_bound",
+          "Formal.Stats.EckartYoung.eym_attained",
+          "Formal.Stats.EckartYoung.eym_min_value",
+          "Formal.Stats.EckartYoung.hsSq_eq_sum_singularValues",
+          "Formal.Stats.EckartYoung.hsSq_matrix",
+          "Formal.Stats.EckartYoung.eym_matrix"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of ridge normal-equation global optimality, exact two-sided Sherman-Morrison rank-one inversion, spectral effective degrees of freedom and shrinkage monotonicity, Optimal Brain Surgeon single-weight pruning optimality, and the Eckart-Young-Mirsky Frobenius rank-capacity residual floor."
+        "statement_correspondence": "results/ridge-loo-capacity-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1080/00401706.1979.10489751",
-          "recorded": "2026-11-30"
+          "url": "https://doi.org/10.1080/00401706.1970.10488634",
+          "recorded": "2026-12-06",
+          "title": "Ridge Regression: Biased Estimation for Nonorthogonal Problems"
         },
         {
           "url": "https://doi.org/10.1214/aoms/1177729893",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "Adjustment of an Inverse Matrix Corresponding to a Change in One Element of a Given Matrix"
+        },
+        {
+          "url": "https://doi.org/10.1214/aoms/1177729698",
+          "recorded": "2026-12-06",
+          "title": "An Inverse Matrix Adjustment Arising in Discriminant Analysis"
+        },
+        {
+          "url": "https://proceedings.neurips.cc/paper/1992/hash/303ed4c69846ab36c2904d3ba8573050-Abstract.html",
+          "recorded": "2026-12-06",
+          "title": "Second order derivatives for network pruning: Optimal Brain Surgeon"
         },
         {
           "url": "https://doi.org/10.1007/BF02288367",
-          "recorded": "2026-11-30"
+          "recorded": "2026-12-06",
+          "title": "The Approximation of One Matrix by Another of Lower Rank"
+        },
+        {
+          "url": "https://doi.org/10.1093/qmath/11.1.50",
+          "recorded": "2026-12-06",
+          "title": "SYMMETRIC GAUGE FUNCTIONS AND UNITARILY INVARIANT NORMS"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9781139020411",
+          "recorded": "2026-12-06",
+          "title": "Matrix Analysis"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "optimal-transport-barriers",
@@ -4165,11 +4202,11 @@
     },
     {
       "id": "orthogonal-gauge-transfer",
-      "title": "RMSNorm orthogonal gauge invariance, scaled Procrustes transport, GLU morphs, and CKA decoupling",
+      "title": "RMSNorm orthogonal gauge invariance, optimal scalar rescaling, transport consistency, FFN-to-GLU identity, and linear CKA invariance and decoupling",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact algebraic theorems governing representational alignment and architecture-preserving weight symmetries: (1) RMSNorm is equivariant under any left-orthogonal matrix Q (Q^T Q = I), making residual blocks W_out f(W_in RMSNorm(x)) identically gauge-invariant under (W_in Q^T, Q W_out) for every nonlinearity f; (2) in any real inner product space, the optimal scalar s* = <u, y>/||u||^2 satisfies the exact Pythagorean excess ||s u - y||^2 = ||s* u - y||^2 + (s - s*)^2 ||u||^2; (3) N models aligned to a shared canonical space via orthogonal maps Omega_m induce pairwise transports T_{m->n} = Omega_n Omega_m^T obeying exact self- and cycle-consistency and an L-Lipschitz chained transfer triangle bound; (4) a gated linear unit with W_up = 0, b_up = 1 is identically function-equivalent to a two-layer feedforward network; and (5) linear CKA remains identically 1 under arbitrary positive scaling and sign inversion while direct-transfer MSE grows unboundedly or reaches 4 ||X||_F^2.",
+      "statement": "Formalized in Lean: (1) RMSNorm equivariance under orthogonal Q and gauge invariance of residual blocks for every nonlinearity; (2) the least-squares optimal scalar s* = <u,y>/||u||^2 with exact Pythagorean excess; (3) cycle consistency of orthogonal transports and a Lipschitz chained triangle bound; (4) an FFN-to-GLU coordinate identity and the residual block-drop identity; (5) linear CKA, defined as ||X^T Y||_F^2/(||X^T X||_F ||Y^T Y||_F), is invariant under orthogonal transformations of the feature axes and non-zero isotropic rescaling of each representation; (6) for every nonzero X, CKA(X, cX) = 1 for all c != 0 while the direct-transfer error ||X - cX||_F^2 = (1-c)^2 ||X||_F^2 is 4||X||_F^2 at c = -1 and unbounded in c, with a concrete centred example. CKA <= 1 is not formalized. All results are known (Kornblith et al. 2019; SliceGPT).",
       "proof": "results/orthogonal-gauge-transfer/PROOF.md",
       "tests": [
         "test_ortho_gauge.py"
@@ -4182,27 +4219,38 @@
         "files": [
           "formal/Formal/Stats/OrthoGauge.lean"
         ],
-        "statement_correspondence": "results/orthogonal-gauge-transfer/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of PROOF.md results 1-6. Results 1, 3, 4 are elementary identities. The direct-transfer error is defined as the squared Frobenius distance; centring is not a hypothesis of the Lean CKA theorems; CKA <= 1 and orthogonal Procrustes are not formalized.",
         "theorems": [
           "Formal.Stats.OrthoGauge.rmsnorm_orthogonal_equivar",
-          "Formal.Stats.OrthoGauge.scaled_procrustes_opt_scale",
+          "Formal.Stats.OrthoGauge.optimal_scalar_scale_pythagoras",
           "Formal.Stats.OrthoGauge.chained_transfer_triangle",
           "Formal.Stats.OrthoGauge.glu_morph_exact_equivalence",
-          "Formal.Stats.OrthoGauge.cka_transfer_decoupling"
+          "Formal.Stats.OrthoGauge.cka_orthogonal_scale_invariant",
+          "Formal.Stats.OrthoGauge.cka_self_eq_one",
+          "Formal.Stats.OrthoGauge.cka_direct_transfer_decoupling",
+          "Formal.Stats.OrthoGauge.cka_decoupling_instance"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of RMSNorm orthogonal gauge invariance, scaled Procrustes global optimal scale with Pythagorean excess, N-model canonical-universe cycle consistency and chained transfer triangle bound, exact FFN-to-GLU morph equivalence, and linear CKA vs. direct-transfer MSE decoupling."
+        "statement_correspondence": "results/orthogonal-gauge-transfer/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/2401.15024",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "SliceGPT: Compress Large Language Models by Deleting Rows and Columns"
         },
         {
           "url": "https://arxiv.org/abs/1905.00414",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "Similarity of Neural Network Representations Revisited"
+        },
+        {
+          "url": "https://arxiv.org/abs/2404.00456",
+          "recorded": "2026-12-06",
+          "title": "QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "online-elond-barriers",
@@ -4247,11 +4295,11 @@
     },
     {
       "id": "attention-geometry-barriers",
-      "title": "Attention window truncation, softmax Lipschitz stability, Dobrushin collapse, and linear-attention rank walls",
+      "title": "Attention window truncation, softmax stability, iterated Dobrushin contraction, and the rank-d linear-attention wall",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact non-asymptotic barriers for sequence-modeling attention operators: (1) renormalizing an attention distribution onto a window with tail mass eps incurs exact total variation distance eps and output errors bounded by 2 eps M (for ||v_j|| <= M) and eps D (for pairwise diameter D); (2) softmax is identically shift-invariant while Log-Sum-Exp obeys max z <= LSE(z) <= max z + ln n and is globally 1-Lipschitz in l_inf; (3) any row-stochastic attention matrix A contracts pairwise token diameter via ||(Av)_{i_1} - (Av)_{i_2}|| <= (1 - delta) D where delta = sum_j min(A_{i_1 j}, A_{i_2 j}) in [0, 1]; (4) any kernelized linear attention M = Phi_Q Phi_K^T with feature dimension r has rank(M) <= r, cannot equal I_n when r < n, and obeys the sharp Frobenius residual floor ||I_n - M||_F^2 >= n - r; and (5) dropping a subset S of attention heads incurs norm error <= sum_{h in S} ||O_h|| and exact squared error sum_{h in S} ||O_h||^2 under head orthogonality.",
+      "statement": "Formalized in Lean: (1) renormalizing attention onto a window with tail mass eta < 1 has l1 discrepancy exactly 2 eta (TV = eta) and, for value vectors with ||v_j|| <= M, output error <= 2 eta M; (2) softmax shift invariance and, for n >= 1, max z <= LSE(z) <= max z + ln n with 1-Lipschitz LSE; (3) one-step Dobrushin contraction of pairwise token distance by 1 - overlap; (4) the iterated contraction: for row-stochastic A_t whose pairwise row overlaps are >= delta_t, token pair distances after k attention-only layers are <= prod_t (1 - delta_t) times the initial diameter, equally for the product matrix A_{k-1}...A_0, and decay geometrically to 0 under a uniform delta > 0; (5) for d <= N, every real N x N matrix of rank <= d has ||I_N - M||_F^2 >= N - d with equality attained by some rank <= d matrix (via Eckart-Young-Mirsky), hence for kernelized linear attention with feature dimension d; (6) head-dropping error bounds. Layers without skip connections are a modelling assumption. All results are known.",
       "proof": "results/attention-geometry-barriers/PROOF.md",
       "tests": [
         "test_attention_geometry.py"
@@ -4264,27 +4312,51 @@
         "files": [
           "formal/Formal/Stats/AttentionGeom.lean"
         ],
-        "statement_correspondence": "results/attention-geometry-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib proofs of PROOF.md results 1-6; imports Formal.Stats.EckartYoung. Attention-only iteration (no residuals or MLP); delta_t is a hypothesis lower-bounding all row overlaps; attainment in result 5 is existential; tightness of the Dobrushin factor is only checked in Python tests.",
         "theorems": [
           "Formal.Stats.AttentionGeom.window_truncation_error",
           "Formal.Stats.AttentionGeom.softmax_shift_and_lip",
-          "Formal.Stats.AttentionGeom.attention_dobrushin_collapse",
+          "Formal.Stats.AttentionGeom.attention_dobrushin_step",
+          "Formal.Stats.AttentionGeom.attention_dobrushin_iterated",
+          "Formal.Stats.AttentionGeom.attention_diameter_collapse",
           "Formal.Stats.AttentionGeom.linear_attn_rank_wall",
+          "Formal.Stats.AttentionGeom.linear_attn_rank_wall_matrix",
+          "Formal.Stats.AttentionGeom.linear_attn_feature_wall",
           "Formal.Stats.AttentionGeom.multihead_drop_error_bound"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of sliding-window attention truncation TV and output bounds, softmax shift invariance and LSE 1-Lipschitz sandwich, Dobrushin pairwise diameter contraction, linear-attention kernel rank wall with Frobenius floor ||I_n - M||_F^2 >= n - r, and multi-head pruning error bounds."
+        "statement_correspondence": "results/attention-geometry-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/2103.03404",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "Attention is Not All You Need: Pure Attention Loses Rank Doubly Exponentially with Depth"
+        },
+        {
+          "url": "https://doi.org/10.1137/1101006",
+          "recorded": "2026-12-06",
+          "title": "Central Limit Theorem for Nonstationary Markov Chains. I"
         },
         {
           "url": "https://arxiv.org/abs/2006.16236",
-          "recorded": "2026-12-01"
+          "recorded": "2026-12-06",
+          "title": "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention"
+        },
+        {
+          "url": "https://doi.org/10.1007/BF02288367",
+          "recorded": "2026-12-06",
+          "title": "The Approximation of One Matrix by Another of Lower Rank"
+        },
+        {
+          "url": "https://doi.org/10.1093/qmath/11.1.50",
+          "recorded": "2026-12-06",
+          "title": "SYMMETRIC GAUGE FUNCTIONS AND UNITARILY INVARIANT NORMS"
         }
       ],
-      "dependencies": []
+      "dependencies": [
+        "ridge-loo-capacity-barriers"
+      ],
+      "novelty": "known"
     },
     {
       "id": "precision-diffusion-barriers",

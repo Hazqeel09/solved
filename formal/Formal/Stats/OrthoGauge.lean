@@ -1,15 +1,16 @@
 import Mathlib
 
 /-!
-# Orthogonal Gauge Computational Invariance, Procrustes Scale, and Transfer Decoupling
+# Orthogonal Gauge Invariance, Optimal Scalar Rescaling, and CKA Decoupling
 
 Formalizes exact algebraic foundations for weight-space rotations, architecture morphisms,
 and cross-model representation transfer:
 1. RMSNorm exact `O(d)` orthogonal equivariance and residual-stream SliceGPT/QuaRot invariance;
-2. Scaled Procrustes exact optimal global scale `s* = ⟨u, y⟩ / ‖u‖²` with Pythagorean excess;
+2. Least-squares optimal scalar rescaling (a one-parameter least-squares problem, not orthogonal Procrustes) `s* = ⟨u, y⟩ / ‖u‖²` with Pythagorean excess;
 3. Chained cross-model transfer `A → B → C` error triangle and N-model universe cycle consistency;
 4. Exact FFN-to-GLU architecture morphism equivalence and residual block-drop error bound;
-5. Representation-similarity vs. functional-transfer decoupling witness in `ℝ^{d+1}`.
+5. Linear CKA (Kornblith et al. 2019): orthogonal/isotropic-scale invariance, and CKA `= 1` with
+   arbitrarily large direct-transfer error.
 -/
 
 open scoped BigOperators
@@ -24,8 +25,8 @@ def sqNorm {d : ℕ} (x : Fin d → ℝ) : ℝ := ∑ i : Fin d, (x i) ^ 2
 noncomputable def rmsNorm {d : ℕ} (ε : ℝ) (x : Fin d → ℝ) : Fin d → ℝ :=
   (1 / Real.sqrt (ε + sqNorm x / (d : ℝ))) • x
 
-/-- **Theorem 1 (Exact RMSNorm Orthogonal Equivariance & Residual-Stream Gauge Invariance).**
-For any orthogonal matrix `Q` (`Qᵀ Q = 1`, `Q Qᵀ = 1`), any `ε > 0`, and any residual-stream
+/-- **Theorem 1 (RMSNorm Orthogonal Equivariance & Residual-Stream Gauge Invariance).**
+For any matrix `Q` with `Qᵀ Q = 1` (square, hence also `Q Qᵀ = 1`), any real `ε` (no sign assumption is used; RMSNorm has no learnable gain here), and any residual-stream
 block `y = W_out (f (W_in (RMSNorm(x))))`:
 (a) `sqNorm (Q *ᵥ x) = sqNorm x` and `RMSNorm(Q *ᵥ x) = Q *ᵥ RMSNorm(x)`;
 (b) rotating the residual coordinates via `W_in' = W_in * Qᵀ` and `W_out' = Q * W_out`
@@ -62,12 +63,12 @@ theorem rmsnorm_orthogonal_equivar {d h : ℕ}
     rw [Matrix.mulVec_mulVec, ← Matrix.mul_assoc, hQL, Matrix.one_mul]
   rw [hrms, hinner, houter]
 
-/-- **Theorem 2 (Exact Scaled Procrustes Global Optimal Scale & Pythagorean Excess).**
+/-- **Theorem 2 (Optimal scalar rescaling by least squares, with Pythagorean excess).**
 For any nonzero source representation `u` (`‖u‖² > 0`) and target representation `y` in any
 real inner-product space `E`, minimizing `‖s • u - y‖²` over scalar `s ∈ ℝ` has the unique
 global minimizer `sStar = ⟪u, y⟫ / ‖u‖²`, with exact Pythagorean decomposition
 `‖s • u - y‖² = ‖sStar • u - y‖² + (s - sStar)² * ‖u‖² ≥ ‖sStar • u - y‖²`. -/
-theorem scaled_procrustes_opt_scale {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+theorem optimal_scalar_scale_pythagoras {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (u y : E) (hu : 0 < ‖u‖ ^ 2) (s : ℝ) :
     let sStar : ℝ := @inner ℝ E _ u y / ‖u‖ ^ 2
     ‖s • u - y‖ ^ 2 = ‖sStar • u - y‖ ^ 2 + (s - sStar) ^ 2 * ‖u‖ ^ 2 ∧
@@ -156,41 +157,171 @@ theorem glu_morph_exact_equivalence {m n : ℕ} {E : Type*} [NormedAddCommGroup 
     rw [hu] at h2
     linarith
 
-/-- **Theorem 5 (Representation Similarity vs. Functional Transfer Decoupling Witness).**
-For every ambient shared dimension `d ≥ 1`, there exist unit-normalized representations
-`X, Y ∈ ℝ^{d + 1}` (modeling `d` shared nuisance coordinates plus `1` task-relevant readout
-coordinate) whose geometric cosine similarity is arbitrarily close to `1`,
-`⟪X, Y⟫ / (‖X‖ ‖Y‖) = (d - 1) / (d + 1)`, while their projections onto the task-relevant
-coordinate `e_0` are strictly opposite (`X 0 = 1`, `Y 0 = -1`, giving negative transfer `-1`). -/
-theorem cka_transfer_decoupling (d : ℕ) (_hd : 1 ≤ d) :
-    ∃ (X Y : Fin (d + 1) → ℝ),
-      sqNorm X = (d : ℝ) + 1 ∧
-      sqNorm Y = (d : ℝ) + 1 ∧
-      (∑ i : Fin (d + 1), X i * Y i) / ((d : ℝ) + 1) = ((d : ℝ) - 1) / ((d : ℝ) + 1) ∧
-      X 0 = 1 ∧ Y 0 = -1 := by
-  let X : Fin (d + 1) → ℝ := fun _ => 1
-  let Y : Fin (d + 1) → ℝ := fun i => if i = 0 then -1 else 1
-  refine ⟨X, Y, ?_, ?_, ?_, rfl, by simp [Y]⟩
-  · unfold sqNorm
-    simp [X]
-  · unfold sqNorm
-    have hsq : ∀ i : Fin (d + 1), (Y i) ^ 2 = 1 := fun i => by
-      dsimp [Y]; split_ifs <;> norm_num
-    simp_rw [hsq]
-    simp
-  · have hdot : ∑ i : Fin (d + 1), X i * Y i = (d : ℝ) - 1 := by
-      rw [← Finset.add_sum_erase Finset.univ (fun i => X i * Y i) (Finset.mem_univ 0)]
-      have h0 : X 0 * Y 0 = -1 := by simp [X, Y]
-      have hrest : ∑ i ∈ Finset.univ.erase (0 : Fin (d + 1)), X i * Y i = (d : ℝ) := by
-        have hcon : ∀ i ∈ Finset.univ.erase (0 : Fin (d + 1)), X i * Y i = 1 := by
-          intro i hi
-          have hne : i ≠ 0 := (Finset.mem_erase.mp hi).1
-          simp [X, Y, hne]
-        rw [Finset.sum_congr rfl hcon, Finset.sum_const, nsmul_eq_mul, mul_one,
-          Finset.card_erase_of_mem (Finset.mem_univ (0 : Fin (d + 1))), Finset.card_univ,
-          Fintype.card_fin]
-        simp
-      linarith
-    rw [hdot]
+/-! ### Linear CKA: definition, invariance, and decoupling from direct transfer -/
+
+/-- Squared Frobenius norm `∑ᵢⱼ (M i j)²` of a real matrix. -/
+def frobSq {a b : ℕ} (M : Matrix (Fin a) (Fin b) ℝ) : ℝ := ∑ i : Fin a, ∑ j : Fin b, (M i j) ^ 2
+
+theorem frobSq_eq_trace {a b : ℕ} (M : Matrix (Fin a) (Fin b) ℝ) :
+    frobSq M = (M.transpose * M).trace := by
+  unfold frobSq Matrix.trace
+  simp only [Matrix.diag, Matrix.mul_apply, Matrix.transpose_apply, sq]
+  exact Finset.sum_comm
+
+theorem frobSq_smul {a b : ℕ} (c : ℝ) (M : Matrix (Fin a) (Fin b) ℝ) :
+    frobSq (c • M) = c ^ 2 * frobSq M := by
+  unfold frobSq
+  simp only [Matrix.smul_apply, smul_eq_mul, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+
+theorem frobSq_orth_mul_left {a b : ℕ} (Q : Matrix (Fin a) (Fin a) ℝ)
+    (hQ : Q.transpose * Q = 1) (M : Matrix (Fin a) (Fin b) ℝ) : frobSq (Q * M) = frobSq M := by
+  rw [frobSq_eq_trace, frobSq_eq_trace, Matrix.transpose_mul]
+  congr 1
+  rw [Matrix.mul_assoc, ← Matrix.mul_assoc Q.transpose Q M, hQ, Matrix.one_mul]
+
+theorem frobSq_orth_mul_right {a b : ℕ} (R : Matrix (Fin b) (Fin b) ℝ)
+    (hR : R.transpose * R = 1) (M : Matrix (Fin a) (Fin b) ℝ) : frobSq (M * R) = frobSq M := by
+  have hR' : R * R.transpose = 1 := mul_eq_one_comm.mp hR
+  rw [frobSq_eq_trace, frobSq_eq_trace, Matrix.transpose_mul]
+  calc (R.transpose * M.transpose * (M * R)).trace
+      = ((R.transpose * M.transpose * M) * R).trace := by simp only [Matrix.mul_assoc]
+    _ = (R * (R.transpose * M.transpose * M)).trace := Matrix.trace_mul_comm _ _
+    _ = ((R * R.transpose) * (M.transpose * M)).trace := by
+          simp only [Matrix.mul_assoc]
+    _ = (M.transpose * M).trace := by rw [hR', Matrix.one_mul]
+
+/-- **Linear CKA** (Kornblith–Norouzi–Lee–Hinton 2019, eq. 4) of column-centred data matrices
+`X : n × p`, `Y : n × q` (rows = the same `n` examples):
+`‖Xᵀ Y‖_F² / (‖Xᵀ X‖_F ‖Yᵀ Y‖_F)`.  Centring (each column of `X`, `Y` sums to zero) is a
+precondition of the intended use; the formula itself is defined for every pair. -/
+noncomputable def cka {n p q : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) (Y : Matrix (Fin n) (Fin q) ℝ) :
+    ℝ :=
+  frobSq (X.transpose * Y) /
+    (Real.sqrt (frobSq (X.transpose * X)) * Real.sqrt (frobSq (Y.transpose * Y)))
+
+theorem gram_transform {n p q : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) (Y : Matrix (Fin n) (Fin q) ℝ)
+    (Q : Matrix (Fin p) (Fin p) ℝ) (R : Matrix (Fin q) (Fin q) ℝ) (c c' : ℝ) :
+    (c • (X * Q)).transpose * (c' • (Y * R)) =
+      (c * c') • (Q.transpose * (X.transpose * Y) * R) := by
+  simp only [Matrix.transpose_smul, Matrix.transpose_mul, Matrix.smul_mul, Matrix.mul_smul,
+    smul_smul, Matrix.mul_assoc]
+  rw [mul_comm c' c]
+
+theorem frobSq_gram_transform {n p q : ℕ} (X : Matrix (Fin n) (Fin p) ℝ)
+    (Y : Matrix (Fin n) (Fin q) ℝ)
+    (Q : Matrix (Fin p) (Fin p) ℝ) (hQ : Q.transpose * Q = 1)
+    (R : Matrix (Fin q) (Fin q) ℝ) (hR : R.transpose * R = 1) (c c' : ℝ) :
+    frobSq ((c • (X * Q)).transpose * (c' • (Y * R))) = (c * c') ^ 2 * frobSq (X.transpose * Y) := by
+  rw [gram_transform, frobSq_smul]
+  have hQ' : (Q.transpose).transpose * Q.transpose = 1 := by
+    rw [Matrix.transpose_transpose]; exact mul_eq_one_comm.mp hQ
+  rw [frobSq_orth_mul_right R hR, frobSq_orth_mul_left Q.transpose hQ']
+
+/-- **Theorem 5a (CKA invariance).**  Linear CKA is invariant under orthogonal transformations
+of the feature axes and isotropic rescaling of each representation:
+for `QᵀQ = 1`, `RᵀR = 1`, `c ≠ 0`, `c' ≠ 0`,
+`cka (c • (X Q)) (c' • (Y R)) = cka X Y`. (Kornblith et al. 2019, §3.) -/
+theorem cka_orthogonal_scale_invariant {n p q : ℕ} (X : Matrix (Fin n) (Fin p) ℝ)
+    (Y : Matrix (Fin n) (Fin q) ℝ)
+    (Q : Matrix (Fin p) (Fin p) ℝ) (hQ : Q.transpose * Q = 1)
+    (R : Matrix (Fin q) (Fin q) ℝ) (hR : R.transpose * R = 1)
+    {c c' : ℝ} (hc : c ≠ 0) (hc' : c' ≠ 0) :
+    cka (c • (X * Q)) (c' • (Y * R)) = cka X Y := by
+  unfold cka
+  rw [frobSq_gram_transform X Y Q hQ R hR c c', frobSq_gram_transform X X Q hQ Q hQ c c,
+    frobSq_gram_transform Y Y R hR R hR c' c']
+  have e1 : Real.sqrt ((c * c) ^ 2 * frobSq (X.transpose * X)) =
+      c ^ 2 * Real.sqrt (frobSq (X.transpose * X)) := by
+    rw [show (c * c) ^ 2 = (c ^ 2) ^ 2 by ring, Real.sqrt_mul (by positivity),
+      Real.sqrt_sq (by positivity)]
+  have e2 : Real.sqrt ((c' * c') ^ 2 * frobSq (Y.transpose * Y)) =
+      c' ^ 2 * Real.sqrt (frobSq (Y.transpose * Y)) := by
+    rw [show (c' * c') ^ 2 = (c' ^ 2) ^ 2 by ring, Real.sqrt_mul (by positivity),
+      Real.sqrt_sq (by positivity)]
+  rw [e1, e2]
+  by_cases hX : Real.sqrt (frobSq (X.transpose * X)) = 0
+  · simp [hX]
+  by_cases hY : Real.sqrt (frobSq (Y.transpose * Y)) = 0
+  · simp [hY]
+  field_simp
+
+theorem frobSq_nonneg {a b : ℕ} (M : Matrix (Fin a) (Fin b) ℝ) : 0 ≤ frobSq M :=
+  Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+/-- A nonzero data matrix has a nonzero Gram matrix. -/
+theorem frobSq_gram_pos {n p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) (hX : 0 < frobSq X) :
+    0 < frobSq (X.transpose * X) := by
+  rcases (frobSq_nonneg (X.transpose * X)).lt_or_eq with h | h
+  · exact h
+  · exfalso
+    have hz : ∀ k l, (X.transpose * X) k l = 0 := by
+      intro k l
+      have := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ =>
+        Finset.sum_nonneg fun j _ => sq_nonneg ((X.transpose * X) i j))).mp h.symm k
+          (Finset.mem_univ _)
+      have := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg ((X.transpose * X) k j))).mp
+        (this) l (Finset.mem_univ _)
+      exact pow_eq_zero_iff (two_ne_zero) |>.mp this
+    have htr : (X.transpose * X).trace = 0 := by
+      simp [Matrix.trace, Matrix.diag, hz]
+    rw [← frobSq_eq_trace] at htr
+    linarith
+
+theorem cka_self_eq_one {n p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ) (hX : 0 < frobSq X) :
+    cka X X = 1 := by
+  unfold cka
+  have hpos := frobSq_gram_pos X hX
+  rw [Real.mul_self_sqrt hpos.le, div_self hpos.ne']
+
+/-- **Theorem 5b (CKA is blind to the direct-transfer error).**  The conjuncts: (i) for all `c ≠ 0`, `cka X (c • X) = 1` and `‖X - cX‖² = (1-c)² ‖X‖²`; (ii) the case `c = -1`; (iii) unbounded error.
+For every nonzero data matrix `X` there are representations `Y = c • X` (an isotropic rescaling,
+`c ≠ 0`) with `cka X Y = 1`, while the direct-transfer squared error `‖X - Y‖_F²` equals
+`(1 - c)² ‖X‖_F²`: it is `4 ‖X‖_F²` for the sign flip `c = -1`, and exceeds any prescribed bound
+for suitable `c`.  The same holds with `Y = c • (X Q)` for any orthogonal `Q`. -/
+theorem cka_direct_transfer_decoupling {n p : ℕ} (X : Matrix (Fin n) (Fin p) ℝ)
+    (hX : 0 < frobSq X) :
+    (∀ c : ℝ, c ≠ 0 → cka X (c • X) = 1 ∧ frobSq (X - c • X) = (1 - c) ^ 2 * frobSq X) ∧
+    (cka X ((-1 : ℝ) • X) = 1 ∧ frobSq (X - (-1 : ℝ) • X) = 4 * frobSq X) ∧
+    (∀ B : ℝ, ∃ c : ℝ, c ≠ 0 ∧ cka X (c • X) = 1 ∧ B < frobSq (X - c • X)) := by
+  have hone : ∀ c : ℝ, c ≠ 0 → cka X (c • X) = 1 := by
+    intro c hc
+    have h := cka_orthogonal_scale_invariant X X (1 : Matrix (Fin p) (Fin p) ℝ) (by simp)
+      (1 : Matrix (Fin p) (Fin p) ℝ) (by simp) (c := 1) (c' := c) one_ne_zero hc
+    simp only [Matrix.mul_one, one_smul] at h
+    rw [h]; exact cka_self_eq_one X hX
+  have hdiff : ∀ c : ℝ, frobSq (X - c • X) = (1 - c) ^ 2 * frobSq X := by
+    intro c
+    rw [show X - c • X = (1 - c) • X by rw [sub_smul, one_smul], frobSq_smul]
+  refine ⟨fun c hc => ⟨hone c hc, hdiff c⟩, ⟨hone (-1) (by norm_num), by rw [hdiff]; ring⟩, fun B => ?_⟩
+  -- choose c = 1 - t with t² * ‖X‖² > B, t > 0
+  set s := frobSq X with hs
+  set t : ℝ := |B| / s + 1 with ht
+  have htpos : 0 < t := by positivity
+  have ht1 : 1 ≤ t := by
+    have : 0 ≤ |B| / s := by positivity
+    linarith
+  refine ⟨1 + t, by linarith, hone _ (by linarith), ?_⟩
+  rw [hdiff, show (1 - (1 + t)) ^ 2 = t ^ 2 by ring]
+  have h1 : |B| / s * s = |B| := div_mul_cancel₀ _ hX.ne'
+  have h2 : t * s ≥ |B| + s := by
+    have : t * s = |B| + s := by rw [ht]; field_simp
+    linarith
+  have h3 : t ^ 2 * s ≥ t * s := by nlinarith [mul_pos htpos hX]
+  linarith [le_abs_self B]
+
+/-- Concrete instance: `n = 2` examples, one feature, `X = (1, -1)ᵀ` is column-centred with
+`‖X‖_F² = 2`; `Y = -X` has CKA `1` and `‖X - Y‖_F² = 8 = 4 ‖X‖_F²`. -/
+theorem cka_decoupling_instance :
+    let X : Matrix (Fin 2) (Fin 1) ℝ := !![1; -1]
+    (∀ k, ∑ i, X i k = 0) ∧ frobSq X = 2 ∧
+      cka X ((-1 : ℝ) • X) = 1 ∧ frobSq (X - (-1 : ℝ) • X) = 8 := by
+  intro X
+  have hX : frobSq X = 2 := by
+    simp [X, frobSq, Fin.sum_univ_two]; norm_num
+  refine ⟨fun k => ?_, hX, ?_, ?_⟩
+  · simp [X, Fin.sum_univ_two]
+  · exact (cka_direct_transfer_decoupling X (by rw [hX]; norm_num)).2.1.1
+  · rw [(cka_direct_transfer_decoupling X (by rw [hX]; norm_num)).2.1.2, hX]; norm_num
 
 end Formal.Stats.OrthoGauge

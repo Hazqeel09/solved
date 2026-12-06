@@ -2,7 +2,7 @@
 
 Covers exact Schur spectral-norm bounds, single-layer ReLU error decomposition,
 depth-L perturbation telescoping, uniform quantization Frobenius/Schur bounds,
-exact function-preserving widening, and discrete argmax margin stability.
+function-preserving Net2WiderNet widening, and discrete argmax margin stability.
 """
 
 from __future__ import annotations
@@ -120,3 +120,43 @@ def argmax_margin_certificate_exact(
     y_star = order[0]
     margin = zs[y_star] - zs[order[1]]
     return y_star, margin, margin > 2 * d
+
+
+def net2wider_exact(
+    replication: Sequence[int],
+    incoming: Sequence[Sequence[int | Fraction]],
+    bias: Sequence[int | Fraction],
+    outgoing: Sequence[Sequence[int | Fraction]],
+    x: Sequence[int | Fraction],
+    activation,
+) -> tuple[list[Fraction], list[Fraction]]:
+    """Return `(original_output, widened_output)` of a one-hidden-layer network.
+
+    `replication[i]` is the original unit copied by new unit `i` (surjective onto the original
+    units).  New unit `i` copies that unit's incoming weights and bias and its outgoing weight is
+    divided by the number of copies (Net2WiderNet).  `activation` maps `Fraction -> Fraction`.
+    """
+    n = len(incoming)
+    if n == 0 or len(bias) != n or any(len(r) != len(x) for r in incoming):
+        raise ValueError("incoming, bias and x have inconsistent shapes")
+    if any(len(r) != n for r in outgoing) or not outgoing:
+        raise ValueError("outgoing must have one column per hidden unit")
+    if any(g < 0 or g >= n for g in replication) or set(replication) != set(range(n)):
+        raise ValueError("replication must be a surjection onto the original hidden units")
+    xf = [_as_fraction(v) for v in x]
+    w = [[_as_fraction(v) for v in r] for r in incoming]
+    b = [_as_fraction(v) for v in bias]
+    u = [[_as_fraction(v) for v in r] for r in outgoing]
+    hidden = [sum((w[j][k] * xf[k] for k in range(len(xf))), Fraction(0)) + b[j] for j in range(n)]
+    cnt = [sum(1 for g in replication if g == j) for j in range(n)]
+    orig = [
+        sum((u[a][j] * activation(hidden[j]) for j in range(n)), Fraction(0)) for a in range(len(u))
+    ]
+    wide = []
+    for a in range(len(u)):
+        total = Fraction(0)
+        for g in replication:
+            pre = sum((w[g][k] * xf[k] for k in range(len(xf))), Fraction(0)) + b[g]
+            total += (u[a][g] / cnt[g]) * activation(pre)
+        wide.append(total)
+    return orig, wide

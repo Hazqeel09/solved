@@ -3,14 +3,14 @@ import Mathlib
 /-!
 # Compositional Weight-Perturbation Propagation, Schur Spectral Bounds, and Quantization
 
-Formalizes exact perturbation certificates for layered affine-nonlinear maps and
+Formalizes perturbation certificates for layered affine-nonlinear maps and
 weight-space transformations:
 1. Schur / Hölder spectral-norm upper certificate `‖A x‖₂² ≤ ‖A‖₁ ‖A‖_∞ ‖x‖₂²`;
 2. Single-layer affine + ReLU perturbation decomposition;
 3. Depth-L compositional perturbation propagation and residual-block exponential ceiling;
-4. Per-entry uniform quantization Frobenius/Schur error ceiling and exact function-preserving
-   neuron-replication widening invariance;
-5. Exact discrete argmax margin stability certificate and tightness at margin `2 δ`.
+4. Per-entry uniform quantization Frobenius/Schur error ceiling, and function-preserving
+   Net2WiderNet widening by a surjective replication map;
+5. Discrete argmax margin stability and a witness that the threshold `2 δ` cannot be lowered.
 -/
 
 open scoped BigOperators
@@ -74,7 +74,7 @@ lemma col_sum_le_matL1 {m n : ℕ} (A : Fin m → Fin n → ℝ) :
   have h := hgen Finset.univ (fun j => ∑ i : Fin m, |A i j|)
   exact ⟨h.1, fun j => h.2 j (Finset.mem_univ j)⟩
 
-/-- **Theorem 1 (Exact Schur / Hölder Spectral-Norm Certificate).**
+/-- **Theorem 1 (Schur-test spectral-norm certificate).**
 For every real `m × n` matrix `A` and vector `x : Fin n → ℝ`,
 `‖A x‖₂² ≤ ‖A‖₁ * ‖A‖_∞ * ‖x‖₂²`.
 This gives a spectral-norm upper bound `‖A‖₂ ≤ √(‖A‖₁ ‖A‖_∞)` computable in exact rational
@@ -219,7 +219,7 @@ theorem relu_layer_error_bound {m n : ℕ}
 
 /-- **Theorem 3 (Depth-L Compositional Perturbation Propagation & Residual Exponential Ceiling).**
 Given a sequence of trajectory errors `e : ℕ → ℝ` (`e 0 = 0`, `e (k + 1) ≤ L k * e k + ε k`
-with `L k ≥ 0`, `ε k ≥ 0`), the depth-`N` accumulated drift satisfies the exact telescoping sum
+with `L k ≥ 0`, `ε k ≥ 0`), the depth-`N` accumulated drift satisfies the telescoping sum
 `e N ≤ ∑ l ∈ range N, ε l * ∏ j ∈ Ico (l + 1) N, L j`.
 Moreover, for residual blocks `L j = 1 + α j` (`α j ≥ 0`), the amplification product obeys
 `∏ j ∈ range N, (1 + α j) ≤ exp (∑ j ∈ range N, α j)`. -/
@@ -255,19 +255,16 @@ theorem deep_composition_error (N : ℕ) (L ε e α : ℕ → ℝ)
         have h1_nn : 0 ≤ 1 + α m := by linarith [hα m]
         exact mul_le_mul ih h1 h1_nn (le_of_lt (Real.exp_pos _))
 
-/-- **Theorem 4 (Uniform Quantization Error Ceiling & Exact Function-Preserving Widening).**
-(a) If every entry of a perturbation matrix `ΔW : Fin m → Fin n → ℝ` obeys `|ΔW i j| ≤ Δ / 2`
-    (`Δ ≥ 0`), then its Frobenius norm satisfies `∑ i, ∑ j, (ΔW i j)² ≤ m * n * Δ² / 4` and its
-    Schur spectral product satisfies `matL1 ΔW * matLInf ΔW ≤ m * n * Δ² / 4`.
-(b) Replicating neuron `j₀` into `k ≥ 1` identical copies with outgoing weights scaled by `1 / k`
-    preserves the layer output `∑_j u j * σ (h j)` identically for EVERY activation `σ`. -/
-theorem quantization_and_widening {m n : ℕ}
+/-- **Theorem 4a (Uniform quantization error ceiling).**
+If every entry of a perturbation matrix `ΔW : Fin m → Fin n → ℝ` obeys `|ΔW i j| ≤ Δ / 2`
+(`Δ ≥ 0`; round-to-nearest on a uniform grid of step `Δ`), then its squared Frobenius norm
+satisfies `∑ i, ∑ j, (ΔW i j)² ≤ m * n * Δ² / 4` and its Schur product satisfies
+`matL1 ΔW * matLInf ΔW ≤ m * n * Δ² / 4`.  (Elementary: entrywise bound summed.) -/
+theorem quantization_error_ceiling {m n : ℕ}
     (ΔW : Fin m → Fin n → ℝ) {Δ : ℝ} (hΔ : 0 ≤ Δ)
-    (hquant : ∀ i j, |ΔW i j| ≤ Δ / 2)
-    (k : ℕ) (hk : 0 < k) (u h : ℝ) (σ : ℝ → ℝ) :
+    (hquant : ∀ i j, |ΔW i j| ≤ Δ / 2) :
     (∑ i : Fin m, ∑ j : Fin n, (ΔW i j) ^ 2 ≤ (m : ℝ) * (n : ℝ) * Δ ^ 2 / 4) ∧
-      (matL1 ΔW * matLInf ΔW ≤ (m : ℝ) * (n : ℝ) * Δ ^ 2 / 4) ∧
-      (∑ _r : Fin k, (u / (k : ℝ)) * σ h = u * σ h) := by
+      (matL1 ΔW * matLInf ΔW ≤ (m : ℝ) * (n : ℝ) * Δ ^ 2 / 4) := by
   have h1 : ∑ i : Fin m, ∑ j : Fin n, (ΔW i j) ^ 2 ≤ (m : ℝ) * (n : ℝ) * Δ ^ 2 / 4 := by
     calc
       ∑ i : Fin m, ∑ j : Fin n, (ΔW i j) ^ 2
@@ -297,13 +294,41 @@ theorem quantization_and_widening {m n : ℕ}
   have h2 : matL1 ΔW * matLInf ΔW ≤ (m : ℝ) * (n : ℝ) * Δ ^ 2 / 4 := by
     have hmul := mul_le_mul hL1 hLinf (row_sum_le_matLInf ΔW).1 (by positivity)
     linarith [show ((m : ℝ) * (Δ / 2)) * ((n : ℝ) * (Δ / 2)) = (m : ℝ) * (n : ℝ) * Δ ^ 2 / 4 by ring]
-  have h3 : ∑ _r : Fin k, (u / (k : ℝ)) * σ h = u * σ h := by
-    have hkpos : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.ne_of_gt hk)
-    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    field_simp [hkpos]
-  exact ⟨h1, h2, h3⟩
+  exact ⟨h1, h2⟩
 
-/-- **Theorem 5 (Exact Discrete Argmax Margin Stability Certificate and Sharpness).**
+/-- **Theorem 4b (Function-preserving widening, Net2WiderNet; Chen–Goodfellow–Shlens 2016).**
+Let a one-hidden-layer network have hidden units `j : Fin n` with incoming weights `W j`, biases
+`b j`, arbitrary activation `σ`, and outgoing weights `U a j` (output `a : Fin o`).  Widen it to
+`n'` hidden units via a surjective replication map `g : Fin n' → Fin n`: new unit `i` copies the
+incoming weights and bias of unit `g i`, and its outgoing weight is `U a (g i) / cnt (g i)`,
+where `cnt j = #{i | g i = j}`.  Then the widened network computes the same function, for every
+input `x` and every `σ`. -/
+theorem net2wider_function_preserving {d n n' o : ℕ} (g : Fin n' → Fin n)
+    (hg : Function.Surjective g) (W : Fin n → Fin d → ℝ) (b : Fin n → ℝ)
+    (U : Fin o → Fin n → ℝ) (σ : ℝ → ℝ) (x : Fin d → ℝ) (a : Fin o) :
+    let cnt : Fin n → ℝ := fun j => ((Finset.univ.filter fun i => g i = j).card : ℝ)
+    ∑ i : Fin n', (U a (g i) / cnt (g i)) *
+        σ ((∑ k : Fin d, W (g i) k * x k) + b (g i)) =
+      ∑ j : Fin n, U a j * σ ((∑ k : Fin d, W j k * x k) + b j) := by
+  classical
+  intro cnt
+  have hcnt : ∀ j, 0 < cnt j := fun j => by
+    obtain ⟨i, hi⟩ := hg j
+    exact Nat.cast_pos.mpr (Finset.card_pos.mpr ⟨i, by simp [hi]⟩)
+  rw [← Finset.sum_fiberwise Finset.univ g]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  have hterm : ∀ i ∈ Finset.univ.filter (fun i => g i = j),
+      (U a (g i) / cnt (g i)) * σ ((∑ k : Fin d, W (g i) k * x k) + b (g i)) =
+        (U a j / cnt j) * σ ((∑ k : Fin d, W j k * x k) + b j) := by
+    intro i hi
+    rw [(Finset.mem_filter.mp hi).2]
+  rw [Finset.sum_congr rfl hterm, Finset.sum_const, nsmul_eq_mul]
+  have := (hcnt j).ne'
+  field_simp
+  simp only [cnt]
+  ring
+
+/-- **Theorem 5 (Discrete Argmax Margin Stability Certificate and Sharpness).**
 (a) If the logit margin satisfies `2 * δ < z yStar - z j` for every `j ≠ yStar` and the
     perturbed logits obey `|z' k - z k| ≤ δ` for every `k`, then `yStar` remains the strict
     unique argmax: `z' j < z' yStar` for all `j ≠ yStar`.

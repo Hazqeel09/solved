@@ -1,17 +1,20 @@
 import Mathlib
+import Formal.Stats.EckartYoung
 
 /-!
 # Attention Window Truncation, Softmax Geometry, Rank Collapse, and Linear-Attention Walls
 
-Formalizes five sharp architectural barriers for self-attention and multi-head transformers:
+Formalizes architectural bounds for self-attention and multi-head transformers:
 1. Local-window attention truncation exact TV distance `TV(p, q) = η` and output drift
    `‖O_win - O_full‖ ≤ 2 η max_j ‖v_j‖`;
-2. Softmax shift invariance, log-sum-exp sharp `[max, max + log n]` sandwich, and
-   exact `1`-Lipschitz continuity of `LSE` in `ℓ_∞`;
-3. Dobrushin / Dong–Cordonnier–Loukas attention convex-hull diameter contraction
-   `‖(A V)_i - (A V)_{i'}‖ ≤ (1 - δ) max_{a,b} ‖V_a - V_b‖` (rank-collapse barrier);
-4. Linear-attention rank-`d` expressivity wall: approximating `I_N` by any rank-`d` matrix
-   `Q Kᵀ` (`d ≤ N`) incurs Frobenius squared error `≥ N - d`;
+2. Softmax shift invariance, log-sum-exp `[max, max + log n]` sandwich, and
+   `1`-Lipschitz continuity of `LSE` in `ℓ_∞` (inequality; attainment not formalized);
+3. Dobrushin attention diameter contraction: one step (`attention_dobrushin_step`) and the iterated
+   contraction over `k` layers by the product of the per-layer coefficients, with geometric
+   decay to `0` (`attention_dobrushin_iterated`, `attention_diameter_collapse`);
+4. Linear-attention rank wall: every real `N × N` matrix of rank `≤ d` has `‖I_N - M‖_F² ≥ N - d`,
+   with equality attained (`linear_attn_rank_wall_matrix`, via Eckart–Young–Mirsky in
+   `Formal.Stats.EckartYoung`);
 5. Multi-head head-drop perturbation ceiling and orthogonal-head Pythagorean energy sum.
 -/
 
@@ -102,7 +105,7 @@ noncomputable def softmax {n : ℕ} (z : Fin n → ℝ) : Fin n → ℝ :=
 noncomputable def logSumExp {n : ℕ} (z : Fin n → ℝ) : ℝ :=
   Real.log (∑ j : Fin n, Real.exp (z j))
 
-/-- **Theorem 2 (Softmax Shift Invariance, LSE Sharp Sandwich, and 1-Lipschitz Continuity).**
+/-- **Theorem 2 (Softmax Shift Invariance, LSE Sandwich, and 1-Lipschitz Continuity).**
 For any nonempty index size `n ≥ 1`, logits `z, z' : Fin n → ℝ`, and shift `c ∈ ℝ`:
 (a) `softmax (fun i => z i + c) = softmax z`;
 (b) `max_i z_i ≤ logSumExp z ≤ max_i z_i + log n`;
@@ -162,15 +165,14 @@ theorem softmax_shift_and_lip {n : ℕ} (hn : 0 < n) (z z' : Fin n → ℝ) (c :
     exact ⟨by linarith, by linarith⟩
   exact ⟨hshift, hlo, hhi, hlip⟩
 
-/-- **Theorem 3 (Dobrushin / Dong–Cordonnier–Loukas Attention Diameter Contraction).**
+/-- **Theorem 3a (One-step Dobrushin contraction of attention; classical coefficient of ergodicity, Dobrushin 1956; used for attention by Dong–Cordonnier–Loukas 2021 as background).**
 Let `A : Fin n → Fin n → ℝ` be any row-stochastic attention matrix (`A i j ≥ 0`,
 `∑ j, A i j = 1`), and let `v : Fin n → E` have pairwise diameter `‖v a - v b‖ ≤ D` (`D ≥ 0`).
 For any two token rows `i₁, i₂`, setting their overlap `δ = ∑ j, min (A i₁ j) (A i₂ j)`,
-the attention outputs obey the exact Dobrushin contraction bound
-`‖(∑ j, A i₁ j • v j) - (∑ j, A i₂ j • v j)‖ ≤ (1 - δ) * D`.
-Iterated without residual skip connections, pairwise token diameter contracts geometrically
-toward zero (rank collapse). -/
-theorem attention_dobrushin_collapse {n : ℕ} {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
+the attention outputs obey the one-step Dobrushin contraction bound
+`‖(∑ j, A i₁ j • v j) - (∑ j, A i₂ j • v j)‖ ≤ (1 - δ) * D`.  This is a single step; the iterated
+statement is `attention_dobrushin_iterated`. -/
+theorem attention_dobrushin_step {n : ℕ} {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     (A : Fin n → Fin n → ℝ) (hA_nn : ∀ i j, 0 ≤ A i j) (hA_row : ∀ i, ∑ j : Fin n, A i j = 1)
     (v : Fin n → E) {D : ℝ} (hdiam : ∀ a b : Fin n, ‖v a - v b‖ ≤ D)
     (i₁ i₂ : Fin n) :
@@ -273,10 +275,11 @@ theorem attention_dobrushin_collapse {n : ℕ} {E : Type*} [SeminormedAddCommGro
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos h1m_pos] at hbound
     exact le_of_mul_le_mul_left hbound h1m_pos
 
-/-- **Theorem 4 (Linear-Attention Rank-`d` Expressivity Wall Against Identity Retrieval).**
-Any linear-attention matrix `M = Q * Kᵀ` of inner feature dimension `d ≤ N` approximating
-the `N × N` identity (exact token copy/retrieval) with orthonormal feature basis `e : Fin d → (Fin N → ℝ)`
-obeys the sharp Frobenius lower floor `(N : ℝ) - (d : ℝ) ≤ ‖I_N - M‖_F²`. -/
+/-- **Theorem 4a (Rank-`d` wall, orthonormal-factor form).**
+If the rows of an `N × N` matrix `M` are written in an orthonormal family `e : Fin d → (Fin N → ℝ)`
+(`M j i = ∑ l, c j l * e l i`), then `(N : ℝ) - (d : ℝ) ≤ ‖I_N - M‖_F²`.  This is the elementary
+projection argument; the statement for an arbitrary matrix of rank `≤ d`, with attainment, is
+`linear_attn_rank_wall_matrix` (via Eckart–Young–Mirsky). -/
 theorem linear_attn_rank_wall {N d : ℕ} (hdN : d ≤ N)
     (e : Fin d → (Fin N → ℝ))
     (he_norm : ∀ l, ∑ i : Fin N, (e l i) ^ 2 = 1)
@@ -400,5 +403,186 @@ theorem multihead_drop_error_bound {H : ℕ} {E : Type*} [NormedAddCommGroup E]
   · rw [hdiff]; exact norm_sum_le S o
   · rw [hdiff]
     exact ⟨hpyth_set Finset.univ horth, hpyth_set S horth⟩
+
+
+/-! ### Iterated Dobrushin contraction (rank collapse) -/
+
+/-- Action of a (row-stochastic) matrix on token values: `(A • v) i = ∑ j, A i j • v j`. -/
+def act {n : ℕ} {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (A : Matrix (Fin n) (Fin n) ℝ) (v : Fin n → E) : Fin n → E :=
+  fun i => ∑ j : Fin n, A i j • v j
+
+/-- The layer-by-layer iterate `v_{t+1} = A_t • v_t` (no skip connections). -/
+def iterate {n : ℕ} {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (A : ℕ → Matrix (Fin n) (Fin n) ℝ) (v₀ : Fin n → E) : ℕ → Fin n → E
+  | 0 => v₀
+  | t + 1 => act (A t) (iterate A v₀ t)
+
+/-- The product `A_{k-1} * ⋯ * A_0` of the first `k` matrices. -/
+def prodMat {n : ℕ} (A : ℕ → Matrix (Fin n) (Fin n) ℝ) : ℕ → Matrix (Fin n) (Fin n) ℝ
+  | 0 => 1
+  | t + 1 => A t * prodMat A t
+
+theorem act_mul {n : ℕ} {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (A B : Matrix (Fin n) (Fin n) ℝ) (v : Fin n → E) :
+    act (A * B) v = act A (act B v) := by
+  funext i
+  simp only [act, Matrix.mul_apply, Finset.smul_sum, Finset.sum_smul, smul_smul]
+  rw [Finset.sum_comm]
+
+theorem act_one {n : ℕ} {E : Type*} [AddCommGroup E] [Module ℝ E] (v : Fin n → E) :
+    act (1 : Matrix (Fin n) (Fin n) ℝ) v = v := by
+  funext i
+  simp [act, Matrix.one_apply, ite_smul]
+
+theorem iterate_eq_act_prodMat {n : ℕ} {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (A : ℕ → Matrix (Fin n) (Fin n) ℝ) (v₀ : Fin n → E) (k : ℕ) :
+    iterate A v₀ k = act (prodMat A k) v₀ := by
+  induction k with
+  | zero => simp [iterate, prodMat, act_one]
+  | succ k ih => simp [iterate, prodMat, act_mul, ih]
+
+/-- Products of row-stochastic matrices are row-stochastic. -/
+theorem prodMat_stochastic {n : ℕ} (A : ℕ → Matrix (Fin n) (Fin n) ℝ)
+    (hA_nn : ∀ t i j, 0 ≤ A t i j) (hA_row : ∀ t i, ∑ j : Fin n, A t i j = 1) (k : ℕ) :
+    (∀ i j, 0 ≤ prodMat A k i j) ∧ ∀ i, ∑ j : Fin n, prodMat A k i j = 1 := by
+  induction k with
+  | zero =>
+    refine ⟨fun i j => ?_, fun i => ?_⟩
+    · simp only [prodMat, Matrix.one_apply]; split_ifs <;> norm_num
+    · simp [prodMat, Matrix.one_apply]
+  | succ k ih =>
+    refine ⟨fun i j => ?_, fun i => ?_⟩
+    · simp only [prodMat, Matrix.mul_apply]
+      exact Finset.sum_nonneg fun l _ => mul_nonneg (hA_nn _ _ _) (ih.1 _ _)
+    · simp only [prodMat, Matrix.mul_apply]
+      rw [Finset.sum_comm]
+      simp_rw [← Finset.mul_sum, ih.2, mul_one]
+      exact hA_row k i
+
+/-- **Theorem 3b (Iterated Dobrushin contraction / rank collapse of attention without skips).**
+Let `A t` (`t ∈ ℕ`) be row-stochastic matrices and let `δ t ∈ ℝ` satisfy
+`δ t ≤ ∑ j, min (A t i₁ j) (A t i₂ j)` for all rows `i₁, i₂` (a lower bound on the Dobrushin
+coefficient `min_{i₁ i₂} ∑ j min(·,·)` of `A t`).  If the initial values have pairwise diameter
+`≤ D`, then after `k` layers `v_{t+1} = A t • v_t` the pairwise diameter is at most
+`(∏_{t<k} (1 - δ t)) * D`; the same holds for the rows of the product matrix
+`A_{k-1} ⋯ A_0` applied to `v₀`. -/
+theorem attention_dobrushin_iterated {n : ℕ} {E : Type*} [SeminormedAddCommGroup E]
+    [NormedSpace ℝ E]
+    (A : ℕ → Matrix (Fin n) (Fin n) ℝ) (hA_nn : ∀ t i j, 0 ≤ A t i j)
+    (hA_row : ∀ t i, ∑ j : Fin n, A t i j = 1)
+    (δ : ℕ → ℝ) (hδ : ∀ t i₁ i₂, δ t ≤ ∑ j : Fin n, min (A t i₁ j) (A t i₂ j))
+    (v₀ : Fin n → E) {D : ℝ} (hD : ∀ a b, ‖v₀ a - v₀ b‖ ≤ D) (k : ℕ) :
+    (∀ a b, ‖iterate A v₀ k a - iterate A v₀ k b‖ ≤ (∏ t ∈ Finset.range k, (1 - δ t)) * D) ∧
+    (∀ a b, ‖act (prodMat A k) v₀ a - act (prodMat A k) v₀ b‖ ≤
+      (∏ t ∈ Finset.range k, (1 - δ t)) * D) := by
+  suffices h : ∀ a b, ‖iterate A v₀ k a - iterate A v₀ k b‖ ≤
+      (∏ t ∈ Finset.range k, (1 - δ t)) * D by
+    refine ⟨h, ?_⟩
+    rw [← iterate_eq_act_prodMat]; exact h
+  induction k with
+  | zero => simpa [iterate] using hD
+  | succ k ih =>
+    intro a b
+    have hstep := attention_dobrushin_step (A := fun i j => A k i j) (hA_nn k) (hA_row k)
+      (iterate A v₀ k) ih a b
+    -- `ih` gives a diameter bound `Dk` for iterate k
+    have hDk_nn : 0 ≤ (∏ t ∈ Finset.range k, (1 - δ t)) * D :=
+      le_trans (norm_nonneg _) (ih a a)
+    have hδle := hδ k a b
+    simp only [Finset.prod_range_succ]
+    obtain ⟨_, _, hbd⟩ := hstep
+    have : ‖iterate A v₀ (k + 1) a - iterate A v₀ (k + 1) b‖ ≤
+        (1 - ∑ j : Fin n, min (A k a j) (A k b j)) * ((∏ t ∈ Finset.range k, (1 - δ t)) * D) := hbd
+    calc ‖iterate A v₀ (k + 1) a - iterate A v₀ (k + 1) b‖
+        ≤ (1 - ∑ j : Fin n, min (A k a j) (A k b j)) * ((∏ t ∈ Finset.range k, (1 - δ t)) * D) :=
+          this
+      _ ≤ (1 - δ k) * ((∏ t ∈ Finset.range k, (1 - δ t)) * D) :=
+          mul_le_mul_of_nonneg_right (by linarith) hDk_nn
+      _ = (∏ t ∈ Finset.range k, (1 - δ t)) * (1 - δ k) * D := by ring
+
+/-- **Corollary (geometric collapse).**  If every layer has Dobrushin overlap at least
+`δ ∈ (0, 1]`, the token diameter after `k` layers is at most `(1 - δ)^k * D`, which tends to `0`. -/
+theorem attention_diameter_collapse {n : ℕ} {E : Type*} [SeminormedAddCommGroup E]
+    [NormedSpace ℝ E]
+    (A : ℕ → Matrix (Fin n) (Fin n) ℝ) (hA_nn : ∀ t i j, 0 ≤ A t i j)
+    (hA_row : ∀ t i, ∑ j : Fin n, A t i j = 1)
+    {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1)
+    (hδ : ∀ t i₁ i₂, δ ≤ ∑ j : Fin n, min (A t i₁ j) (A t i₂ j))
+    (v₀ : Fin n → E) {D : ℝ} (hD : ∀ a b, ‖v₀ a - v₀ b‖ ≤ D) (a b : Fin n) :
+    (∀ k, ‖iterate A v₀ k a - iterate A v₀ k b‖ ≤ (1 - δ) ^ k * D) ∧
+    Filter.Tendsto (fun k => ‖iterate A v₀ k a - iterate A v₀ k b‖) Filter.atTop (nhds 0) := by
+  have hbound : ∀ k, ‖iterate A v₀ k a - iterate A v₀ k b‖ ≤ (1 - δ) ^ k * D := by
+    intro k
+    have := (attention_dobrushin_iterated A hA_nn hA_row (fun _ => δ) hδ v₀ hD k).1 a b
+    simpa [Finset.prod_const, Finset.card_range] using this
+  refine ⟨hbound, ?_⟩
+  have hlim : Filter.Tendsto (fun k : ℕ => (1 - δ) ^ k * D) Filter.atTop (nhds 0) := by
+    have h0 : Filter.Tendsto (fun k : ℕ => (1 - δ) ^ k) Filter.atTop (nhds 0) :=
+      tendsto_pow_atTop_nhds_zero_of_lt_one (by linarith) (by linarith)
+    simpa using h0.mul_const D
+  exact squeeze_zero (fun k => norm_nonneg _) hbound hlim
+
+/-! ### Rank wall for arbitrary rank-`d` matrices -/
+
+open Formal.Stats.EckartYoung in
+/-- All singular values `σ_i` (`i < N`) of the identity map of `ℝ^N` equal `1`, so
+`tailSq (toEuclideanLin 1) d = N - d`. -/
+theorem tailSq_identity (N d : ℕ) (hdN : d ≤ N) :
+    tailSq (Matrix.toEuclideanLin (1 : Matrix (Fin N) (Fin N) ℝ)) d = (N : ℝ) - d := by
+  set T := Matrix.toEuclideanLin (1 : Matrix (Fin N) (Fin N) ℝ) with hT
+  have hTid : T = LinearMap.id := by
+    rw [hT]; exact Matrix.toLpLin_one 2
+  have hfr : Module.finrank ℝ (EuclideanSpace ℝ (Fin N)) = N := finrank_euclideanSpace_fin
+  have hσ : ∀ i : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin N))),
+      T.singularValues i ^ 2 = 1 := by
+    intro i
+    rw [T.sq_singularValues_fin rfl i]
+    have hev := T.isSymmetric_adjoint_comp_self.apply_eigenvectorBasis rfl i
+    have hne := (T.isSymmetric_adjoint_comp_self.eigenvectorBasis rfl).orthonormal.ne_zero i
+    have h1 : (LinearMap.adjoint T ∘ₗ T) = LinearMap.id := by
+      rw [hTid]; simp
+    have hid : ∀ x, (LinearMap.adjoint T ∘ₗ T) x = x := fun x => by rw [h1]; rfl
+    rw [hid] at hev
+    have : ((T.isSymmetric_adjoint_comp_self.eigenvalues rfl i : ℝ) - 1) •
+        (T.isSymmetric_adjoint_comp_self.eigenvectorBasis rfl i) = 0 := by
+      rw [sub_smul, one_smul]; exact sub_eq_zero.mpr hev.symm
+    rcases smul_eq_zero.mp this with h | h
+    · linarith
+    · exact absurd h hne
+  unfold Formal.Stats.EckartYoung.tailSq
+  have hone : ∀ j ∈ Finset.Ico d (Module.finrank ℝ (EuclideanSpace ℝ (Fin N))),
+      T.singularValues j ^ 2 = 1 := by
+    intro j hj
+    have hjlt : j < Module.finrank ℝ (EuclideanSpace ℝ (Fin N)) := (Finset.mem_Ico.mp hj).2
+    exact hσ ⟨j, hjlt⟩
+  rw [Finset.sum_congr rfl hone]
+  simp [hfr]
+  rw [Nat.cast_sub hdN]
+
+/-- **Theorem 4b (Rank wall for arbitrary rank-`d` matrices, with attainment).**
+For every real `N × N` matrix `M` of rank `≤ d ≤ N`, `‖I_N - M‖_F² ≥ N - d`; equality is attained
+by some matrix of rank `≤ d`.  Consequently any kernelized linear-attention matrix
+`M = Φ_Q Φ_Kᵀ` with feature dimension `d < N` (rank `≤ d`) has `‖I_N - M‖_F² ≥ N - d > 0`. -/
+theorem linear_attn_rank_wall_matrix (N d : ℕ) (hdN : d ≤ N) :
+    (∀ M : Matrix (Fin N) (Fin N) ℝ, M.rank ≤ d →
+      (N : ℝ) - d ≤ ∑ i : Fin N, ∑ j : Fin N, (((1 : Matrix (Fin N) (Fin N) ℝ) i j) - M i j) ^ 2) ∧
+    ∃ M : Matrix (Fin N) (Fin N) ℝ, M.rank ≤ d ∧
+      ∑ i : Fin N, ∑ j : Fin N, (((1 : Matrix (Fin N) (Fin N) ℝ) i j) - M i j) ^ 2 =
+        (N : ℝ) - d := by
+  have h := Formal.Stats.EckartYoung.eym_matrix (1 : Matrix (Fin N) (Fin N) ℝ) d
+  rw [tailSq_identity N d hdN] at h
+  exact h
+
+/-- Feature-map form: `M = Φ_Q * Φ_Kᵀ` with `Φ_Q, Φ_K : N × d` has rank `≤ d`, hence
+`‖I_N - M‖_F² ≥ N - d`. -/
+theorem linear_attn_feature_wall (N d : ℕ) (hdN : d ≤ N)
+    (ΦQ ΦK : Matrix (Fin N) (Fin d) ℝ) :
+    (N : ℝ) - d ≤ ∑ i : Fin N, ∑ j : Fin N,
+      (((1 : Matrix (Fin N) (Fin N) ℝ) i j) - (ΦQ * ΦK.transpose) i j) ^ 2 := by
+  refine (linear_attn_rank_wall_matrix N d hdN).1 _ ?_
+  calc (ΦQ * ΦK.transpose).rank ≤ ΦQ.rank := Matrix.rank_mul_le_left _ _
+    _ ≤ Fintype.card (Fin d) := Matrix.rank_le_card_width _
+    _ = d := Fintype.card_fin d
 
 end Formal.Stats.AttentionGeom
