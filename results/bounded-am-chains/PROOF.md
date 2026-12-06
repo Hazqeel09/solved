@@ -1,10 +1,39 @@
 # Complete bounded enumeration of two-small-step AM chains
 
-**Status: finite verification.** The checks establish only the stated finite range.
+**Status: finite verification.** The checks establish only the stated finite range. The correctness argument of the enumerator (below) is a written proof; it is not machine-checked.
 
+## Setting
 
-**Status. Written completeness argument and exhaustive finite enumeration.** Start with 1. Values strictly increase. At each write sum or multiply any two earlier values, including the same operand twice. Count value sequences, retaining one legal recipe if multiple operations yield the same next value. Set λ(1)=0 and λ(n)=bit_length(bit_length(n)−1) for n≥2, equivalent to the published floor of the double logarithm plus one. For m≥2 the next value cannot exceed m², so the level can rise by at most one. The first write is 2 and raises the level once. Consequently the length of a chain ending at n is λ(n) plus its number of level-preserving steps.
+An *AM chain* starts at 1; each later term is the sum or product of two earlier terms (possibly the same term twice). Only *strictly increasing* chains are enumerated; dropping repeated or non-increasing values never lengthens a chain. Put λ(1)=0 and, for n≥2, λ(n)=⌊log₂log₂ n⌋+1 = bit_length(bit_length(n)−1) (the convention of Tarek, Bahig and Anwar, Eq. (1.2)). A write is *small* if it leaves λ unchanged and *big* if it raises it. The *defect* of a chain ending at n is its length minus λ(n); ℓ_AM(n) denotes the shortest length.
 
-Depth-first enumeration emits every legal next value up to L. If the small-step budget is spent, the next value must reach the next threshold 2^(2^λ(m)). Induction on prefixes gives soundness, completeness and uniqueness of each value sequence. For L=10^18, λ≤6, hence at most eight writes for two small steps. A chain with fewer writes to the same endpoint must have fewer small steps, and monotonicity prevents exceeding its endpoint on the way. Subtracting the zero- and one-step endpoint sets therefore identifies the integers whose *shortest* chain has exactly two small steps. These counts do not classify the infinite family asked for in the paper. [Tarek, Bahig and Anwar](https://doi.org/10.3934/Math.2026667)
+## Results
 
-**An unbounded subclass.** If a chain has two consecutive small steps and all subsequent steps are squarings, take the prefix before the pair. With zero small steps it is the tower 1,2,4,16,…,A: at each threshold only the maximum possible value reaches the next threshold (at 2 doubling ties squaring). Let P be that prefix. Choose x from the sums and products of pairs in P with A<x<A². Choose y from pairs in P∪{x} with x<y<A². Append any number of squarings of y. This parameterization is necessary and sufficient for the stated value-sequence family: the comparisons keep both new values in A's level, and squaring increases the level exactly once. It classifies witnesses in this subclass; determining minimum defect allows other chains to the same endpoint.
+**Lemma 1 (level bookkeeping).** For m≥2 every new value v with m<v satisfies v ≤ m² and λ(m²)=λ(m)+1, so one write raises λ by at most one; the first write 1→2 raises it from 0 to 1. Consequently a chain ending at n has length λ(n)+(number of small steps).
+
+**Theorem 2 (bounded enumeration).** For a cap L and s∈{0,1,2}, the depth-first procedure that extends a prefix by every value v with last<v≤L that is a sum or product of two prefix terms, and discards a prefix once it has more than s small steps, outputs every strictly increasing chain with endpoint ≤ L and at most s small steps, each exactly once (as a value sequence; one recipe is kept when several give the same value).
+
+**Corollary 3 (minimum defect in range).** For n ≤ L the shortest defect of n is the least s'≤s over enumerated chains ending at n, if any; if n has no enumerated chain, its shortest defect exceeds s. Subtracting the zero- and one-small-step endpoint sets from the two-small-step set identifies the integers whose shortest chain has exactly two small steps.
+
+**Proposition 4 (unbounded subclass).** The strictly increasing chains with exactly two small steps, the two being consecutive and all later steps squarings, are exactly: the tower prefix 1,2,4,16,…,A (A=2^(2^j)), then x with A<x<A² a sum or product of two tower terms, then y with x<y<A² a sum or product of two terms of the tower∪{x}, then any number (≥0) of squarings of y.
+
+## Proofs
+
+*Lemma 1.* v ≤ m·m or v ≤ m+m ≤ m² (m≥2). λ(m²)=⌊log₂(2log₂ m)⌋+1=⌊1+log₂log₂ m⌋+1=λ(m)+1. The number of big steps is λ(n)−λ(1)=λ(n) because each write changes λ by 0 or 1; hence length = λ(n)+#small.
+
+*Theorem 2.* Soundness: every emitted prefix is built from legal writes. Completeness and uniqueness: the small-step count of a prefix of a chain is at most that of the chain, so every prefix of a chain with ≤ s small steps survives the pruning; by induction on length the procedure visits every such chain; each value sequence is generated by exactly one extension path, since the extensions at a node are distinct values. The cap is no restriction on the chain because the sequence is increasing: all terms are ≤ the endpoint ≤ L. When the small budget is spent only values reaching level λ(m)+1, i.e. v ≥ 2^(2^λ(m)), are admissible; this is enforced by the level test, not by extra pruning. For L=10¹⁸, λ(L)=6, hence a chain with two small steps has at most 8 writes.
+
+*Corollary 3.* A shortest chain for n ≤ L is increasing with all terms ≤ n ≤ L; by Lemma 1 its defect is its small-step count. If that count is ≤ s the chain is enumerated; otherwise no enumerated chain reaches n with fewer small steps than s+1 (any enumerated chain gives a valid, possibly longer, witness). The subtraction identifies shortest-defect-exactly-two integers because a chain with fewer writes to the same endpoint has fewer small steps (Lemma 1).
+
+*Proposition 4.* With zero small steps up to the pair, the prefix has only big steps. Claim: it is the tower. After 1,2,…,D=2^(2^(i−1)) the next value must reach 2^(2^i)=D² to be big; the other earlier terms are ≤ √D, so products with them are ≤ D√D < D² and sums ≤ 2D ≤ D² with equality only when D=2 (then 2+2=4=2² gives the same value). Thus the new value is D². Let A be the tower top. A small step from A uses only tower terms, is >A, and stays in the level, so it lies in (A, A²); the second small step uses tower∪{x}, exceeds x and is <A². Every following write is a squaring of the current head y; since λ(y)=λ(A) and squaring raises λ by exactly one, all are big. Conversely each such sequence satisfies the definitions. This classifies value sequences of this subclass only; the shortest chain to an endpoint may lie outside it.
+
+## Novelty and prior work
+
+Status: **known** (computation). AM chains were introduced by Bahig (*On a generalization of addition chains: Addition–multiplication chains*, Discrete Math. 308 (2008) 611–616); the small-step framework and the one-small-step classification are Tarek, Bahig and Anwar (AIMS Math. 2026), whose λ_AM is used here. Shortest AM-chain lengths for small n are tabulated in OEIS A230697 (the test uses its first 88 terms as an external reference). The enumerator is an exhaustive search and is not claimed as a new method. Search record (2026-12-06): arXiv API search for "addition-multiplication chains"; Crossref; web search for repositories; no enumerator of two-small-step chains found on GitHub; the search may be incomplete.
+
+## Verification
+
+`solved/chains.py`; `tests/test_math.py::ChainTests` compares the enumerator with an unpruned all-pairs search at caps 2, 7, 17, 32; `tests/test_am_oracles.py` adds an independent brute-force shortest-length oracle checked against OEIS A230697 for n≤88, the zero-defect set, and the one-defect set against the six families of Tarek et al., Theorem 1.2, through 2⁴⁴. All of this is finite evidence; stored certificates: `checks/expected/chains.json` through 10¹⁸.
+
+## Scope and limitations
+
+Only the stated finite range and the unbounded subclass of Proposition 4 are covered. These counts do not classify the infinite set of two-small-step chains (see two-small-steps).

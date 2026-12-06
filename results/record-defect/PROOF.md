@@ -4,7 +4,7 @@
 
 The nonsquare bounds of Tarek, Bahig and Anwar concern increasing addition–multiplication chains starting at 1. We allow several initial values, destructive overwrites, and writes below the previous maximum. [Published AM bounds, Corollary 3.1](https://doi.org/10.3934/Math.2026667) · [Previous two-largest-value result](../signed-growth/PROOF.md)
 
-Let $H_i$ be the largest positive integer that has **ever** appeared by time $i$, including every initial seed. Suppose $H_0\ge2$. Take $\lambda(H)=\lfloor\log_2\log_2 H\rfloor+1$. Count an instruction as a square exactly when it writes $H_{i-1}^2$. All other instructions, including recomputation, count as nonsquares. A small step leaves $\lambda(H_i)=\lambda(H_{i-1})$. This agrees with the AM-chain definition in the increasing model. The allowed operations are addition, positive subtraction, multiplication and exact positive division. Registers may overwrite operands.
+Let $H_i$ be the largest positive integer that has **ever** appeared by time $i$, including every initial seed. Suppose $H_0\ge2$ (the largest seed is at least 2; this hypothesis is part of the theorem). Take $\lambda(H)=\lfloor\log_2\log_2 H\rfloor+1$. Count an instruction as a square exactly when it writes $H_{i-1}^2$. All other instructions, including recomputation, count as nonsquares. A small step leaves $\lambda(H_i)=\lambda(H_{i-1})$. This agrees with the AM-chain definition in the increasing model. The allowed operations are addition, positive subtraction, multiplication and exact positive division. Registers may overwrite operands.
 
 **Theorem.** With exactly $s\ge0$ small steps, the largest possible total number of nonsquares over all initial banks and value caps is
 $$
@@ -52,3 +52,16 @@ For example start with 1 and 16 and prescribe two nonsquares and one square. The
 ## Verification
 
  The tests enumerate positive four-operation writes with destructive overwrite on small two-register states, including loss of the historical peak, and compare the counts with the theorem. Separate extremal constructions attain the sharp bound for small $s$ with exact integers. [Implementation](../../solved/record_defect.py) · [Tests](../../tests/test_record_defect.py)
+
+
+## Relation to the AM-chain bounds
+
+The model here (several initial values, destructive overwrite, subtraction and exact division, a historical peak) differs from the AM chains from 1 of [seven-nonsquares](../seven-nonsquares/PROOF.md) and [fixed-defect-counting](../fixed-defect-counting/PROOF.md). The bound B(2)=10 for arbitrary seeds is therefore not in conflict with "at most seven canonical nonsquares at two small steps" for AM chains from 1 (Corollary 3.1 of Tarek, Bahig and Anwar gives at most 7 from the start 1,2,3 or 1,2,4). Direct check of the table: B(s)=max{b: 2^b<2^(s+1)F_(b+2)} gives B(0)=3 (8<10, 16<16 fails), B(1)=7 (128<136, 256<220 fails), B(2)=10 (1024<1152, 2048<1864 fails).
+
+## Novelty and prior work
+
+Status of novelty: **mixed**. The Fibonacci-envelope technique is that of Tarek, Bahig and Anwar (AIMS Math. 2026, Theorems 3.1–3.2, Corollary 3.1) for AM chains from 1 with prefix 1,2,3 or 1,2,4, and of Saranurak and Jindal (arXiv:1212.2549) for extremal values. The extension to arbitrary seeds, overwrites and a historical peak, the sharp constant B(s) and its attainment with two registers as the cap varies, and the fixed-seed extremum are, as far as we found, not in the literature. Search record (2026-12-06): the two papers' full texts, arXiv API and Crossref queries, web search; no earlier treatment found; a GitHub-oriented web search and a grep of Mathlib (no addition-chain or SLP definitions) found no relevant implementation or formalization beyond generic addition-chain generators and an OEIS-linked program; the search may be incomplete.
+
+## Scope and limitations
+
+The theorem concerns the historical peak H_i, not the final register contents; attainment holds as the cap (the boundary U) varies, not for a fixed cap; the fixed-seed formula excludes the boundary m=2. Not formalized.

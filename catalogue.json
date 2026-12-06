@@ -7,7 +7,7 @@
       "subject": "Arithmetic constraint systems",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "A connected invertible fractional-linear observation template with a nonidentity cycle has at most two legal assignments.",
+      "statement": "In a connected template of invertible fractional-linear observations over positive integers at most a cap L (exact divisions, known positive side operands, specified positive terminals), if some cycle's transport product is not the projective identity then there are at most two legal values of the root, hence at most two legal assignments; a component whose cycles are all identities has no such bound.",
       "proof": "results/informative-cycles/PROOF.md",
       "tests": [
         "test_math.py"
@@ -23,11 +23,13 @@
       },
       "sources": [
         {
-          "url": "https://people.math.binghamton.edu/zaslav/Tpapers/bg1.jctb1989.pdf",
-          "recorded": "2026-11-26"
+          "url": "https://doi.org/10.1016/0095-8956(89)90063-4",
+          "recorded": "2026-12-06",
+          "title": "Biased graphs. I. Bias, balance, and gains"
         }
       ],
       "dependencies": [],
+      "novelty": "known",
       "source_digest": "38f4c390ab4df6f313f59e56e67043f924c88285ad856f670e1dfea263538470"
     },
     {
@@ -36,10 +38,11 @@
       "subject": "Arithmetic complexity",
       "status": "finite-verification",
       "review": "independent-review-pending",
-      "statement": "Enumerate every strictly increasing value sequence with at most two small steps below a supplied cap, and determine minimum endpoint defect in that range.",
+      "statement": "For a supplied cap L and s in {0,1,2}, enumerate every strictly increasing AM value sequence ending at most L with at most s small steps and determine, for each endpoint in that range, the minimum number of small steps (finite verification only; no classification of all endpoints is claimed).",
       "proof": "results/bounded-am-chains/PROOF.md",
       "tests": [
-        "test_math.py"
+        "test_math.py",
+        "test_am_oracles.py"
       ],
       "implementation": [
         "solved/chains.py"
@@ -52,10 +55,22 @@
       "sources": [
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.disc.2007.04.015",
+          "recorded": "2026-12-06",
+          "title": "On a generalization of addition chains: Addition–multiplication chains"
+        },
+        {
+          "url": "https://oeis.org/A230697",
+          "recorded": "2026-12-06",
+          "title": "Length of shortest addition-multiplication chain for n."
         }
       ],
       "dependencies": [],
+      "novelty": "known",
       "source_digest": "38f4c390ab4df6f313f59e56e67043f924c88285ad856f670e1dfea263538470"
     },
     {
@@ -64,7 +79,7 @@
       "subject": "Arithmetic constraint systems",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "When every transported value and executed prefix is affine, the integral feasible root domain is an arithmetic progression intersected with an interval.",
+      "statement": "For a balanced connected component in which the transported value of every vertex and every executed prefix is an affine function of the root, the legal integral roots under the cap form the empty set or one residue class intersected with an interval.",
       "proof": "results/affine-domains/PROOF.md",
       "tests": [
         "test_affine.py"
@@ -79,13 +94,15 @@
       },
       "sources": [
         {
-          "url": "https://people.math.binghamton.edu/zaslav/Tpapers/bg1.jctb1989.pdf",
-          "recorded": "2026-11-26"
+          "url": "https://doi.org/10.1016/0095-8956(89)90063-4",
+          "recorded": "2026-12-06",
+          "title": "Biased graphs. I. Bias, balance, and gains"
         }
       ],
       "dependencies": [
         "informative-cycles"
       ],
+      "novelty": "known",
       "source_digest": "d24a6397d16cece0bf91a41ddcdc6d93f1795acc14f9cb3b7c9b83147877b969"
     },
     {
@@ -94,7 +111,7 @@
       "subject": "Arithmetic constraint systems",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For a primitive pole px+q, integrality forces px+q to divide a nonzero determinant-derived integer; coincident poles combine by gcd.",
+      "statement": "For a balanced component and a nonlinear guard (ax+b)/(cx+d) with (c,d)=g(p,q), gcd(p,q)=1, p>0, every legal integral root has px+q a nonzero divisor of the nonzero integer pb-qa; guards with the same (p,q) share the gcd G of these integers, giving at most 2*tau(G) candidate roots independent of the cap. The divisor condition is necessary, not sufficient.",
       "proof": "results/nonlinear-domains/PROOF.md",
       "tests": [
         "test_poles.py"
@@ -110,16 +127,19 @@
       "sources": [
         {
           "url": "https://doi.org/10.4230/LIPIcs.CP.2026.11",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Solving the Multiple Constant Multiplication Problem with Constraint Programming"
         },
         {
           "url": "https://arxiv.org/abs/1007.1526",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Concentration points on two and three dimensional modular hyperbolas and applications"
         }
       ],
       "dependencies": [
         "affine-domains"
       ],
+      "novelty": "mixed",
       "source_digest": "a2555fdd1fb65ae10bccd2ed595a06c8393c7b541a66b3fb66b98b5899dad8e0"
     },
     {
@@ -128,10 +148,11 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Classify the seven-canonical-nonsquare sector at defect two and exclude eight nonsquares; prove square stability at minimum defect at most two.",
+      "statement": "Among strictly increasing AM chains from 1 with exactly two small steps, seven canonical nonsquares occur exactly on twelve squaring rays (listed in the proof; eight of them have shortest defect two, the other four shortest defect 0 or 1), eight canonical nonsquares are impossible, and delta(n)=l_AM(n)-lambda(n)<=2 implies delta(n^2)=delta(n). The proof uses the one-defect classification of Tarek, Bahig and Anwar as an external theorem.",
       "proof": "results/seven-nonsquares/PROOF.md",
       "tests": [
-        "test_seven_steps.py"
+        "test_seven_steps.py",
+        "test_am_oracles.py"
       ],
       "implementation": [
         "solved/seven_steps.py"
@@ -144,10 +165,37 @@
       "sources": [
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.disc.2007.04.015",
+          "recorded": "2026-12-06",
+          "title": "On a generalization of addition chains: Addition–multiplication chains"
+        },
+        {
+          "url": "https://doi.org/10.1090/s0002-9939-96-03173-5",
+          "recorded": "2026-12-06",
+          "title": "The cost of computing integers"
+        },
+        {
+          "url": "https://doi.org/10.1090/s0002-9939-97-03583-1",
+          "recorded": "2026-12-06",
+          "title": "On asymptotic estimates for arithmetic cost functions"
+        },
+        {
+          "url": "https://doi.org/10.1007/s00037-004-0186-2",
+          "recorded": "2026-12-06",
+          "title": "Valiant's model and the cost of computing integers"
+        },
+        {
+          "url": "https://oeis.org/A230697",
+          "recorded": "2026-12-06",
+          "title": "Length of shortest addition-multiplication chain for n."
         }
       ],
       "dependencies": [],
+      "novelty": "mixed",
       "source_digest": "43ba82db023fddd973d29c72a02d1609b64cca3562a0a3cbb3c744f10ed7ecee"
     },
     {
@@ -156,10 +204,11 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "An explicit two-parameter nonsquare family has shortest AM defect two and shortest witnesses with six canonical nonsquares.",
+      "statement": "For every h>=3 and r in {0,1,2,4,...,2^(h-1)}, N=A^3(A+2^r)^5 with A=2^(2^h) is not a square, has shortest AM defect exactly two and admits a shortest chain with six canonical nonsquares; these give h+1 distinct squaring-ray roots at one growth level, distinct across h.",
       "proof": "results/six-nonsquares/PROOF.md",
       "tests": [
-        "test_seven_steps.py"
+        "test_seven_steps.py",
+        "test_am_oracles.py"
       ],
       "implementation": [
         "solved/seven_steps.py"
@@ -172,12 +221,14 @@
       "sources": [
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
         }
       ],
       "dependencies": [
         "seven-nonsquares"
       ],
+      "novelty": "mixed",
       "source_digest": "e50e38e7e36f88c27ae1a184b832d2bbae1bed809427da71e8d218c303b3a85f"
     },
     {
@@ -186,7 +237,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Exactly eleven nonsquare event words suffice, with explicit operand and square-gap ranges, to generate every two-small-step increasing AM value sequence.",
+      "statement": "Exactly eleven nonsquare event words G^r S G^s (r in {0,1,2}, 0<=s<=4-r, (r,s)!=(0,4)), with explicit operand and square-gap ranges, generate every strictly increasing AM value sequence with exactly two small steps. This is a proof draft for all lengths that relies on Corollary 3.1 of Tarek, Bahig and Anwar and on the seven-nonsquare classification; only two inequalities are machine-checked.",
       "proof": "results/two-small-steps/PROOF.md",
       "tests": [
         "test_two_small_forms.py"
@@ -204,12 +255,24 @@
       "sources": [
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.disc.2007.04.015",
+          "recorded": "2026-12-06",
+          "title": "On a generalization of addition chains: Addition–multiplication chains"
+        },
+        {
+          "url": "https://oeis.org/A230697",
+          "recorded": "2026-12-06",
+          "title": "Length of shortest addition-multiplication chain for n."
         }
       ],
       "dependencies": [
         "seven-nonsquares"
       ],
+      "novelty": "mixed",
       "source_digest": "de9680c4f774cc5585801acfb57306079906b66f141a8337a2d3e81da7a08ad5"
     },
     {
@@ -218,10 +281,11 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "The number of shortest-defect-two endpoints through N is Θ((log log N)^5), and a complete level L contains Θ(L^4).",
+      "statement": "In the monotone AM model the number of integers n<=N whose shortest chain has defect exactly two is Theta((log log N)^5), and a complete growth level L contains Theta(L^4) of them (lower bound C(L,4) from an explicit family, upper bound O(L^4) from a charging argument).",
       "proof": "results/two-defect-counting/PROOF.md",
       "tests": [
-        "test_counting.py"
+        "test_counting.py",
+        "test_am_oracles.py"
       ],
       "implementation": [
         "solved/counting.py"
@@ -234,12 +298,34 @@
       "sources": [
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
+        },
+        {
+          "url": "https://arxiv.org/abs/1409.1627",
+          "recorded": "2026-12-06",
+          "title": "Internal Structure of Addition Chains: Well-Ordering"
+        },
+        {
+          "url": "https://hjaltman.github.io/thesis-FIXED.pdf",
+          "recorded": "2026-12-06",
+          "title": "Integer Complexity, Addition Chains, and Well-Ordering"
+        },
+        {
+          "url": "https://doi.org/10.1007/s00037-004-0186-2",
+          "recorded": "2026-12-06",
+          "title": "Valiant's model and the cost of computing integers"
+        },
+        {
+          "url": "https://doi.org/10.1090/s0002-9939-97-03583-1",
+          "recorded": "2026-12-06",
+          "title": "On asymptotic estimates for arithmetic cost functions"
         }
       ],
       "dependencies": [
         "seven-nonsquares"
       ],
+      "novelty": "mixed",
       "source_digest": "f246029f352d12e8169141cf9cd2cd21acdd509879d2f98bf7e85b350858accf"
     },
     {
@@ -248,7 +334,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For fixed s, complete-level counts have order Θ_s(L^(2s)); nonsquare and squaring-ray-entry counts have order Θ_s(L^(2s−1)) for s≥1.",
+      "statement": "For fixed s, complete-level counts of integers of shortest AM defect s have order Theta_s(L^(2s)); nonsquare and squaring-ray-entry counts have order Theta_s(L^(2s-1)) for s>=1 (constants depend on s; distinct integers, not instruction sequences).",
       "proof": "results/fixed-defect-counting/PROOF.md",
       "tests": [
         "test_fixed_defect.py",
@@ -269,14 +355,47 @@
       "sources": [
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
         },
         {
-          "url": "https://perso.ens-lyon.fr/pascal.koiran/Publis/tau.springer.pdf",
-          "recorded": "2026-11-26"
+          "url": "https://doi.org/10.1016/j.disc.2007.04.015",
+          "recorded": "2026-12-06",
+          "title": "On a generalization of addition chains: Addition–multiplication chains"
+        },
+        {
+          "url": "https://doi.org/10.1007/s00037-004-0186-2",
+          "recorded": "2026-12-06",
+          "title": "Valiant's model and the cost of computing integers"
+        },
+        {
+          "url": "https://doi.org/10.1090/s0002-9939-96-03173-5",
+          "recorded": "2026-12-06",
+          "title": "The cost of computing integers"
+        },
+        {
+          "url": "https://doi.org/10.1090/s0002-9939-97-03583-1",
+          "recorded": "2026-12-06",
+          "title": "On asymptotic estimates for arithmetic cost functions"
+        },
+        {
+          "url": "https://arxiv.org/abs/1409.1627",
+          "recorded": "2026-12-06",
+          "title": "Internal Structure of Addition Chains: Well-Ordering"
+        },
+        {
+          "url": "https://arxiv.org/abs/1310.2894",
+          "recorded": "2026-12-06",
+          "title": "Integer Complexity and Well-Ordering"
+        },
+        {
+          "url": "https://hjaltman.github.io/thesis-FIXED.pdf",
+          "recorded": "2026-12-06",
+          "title": "Integer Complexity, Addition Chains, and Well-Ordering"
         }
       ],
       "dependencies": [],
+      "novelty": "mixed",
       "source_digest": "3e32dc6dd89be6b5005c0344832c0489b0ecb3cdc500067ad3ba66a38177137d"
     },
     {
@@ -285,11 +404,12 @@
       "subject": "Order theory and arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "The draft derives well-ordering and type ω^ω for real AM-chain defects, plus the lower bound ω^k on each slice below k.",
+      "statement": "A draft, not independently reviewed, argues that for monotone positive AM chains from 1 the real defects l_AM(n)-1-log2 log2 n form a well-ordered set of type omega^omega, that the slice below 1 has type omega, and that the slice below each integer k has type at least omega^k (Altman, Question 6.2.1). The first slice uses the exact one-defect families of Tarek, Bahig and Anwar.",
       "proof": "results/am-defect-order/PROOF.md",
       "tests": [
         "test_square_controls.py",
-        "test_normalized_mass.py"
+        "test_normalized_mass.py",
+        "test_am_oracles.py"
       ],
       "implementation": [
         "solved/square_controls.py",
@@ -310,18 +430,62 @@
       "sources": [
         {
           "url": "https://hjaltman.github.io/thesis-FIXED.pdf",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Integer Complexity, Addition Chains, and Well-Ordering"
         },
         {
           "url": "https://arxiv.org/abs/1409.1627",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Internal Structure of Addition Chains: Well-Ordering"
+        },
+        {
+          "url": "https://arxiv.org/abs/1310.2894",
+          "recorded": "2026-12-06",
+          "title": "Integer Complexity and Well-Ordering"
+        },
+        {
+          "url": "https://arxiv.org/abs/2111.00671",
+          "recorded": "2026-12-06",
+          "title": "Integer complexity: Stability and self-similarity"
         },
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.disc.2007.04.015",
+          "recorded": "2026-12-06",
+          "title": "On a generalization of addition chains: Addition–multiplication chains"
+        },
+        {
+          "url": "https://doi.org/10.1090/s0002-9939-96-03173-5",
+          "recorded": "2026-12-06",
+          "title": "The cost of computing integers"
+        },
+        {
+          "url": "https://doi.org/10.1090/s0002-9939-97-03583-1",
+          "recorded": "2026-12-06",
+          "title": "On asymptotic estimates for arithmetic cost functions"
+        },
+        {
+          "url": "https://doi.org/10.1007/s00037-004-0186-2",
+          "recorded": "2026-12-06",
+          "title": "Valiant's model and the cost of computing integers"
+        },
+        {
+          "url": "https://doi.org/10.1215/s0012-7094-95-08105-8",
+          "recorded": "2026-12-06",
+          "title": "On the intractability of Hilbert’s Nullstellensatz and an algebraic version of “NP≠P?”"
+        },
+        {
+          "url": "https://arxiv.org/abs/math/0304100",
+          "recorded": "2026-12-06",
+          "title": "A Direct Ultrametric Approach to Additive Complexity and the Shub-Smale Tau Conjecture"
         }
       ],
       "dependencies": [],
+      "novelty": "mixed",
       "source_digest": "ed8c7f5bb22dc0666f2fa7d950d3ce91c3cd82d6636b5da61cfdd7bab89b9de5"
     },
     {
@@ -330,7 +494,7 @@
       "subject": "Order theory and arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "The draft derives order type ω^k for the real-defect slice below every positive integer k.",
+      "statement": "A draft, not independently reviewed, argues that the real-defect slice D_AM below each positive integer k has order type exactly omega^k; the upper bound rests on a one-scalar-per-reset monotone parametrization that is written, not machine-checked.",
       "proof": "results/am-defect-slices/PROOF.md",
       "tests": [
         "test_normalized_mass.py"
@@ -349,13 +513,35 @@
       "sources": [
         {
           "url": "https://hjaltman.github.io/thesis-FIXED.pdf",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Integer Complexity, Addition Chains, and Well-Ordering"
+        },
+        {
+          "url": "https://arxiv.org/abs/1310.2894",
+          "recorded": "2026-12-06",
+          "title": "Integer Complexity and Well-Ordering"
+        },
+        {
+          "url": "https://arxiv.org/abs/2111.00671",
+          "recorded": "2026-12-06",
+          "title": "Integer complexity: Stability and self-similarity"
+        },
+        {
+          "url": "https://doi.org/10.3934/Math.2026667",
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.disc.2007.04.015",
+          "recorded": "2026-12-06",
+          "title": "On a generalization of addition chains: Addition–multiplication chains"
         }
       ],
       "dependencies": [
         "am-defect-order",
         "fixed-defect-counting"
       ],
+      "novelty": "mixed",
       "source_digest": "2becaa6e574010e0b3d5b051f913bee2df19707ca6cff647c9870a0c3da79e58"
     },
     {
@@ -364,7 +550,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "For N_n=2^(2^n)−1, the minimum cost of +,× programs from 1 exceeds the minimum cost of integer +,−,× programs by a quantity tending to infinity.",
+      "statement": "For N_n=2^(2^n)-1: for every C there is n0 such that for all n>=n0 the minimum number of +,x instructions from 1 exceeds the minimum number of +,-,x instructions by more than C (Lean-formalized for integer programs; no growth rate or threshold is given).",
       "proof": "results/subtraction-gap/PROOF.md",
       "tests": [
         "test_square_controls.py",
@@ -391,7 +577,6 @@
           "lean/AdditiveSeparation.lean"
         ],
         "scope": "The main tower-minus-one additive-gap theorem is fully formalized, including arbitrary AM-program normalization, bounded-control extraction, finite-dimensional comparison, integer signed constructions, and existence and uniqueness of minimum costs. Other families, capped-register corollaries and quantitative cutoffs are outside this formalization.",
-        "statement_correspondence": "results/subtraction-gap/FORMALIZATION.md",
         "theorems": [
           "SolvedEncoding.mersenne_encoding",
           "SolvedBounded.eventual_chain_gap",
@@ -402,27 +587,63 @@
           "SolvedSeparation.minima_unique",
           "SolvedSeparation.eventual_additive_gap",
           "SolvedSeparation.unbounded_additive_advantage"
-        ]
+        ],
+        "statement_correspondence": "results/subtraction-gap/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/1212.2549",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Subtraction makes computing integers faster"
         },
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
+        },
+        {
+          "url": "https://doi.org/10.1016/j.disc.2007.04.015",
+          "recorded": "2026-12-06",
+          "title": "On a generalization of addition chains: Addition–multiplication chains"
         },
         {
           "url": "https://arxiv.org/abs/1007.2989",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "Ackermannian and Primitive-Recursive Bounds with Dickson's Lemma"
         },
         {
           "url": "https://doi.org/10.4230/LIPIcs.ICALP.2024.153",
-          "recorded": "2026-11-27"
+          "recorded": "2026-12-06",
+          "title": "On the Length of Strongly Monotone Descending Chains over ℕ^d"
+        },
+        {
+          "url": "https://doi.org/10.1090/s0002-9939-96-03173-5",
+          "recorded": "2026-12-06",
+          "title": "The cost of computing integers"
+        },
+        {
+          "url": "https://doi.org/10.1090/s0002-9939-97-03583-1",
+          "recorded": "2026-12-06",
+          "title": "On asymptotic estimates for arithmetic cost functions"
+        },
+        {
+          "url": "https://doi.org/10.1007/s00037-004-0186-2",
+          "recorded": "2026-12-06",
+          "title": "Valiant's model and the cost of computing integers"
+        },
+        {
+          "url": "https://doi.org/10.1215/s0012-7094-95-08105-8",
+          "recorded": "2026-12-06",
+          "title": "On the intractability of Hilbert’s Nullstellensatz and an algebraic version of “NP≠P?”"
+        },
+        {
+          "url": "https://arxiv.org/abs/math/0304100",
+          "recorded": "2026-12-06",
+          "title": "A Direct Ultrametric Approach to Additive Complexity and the Shub-Smale Tau Conjecture"
         }
       ],
       "dependencies": [],
+      "novelty": "mixed",
       "source_digest": "14ea1ab7ecbbd17dff42701e2d0f811a5fd87743268b61dba038d5178e66f608"
     },
     {
@@ -431,7 +652,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Given prescribed square and nonsquare counts, Fibonacci products give the maximum endpoint; a finite maximum over last-square locations gives the exact next increment.",
+      "statement": "From a valid strictly increasing AM prefix with last two values k<m, prescribing b canonical nonsquares and d squares, the maximum endpoint is E_b^(2^d) with E_(-1)=k, E_0=m, E_(i+1)=E_i E_(i-1); the largest next-step increment on a single chain is a finite maximum over the number of nonsquares after the last square.",
       "proof": "results/prefix-extrema/PROOF.md",
       "tests": [
         "test_prefix_growth.py"
@@ -447,10 +668,17 @@
       "sources": [
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
+        },
+        {
+          "url": "https://arxiv.org/abs/1212.2549",
+          "recorded": "2026-12-06",
+          "title": "Subtraction makes computing integers faster"
         }
       ],
       "dependencies": [],
+      "novelty": "mixed",
       "source_digest": "8cb0ddcfcbb837e6ee4b6ffca748e95399a19cc4e3dba46c51a221a34ee85b88"
     },
     {
@@ -459,7 +687,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Determine the two largest distinct values reachable in a prescribed budget, deduce optimal near-maximum target families and a descending signed-defect sequence.",
+      "statement": "With +,-,x and exact division from an arbitrary positive bank, the two largest distinct values reachable in k instructions are determined; near-maximum target families have optimal joint cost k+m, and the signed real-defect set is not well-ordered below 2 (seed 1).",
       "proof": "results/signed-growth/PROOF.md",
       "tests": [
         "test_growth_gap.py"
@@ -477,14 +705,17 @@
       "sources": [
         {
           "url": "https://arxiv.org/abs/1212.2549",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Subtraction makes computing integers faster"
         },
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
         }
       ],
       "dependencies": [],
+      "novelty": "mixed",
       "source_digest": "208c345be19311a4861ee4085aee021463b2b7c1b83bf4a3b97305c6848077fe"
     },
     {
@@ -493,7 +724,7 @@
       "subject": "Arithmetic complexity",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "With s record-level-preserving steps, the sharp nonsquare bound is max{b:2^b<2^(s+1)F_(b+2)}, attained with two registers as the cap varies.",
+      "statement": "For arbitrary positive seed banks with largest seed at least 2, overwrites, +,-,x and exact division, with s small steps the largest possible number of canonical nonsquares is max{b: 2^b<2^(s+1)F_(b+2)}, attained with two registers as the cap varies. This is not the AM-chains-from-1 model, where at most seven nonsquares occur at two small steps.",
       "proof": "results/record-defect/PROOF.md",
       "tests": [
         "test_record_defect.py"
@@ -509,13 +740,20 @@
       "sources": [
         {
           "url": "https://doi.org/10.3934/Math.2026667",
-          "recorded": "2026-11-26"
+          "recorded": "2026-12-06",
+          "title": "Addition-multiplication chains with one small step"
+        },
+        {
+          "url": "https://arxiv.org/abs/1212.2549",
+          "recorded": "2026-12-06",
+          "title": "Subtraction makes computing integers faster"
         }
       ],
       "dependencies": [
         "prefix-extrema",
         "signed-growth"
       ],
+      "novelty": "mixed",
       "source_digest": "ff56b044ffc2f8c4264668135c217706219169adcba6755276e0c31cff102458"
     },
     {

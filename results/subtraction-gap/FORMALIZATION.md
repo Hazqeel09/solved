@@ -59,3 +59,18 @@ Run `python -m scripts.check_formalization` from a fresh checkout with the pinne
 The result provides no effective cutoff or quantitative growth rate. It does not prove a superpolynomial separation; the cited paper already gives an AM construction of length at most 2n for this family. The other families, fixed-register variants and exact-division corollaries discussed in the manuscript remain outside this complete formalization. The alternative logarithmic count estimate p≤6s+2 is also outside the main formal dependency chain.
 
 The Python model checks exercise arbitrary AM traces, normalization, negative signed intermediates and explicit tower programs. They support model interpretation but are not used to infer the unbounded conclusion.
+
+## Modelling assumptions taken as hypotheses
+
+None. The theorem `eventual_additive_gap` is unconditional. The *models* (AM program, increasing AM chain, signed SLP, cost) are definitions, stated in the tables above.
+
+## Not formalized
+
+- The alternative logarithmic nonsquare bound p≤6s+2 in PROOF.md §1 (the integer bound p≤4s+4 is what is formalized).
+- PROOF.md §5 (other families Aₙ−c, Aₙ−Aₙ₋d, fixed-register variants, exact-division analogue) and §6 (the constructive exclusion certificate beyond the lemma `exclusion_by_growth` where present), and the effectivity discussion of §7.
+- Any quantitative rate or threshold for the gap.
+- The comparison with the literature (Saranurak–Jindal; de Melo–Svaiter; Moreira; Koiran) is documented in PROOF.md only.
+
+## Trust
+
+Kernel checking by Lean 4.8.0; axioms audited by `python -m scripts.check_formalization`. Only `propext`, `Classical.choice` and `Quot.sound` are permitted.
