@@ -153,5 +153,11 @@ import Formal.Physics.OpticalStrobe
 import Formal.Physics.AnytimeLockstep
 import Formal.Physics.InfoThermo
 import Formal.Physics.QuantumBounds
+import Formal.Biophysics.EpistasisPoelwijk
+import Formal.Physics.JarzynskiEquality
+import Formal.Stats.EckartYoung
+import Formal.Physics.OptTransportDuality
 import Formal.Stats.ComputeScaling
+import Formal.Geometry.SpectralCheeger
 import Formal.Stats.MarkovCheeger
+import Formal.Stats.WaldSequential
