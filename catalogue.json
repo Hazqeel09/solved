@@ -6125,11 +6125,11 @@
     },
     {
       "id": "superposition-welch-barriers",
-      "title": "Welch coherence lower bound, sparse recovery spark, and overcomplete superposition capacity",
+      "title": "Welch coherence bound, Gershgorin lower frame bound, and regular-simplex attainment in R^d",
       "subject": "Euclidean geometry",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact frame-theory and superposition-interference theorems in R^d: (1) Welch (1974) bound for n >= 2 unit vectors in R^d: sum_{i,j} <v_i, v_j>^2 >= n^2/d, off-diagonal Gram sum >= n(n - d)/d, and worst-case squared coherence mu_max^2 >= (n - d)/(d(n - 1)); (2) Donoho-Elad mutual-coherence injectivity lower bound ||sum x_i v_i||_2^2 >= (1 - (k - 1) mu) sum x_i^2; (3) simultaneous k-feature unit readout interference obeys |<sum v_j, v_{i0}> - 1| <= (k - 1) mu; (4) regular simplex (n = d + 1) attains the Welch bound sharply at (-1/d)^2; and (5) under coherence budget d mu^2 < 1, feature count is capped at n <= d(1 - mu^2)/(1 - d mu^2).",
+      "statement": "Real finite-dimensional statements for unit vectors in R^d: (1) Welch (1974): for n >= 2, sum_{i,j} <v_i,v_j>^2 >= n^2/d, off-diagonal sum >= n(n-d)/d, and max squared coherence >= (n-d)/(d(n-1)); (2) Gershgorin-type lower frame bound ||sum x_i v_i||^2 >= (1-(k-1)mu) sum x_i^2 when |<v_i,v_j>| <= mu; (3) readout interference |sum_j <v_j,v_i0> - 1| <= (k-1)mu; (4) for every d >= 1 there exist d+1 unit vectors in R^d with pairwise inner product -1/d (explicit isometric construction), and for them the Welch bounds hold with equality; (5) unit vectors with squared coherence <= mu^2 and d mu^2 < 1 satisfy n <= d(1-mu^2)/(1-d mu^2), derived from Welch. Known results; the equality characterization (equiangular tight frames) is not formalized.",
       "proof": "results/superposition-welch-barriers/PROOF.md",
       "tests": [
         "test_welch_superpos.py"
@@ -6142,31 +6142,49 @@
         "files": [
           "formal/Formal/Geometry/WelchSuperpos.lean"
         ],
-        "statement_correspondence": "results/superposition-welch-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib formalization of the Welch bound, the Gershgorin lower frame bound, the readout interference bound, an explicit regular simplex in R^d (via an orthonormal basis of the sum-zero hyperplane) that attains the Welch bound for n = d+1, and the coherence capacity ceiling derived from Welch. Not formalized: the equality characterization of Welch's bound (equiangular tight frames).",
         "theorems": [
           "Formal.Geometry.WelchSuperpos.welch_coherence_lb",
-          "Formal.Geometry.WelchSuperpos.spark_coherence_wall",
+          "Formal.Geometry.WelchSuperpos.gershgorin_frame_lower_bound",
           "Formal.Geometry.WelchSuperpos.superpos_readout_err",
-          "Formal.Geometry.WelchSuperpos.simplex_welch_tight",
+          "Formal.Geometry.WelchSuperpos.regular_simplex_exists",
+          "Formal.Geometry.WelchSuperpos.regular_simplex_attains_welch",
           "Formal.Geometry.WelchSuperpos.sae_coherence_cap"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of the Welch (1974) coherence lower bound, Donoho-Elad mutual-coherence sparse-recovery bound, superposition readout interference, regular-simplex sharp attainment, and overcomplete dictionary capacity ceilings."
+        "statement_correspondence": "results/superposition-welch-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1109/TIT.1974.1055219",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Lower bounds on the maximum cross correlation of signals (Corresp.)"
+        },
+        {
+          "url": "https://doi.org/10.1073/pnas.0437847100",
+          "recorded": "2026-12-06",
+          "title": "Optimally sparse representation in general (nonorthogonal) dictionaries via ℓ1 minimization"
+        },
+        {
+          "url": "https://doi.org/10.1016/S1063-5203(03)00023-X",
+          "recorded": "2026-12-06",
+          "title": "Grassmannian frames with applications to coding and communication"
+        },
+        {
+          "url": "https://doi.org/10.1017/CBO9781139020411",
+          "recorded": "2026-12-06",
+          "title": "Matrix Analysis"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "flow-matching-straightness",
-      "title": "Flow-matching straightness, Benamou-Brenier action, reflow contraction, and CFM equivalence",
+      "title": "Finite flow-matching identities: straight-path kinetic-energy floor, conditional-mean decompositions, and 1D sorted matching",
       "subject": "Optimal transport and dynamical systems",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact optimal-transport and continuous-normalizing-flow theorems: (1) discrete Benamou-Brenier kinetic action N sum ||v_k||^2 = ||D||^2 + N sum ||v_k - D/N||^2 >= ||D||^2, minimized uniquely by straight constant-velocity paths; (2) rectified-flow conditional-mean projection identity sum w_i ||v_i||^2 = ||v_bar||^2 + sum w_i ||v_i - v_bar||^2 reduces transport kinetic energy; (3) 1-step vs. N-step Euler error obeys ||(1/N) sum v_k - v_0|| <= (1/N) sum ||v_k - v_0||, vanishing identically for straight flows; (4) 1D non-crossing monotone coupling strictly beats crossing coupling by 2(x_1 - x_0)(y_1 - y_0) > 0; and (5) conditional and marginal flow-matching objectives differ by a u-independent variance offset sum w_i ||v_i - v_bar||^2, sharing global minimizer u* = v_bar.",
+      "statement": "Finite-sample statements in a real inner-product space: (1) for increments v_k with total D, N sum ||v_k||^2 = ||D||^2 + N sum ||v_k - D/N||^2, so ||D||^2 <= N sum ||v_k||^2 with equality iff all v_k = D/N; (2) bias-variance identity sum w_i ||v_i||^2 = ||vbar||^2 + sum w_i ||v_i - vbar||^2 with equality case; (3) Jensen: c(vbar) <= sum w_i c(v_i) for convex c; (4) ||N^-1 sum v_k - v_0|| <= N^-1 sum ||v_k - v_0||; (5) for monovarying x, y in R^n, sorted pairing minimizes sum (x_i - y_sigma(i))^2 over permutations, with the two-point identity 2(x1-x0)(y1-y0); (6) sum w_i ||u - v_i||^2 = ||u - vbar||^2 + sum w_i ||v_i - vbar||^2, minimized only at u = vbar. Known elementary facts underlying flow matching; the continuous Benamou-Brenier theorem, rectified-flow transport-cost non-increase and reflow are not formalized.",
       "proof": "results/flow-matching-straightness/PROOF.md",
       "tests": [
         "test_flow_matching.py"
@@ -6179,31 +6197,53 @@
         "files": [
           "formal/Formal/Physics/FlowMatching.lean"
         ],
-        "statement_correspondence": "results/flow-matching-straightness/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib formalization of the discrete kinetic-energy floor with its equality case, the weighted bias-variance decomposition with equality case, the Jensen step for convex costs, the mean-velocity error bound, optimality of sorted matching in one dimension (rearrangement inequality) and the finite conditional-loss decomposition with unique minimizer. Not formalized: the continuous Benamou-Brenier action, rectified-flow cost non-increase (Liu et al. 2023), reflow, marginal vector fields.",
         "theorems": [
-          "Formal.Physics.FlowMatching.benamou_brenier_action",
-          "Formal.Physics.FlowMatching.rectified_flow_drop",
-          "Formal.Physics.FlowMatching.euler_straight_exact",
-          "Formal.Physics.FlowMatching.ot_monotone_coupling",
-          "Formal.Physics.FlowMatching.cfm_fm_obj_equiv"
+          "Formal.Physics.FlowMatching.kinetic_energy_floor",
+          "Formal.Physics.FlowMatching.kinetic_energy_floor_eq_iff",
+          "Formal.Physics.FlowMatching.conditional_mean_energy_decomposition",
+          "Formal.Physics.FlowMatching.conditional_mean_energy_eq_iff",
+          "Formal.Physics.FlowMatching.conditional_mean_convex_cost_le",
+          "Formal.Physics.FlowMatching.mean_velocity_error_le",
+          "Formal.Physics.FlowMatching.monotone_coupling_optimal",
+          "Formal.Physics.FlowMatching.two_point_crossing_penalty",
+          "Formal.Physics.FlowMatching.conditional_loss_decomposition",
+          "Formal.Physics.FlowMatching.conditional_loss_minimizer_unique"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of discrete Benamou-Brenier action floors, rectified-flow kinetic contraction, Euler straightness error bounds, 1D non-crossing OT optimality, and conditional-vs-marginal flow-matching equivalence."
+        "statement_correspondence": "results/flow-matching-straightness/FORMALIZATION.md"
       },
       "sources": [
         {
+          "url": "https://arxiv.org/abs/2210.02747",
+          "recorded": "2026-12-06",
+          "title": "Flow Matching for Generative Modeling"
+        },
+        {
+          "url": "https://arxiv.org/abs/2209.03003",
+          "recorded": "2026-12-06",
+          "title": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow"
+        },
+        {
           "url": "https://doi.org/10.1007/s002110050002",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "A computational fluid mechanics solution to the Monge-Kantorovich mass transfer problem"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-3-319-20828-2",
+          "recorded": "2026-12-06",
+          "title": "Optimal Transport for Applied Mathematicians"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "pk-compartment-dosing-barriers",
-      "title": "Multi-dose pharmacokinetic steady-state accumulation, loading doses, and therapeutic windows",
+      "title": "One-compartment IV-bolus repeated dosing: accumulation, loading dose, concentration-window interval, and steady-state AUC",
       "subject": "Mathematical biophysics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact linear-compartment pharmacokinetic theorems: (1) repeated IV bolus dosing (D, V, k, tau, r = exp(-k tau)) gives n-th peak (D/V)(1 - r^n)/(1 - r) < C_ss = (D/V)/(1 - r) and steady-state peak-to-trough ratio exp(k tau); (2) loading dose D_L = D/(1 - exp(-k tau)) attains C_ss on dose 1 with exact maintenance invariance; (3) keeping steady-state trough >= C_eff and peak <= C_tox admits a valid dose D > 0 iff tau <= ln(C_tox / C_eff) / k; (4) half-life t_{1/2} = ln 2 / k yields exact 2^(-m) decay and 31/32 steady-state attainment at m = 5; and (5) single-interval steady-state AUC_tau = D / (k V) = D / CL is invariant to dosing interval tau.",
+      "statement": "Textbook linear one-compartment IV-bolus results (modelling assumptions: instantaneous bolus, first-order elimination, equal doses at equal intervals, r = exp(-k tau)): (1) post-dose concentrations satisfying p_{n+1} = p_n r + D/V, p_0 = 0 equal (D/V)(1-r^n)/(1-r) < C_ss = (D/V)/(1-r), with steady-state peak/trough ratio exp(k tau); (2) D_L = D/(1-r) gives D_L/V = C_ss and C_ss r + D/V = C_ss; (3) a dose with steady-state trough >= C_eff and peak <= C_tox exists iff tau <= ln(C_tox/C_eff)/k, and the admissible doses are exactly C_eff V (1-r)/r <= D <= C_tox V (1-r); (4) if n tau = m ln2/k then 1 - r^n = 1 - 2^-m (31/32 for m = 5); (5) the integral over [0, tau] of C_ss exp(-kt) equals D/(kV) for every tau. Known; no dosing or clinical claim is made.",
       "proof": "results/pk-compartment-dosing-barriers/PROOF.md",
       "tests": [
         "test_pk_compartment.py"
@@ -6216,31 +6256,39 @@
         "files": [
           "formal/Formal/Biophysics/PKCompartment.lean"
         ],
-        "statement_correspondence": "results/pk-compartment-dosing-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib formalization of accumulation under the stated recursion, the loading-dose fixed point, the iff characterization of the interval and dose window for a concentration band, the half-life accumulation identity, and the steady-state AUC as an interval integral. The one-compartment bolus model and the recursion are modelling assumptions taken as hypotheses.",
         "theorems": [
-          "Formal.Biophysics.PKCompartment.multidose_ss_exact",
-          "Formal.Biophysics.PKCompartment.loading_dose_ss",
-          "Formal.Biophysics.PKCompartment.therapeutic_tau_wall",
-          "Formal.Biophysics.PKCompartment.half_life_attainment",
-          "Formal.Biophysics.PKCompartment.clearance_auc_invar"
+          "Formal.Biophysics.PKCompartment.bolus_accumulation",
+          "Formal.Biophysics.PKCompartment.loading_dose_steady_state",
+          "Formal.Biophysics.PKCompartment.therapeutic_interval_iff",
+          "Formal.Biophysics.PKCompartment.therapeutic_dose_interval",
+          "Formal.Biophysics.PKCompartment.half_life_accumulation",
+          "Formal.Biophysics.PKCompartment.steady_state_auc_integral"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of multi-dose steady-state geometric accumulation, exact loading-dose invariance, maximum safe dosing-interval therapeutic walls, half-life decay and 5-half-life attainment, and steady-state AUC clearance invariance."
+        "statement_correspondence": "results/pk-compartment-dosing-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1146/annurev.pa.08.040168.000435",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Pharmacokinetics"
+        },
+        {
+          "url": "https://doi.org/10.1201/b14095",
+          "recorded": "2026-12-06",
+          "title": "Pharmacokinetics"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "hessian-quantization-barriers",
-      "title": "Hessian-weighted post-training quantization, GPTQ Schur compensation, and bit-allocation floors",
+      "title": "Hessian-weighted rounding bounds, two-variable OBS/OBQ compensation, and the high-resolution bit-allocation optimum",
       "subject": "Numerical analysis and optimization",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact second-order weight-quantization theorems: (1) diagonal quadratic quantization loss obeys (1/2) sum h_i delta_i^2 <= (1/8) sum h_i s_i^2, dropping by exact factor 1/4 per extra bit; (2) 2-variable GPTQ/OBQ optimal error compensation delta_2* = -(h_12 / h_22) delta_1 achieves unique Schur minimum (1/2)(h_11 - h_12^2 / h_22) delta_1^2 <= Q(0), strictly smaller iff h_12 delta_1 != 0; (3) weighted AM-GM yields optimal layer bit-allocation floor d (prod D_i)^(1/d) <= sum D_i; (4) outlier magnitude M > sigma inflates uniform grid bulk step by M/sigma and MSE by (M/sigma)^2 > 1; and (5) group-wise scaling strictly lowers worst-case MSE whenever any positively-weighted group has M_g < M_glob.",
+      "statement": "Finite real-valued statements: (1) for h_i >= 0 and |delta_i| <= s_i/2, (1/2) sum h_i delta_i^2 <= (1/8) sum h_i s_i^2, divided by 4 when steps halve; (2) for a positive-definite 2x2 Hessian, delta_2* = -(h12/h22) delta_1 is the unique minimizer of the quadratic loss, the minimum is the Schur value, and it is below Q(0) iff h12 delta_1 != 0; (3) for h_i > 0, under the high-resolution model D_i = h_i 4^-b_i with real b and sum b_i = B, sum D_i >= d (prod h_i)^(1/d) 4^(-B/d), attained exactly at b_i = B/d + log_4(h_i/G) (G the geometric mean of h) and only there (no sign or integrality constraint); (4)-(5) scaling consequences of a uniform-grid model for outlier ranges and group-wise worst-case bounds. Known; the full GPTQ algorithm and the constrained water-filling problem are not formalized.",
       "proof": "results/hessian-quantization-barriers/PROOF.md",
       "tests": [
         "test_hessian_quant.py"
@@ -6253,23 +6301,48 @@
         "files": [
           "formal/Formal/Stats/HessianQuant.lean"
         ],
-        "statement_correspondence": "results/hessian-quantization-barriers/FORMALIZATION.md",
+        "scope": "Lean 4.34.1 / Mathlib formalization of the diagonal rounding-loss bound, the two-variable compensation with unique minimizer, AM-GM, the lower bound, attainment and uniqueness of the real bit-allocation optimum under the high-resolution distortion model, and two grid-scaling inequalities. Quadratic loss, distortion model and grid model are modelling assumptions. Not formalized: the full GPTQ algorithm, constrained or integer bit allocation.",
         "theorems": [
           "Formal.Stats.HessianQuant.diag_hess_quant_ceil",
-          "Formal.Stats.HessianQuant.gptq_schur_compensate",
-          "Formal.Stats.HessianQuant.bit_alloc_waterfill",
-          "Formal.Stats.HessianQuant.outlier_range_blowup",
-          "Formal.Stats.HessianQuant.group_quant_var_drop"
+          "Formal.Stats.HessianQuant.two_variable_compensation",
+          "Formal.Stats.HessianQuant.amgm_sum_floor",
+          "Formal.Stats.HessianQuant.bit_alloc_lower_bound",
+          "Formal.Stats.HessianQuant.bit_alloc_attained",
+          "Formal.Stats.HessianQuant.bit_alloc_unique",
+          "Formal.Stats.HessianQuant.outlier_step_inflation",
+          "Formal.Stats.HessianQuant.group_bound_drop"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of diagonal Hessian quantization bounds, 2-variable GPTQ/OBQ Schur-complement compensation, AM-GM layer bit-allocation water-filling, outlier MSE blow-up, and group-wise quantization variance reduction."
+        "statement_correspondence": "results/hessian-quantization-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://arxiv.org/abs/2210.17323",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"
+        },
+        {
+          "url": "https://arxiv.org/abs/2208.11580",
+          "recorded": "2026-12-06",
+          "title": "Optimal Brain Compression: A Framework for Accurate Post-Training Quantization and Pruning"
+        },
+        {
+          "url": "https://doi.org/10.1109/18.720541",
+          "recorded": "2026-12-06",
+          "title": "Quantization"
+        },
+        {
+          "url": "https://papers.nips.cc/paper_files/paper/1992/hash/303ed4c69846ab36c2904d3ba8573050-Abstract.html",
+          "recorded": "2026-12-06",
+          "title": "Second order derivatives for network pruning: Optimal Brain Surgeon"
+        },
+        {
+          "url": "https://doi.org/10.1109/TCOM.1963.1088759",
+          "recorded": "2026-12-06",
+          "title": "Block Quantization of Correlated Gaussian Random Variables"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "mcts-uct-search-barriers",

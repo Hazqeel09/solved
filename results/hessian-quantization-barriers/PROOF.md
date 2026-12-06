@@ -1,20 +1,29 @@
-# Hessian-Weighted Post-Training Quantization, GPTQ Schur Compensation, and Bit-Allocation Floors
+# Hessian-weighted rounding bounds, two-variable OBS/OBQ compensation, and the high-resolution bit-allocation optimum
 
-## Problem Statement
+## Setting
 
-Establish five exact second-order post-training quantization and bit-allocation theorems:
+Finite real-valued statements. **Modelling assumptions** (taken as definitions/hypotheses, not derived): (i) the loss of a weight perturbation `delta` is the second-order form `(1/2) delta^T H delta` (Hessian `H` of the layer loss at a minimum; LeCun et al. 1990; Hassibi and Stork 1993); (ii) round-to-nearest on a uniform grid with step `s_i` gives `|delta_i| <= s_i/2`; (iii) high-resolution quantization (Huang and Schultheiss 1963; Gray and Neuhoff 1998): layer `i` with `b_i` bits has distortion `D_i = h_i 4^{-b_i}` (each extra bit divides the step by 2 and the squared error by 4; Gray and Neuhoff 1998); (iv) bit allocations are real numbers with no sign or integrality constraint. The GPTQ algorithm (Frantar et al. 2023) is not formalized; only the two-variable compensation step it builds on (OBS: Hassibi and Stork 1993; OBQ: Frantar and Alistarh 2022) is.
 
-1. **Diagonal Hessian Quantization Ceiling and $1/4$-per-Bit Law.** For $h_i \ge 0$ and $|\delta_i| \le s_i/2$, $\frac{1}{2}\sum h_i \delta_i^2 \le \frac{1}{8}\sum h_i s_i^2$, shrinking by exact factor $1/4$ when every step halves.
-2. **Exact 2-Variable GPTQ / OBQ Schur-Complement Compensation.** For a positive-definite $2 \times 2$ Hessian ($h_{22} > 0, h_{12}^2 < h_{11} h_{22}$) and fixed error $\delta_1$, optimal compensation $\delta_2^* = -(h_{12}/h_{22})\delta_1$ achieves unique minimum loss $\frac{1}{2}(h_{11} - h_{12}^2/h_{22})\delta_1^2 \le \frac{1}{2} h_{11}\delta_1^2$, strictly smaller whenever $h_{12}\delta_1 \ne 0$.
-3. **Optimal Layer Bit-Allocation AM–GM Water-Filling Floor.** For $d \ge 1$ layers with distortions $D_i \ge 0$, $d(\prod_i D_i)^{1/d} \le \sum_i D_i$.
-4. **Outlier Dynamic-Range Squared MSE Inflation Wall.** Quantizing a tensor with outlier magnitude $M > \sigma > 0$ on a uniform $Q$-level grid inflates bulk step by $M/\sigma$ and squared error by $(M/\sigma)^2 > 1$.
-5. **Group-Wise Quantization Variance Reduction.** Partitioning into groups with maxima $0 \le M_g \le M_{\mathrm{glob}}$ strictly reduces worst-case MSE whenever any positively weighted group has $M_g < M_{\mathrm{glob}}$.
+## Results
 
-## Literature Context
+1. **Diagonal rounding-loss bound.** For `h_i >= 0` and `|delta_i| <= s_i/2`: `(1/2) sum h_i delta_i^2 <= (1/8) sum h_i s_i^2`; halving every step divides the right side by 4. Lean: `Formal.Stats.HessianQuant.diag_hess_quant_ceil`.
+2. **Two-variable compensation.** For `h22 > 0`, `h12^2 < h11 h22`, `Q(t) = (1/2)(h11 d1^2 + 2 h12 d1 t + h22 t^2)`, `t* = -(h12/h22) d1`: `Q(t) = (1/2)(h11 - h12^2/h22) d1^2 + (1/2) h22 (t - t*)^2` for all `t`; `t*` is the unique minimizer; `Q(t*) <= Q(0)`, with strict inequality iff `h12 d1 != 0`. Lean: `Formal.Stats.HessianQuant.two_variable_compensation`.
+3. **Bit-allocation optimum.** Let `h_i > 0` (`i = 1..d`), `G = (prod h_i)^{1/d}`, real `b` with `sum b_i = B`, loss `L(b) = sum h_i 4^{-b_i}`. (a) AM-GM: `d (prod D_i)^{1/d} <= sum D_i` for `D_i >= 0`. (b) Lower bound: `L(b) >= d G 4^{-B/d}`. (c) Attainment: `b*_i = B/d + log_4(h_i/G)` satisfies `sum b*_i = B` and `L(b*) = d G 4^{-B/d}`. (d) Uniqueness: if `sum b_i = B` and `L(b) = d G 4^{-B/d}` then `b = b*` (the weighted distortions `h_i 4^{-b_i}` are all equal). Lean: `Formal.Stats.HessianQuant.amgm_sum_floor`, `Formal.Stats.HessianQuant.bit_alloc_lower_bound`, `Formal.Stats.HessianQuant.bit_alloc_attained`, `Formal.Stats.HessianQuant.bit_alloc_unique` (definitions `bitLoss`, `bitOpt`, `bitStar`).
+4. **Outlier step inflation (grid scaling).** For `M > sigma > 0`, `Q > 0`: `(M/Q)/(sigma/Q) = M/sigma`, `((M/Q)^2)/((sigma/Q)^2) = (M/sigma)^2 > 1`. This is arithmetic given the modelling assumption that the grid step is proportional to the range and the error bound to the step squared. Lean: `Formal.Stats.HessianQuant.outlier_step_inflation`.
+5. **Group-wise worst-case bound (scaling).** For `w_g >= 0`, `0 <= M_g <= M_glob`, `Q > 0`: `sum w_g M_g^2/(4Q^2) <= (sum w_g) M_glob^2/(4Q^2)`, strict if some `w_g > 0` has `M_g < M_glob`. This compares worst-case bounds, not realized errors. Lean: `Formal.Stats.HessianQuant.group_bound_drop`.
 
-- E. Frantar, S. Ashkboos, T. Hoefler, and D. Alistarh (2023), *GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers*, <https://arxiv.org/abs/2210.17323>.
+## Proofs
+
+**1.** Pointwise `(1/2) h delta^2 <= (1/2) h (s/2)^2 = (1/8) h s^2`; `(s/2)^2 = s^2/4`. **2.** Completing the square: `Q(t) = (1/2)(h11 - h12^2/h22) d1^2 + (1/2) h22 (t - t*)^2` (expand). Since `h22 > 0` the last term is `>= 0` with equality iff `t = t*`. `Q(0) - Q(t*) = (1/2)(h12 d1)^2/h22`. **3.** (a) weighted AM-GM with weights `1/d` (Mathlib `Real.geom_mean_le_arith_mean_weighted`). (b) Put `D_i = h_i exp(-b_i ln 4)`; `prod D_i = (prod h_i) exp(-B ln 4)`, so `d (prod D_i)^{1/d} = d G exp(-B ln 4/d)`; apply (a). (c) `exp(-b*_i ln 4) = exp(-B ln 4/d) G/h_i`, so every `D_i = G 4^{-B/d}`; `sum b*_i = B + (sum ln h_i - d ln G)/ln 4 = B`. (d) Equality in AM-GM forces all `D_i` equal (Mathlib `Real.geom_mean_eq_arith_mean_weighted_iff_of_pos`), so `b_i = (ln h_i - ln c)/ln 4` with a common `c`, and the constraint `sum b_i = B` fixes `c`, giving `b = b*`. **4, 5.** Direct algebra and monotonicity of `x -> x^2` on `[0, inf)`.
+
+## Novelty and prior work
+
+Known; no novelty is claimed. Result 1: standard rounding-error bound. Result 2: the two-variable case of the Optimal Brain Surgeon / Optimal Brain Quantizer update (Hassibi and Stork 1993; Frantar and Alistarh 2022). Result 3: the high-resolution bit-allocation (Huang and Schultheiss 1963) (reverse water-filling without the nonnegativity constraint) optimum is classical (Gray and Neuhoff 1998; Cover and Thomas, *Elements of Information Theory*, Sec. 10.3.3 for the Gaussian water-filling with constraint). The constrained case `b_i >= 0` (true water-filling) differs and is not treated. Results 4, 5 are elementary scalings. The earlier entry named the AM-GM inequality `bit_alloc_waterfill` and presented it as an optimal bit allocation although no budget or optimization was involved; Result 3 now states and proves the optimization.
 
 ## Verification
 
-- Lean 4.34.1 / Mathlib formalization: [HessianQuant.lean](../../formal/Formal/Stats/HessianQuant.lean) (see [FORMALIZATION.md](FORMALIZATION.md)).
-- Oracle: [hessian_quant.py](../../solved/hessian_quant.py); tests: [test_hessian_quant.py](../../tests/test_hessian_quant.py).
+Lean module `formal/Formal/Stats/HessianQuant.lean`. Python (`solved/hessian_quant.py`, `tests/test_hessian_quant.py`): exact `Fraction` checks of the rounding bound, including (Python-only, not a Lean statement) attainment at `|delta| = s/2`, and the factor 4; a rational grid scan as oracle for the unique two-variable minimizer plus seeded random positive-definite instances and the zero-gain case `h12 d1 = 0`; exhaustive search over integer bit allocations as oracle for the lower bound (compared exactly via `d`-th powers), an instance where the optimum is integral and attained with all distortions equal, an instance where the integer constraint prevents attainment, and a float sanity check of `b*`; scaling checks; validation errors.
+
+## Scope and limitations
+
+Not claimed: any property of the full GPTQ algorithm (Cholesky-based lazy updates, ordering), accuracy of any quantized network, the constrained (nonnegative or integer) bit-allocation optimum, or non-diagonal Hessians beyond two variables. The high-resolution distortion model is an approximation that fails at low bit widths.

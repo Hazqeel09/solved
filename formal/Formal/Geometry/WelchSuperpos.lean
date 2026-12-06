@@ -3,25 +3,25 @@ import Mathlib.Data.Fin.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 /-!
-# Welch Coherence Lower Bound, Sparse Recovery Spark, and Overcomplete Superposition Capacity
+# Welch coherence bound, Gershgorin lower frame bound, readout interference, simplex attainment
 
-Five exact frame-theory, compressed-sensing, and superposition-interference theorems:
-1. `welch_coherence_lb`: **Exact Welch (1974) Bound** in `ℝ^d`: for `n ≥ 2` unit vectors
-   `v : Fin n → Fin d → ℝ` (`∑_k (v i k)^2 = 1`), the off-diagonal squared Gram energy satisfies
-   `n (n - d) / d ≤ ∑_{i ≠ j} (⟨v_i, v_j⟩)^2`, forcing pairwise coherence `μ_max^2 ≥ (n - d) / (d (n - 1))`.
-2. `spark_coherence_wall`: **Donoho–Elad Mutual-Coherence Injectivity**: if a `k`-entry linear
-   combination of unit vectors has pairwise coherence `|⟨v_i, v_j⟩| ≤ μ`, then
-   `‖∑ x_i v_i‖^2 ≥ (1 - (k - 1) μ) ∑ x_i^2`, strictly positive whenever `(k - 1) μ < 1`.
-3. `superpos_readout_err`: Reading out an active unit feature among `k` active unit features
-   with pairwise cross-talk `|⟨v_i, v_j⟩| ≤ μ` incurs interference error `≤ (k - 1) μ`,
-   certifying zero false drop below threshold `1 / 2` whenever `(k - 1) μ < 1 / 2`.
-4. `simplex_welch_tight`: For `n = d + 1` (`d ≥ 1`), an equiangular simplex with pairwise
-   inner product `-1 / d` attains the Welch coherence bound `1 / d^2 = (n - d) / (d (n - 1))`
-   with **exact equality**.
-5. `sae_coherence_cap`: Under coherence budget `μ ∈ (0, 1)` with `d μ^2 < 1`, the Welch bound
-   caps the number of `μ`-separated features in `ℝ^d` at `n ≤ d (1 - μ^2) / (1 - d μ^2)`.
+Real finite-dimensional statements (vectors in `Fin d → ℝ`, Euclidean `dot`):
+1. `welch_coherence_lb`: Welch (1974). For `n ≥ 2` unit vectors in `ℝ^d`,
+   `n^2/d ≤ ∑_{i,j} ⟨v_i,v_j⟩^2`, `n(n-d)/d ≤ ∑_{i≠j} ⟨v_i,v_j⟩^2`, and if all
+   `⟨v_i,v_j⟩^2 ≤ μ2` (i ≠ j) then `(n-d)/(d(n-1)) ≤ μ2`.
+2. `gershgorin_frame_lower_bound`: Gershgorin-type lower frame bound (Donoho–Elad 2003 style):
+   unit vectors with `|⟨v_i,v_j⟩| ≤ μ` satisfy `(1-(k-1)μ) ∑ x_i^2 ≤ ‖∑ x_i v_i‖^2`.
+3. `superpos_readout_err`: `|∑_j ⟨v_j,v_{i0}⟩ - 1| ≤ (k-1)μ` (triangle inequality).
+4. `regular_simplex_exists`, `regular_simplex_attains_welch`: for `d ≥ 1` an explicit
+   construction of `d+1` unit vectors in `ℝ^d` with pairwise inner product `-1/d`, and the
+   conclusion that Welch's bound is attained for `n = d+1` (every off-diagonal squared inner
+   product equals `(n-d)/(d(n-1))`).
+5. `sae_coherence_cap`: unit vectors in `ℝ^d` with pairwise `|⟨v_i,v_j⟩| ≤ μ`, `d μ^2 < 1`,
+   `n ≥ 2` satisfy `n ≤ d(1-μ^2)/(1-dμ^2)` (consequence of 1).
 -/
 
 namespace Formal.Geometry.WelchSuperpos
@@ -31,9 +31,9 @@ open scoped BigOperators
 /-- Euclidean inner product on `Fin d → ℝ`. -/
 def dot {d : ℕ} (x y : Fin d → ℝ) : ℝ := ∑ k : Fin d, x k * y k
 
-/-- **Theorem 1 (Exact Welch 1974 Coherence Lower Bound in `ℝ^d`).**
+/-- **Theorem 1 (Welch 1974 coherence lower bound in `ℝ^d`).**
 For `d ≥ 1`, `n ≥ 2`, and unit vectors `v : Fin n → Fin d → ℝ` (`∀ i, dot (v i) (v i) = 1`):
-(a) Exact frame-operator Gram-sum floor:
+(a) Frame-operator Gram-sum floor:
     `(n : ℝ)^2 / (d : ℝ) ≤ ∑ i : Fin n, ∑ j : Fin n, (dot (v i) (v j))^2`;
 (b) Off-diagonal coherence sum floor:
     `(n : ℝ) * ((n : ℝ) - (d : ℝ)) / (d : ℝ) ≤
@@ -166,11 +166,11 @@ theorem welch_coherence_lb {d n : ℕ} (hd : 0 < d) (hn : 2 ≤ n) (v : Fin n �
     nlinarith
   exact ⟨htot_lb, hoff_lb, hμ_lb⟩
 
-/-- **Theorem 2 (Donoho–Elad Mutual-Coherence Sparse Recovery Injectivity Wall).**
+/-- **Theorem 2 (Gershgorin / mutual-coherence lower frame bound, as used by Donoho–Elad).**
 For `k ≥ 1` unit vectors `v : Fin k → Fin d → ℝ` (`dot (v i) (v i) = 1`) with mutual coherence
 `∀ i ≠ j, |dot (v i) (v j)| ≤ μ` (`μ ≥ 0`), EVERY coefficient vector `x : Fin k → ℝ` satisfies
 `(1 - ((k : ℝ) - 1) * μ) * (∑ i, (x i)^2) ≤ ∑ c : Fin d, (∑ i : Fin k, x i * v i c)^2`. -/
-theorem spark_coherence_wall {d k : ℕ} (v : Fin k → Fin d → ℝ)
+theorem gershgorin_frame_lower_bound {d k : ℕ} (v : Fin k → Fin d → ℝ)
     (hunit : ∀ i : Fin k, dot (v i) (v i) = 1) {μ : ℝ} (_hμ0 : 0 ≤ μ)
     (hμ : ∀ i j : Fin k, i ≠ j → |dot (v i) (v j)| ≤ μ) (x : Fin k → ℝ) :
     (1 - ((k : ℝ) - 1) * μ) * (∑ i : Fin k, (x i) ^ 2) ≤
@@ -262,10 +262,9 @@ theorem spark_coherence_wall {d k : ℕ} (v : Fin k → Fin d → ℝ)
     linarith
   linarith
 
-/-- **Theorem 3 (Superposition Feature Readout Interference Floor).**
+/-- **Theorem 3 (superposition readout interference bound).**
 When `k` unit features are simultaneously active with unit amplitudes and mutual coherence
-`∀ i ≠ j, |dot (v i) (v j)| ≤ μ`, reading out feature `i₀` via `∑ j, dot (v j) (v i₀)` incurs
-exact error `|(∑ j, dot (v j) (v i₀)) - 1| ≤ ((k : ℝ) - 1) * μ`. -/
+`∀ i ≠ j, |dot (v i) (v j)| ≤ μ`, reading out feature `i₀` via `∑ j, dot (v j) (v i₀)` has error `|(∑ j, dot (v j) (v i₀)) - 1| ≤ ((k : ℝ) - 1) * μ`. -/
 theorem superpos_readout_err {d k : ℕ} (v : Fin k → Fin d → ℝ)
     (hunit : ∀ i : Fin k, dot (v i) (v i) = 1) {μ : ℝ}
     (hμ : ∀ i j : Fin k, i ≠ j → |dot (v i) (v j)| ≤ μ) (i₀ : Fin k) :
@@ -293,26 +292,136 @@ theorem superpos_readout_err {d k : ℕ} (v : Fin k → Fin d → ℝ)
         simp_rw [hpt, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
         simp; ring
 
-/-- **Theorem 4 (Regular Simplex Exact Attainment of the Welch Bound).**
-For `n = d + 1` (`d ≥ 1`), pairwise inner product `-1 / d` has squared coherence
-`(-1 / d)^2 = ((d + 1) - d) / (d * ((d + 1) - 1)) = 1 / d^2`, attaining Welch's bound sharply. -/
-theorem simplex_welch_tight {d : ℕ} (hd : 0 < d) :
-    let n : ℝ := (d : ℝ) + 1
-    (-(1 : ℝ) / (d : ℝ)) ^ 2 = (n - (d : ℝ)) / ((d : ℝ) * (n - 1)) := by
-  intro n
+/-- **Theorem 4a (explicit regular simplex in `ℝ^d`).**
+For `d ≥ 1` there exist `d + 1` unit vectors `v : Fin (d+1) → Fin d → ℝ` with all pairwise inner
+products equal to `-1 / d`. Construction: the centred standard basis vectors
+`c • (e_i - (1/(d+1)) 𝟙)`, `c = √((d+1)/d)`, lie in the `d`-dimensional hyperplane `𝟙ᗮ` of
+`ℝ^{d+1}`; an orthonormal basis of that hyperplane (Mathlib `stdOrthonormalBasis`) gives an
+isometry onto `ℝ^d`, whose coordinates are the vectors `v i`. -/
+theorem regular_simplex_exists {d : ℕ} (hd : 0 < d) :
+    ∃ v : Fin (d + 1) → Fin d → ℝ, (∀ i, dot (v i) (v i) = 1) ∧
+      ∀ i j, i ≠ j → dot (v i) (v j) = -1 / (d : ℝ) := by
+  classical
   have hdpos : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hd
-  dsimp [n]
-  field_simp [ne_of_gt hdpos]
+  let one : EuclideanSpace ℝ (Fin (d + 1)) := WithLp.toLp 2 (fun _ => (1 : ℝ))
+  have hone : one ≠ 0 := by
+    intro h
+    have := congrArg (fun x : EuclideanSpace ℝ (Fin (d + 1)) => x 0) h
+    simp [one] at this
+  haveI : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (d + 1))) = d + 1) := ⟨by simp⟩
+  let W : Submodule ℝ (EuclideanSpace ℝ (Fin (d + 1))) := (ℝ ∙ one)ᗮ
+  have hW : Module.finrank ℝ W = d := Submodule.finrank_orthogonal_span_singleton hone
+  let φ : W ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d) :=
+    ((stdOrthonormalBasis ℝ W).reindex (finCongr hW)).repr
+  have hone1 : inner ℝ one one = (d : ℝ) + 1 := by
+    rw [PiLp.inner_apply]
+    simp [one]
+  have hei : ∀ i : Fin (d + 1), inner ℝ one (EuclideanSpace.single i (1 : ℝ)) = 1 := by
+    intro i
+    simp [one, EuclideanSpace.inner_single_right]
+  let c : ℝ := Real.sqrt (((d : ℝ) + 1) / (d : ℝ))
+  have hc2 : c * c = ((d : ℝ) + 1) / (d : ℝ) :=
+    Real.mul_self_sqrt (by positivity)
+  let u : Fin (d + 1) → EuclideanSpace ℝ (Fin (d + 1)) := fun i =>
+    c • (EuclideanSpace.single i (1 : ℝ) - (((d : ℝ) + 1)⁻¹) • one)
+  have hu : ∀ i, u i ∈ W := by
+    intro i
+    rw [show W = (ℝ ∙ one)ᗮ from rfl, Submodule.mem_orthogonal_singleton_iff_inner_right]
+    have hne : ((d : ℝ) + 1) ≠ 0 := by positivity
+    simp only [u, inner_smul_right, inner_sub_right, hei, hone1]
+    field_simp
+    ring
+  have hinner : ∀ i j, inner ℝ (u i) (u j) =
+      c * c * ((if i = j then 1 else 0) - ((d : ℝ) + 1)⁻¹) := by
+    intro i j
+    have hne : ((d : ℝ) + 1) ≠ 0 := by positivity
+    have hij : inner ℝ (EuclideanSpace.single i (1 : ℝ)) (EuclideanSpace.single j (1 : ℝ)) =
+        if i = j then 1 else 0 := by
+      simp [EuclideanSpace.inner_single_left, PiLp.single_apply]
+    have hie : ∀ i : Fin (d + 1), inner ℝ (EuclideanSpace.single i (1 : ℝ)) one = 1 := by
+      intro i
+      rw [real_inner_comm]; exact hei i
+    simp only [u, inner_smul_left, inner_smul_right, inner_sub_left, inner_sub_right, hij, hie,
+      hei, hone1]
+    simp only [conj_trivial]
+    field_simp
+    ring
+  have he : ∀ x y : EuclideanSpace ℝ (Fin d), inner ℝ x y = ∑ k : Fin d, x k * y k := by
+    intro x y
+    rw [PiLp.inner_apply]
+    exact Finset.sum_congr rfl fun k _ => by simp [mul_comm]
+  refine ⟨fun i k => φ ⟨u i, hu i⟩ k, ?_, ?_⟩
+  · intro i
+    have h := φ.inner_map_map ⟨u i, hu i⟩ ⟨u i, hu i⟩
+    have h2 : inner ℝ (u i) (u i) = 1 := by
+      rw [hinner, hc2]; simp; field_simp; ring
+    have : inner ℝ (φ ⟨u i, hu i⟩) (φ ⟨u i, hu i⟩) = 1 := by
+      rw [h]; exact h2
+    rw [he] at this
+    exact this
+  · intro i j hij
+    have h := φ.inner_map_map ⟨u i, hu i⟩ ⟨u j, hu j⟩
+    have h2 : inner ℝ (u i) (u j) = -1 / (d : ℝ) := by
+      rw [hinner, hc2]; simp [hij]; field_simp
+    have : inner ℝ (φ ⟨u i, hu i⟩) (φ ⟨u j, hu j⟩) = -1 / (d : ℝ) := by
+      rw [h]; exact h2
+    rw [he] at this
+    exact this
+
+/-- **Theorem 4b (the regular simplex attains the Welch bound).**
+For `d ≥ 1` and `n = d + 1` there exist unit vectors `v : Fin n → Fin d → ℝ` whose every
+off-diagonal squared inner product equals the Welch value `(n - d) / (d (n - 1)) = 1 / d^2`.
+Together with `welch_coherence_lb`, the worst-case squared coherence bound is therefore attained
+(and the off-diagonal Gram energy equals `n (n - d) / d`). -/
+theorem regular_simplex_attains_welch {d : ℕ} (hd : 0 < d) :
+    ∃ v : Fin (d + 1) → Fin d → ℝ, (∀ i, dot (v i) (v i) = 1) ∧
+      (∀ i j, i ≠ j → (dot (v i) (v j)) ^ 2 =
+        (((d + 1 : ℕ) : ℝ) - (d : ℝ)) / ((d : ℝ) * (((d + 1 : ℕ) : ℝ) - 1))) ∧
+      (∑ i : Fin (d + 1), ∑ j : Fin (d + 1),
+          (if i = j then (0 : ℝ) else (dot (v i) (v j)) ^ 2)) =
+        ((d + 1 : ℕ) : ℝ) * (((d + 1 : ℕ) : ℝ) - (d : ℝ)) / (d : ℝ) := by
+  obtain ⟨v, hunit, hdot⟩ := regular_simplex_exists hd
+  have hdpos : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hd
+  have hval : ∀ i j : Fin (d + 1), i ≠ j → (dot (v i) (v j)) ^ 2 =
+      (((d + 1 : ℕ) : ℝ) - (d : ℝ)) / ((d : ℝ) * (((d + 1 : ℕ) : ℝ) - 1)) := by
+    intro i j hij
+    have e1 : ((d + 1 : ℕ) : ℝ) - (d : ℝ) = 1 := by push_cast; ring
+    have e2 : ((d + 1 : ℕ) : ℝ) - 1 = (d : ℝ) := by push_cast; ring
+    rw [hdot i j hij, e1, e2, div_pow, neg_sq, one_pow, sq]
+  refine ⟨v, hunit, hval, ?_⟩
+  have hrow : ∀ i : Fin (d + 1), (∑ j : Fin (d + 1),
+      (if i = j then (0 : ℝ) else (dot (v i) (v j)) ^ 2)) = (d : ℝ) * (1 / ((d : ℝ) ^ 2)) := by
+    intro i
+    have hpt : ∀ j : Fin (d + 1), (if i = j then (0 : ℝ) else (dot (v i) (v j)) ^ 2) =
+        (if i = j then 0 else 1 / ((d : ℝ) ^ 2)) := by
+      intro j
+      by_cases h : i = j
+      · simp [h]
+      · simp only [h, ite_false]
+        rw [hdot i j h]; field_simp
+    simp_rw [hpt]
+    rw [Finset.sum_ite, Finset.sum_const_zero, zero_add, Finset.sum_const, nsmul_eq_mul]
+    have hcard : (Finset.filter (fun j => ¬ i = j) Finset.univ).card = d := by
+      have := Finset.card_erase_of_mem (Finset.mem_univ i)
+      rw [Finset.card_univ, Fintype.card_fin] at this
+      simpa [Finset.filter_ne, Finset.erase_eq] using this
+    rw [hcard]
+  simp_rw [hrow]
+  rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  push_cast
+  field_simp
   ring
 
-/-- **Theorem 5 (Overcomplete Dictionary / SAE Coherence Capacity Ceiling).**
-For dimension `d ≥ 1`, feature count `n ≥ 2`, and coherence budget `μ ∈ (0, 1)` with `d * μ^2 < 1`:
-the Welch bound `((n : ℝ) - (d : ℝ)) / ((d : ℝ) * ((n : ℝ) - 1)) ≤ μ^2` enforces
-`(n : ℝ) ≤ (d : ℝ) * (1 - μ^2) / (1 - (d : ℝ) * μ^2)`. -/
-theorem sae_coherence_cap {d n : ℕ} (hd : 0 < d) (hn : 2 ≤ n) {μ : ℝ}
-    (hdμ : (d : ℝ) * μ ^ 2 < 1)
-    (hwelch : ((n : ℝ) - (d : ℝ)) / ((d : ℝ) * ((n : ℝ) - 1)) ≤ μ ^ 2) :
+/-- **Theorem 5 (coherence capacity ceiling).**
+For `d ≥ 1`, `n ≥ 2` unit vectors `v : Fin n → Fin d → ℝ` with `(dot (v i) (v j))^2 ≤ μ^2`
+for all `i ≠ j` and `d * μ^2 < 1`: `(n : ℝ) ≤ d * (1 - μ^2) / (1 - d * μ^2)`.
+Derived from `welch_coherence_lb` (no Welch hypothesis is assumed). -/
+theorem sae_coherence_cap {d n : ℕ} (hd : 0 < d) (hn : 2 ≤ n) (v : Fin n → Fin d → ℝ)
+    (hunit : ∀ i : Fin n, dot (v i) (v i) = 1) {μ : ℝ}
+    (hμ : ∀ i j : Fin n, i ≠ j → (dot (v i) (v j)) ^ 2 ≤ μ ^ 2)
+    (hdμ : (d : ℝ) * μ ^ 2 < 1) :
     (n : ℝ) ≤ (d : ℝ) * (1 - μ ^ 2) / (1 - (d : ℝ) * μ ^ 2) := by
+  have hwelch := (welch_coherence_lb hd hn v hunit hμ).2.2
   have hdpos : (0 : ℝ) < (d : ℝ) := by exact_mod_cast hd
   have hnm1 : (0 : ℝ) < (n : ℝ) - 1 := by
     have : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn

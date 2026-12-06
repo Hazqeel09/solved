@@ -153,7 +153,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Kabsch–Umeyama alignment: trace form, O(3) versus SO(3) optima with a 2σ₃ trace gap, and centroid decoupling](results/kabsch-procrustes-rigidity/PROOF.md) | proof-draft | complete |
 | [Triangle-inequality closure, Heron and Cayley-Menger identities, and elementary pair facts](results/triangle-pair-closure-barriers/PROOF.md) | proof-draft | complete |
-| [Welch coherence lower bound, sparse recovery spark, and overcomplete superposition capacity](results/superposition-welch-barriers/PROOF.md) | proof-draft | complete |
+| [Welch coherence bound, Gershgorin lower frame bound, and regular-simplex attainment in R^d](results/superposition-welch-barriers/PROOF.md) | proof-draft | complete |
 
 ## Flight mechanics and control theory
 
@@ -228,7 +228,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Mass-action reaction networks: Horn-Jackson Lyapunov function and uniqueness of the complex-balanced steady state per compatibility class](results/crn-lyapunov-barriers/PROOF.md) | proof-draft | complete |
 | [SIR peak from the ODE, Michaelis-Menten exposure, antiviral threshold algebra, and the Moran fixation probability as the unique solution of the first-step equations](results/viral-moran-barriers/PROOF.md) | proof-draft | complete |
 | [Minnaert bubble resonance and stage-structured Leslie R0: textbook computations](results/bubble-resonance-stage-leverage/PROOF.md) | proof-draft | complete |
-| [Multi-dose pharmacokinetic steady-state accumulation, loading doses, and therapeutic windows](results/pk-compartment-dosing-barriers/PROOF.md) | proof-draft | complete |
+| [One-compartment IV-bolus repeated dosing: accumulation, loading dose, concentration-window interval, and steady-state AUC](results/pk-compartment-dosing-barriers/PROOF.md) | proof-draft | complete |
 | [Solvent-accessible surface inflation, glycan-shield solid angles, and steric probe exclusion](results/glycan-shield-accessibility/PROOF.md) | proof-draft | complete |
 | [Enzyme inhibition Cheng-Prusoff crossover and oral bioavailability bottleneck barriers](results/enzyme-inhibition-bioavail/PROOF.md) | proof-draft | complete |
 | [Jacobson-Stockmayer loop entropy, Gibbs-Helmholtz maximum stability, and cold denaturation](results/loop-closure-thermostability/PROOF.md) | proof-draft | complete |
@@ -312,7 +312,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Hessian-weighted post-training quantization, GPTQ Schur compensation, and bit-allocation floors](results/hessian-quantization-barriers/PROOF.md) | proof-draft | complete |
+| [Hessian-weighted rounding bounds, two-variable OBS/OBQ compensation, and the high-resolution bit-allocation optimum](results/hessian-quantization-barriers/PROOF.md) | proof-draft | complete |
 
 ## Optics
 
@@ -324,7 +324,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Flow-matching straightness, Benamou-Brenier action, reflow contraction, and CFM equivalence](results/flow-matching-straightness/PROOF.md) | proof-draft | complete |
+| [Finite flow-matching identities: straight-path kinetic-energy floor, conditional-mean decompositions, and 1D sorted matching](results/flow-matching-straightness/PROOF.md) | proof-draft | complete |
 
 ## Order theory and arithmetic complexity
 

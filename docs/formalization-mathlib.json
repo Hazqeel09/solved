@@ -186,11 +186,12 @@
     {
       "file": "formal/Formal/Biophysics/PKCompartment.lean",
       "theorems": [
-        "Formal.Biophysics.PKCompartment.multidose_ss_exact",
-        "Formal.Biophysics.PKCompartment.loading_dose_ss",
-        "Formal.Biophysics.PKCompartment.therapeutic_tau_wall",
-        "Formal.Biophysics.PKCompartment.half_life_attainment",
-        "Formal.Biophysics.PKCompartment.clearance_auc_invar"
+        "Formal.Biophysics.PKCompartment.bolus_accumulation",
+        "Formal.Biophysics.PKCompartment.loading_dose_steady_state",
+        "Formal.Biophysics.PKCompartment.therapeutic_interval_iff",
+        "Formal.Biophysics.PKCompartment.therapeutic_dose_interval",
+        "Formal.Biophysics.PKCompartment.half_life_accumulation",
+        "Formal.Biophysics.PKCompartment.steady_state_auc_integral"
       ]
     },
     {
@@ -470,9 +471,10 @@
       "file": "formal/Formal/Geometry/WelchSuperpos.lean",
       "theorems": [
         "Formal.Geometry.WelchSuperpos.welch_coherence_lb",
-        "Formal.Geometry.WelchSuperpos.spark_coherence_wall",
+        "Formal.Geometry.WelchSuperpos.gershgorin_frame_lower_bound",
         "Formal.Geometry.WelchSuperpos.superpos_readout_err",
-        "Formal.Geometry.WelchSuperpos.simplex_welch_tight",
+        "Formal.Geometry.WelchSuperpos.regular_simplex_exists",
+        "Formal.Geometry.WelchSuperpos.regular_simplex_attains_welch",
         "Formal.Geometry.WelchSuperpos.sae_coherence_cap"
       ]
     },
@@ -745,11 +747,16 @@
     {
       "file": "formal/Formal/Physics/FlowMatching.lean",
       "theorems": [
-        "Formal.Physics.FlowMatching.benamou_brenier_action",
-        "Formal.Physics.FlowMatching.rectified_flow_drop",
-        "Formal.Physics.FlowMatching.euler_straight_exact",
-        "Formal.Physics.FlowMatching.ot_monotone_coupling",
-        "Formal.Physics.FlowMatching.cfm_fm_obj_equiv"
+        "Formal.Physics.FlowMatching.kinetic_energy_floor",
+        "Formal.Physics.FlowMatching.kinetic_energy_floor_eq_iff",
+        "Formal.Physics.FlowMatching.conditional_mean_energy_decomposition",
+        "Formal.Physics.FlowMatching.mean_velocity_error_le",
+        "Formal.Physics.FlowMatching.two_point_crossing_penalty",
+        "Formal.Physics.FlowMatching.conditional_loss_decomposition",
+        "Formal.Physics.FlowMatching.conditional_mean_energy_eq_iff",
+        "Formal.Physics.FlowMatching.conditional_mean_convex_cost_le",
+        "Formal.Physics.FlowMatching.monotone_coupling_optimal",
+        "Formal.Physics.FlowMatching.conditional_loss_minimizer_unique"
       ]
     },
     {
@@ -1268,10 +1275,13 @@
       "file": "formal/Formal/Stats/HessianQuant.lean",
       "theorems": [
         "Formal.Stats.HessianQuant.diag_hess_quant_ceil",
-        "Formal.Stats.HessianQuant.gptq_schur_compensate",
-        "Formal.Stats.HessianQuant.bit_alloc_waterfill",
-        "Formal.Stats.HessianQuant.outlier_range_blowup",
-        "Formal.Stats.HessianQuant.group_quant_var_drop"
+        "Formal.Stats.HessianQuant.two_variable_compensation",
+        "Formal.Stats.HessianQuant.amgm_sum_floor",
+        "Formal.Stats.HessianQuant.bit_alloc_lower_bound",
+        "Formal.Stats.HessianQuant.bit_alloc_attained",
+        "Formal.Stats.HessianQuant.bit_alloc_unique",
+        "Formal.Stats.HessianQuant.outlier_step_inflation",
+        "Formal.Stats.HessianQuant.group_bound_drop"
       ]
     },
     {
