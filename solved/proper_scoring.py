@@ -56,3 +56,17 @@ def ece_and_cal2(
     ece = sum((w * e for w, e in zip(weights, abs_errors, strict=True)), Fraction(0))
     cal2 = sum((w * e * e for w, e in zip(weights, abs_errors, strict=True)), Fraction(0))
     return ece, cal2
+
+
+def brier_expected(q: Fraction, p: Fraction) -> Fraction:
+    """Expected Brier loss q (1-p)^2 + (1-q) p^2 of report p when the event has probability q."""
+    if not (0 <= q <= 1):
+        raise ValueError("q must lie in [0, 1]")
+    return q * (1 - p) ** 2 + (1 - q) * p**2
+
+
+def temperature_scale(logits: Sequence[Fraction], temperature: Fraction) -> list[Fraction]:
+    """Divide logits by a strictly positive temperature."""
+    if temperature <= 0:
+        raise ValueError("temperature must be positive")
+    return [z / temperature for z in logits]

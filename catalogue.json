@@ -5529,11 +5529,11 @@
     },
     {
       "id": "lyapunov-stability-control",
-      "title": "Discrete-time Lyapunov contraction, ISS disturbance tubes, LQR Riccati, and saturation walls",
+      "title": "Discrete-time Lyapunov decay, ISS tubes, one-step scalar LQR, actuator-saturation escape, and deadzone steps",
       "subject": "Control theory",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact discrete-time stability and optimal control theorems: (1) Lyapunov decrease V(k+1) <= (1 - alpha) V(k) (0 < alpha < 1) implies V(k) <= (1 - alpha)^k V(0) <= exp(-alpha k) V(0); (2) discrete ISS recursion V(k+1) <= rho V(k) + gamma d (0 <= rho < 1) yields invariant disturbance tube R = gamma d / (1 - rho) and closed-form decay V(k) <= R + rho^k (V(0) - R); (3) 1-step scalar LQR Bellman cost obeys exact completion of squares q x^2 + r u^2 + p(a x + b u)^2 = p^+ x^2 + (r + b^2 p)(u + K* x)^2 with optimal gain K* = a b p / (r + b^2 p) and Riccati update p^+ = q + a^2 p r / (r + b^2 p); (4) unstable mode x_{k+1} = a x_k + u_k (a > 1) with |u_k| <= u_max escapes strictly monotonically as |x_k| >= R + a^k(|x_0| - R) whenever |x_0| > R = u_max / (a - 1); and (5) discrete deadzone feedback step eta stays inside [-eps, eps] from boundary x = eps iff eta <= 2 eps, and strictly overshoots below -eps when eta > 2 eps.",
+      "statement": "Five elementary discrete-time results for real scalars and sequences, with the hypotheses stated in PROOF.md: (1) V(k+1) <= (1-alpha) V(k), 0 < alpha < 1, V >= 0 implies V(k) <= (1-alpha)^k V(0) <= exp(-alpha k) V(0); (2) V(k+1) <= rho V(k) + gamma d, 0 <= rho < 1, implies V(k) <= R + rho^k (V(0) - R) with R = gamma d/(1-rho), and V(0) <= R implies V(k) <= R for all k; (3) for x+ = a x + b u with stage cost q x^2 + r u^2 (q >= 0, r > 0) and terminal weight p >= 0, q x^2 + r u^2 + p(a x + b u)^2 = p+ x^2 + D(u + K* x)^2 with D = r + b^2 p, K* = a b p/D, p+ = q + a^2 p r/D, so the one-step minimum is p+ x^2 and it is attained exactly at u = -K* x; (4) for x_{k+1} = a x_k + u_k with a > 1 and |u_k| <= u_max, if |x_0| > R = u_max/(a-1) then |x_k| >= R + a^k (|x_0| - R) and |x_k| is strictly increasing under every admissible control; (5) for deadzone radius eps > 0 and step eta > 0, |eps - eta| <= eps iff eta <= 2 eps, an inward step from every x in [-eps, eps] stays inside if eta <= eps, and eta > 2 eps overshoots below -eps from x = eps.",
       "proof": "results/lyapunov-stability-control/PROOF.md",
       "tests": [
         "test_lyapunov_ctrl.py"
@@ -5546,23 +5546,36 @@
         "files": [
           "formal/Formal/Physics/LyapunovCtrl.lean"
         ],
-        "statement_correspondence": "results/lyapunov-stability-control/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib proofs of each result in PROOF.md for real scalars and sequences. The Lyapunov decrease, the ISS dissipation inequality, and the saturated dynamics are hypotheses on arbitrary sequences. The infinite-horizon Riccati equation, vector states, and attainment of the saturation bound by the extremal control are not formalized.",
         "theorems": [
           "Formal.Physics.LyapunovCtrl.lyapunov_exp_contract",
           "Formal.Physics.LyapunovCtrl.iss_disturbance_tube",
           "Formal.Physics.LyapunovCtrl.lqr_bellman_riccati_opt",
+          "Formal.Physics.LyapunovCtrl.lqr_minimiser_unique",
           "Formal.Physics.LyapunovCtrl.actuator_sat_roa_wall",
           "Formal.Physics.LyapunovCtrl.deadzone_chatter_bound"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of discrete-time Lyapunov geometric and exponential contraction, ISS disturbance-tube invariance, 1-step LQR Bellman optimality and Riccati update, unstable-mode actuator-saturation escape wall, and deadzone chattering thresholds."
+        "statement_correspondence": "results/lyapunov-stability-control/FORMALIZATION.md"
       },
       "sources": [
         {
-          "url": "https://doi.org/10.1109/9.28018",
-          "recorded": "2026-12-02"
+          "url": "https://doi.org/10.1016/S0005-1098(01)00028-0",
+          "recorded": "2026-12-06",
+          "title": "Input-to-state stability for discrete-time nonlinear systems"
+        },
+        {
+          "url": "https://doi.org/10.1115/1.3662605",
+          "recorded": "2026-12-06",
+          "title": "Control System Analysis and Design Via the “Second Method” of Lyapunov: II—Discrete-Time Systems"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-1-4612-0205-9",
+          "recorded": "2026-12-06",
+          "title": "Control Systems with Actuator Saturation"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "marker-constellation-epipolar-barriers",
@@ -5726,11 +5739,11 @@
     },
     {
       "id": "bradley-terry-elo-barriers",
-      "title": "Bradley-Terry and Elo transitivity, intransitive cycle walls, NLL convexity, and sample floors",
+      "title": "Bradley-Terry and Elo: transitivity, cycle impossibility, NLL curvature, Hoeffding sample size, and Elo update moments",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact statistical-ranking theorems: (1) logistic Bradley-Terry probability p(r_1, r_2) = 1/(1 + exp(-(r_1 - r_2))) lies in (0, 1), obeys p(r_1, r_2) + p(r_2, r_1) = 1, and satisfies additive log-odds transitivity; (2) for any scalar ratings r_1, r_2, r_3, min(p(r_1, r_2), p(r_2, r_3), p(r_3, r_1)) <= 1/2 (1D intransitive cycle impossibility); (3) NLL ell(d) = ln(1 + exp(-d)) has exact derivatives ell'(d) = -(1 - p(d)) and ell''(d) = p(d)(1 - p(d)) in (0, 1/4]; (4) rating gap Delta > 0 obeys 0 < p(Delta) - 1/2 <= Delta / 4, forcing Hoeffding sample complexity >= 8 ln(1/(2 delta)) / Delta^2; and (5) single-game Elo updates satisfy |K(y - p)| < K, expected drift K(p_true - p), and variance <= K^2 / 4.",
+      "statement": "Classical results on the logistic Bradley-Terry model p(d) = 1/(1+exp(-d)): (1) p in (0,1), p(d) + p(-d) = 1 and logit p(d) = d, hence additive log-odds transitivity; (2) for all real r1, r2, r3, min(p(r1-r2), p(r2-r3), p(r3-r1)) <= 1/2; (3) l(d) = ln(1+exp(-d)) has l'(d) = -(1-p(d)), l''(d) = p(d)(1-p(d)) in (0, 1/4], and is strictly convex; (4) 0 < p(D) - 1/2 <= D/4 for D > 0, Hoeffding's bound P(at most N/2 wins in N independent Bernoulli(mu) games) <= exp(-2N(mu-1/2)^2) for mu in [1/2,1] (finite product space), and hence N >= ln(1/delta)/(2(p(D)-1/2)^2) games suffice for error probability at most delta (sufficiency only, no lower bound); (5) the one-game Elo update K(y-p) has |K(y-p)| < K, expected value K(p_true - p) and variance K^2 p_true(1-p_true) <= K^2/4.",
       "proof": "results/bradley-terry-elo-barriers/PROOF.md",
       "tests": [
         "test_bradley_terry.py"
@@ -5743,31 +5756,53 @@
         "files": [
           "formal/Formal/Stats/BradleyTerry.lean"
         ],
-        "statement_correspondence": "results/bradley-terry-elo-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib proofs of each result in PROOF.md. The Hoeffding tail bound is proved on the finite product space Fin N -> Bool from Hoeffding's lemma in Formal.Stats.MirrorDescent. Only sufficiency of the sample size is proved; no lower bound on the games needed and nothing about estimation of ratings is formalized.",
         "theorems": [
           "Formal.Stats.BradleyTerry.bt_transitivity_odds",
           "Formal.Stats.BradleyTerry.intransitive_cycle_wall",
           "Formal.Stats.BradleyTerry.bt_nll_strict_convex",
-          "Formal.Stats.BradleyTerry.elo_sample_complexity",
+          "Formal.Stats.BradleyTerry.bt_nll_strictConvexOn",
+          "Formal.Stats.BradleyTerry.bt_margin_le",
+          "Formal.Stats.BradleyTerry.bernW_sum",
+          "Formal.Stats.BradleyTerry.bern_lower_tail",
+          "Formal.Stats.BradleyTerry.bt_hoeffding_sample_sufficient",
+          "Formal.Stats.BradleyTerry.hoeffding_size_ge",
           "Formal.Stats.BradleyTerry.elo_kfactor_drift"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Bradley-Terry log-odds transitivity, 1D intransitive cycle impossibility, global NLL strict convexity, quadratic 1/Delta^2 sample complexity floors, and Elo update envelopes."
+        "statement_correspondence": "results/bradley-terry-elo-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1093/biomet/39.3-4.324",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Rank analysis of incomplete block designs"
+        },
+        {
+          "url": "https://doi.org/10.1080/01621459.1963.10500830",
+          "recorded": "2026-12-06",
+          "title": "Probability Inequalities for Sums of Bounded Random Variables"
+        },
+        {
+          "url": "https://doi.org/10.1093/acprof:oso/9780199535255.001.0001",
+          "recorded": "2026-12-06",
+          "title": "Concentration Inequalities"
+        },
+        {
+          "url": "https://doi.org/10.1007/978-0-387-84858-7",
+          "recorded": "2026-12-06",
+          "title": "The Elements of Statistical Learning"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "leaderboard-overfit-barriers",
-      "title": "Cross-validation vs. public holdout variance, shake-up floors, and adaptive probing ceilings",
+      "title": "Holdout statistics: inverse-variance blending, public/private split variance, sub-Gaussian selection bias, leakage, and update counts",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact competitive-evaluation and adaptive-holdout theorems: (1) inverse-variance CV-public blend w* = n_cv/(n_cv + n_pub) achieves global minimum variance sigma^2/(n_cv + n_pub) < min(sigma^2/n_cv, sigma^2/n_pub); (2) disjoint public-private discrepancy variance sigma^2(1/n_pub + 1/n_priv) obeys the sharp harmonic equal-split floor 4 sigma^2/(n_pub + n_priv); (3) sub-Gaussian max-of-M selection bias obeys sigma sqrt(2 ln M / n) < eps iff M < exp(n eps^2 / (2 sigma^2)); (4) target leakage on fraction rho of OOF rows understates true loss by rho(L_true - L_leak) > 0; and (5) Ladder thresholding with step eta on a [0, B] metric admits at most B / eta updates.",
+      "statement": "Elementary and classical holdout-statistics results (hypotheses in PROOF.md): (1) for independent estimates with variances s2/n_cv and s2/n_pub, V(w) = w^2 s2/n_cv + (1-w)^2 s2/n_pub equals V(w*) + s2(1/n_cv + 1/n_pub)(w-w*)^2 with w* = n_cv/(n_cv+n_pub), V(w*) = s2/(n_cv+n_pub), and w* is the unique minimiser; (2) s2(1/n_pub + 1/n_priv) >= 4 s2/(n_pub+n_priv) with equality when n_pub = n_priv; (3) if M >= 1 random variables on a finite probability space are sub-Gaussian with variance proxy v (E exp(rX_j) <= exp(r^2 v/2) for r >= 0; dependence allowed), then E max_j X_j <= sqrt(2 v ln M) and, for every t >= 0, P(max_j X_j >= t) <= M exp(-t^2/(2v)); with v = s^2/n the expected maximum is below eps whenever M < exp(n eps^2/(2 s^2)); (4) in a two-population mixture with leaked fraction rho and L_leak < L_true the reported loss understates L_true by rho (L_true - L_leak) > 0; (5) a score sequence in [0,B] that drops by at least eta at each update has at most B/eta updates. The adaptive-analysis results of Dwork et al. and the Ladder accuracy guarantee are not formalized.",
       "proof": "results/leaderboard-overfit-barriers/PROOF.md",
       "tests": [
         "test_leaderboard_fit.py"
@@ -5780,31 +5815,53 @@
         "files": [
           "formal/Formal/Stats/LeaderboardFit.lean"
         ],
-        "statement_correspondence": "results/leaderboard-overfit-barriers/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib proofs of each result in PROOF.md. The maximal inequality is proved on a finite probability space with the sub-Gaussian moment bound as a hypothesis. Nothing about adaptive analysis, Thresholdout/reusable holdout (Dwork et al.), or the Ladder accuracy guarantee (Blum and Hardt) is formalized.",
         "theorems": [
           "Formal.Stats.LeaderboardFit.cv_pub_inv_var_opt",
+          "Formal.Stats.LeaderboardFit.cv_pub_unique_min",
           "Formal.Stats.LeaderboardFit.public_private_shakeup",
-          "Formal.Stats.LeaderboardFit.adaptive_probe_ceil",
+          "Formal.Stats.LeaderboardFit.shakeup_floor_attained",
+          "Formal.Stats.LeaderboardFit.max_subgaussian_expectation",
+          "Formal.Stats.LeaderboardFit.max_subgaussian_tail",
+          "Formal.Stats.LeaderboardFit.selection_bias_lt",
+          "Formal.Stats.LeaderboardFit.probe_ceiling_threshold_iff",
           "Formal.Stats.LeaderboardFit.oof_leakage_bias_lb",
-          "Formal.Stats.LeaderboardFit.ladder_step_budget"
+          "Formal.Stats.LeaderboardFit.ladder_update_count_le"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of CV-holdout inverse-variance optimality, public-private shake-up variance floors, adaptive probing sub-Gaussian ceilings, OOF target-leakage bias, and Ladder update budgets."
+        "statement_correspondence": "results/leaderboard-overfit-barriers/FORMALIZATION.md"
       },
       "sources": [
         {
+          "url": "https://doi.org/10.1093/acprof:oso/9780199535255.001.0001",
+          "recorded": "2026-12-06",
+          "title": "Concentration Inequalities"
+        },
+        {
+          "url": "https://doi.org/10.2307/3001666",
+          "recorded": "2026-12-06",
+          "title": "The Combination of Estimates from Different Experiments"
+        },
+        {
+          "url": "https://arxiv.org/abs/1502.04585",
+          "recorded": "2026-12-06",
+          "title": "The Ladder: A Reliable Leaderboard for Machine Learning Competitions"
+        },
+        {
           "url": "https://doi.org/10.1126/science.aaa9375",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "The reusable holdout: Preserving validity in adaptive data analysis"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "proper-scoring-calibration",
-      "title": "Strictly proper scoring rules, Brier calibration decomposition, clipping regret, and ECE sandwiches",
+      "title": "Proper scoring rules, Brier calibration decomposition, log-loss clipping, ECE sandwich, and temperature scaling",
       "subject": "Mathematical statistics",
       "status": "proof-draft",
       "review": "independent-review-pending",
-      "statement": "Five exact probabilistic-calibration theorems: (1) Murphy-Sanders Brier decomposition sum w_b(q_b(1-p_b)^2 + (1-q_b)p_b^2) = sum w_b q_b(1-q_b) + sum w_b(q_b - p_b)^2; (2) binary log-loss strict propriety H(q, q) <= H(q, p) with equality iff p = q; (3) clipping to [eps, 1 - eps] caps worst-case loss at ln(1/eps) and bounds certainty regret by -ln(1 - eps) <= eps/(1 - eps); (4) normalized calibration bin errors in [0, 1] obey ECE^2 <= Cal_2 <= ECE; and (5) positive temperature scaling z -> z / T strictly preserves ranking while scaling logit margins by 1/T.",
+      "statement": "Textbook results on binary forecasts: (1) for bins with weights w_b >= 0, rates q_b and predictions p_b, sum w_b(q_b(1-p_b)^2 + (1-q_b)p_b^2) = sum w_b q_b(1-q_b) + sum w_b(q_b-p_b)^2, strictly larger than the refinement term when a positive-weight bin has p_b != q_b; (2) the expected Brier loss q(1-p)^2 + (1-q)p^2 = q(1-q) + (q-p)^2 is minimised exactly at p = q; (3) for q, p in (0,1) binary log loss satisfies H(q,q) <= H(q,p) with equality iff p = q; (4) for 0 < eps < 1/2 and p in [eps, 1-eps], -ln p and -ln(1-p) are at most ln(1/eps) and -ln(1-eps) <= eps/(1-eps); (5) for weights summing to 1 and bin errors e_b in [0,1], ECE^2 <= sum w_b e_b^2 <= ECE, including e_b = |q_b - p_b|; (6) for T > 0, z1 < z2 iff z1/T < z2/T.",
       "proof": "results/proper-scoring-calibration/PROOF.md",
       "tests": [
         "test_proper_scoring.py"
@@ -5817,23 +5874,53 @@
         "files": [
           "formal/Formal/Stats/ProperScoring.lean"
         ],
-        "statement_correspondence": "results/proper-scoring-calibration/FORMALIZATION.md",
+        "scope": "Lean 4 / Mathlib proofs of each result in PROOF.md for binary outcomes and finitely many bins. Bin rates are parameters, not tied to a dataset in Lean. The three-term Murphy decomposition, equality cases of the ECE sandwich and log-loss propriety at q in {0,1} are not formalized.",
         "theorems": [
           "Formal.Stats.ProperScoring.brier_calib_refine",
+          "Formal.Stats.ProperScoring.brier_calib_strict",
+          "Formal.Stats.ProperScoring.brier_strict_prop",
           "Formal.Stats.ProperScoring.log_loss_strict_prop",
           "Formal.Stats.ProperScoring.eps_clip_regret_ceil",
           "Formal.Stats.ProperScoring.ece_brier_sandwich",
+          "Formal.Stats.ProperScoring.ece_brier_sandwich_rates",
           "Formal.Stats.ProperScoring.temp_scale_rank_invar"
         ],
-        "scope": "Complete Lean 4.34.1 / Mathlib formalization of Brier calibration-refinement decomposition, binary log-loss Gibbs strict propriety, epsilon-clipping caps and regret, ECE vs. Brier calibration sandwiches, and temperature-scaling rank invariance."
+        "statement_correspondence": "results/proper-scoring-calibration/FORMALIZATION.md"
       },
       "sources": [
         {
           "url": "https://doi.org/10.1198/016214506000001437",
-          "recorded": "2026-12-02"
+          "recorded": "2026-12-06",
+          "title": "Strictly Proper Scoring Rules, Prediction, and Estimation"
+        },
+        {
+          "url": "https://doi.org/10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2",
+          "recorded": "2026-12-06",
+          "title": "VERIFICATION OF FORECASTS EXPRESSED IN TERMS OF PROBABILITY"
+        },
+        {
+          "url": "https://doi.org/10.1175/1520-0450(1973)012<0595:ANVPOT>2.0.CO;2",
+          "recorded": "2026-12-06",
+          "title": "A New Vector Partition of the Probability Score"
+        },
+        {
+          "url": "https://arxiv.org/abs/1706.04599",
+          "recorded": "2026-12-06",
+          "title": "On Calibration of Modern Neural Networks"
+        },
+        {
+          "url": "https://doi.org/10.1175/1520-0450(1963)002<0191:OSPF>2.0.CO;2",
+          "recorded": "2026-12-06",
+          "title": "On Subjective Probability Forecasting"
+        },
+        {
+          "url": "https://doi.org/10.2307/2987588",
+          "recorded": "2026-12-06",
+          "title": "The Comparison and Evaluation of Forecasters"
         }
       ],
-      "dependencies": []
+      "dependencies": [],
+      "novelty": "known"
     },
     {
       "id": "ensemble-blending-diversity",

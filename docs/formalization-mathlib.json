@@ -794,7 +794,8 @@
         "Formal.Physics.LyapunovCtrl.iss_disturbance_tube",
         "Formal.Physics.LyapunovCtrl.lqr_bellman_riccati_opt",
         "Formal.Physics.LyapunovCtrl.actuator_sat_roa_wall",
-        "Formal.Physics.LyapunovCtrl.deadzone_chatter_bound"
+        "Formal.Physics.LyapunovCtrl.deadzone_chatter_bound",
+        "Formal.Physics.LyapunovCtrl.lqr_minimiser_unique"
       ]
     },
     {
@@ -995,8 +996,13 @@
         "Formal.Stats.BradleyTerry.bt_transitivity_odds",
         "Formal.Stats.BradleyTerry.intransitive_cycle_wall",
         "Formal.Stats.BradleyTerry.bt_nll_strict_convex",
-        "Formal.Stats.BradleyTerry.elo_sample_complexity",
-        "Formal.Stats.BradleyTerry.elo_kfactor_drift"
+        "Formal.Stats.BradleyTerry.bt_margin_le",
+        "Formal.Stats.BradleyTerry.elo_kfactor_drift",
+        "Formal.Stats.BradleyTerry.bernW_sum",
+        "Formal.Stats.BradleyTerry.bern_lower_tail",
+        "Formal.Stats.BradleyTerry.bt_hoeffding_sample_sufficient",
+        "Formal.Stats.BradleyTerry.hoeffding_size_ge",
+        "Formal.Stats.BradleyTerry.bt_nll_strictConvexOn"
       ]
     },
     {
@@ -1298,9 +1304,14 @@
       "theorems": [
         "Formal.Stats.LeaderboardFit.cv_pub_inv_var_opt",
         "Formal.Stats.LeaderboardFit.public_private_shakeup",
-        "Formal.Stats.LeaderboardFit.adaptive_probe_ceil",
+        "Formal.Stats.LeaderboardFit.probe_ceiling_threshold_iff",
         "Formal.Stats.LeaderboardFit.oof_leakage_bias_lb",
-        "Formal.Stats.LeaderboardFit.ladder_step_budget"
+        "Formal.Stats.LeaderboardFit.ladder_update_count_le",
+        "Formal.Stats.LeaderboardFit.cv_pub_unique_min",
+        "Formal.Stats.LeaderboardFit.shakeup_floor_attained",
+        "Formal.Stats.LeaderboardFit.max_subgaussian_expectation",
+        "Formal.Stats.LeaderboardFit.max_subgaussian_tail",
+        "Formal.Stats.LeaderboardFit.selection_bias_lt"
       ]
     },
     {
@@ -1524,7 +1535,10 @@
         "Formal.Stats.ProperScoring.log_loss_strict_prop",
         "Formal.Stats.ProperScoring.eps_clip_regret_ceil",
         "Formal.Stats.ProperScoring.ece_brier_sandwich",
-        "Formal.Stats.ProperScoring.temp_scale_rank_invar"
+        "Formal.Stats.ProperScoring.temp_scale_rank_invar",
+        "Formal.Stats.ProperScoring.brier_strict_prop",
+        "Formal.Stats.ProperScoring.brier_calib_strict",
+        "Formal.Stats.ProperScoring.ece_brier_sandwich_rates"
       ]
     },
     {

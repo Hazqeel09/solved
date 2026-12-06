@@ -62,3 +62,17 @@ def deadzone_step(x: Fraction, eps: Fraction, eta: Fraction) -> tuple[Fraction, 
         raise ValueError("eps and eta must be positive")
     x_next = x - eta if x >= 0 else x + eta
     return x_next, abs(x_next) <= eps
+
+
+def simulate_saturated_unstable(
+    a: Fraction, u_max: Fraction, x0: Fraction, controls: list[Fraction]
+) -> list[Fraction]:
+    """Trajectory of x_{k+1} = a x_k + u_k for a > 1 under controls with |u_k| <= u_max."""
+    if a <= 1 or u_max <= 0:
+        raise ValueError("require a > 1 and u_max > 0")
+    if any(abs(u) > u_max for u in controls):
+        raise ValueError("control exceeds the saturation level")
+    xs = [x0]
+    for u in controls:
+        xs.append(a * xs[-1] + u)
+    return xs

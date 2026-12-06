@@ -3,27 +3,23 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
-
+import Mathlib.Analysis.Convex.Deriv
+import Formal.Stats.MirrorDescent
 /-!
-# Bradley–Terry / Elo Pairwise Rating Transitivity, Intransitive Cycles, Convexity, and Sample Walls
+# Bradley–Terry / Elo: transitivity, cycle impossibility, NLL curvature, Hoeffding sample size, Elo step
 
-Five exact statistical-ranking and game-rating theorems:
-1. `bt_transitivity_odds`: Logistic Bradley–Terry win probability `p(r₁, r₂) = 1 / (1 + e^{-(r₁-r₂)})`
-   obeys `p(r₁, r₂) ∈ (0, 1)`, symmetry `p(r₁, r₂) + p(r₂, r₁) = 1`, and exact log-odds
-   transitivity `ln(p(r₁, r₃)/(1 - p(r₁, r₃))) = (r₁ - r₂) + (r₂ - r₃)`.
-2. `intransitive_cycle_wall`: For ANY scalar ratings `r₁, r₂, r₃ : ℝ`,
-   `min (p(r₁, r₂)) (min (p(r₂, r₃)) (p(r₃, r₁))) ≤ 1 / 2` — proving no 1D Elo/Bradley–Terry
-   model can represent a strict Condorcet / Rock–Paper–Scissors cycle where all three exceed `1/2`.
-3. `bt_nll_strict_convex`: Negative log-likelihood `ℓ(d) = ln(1 + exp(-d))` has first derivative
-   `-(1 - σ(d))` and second derivative `σ(d) (1 - σ(d))`, strictly bounded in `(0, 1 / 4]`.
-4. `elo_sample_complexity`: For rating gap `Δ > 0`, logistic advantage `σ(Δ) - 1 / 2 < Δ / 4`
-   (wait: `σ(Δ) - 1/2 ≤ Δ / 4`), so Hoeffding sample separation `N ≥ ln(1/(2δ)) / (2 (σ(Δ) - 1/2)^2)`
-   forces quadratic `8 ln(1/(2δ)) / Δ^2 ≤ N`!
-5. `elo_kfactor_drift`: Single-game Elo update `r' = r + K (y - p)` (`y ∈ {0, 1}, p ∈ (0, 1), K > 0`)
-   satisfies `|r' - r| < K`, expected drift `K (p_true - p)` (zero iff `p = p_true`), and
-   one-step variance `K^2 p_true (1 - p_true) ≤ K^2 / 4`.
+All results are classical (see PROOF.md for attributions). Statements:
+1. `bt_transitivity_odds`: `σ(r₁-r₂) ∈ (0,1)`, `σ(d)+σ(-d)=1`, and `logit σ(d) = d`, hence additive
+   log-odds transitivity.
+2. `intransitive_cycle_wall`: `min (σ(r₁-r₂), σ(r₂-r₃), σ(r₃-r₁)) ≤ 1/2` for all real ratings.
+3. `bt_nll_strict_convex`: `ℓ(d) = ln(1+e^{-d})` has `ℓ' = -(1-σ)`, `ℓ'' = σ(1-σ) ∈ (0, 1/4]`.
+4. `bt_margin_le`, `bern_lower_tail`, `bt_hoeffding_sample_sufficient`: the margin `σ(Δ)-1/2 ≤ Δ/4`;
+   Hoeffding's one-sided tail bound for `N` i.i.d. Bernoulli(μ) outcomes (finite product space,
+   proved from Hoeffding's lemma in `Formal.Stats.MirrorDescent`); and the resulting sufficient sample
+   size `N ≥ ln(1/δ)/(2 m²)` for the majority vote to be correct with probability `≥ 1-δ`.
+   Only sufficiency is proved; no lower bound (necessity) on the sample size is formalized.
+5. `elo_kfactor_drift`: Elo step bound, expected drift and variance of one Elo update.
 -/
-
 namespace Formal.Stats.BradleyTerry
 
 /-- Logistic Bradley–Terry pairwise win probability `σ(r₁ - r₂) = 1 / (1 + exp(-(r₁ - r₂)))`. -/
@@ -126,15 +122,10 @@ theorem bt_nll_strict_convex (d : ℝ) :
   refine ⟨hd1, hd2, mul_pos hp0 (by linarith), ?_⟩
   nlinarith [sq_nonneg (btProb d - 1 / 2)]
 
-/-- **Theorem 4 (Elo / Bradley–Terry Quadratic `1 / Δ^2` Sample-Complexity Floor).**
-For any rating gap `Δ > 0`, win-rate margin satisfies `0 < btProb Δ - 1 / 2 ≤ Δ / 4`.
-Consequently, for `δ ∈ (0, 1 / 2)`, Hoeffding sample threshold `N ≥ ln(1 / (2 δ)) / (2 (btProb Δ - 1/2)^2)`
-mandates `8 * ln(1 / (2 δ)) / Δ^2 ≤ N`. -/
-theorem elo_sample_complexity {Δ δ N : ℝ}
-    (hΔ : 0 < Δ) (hδ0 : 0 < δ) (hδ1 : δ < 1 / 2)
-    (hN : Real.log (1 / (2 * δ)) / (2 * (btProb Δ - 1 / 2) ^ 2) ≤ N) :
-    0 < btProb Δ - 1 / 2 ∧ btProb Δ - 1 / 2 ≤ Δ / 4 ∧
-      8 * Real.log (1 / (2 * δ)) / Δ ^ 2 ≤ N := by
+/-- **Theorem 4a (logistic margin bound).** For `Δ > 0`, `0 < btProb Δ - 1 / 2 ≤ Δ / 4`
+(elementary; proved via `f(t) = (1+t)e^{-t} - (1-t)e^t` being monotone on `[0, Δ/2]`). -/
+theorem bt_margin_le {Δ : ℝ} (hΔ : 0 < Δ) :
+    0 < btProb Δ - 1 / 2 ∧ btProb Δ - 1 / 2 ≤ Δ / 4 := by
   have he_lt1 : Real.exp (-Δ) < 1 := Real.exp_lt_one_iff.mpr (by linarith)
   have he_pos : 0 < Real.exp (-Δ) := Real.exp_pos (-Δ)
   have hden : 0 < 1 + Real.exp (-Δ) := by linarith
@@ -144,26 +135,8 @@ theorem elo_sample_complexity {Δ δ N : ℝ}
       rw [div_lt_div_iff₀ (by norm_num : (0 : ℝ) < 2) hden]; linarith
     linarith
   have hmargin_le : btProb Δ - 1 / 2 ≤ Δ / 4 := by
-    -- Equivalent to (1 - exp(-Δ)) / (1 + exp(-Δ)) ≤ Δ / 2, i.e., tanh(Δ/2) ≤ Δ/2
-    -- Prove via exp(Δ/2) - exp(-Δ/2) ≤ (Δ/2)(exp(Δ/2) + exp(-Δ/2))? Even simpler:
-    -- 1 - exp(-Δ) ≤ Δ and 1 + exp(-Δ) ≥ ... wait: for Δ > 0, let x = Δ/2 > 0:
-    -- (e^x - e^{-x}) / (e^x + e^{-x}) ≤ x  ↔  (1 - x) e^x ≤ (1 + x) e^{-x}  ↔  (1 - x) e^{2x} ≤ 1 + x
-    -- Since e^{-x} ≥ 1 - x and e^x ≥ 1 + x:
-    -- wait: 1 - x ≤ e^{-x}  and  e^x (1 - x) ≤ 1 ≤ (1 + x) e^{-x}?
-    -- Check: (1 - x) e^x ≤ 1 always (since 1 - x ≤ e^{-x} ⇒ (1 - x) e^x ≤ e^{-x} e^x = 1)!
-    -- Wait: is 1 ≤ (1 + x) e^{-x}? NO! (1+x) e^{-x} ≤ 1!
-    -- Instead use 1 - e^{-Δ} ≤ Δ / (1 + Δ/2)? Wait: e^u ≥ 1 + u + u^2/2 for u ≥ 0!
-    -- Let u = Δ/2 > 0: e^u - e^{-u} ≤ u (e^u + e^{-u})  ↔  (1 - u) e^{2u} ≤ 1 + u.
-    -- Better: multiply by e^u: e^{2u} - 1 ≤ u (e^{2u} + 1)  ↔  (1 - u) e^{2u} ≤ 1 + u.
-    -- If u ≥ 1, LHS ≤ 0 < 1 + u trivially!
-    -- If 0 < u < 1, e^{2u} = 1 / e^{-2u}? No, we need upper bound on e^{2u}:
-    -- e^{-2u} ≥ 1 - 2u + 2u^2? Better: (1 + u)/(1 - u) ≥ e^{2u}? Wait:
-    -- ln((1+u)/(1-u)) = 2(u + u^3/3 + ...) ≥ 2u! Prove via 1 - u ≤ e^{-u} and 1 + u ≤ e^u?
-    -- Wait: we need e^{2u} ≤ (1+u)/(1-u), i.e., e^u (1 - u) ≤ e^{-u} (1 + u)!
-    -- Wait: check if (1 - u) e^u ≤ (1 + u) e^{-u} is true for all u ≥ 0!
-    -- Let f(u) = (1 + u) e^{-u} - (1 - u) e^u. f(0) = 0.
-    -- f'(u) = e^{-u} - (1+u) e^{-u} - (-e^u + (1-u) e^u) = -u e^{-u} + u e^u = u (e^u - e^{-u}) ≥ 0!
-    -- YES!! f'(u) = u (e^u - e^{-u}) ≥ 0 for ALL u ≥ 0! 4-line Mean Value Theorem proof!
+    -- With u = Δ/2: the claim is (1 - e^{-Δ})/(1 + e^{-Δ}) ≤ u, equivalent to f(u) ≥ 0 for
+    -- f(t) = (1 + t) e^{-t} - (1 - t) e^t, f(0) = 0, f'(t) = t (e^t - e^{-t}) ≥ 0 on [0, u].
     set u : ℝ := Δ / 2
     have hu : 0 < u := by dsimp [u]; linarith
     let f : ℝ → ℝ := fun t => (1 + t) * Real.exp (-t) - (1 - t) * Real.exp t
@@ -222,22 +195,7 @@ theorem elo_sample_complexity {Δ δ N : ℝ}
     rw [hdiff, div_le_div_iff₀ (by linarith) (by norm_num : (0 : ℝ) < 4)]
     dsimp [u] at hineq
     linarith
-  have hlog_pos : 0 < Real.log (1 / (2 * δ)) := by
-    apply Real.log_pos
-    rw [one_lt_div (by linarith)]; linarith
-  have hsq_le : 2 * (btProb Δ - 1 / 2) ^ 2 ≤ Δ ^ 2 / 8 := by
-    have h1 : (btProb Δ - 1 / 2) ^ 2 ≤ (Δ / 4) ^ 2 :=
-      pow_le_pow_left₀ (le_of_lt hmargin_pos) hmargin_le 2
-    linarith
-  have hlb : 8 * Real.log (1 / (2 * δ)) / Δ ^ 2 ≤
-      Real.log (1 / (2 * δ)) / (2 * (btProb Δ - 1 / 2) ^ 2) := by
-    have h1 : Real.log (1 / (2 * δ)) / (Δ ^ 2 / 8) ≤
-        Real.log (1 / (2 * δ)) / (2 * (btProb Δ - 1 / 2) ^ 2) :=
-      div_le_div_of_nonneg_left (le_of_lt hlog_pos) (by positivity) hsq_le
-    have h2 : Real.log (1 / (2 * δ)) / (Δ ^ 2 / 8) = 8 * Real.log (1 / (2 * δ)) / Δ ^ 2 := by
-      field_simp [ne_of_gt hΔ]
-    linarith
-  exact ⟨hmargin_pos, hmargin_le, le_trans hlb hN⟩
+  exact ⟨hmargin_pos, hmargin_le⟩
 
 /-- **Theorem 5 (Elo Single-Game Step Bound, Unbiased Drift, and Variance Envelope).**
 For learning rate `K > 0`, outcome `y ∈ {0, 1}` (`0 ≤ y ≤ 1`), predicted win probability
@@ -249,11 +207,180 @@ theorem elo_kfactor_drift {K y p ptrue : ℝ}
     (hK : 0 < K) (hy0 : 0 ≤ y) (hy1 : y ≤ 1) (hp0 : 0 < p) (hp1 : p < 1) :
     |K * (y - p)| < K ∧
       ptrue * (K * (1 - p)) + (1 - ptrue) * (K * (0 - p)) = K * (ptrue - p) ∧
-      K ^ 2 * ptrue * (1 - ptrue) ≤ K ^ 2 / 4 := by
-  refine ⟨?_, by ring, ?_⟩
+      K ^ 2 * ptrue * (1 - ptrue) ≤ K ^ 2 / 4 ∧
+      ptrue * (K * (1 - p) - K * (ptrue - p)) ^ 2 + (1 - ptrue) * (K * (0 - p) - K * (ptrue - p)) ^ 2
+        = K ^ 2 * ptrue * (1 - ptrue) := by
+  refine ⟨?_, by ring, ?_, by ring⟩
   · rw [abs_mul, abs_of_pos hK]
     have habs : |y - p| < 1 := by rw [abs_lt]; constructor <;> linarith
     nlinarith
   · nlinarith [sq_nonneg (ptrue - 1 / 2), sq_nonneg K]
+
+
+open scoped BigOperators
+
+/-- Probability of the outcome vector `ω` of `N` independent Bernoulli(`μ`) trials
+(`true` = win): `∏ i, (μ if ω i else 1 - μ)`. -/
+noncomputable def bernW (μ : ℝ) {N : ℕ} (ω : Fin N → Bool) : ℝ :=
+  ∏ i, (if ω i then μ else 1 - μ)
+
+/-- Number of wins in the outcome vector, as a real number. -/
+noncomputable def wins {N : ℕ} (ω : Fin N → Bool) : ℝ := ∑ i, (if ω i then (1 : ℝ) else 0)
+
+/-- The Bernoulli product weights form a probability distribution on `Fin N → Bool`. -/
+theorem bernW_sum {μ : ℝ} (N : ℕ) : ∑ ω : Fin N → Bool, bernW μ ω = 1 := by
+  have h := Finset.prod_univ_sum (fun _ : Fin N => (Finset.univ : Finset Bool))
+    (fun _ (b : Bool) => if b then μ else 1 - μ)
+  rw [Fintype.piFinset_univ] at h
+  have h2 : ∑ ω : Fin N → Bool, bernW μ ω = ∏ _i : Fin N, ∑ b : Bool, (if b then μ else 1 - μ) :=
+    h.symm
+  rw [h2]
+  simp
+
+/-- Exponential-moment bound for a single Bernoulli(μ) trial, `s ≥ 0`, `μ ∈ [0,1]`:
+`μ e^{-s/2} + (1-μ) e^{s/2} ≤ exp(-s (μ - 1/2) + s²/8)`. -/
+private lemma bern_mgf {μ : ℝ} (hμ0 : 0 ≤ μ) (hμ1 : μ ≤ 1) (s : ℝ) :
+    μ * Real.exp (s * (1 / 2 - 1)) + (1 - μ) * Real.exp (s * (1 / 2 - 0)) ≤
+      Real.exp (-s * (μ - 1 / 2) + s ^ 2 / 8) := by
+  have h := (Formal.Stats.MirrorDescent.hoeffding_bounded_mgf (K := 2) ![1 - μ, μ] ![0, 1]
+    (by intro i; fin_cases i <;> simp <;> linarith) (by simp [Fin.sum_univ_two])
+    (by intro i; fin_cases i <;> simp) (by intro i; fin_cases i <;> simp) (-s)).1
+  simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at h
+  have hm : (1 - μ) * 0 + μ * 1 = μ := by ring
+  rw [hm] at h
+  have e1 : Real.exp (s * (1 / 2 - 1)) = Real.exp (-s * (μ - 1 / 2)) *
+      Real.exp (-s * (1 - μ)) := by rw [← Real.exp_add]; congr 1; ring
+  have e2 : Real.exp (s * (1 / 2 - 0)) = Real.exp (-s * (μ - 1 / 2)) *
+      Real.exp (-s * (0 - μ)) := by rw [← Real.exp_add]; congr 1; ring
+  rw [e1, e2, Real.exp_add]
+  have hpos := Real.exp_pos (-s * (μ - 1 / 2))
+  have : μ * (Real.exp (-s * (μ - 1 / 2)) * Real.exp (-s * (1 - μ))) +
+      (1 - μ) * (Real.exp (-s * (μ - 1 / 2)) * Real.exp (-s * (0 - μ))) =
+      Real.exp (-s * (μ - 1 / 2)) *
+        ((1 - μ) * Real.exp (-s * (0 - μ)) + μ * Real.exp (-s * (1 - μ))) := by ring
+  rw [this]
+  calc _ ≤ Real.exp (-s * (μ - 1 / 2)) * Real.exp ((-s) ^ 2 / 8) :=
+        mul_le_mul_of_nonneg_left h hpos.le
+    _ = _ := by
+      rw [neg_sq]
+
+/-- **Hoeffding's inequality, one-sided, for i.i.d. Bernoulli trials (finite product space).**
+For `μ ∈ [1/2, 1]` and `N` independent Bernoulli(`μ`) trials, the probability that at most half the
+trials are wins is at most `exp (-2 N (μ - 1/2)^2)`. Proved by the Chernoff method with
+`s = 4 (μ - 1/2)` and Hoeffding's lemma (`hoeffding_bounded_mgf`). -/
+theorem bern_lower_tail {μ : ℝ} (hμ0 : 1 / 2 ≤ μ) (hμ1 : μ ≤ 1) (N : ℕ) :
+    ∑ ω ∈ Finset.univ.filter (fun ω : Fin N → Bool => 2 * wins ω ≤ N), bernW μ ω ≤
+      Real.exp (-2 * N * (μ - 1 / 2) ^ 2) := by
+  set s : ℝ := 4 * (μ - 1 / 2) with hs
+  have hs0 : 0 ≤ s := by rw [hs]; linarith
+  have hμ0' : 0 ≤ μ := by linarith
+  have hw_nn : ∀ ω : Fin N → Bool, 0 ≤ bernW μ ω := by
+    intro ω
+    unfold bernW
+    exact Finset.prod_nonneg fun i _ => by
+      split_ifs
+      · exact hμ0'
+      · linarith
+  -- pointwise exponential factorisation
+  have hfac : ∀ ω : Fin N → Bool,
+      Real.exp (s * (N / 2 - wins ω)) =
+        ∏ i, Real.exp (s * (1 / 2 - (if ω i then (1 : ℝ) else 0))) := by
+    intro ω
+    rw [← Real.exp_sum, ← Finset.mul_sum, Finset.sum_sub_distrib]
+    simp only [wins, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    congr 2
+    ring
+  have step1 : ∑ ω ∈ Finset.univ.filter (fun ω : Fin N → Bool => 2 * wins ω ≤ N), bernW μ ω ≤
+      ∑ ω : Fin N → Bool, bernW μ ω * Real.exp (s * (N / 2 - wins ω)) := by
+    calc _ ≤ ∑ ω ∈ Finset.univ.filter (fun ω : Fin N → Bool => 2 * wins ω ≤ N),
+          bernW μ ω * Real.exp (s * (N / 2 - wins ω)) := by
+          apply Finset.sum_le_sum
+          intro ω hω
+          have hω' := (Finset.mem_filter.mp hω).2
+          have h1 : 1 ≤ Real.exp (s * (N / 2 - wins ω)) :=
+            Real.one_le_exp (mul_nonneg hs0 (by linarith))
+          nlinarith [hw_nn ω]
+      _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+          (fun ω _ _ => mul_nonneg (hw_nn ω) (Real.exp_pos _).le)
+  have step2 : ∑ ω : Fin N → Bool, bernW μ ω * Real.exp (s * (N / 2 - wins ω)) =
+      (∑ b : Bool, (if b then μ else 1 - μ) *
+        Real.exp (s * (1 / 2 - (if b then (1 : ℝ) else 0)))) ^ N := by
+    have h := Finset.prod_univ_sum (fun _ : Fin N => (Finset.univ : Finset Bool))
+      (fun _ (b : Bool) => (if b then μ else 1 - μ) *
+        Real.exp (s * (1 / 2 - (if b then (1 : ℝ) else 0))))
+    rw [Fintype.piFinset_univ] at h
+    simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at h
+    rw [h]
+    apply Finset.sum_congr rfl
+    intro ω _
+    rw [hfac ω, bernW, ← Finset.prod_mul_distrib]
+  have step3 : ∑ b : Bool, (if b then μ else 1 - μ) *
+      Real.exp (s * (1 / 2 - (if b then (1 : ℝ) else 0))) ≤
+        Real.exp (-s * (μ - 1 / 2) + s ^ 2 / 8) := by
+    have h := bern_mgf hμ0' hμ1 s
+    rw [Fintype.sum_bool]
+    simp only [ite_true, Bool.false_eq_true, ite_false]
+    linarith
+  have hnn : 0 ≤ ∑ b : Bool, (if b then μ else 1 - μ) *
+      Real.exp (s * (1 / 2 - (if b then (1 : ℝ) else 0))) :=
+    Finset.sum_nonneg fun b _ => mul_nonneg (by split_ifs <;> linarith) (Real.exp_pos _).le
+  calc _ ≤ _ := step1
+    _ = _ := step2
+    _ ≤ (Real.exp (-s * (μ - 1 / 2) + s ^ 2 / 8)) ^ N := pow_le_pow_left₀ hnn step3 N
+    _ = Real.exp (-2 * N * (μ - 1 / 2) ^ 2) := by
+      rw [← Real.exp_nat_mul]; congr 1; rw [hs]; ring
+
+/-- **Hoeffding sufficient sample size for Bradley–Terry (sufficiency only).**
+If the true win probability is `μ = btProb Δ` with `Δ > 0`, `δ ∈ (0, 1)` and the number of games
+`N` satisfies `ln (1/δ) ≤ 2 N (btProb Δ - 1/2)^2`, then the probability that the observed win count
+is at most `N/2` is at most `δ`. No lower bound on the necessary number of games is claimed. -/
+theorem bt_hoeffding_sample_sufficient {Δ δ : ℝ} {N : ℕ} (hΔ : 0 < Δ) (hδ0 : 0 < δ) (_hδ1 : δ < 1)
+    (hN : Real.log (1 / δ) ≤ 2 * N * (btProb Δ - 1 / 2) ^ 2) :
+    ∑ ω ∈ Finset.univ.filter (fun ω : Fin N → Bool => 2 * wins ω ≤ N), bernW (btProb Δ) ω ≤ δ := by
+  have hm := bt_margin_le hΔ
+  have hμ1 : btProb Δ ≤ 1 := by
+    have := bt_transitivity_odds Δ 0 0
+    simp only [sub_zero] at this
+    exact this.2.1.le
+  refine le_trans (bern_lower_tail (by linarith [hm.1]) hμ1 N) ?_
+  calc Real.exp (-2 * N * (btProb Δ - 1 / 2) ^ 2) ≤ Real.exp (-Real.log (1 / δ)) :=
+        Real.exp_le_exp.mpr (by linarith)
+    _ = δ := by rw [Real.exp_neg, Real.exp_log (by positivity)]; simp
+
+/-- The logistic margin forces the Hoeffding sufficient size to be at least `8 ln(1/δ)/Δ²`:
+this is a property of the bound `ln(1/δ)/(2 m²)`, not a lower bound on the problem. -/
+theorem hoeffding_size_ge {Δ δ : ℝ} (hΔ : 0 < Δ) (hδ0 : 0 < δ) (hδ1 : δ < 1) :
+    8 * Real.log (1 / δ) / Δ ^ 2 ≤ Real.log (1 / δ) / (2 * (btProb Δ - 1 / 2) ^ 2) := by
+  have hm := bt_margin_le hΔ
+  have hlog : 0 ≤ Real.log (1 / δ) := Real.log_nonneg (by rw [le_div_iff₀ hδ0]; linarith)
+  have hsq : 2 * (btProb Δ - 1 / 2) ^ 2 ≤ Δ ^ 2 / 8 := by
+    have h1 : (btProb Δ - 1 / 2) ^ 2 ≤ (Δ / 4) ^ 2 := pow_le_pow_left₀ hm.1.le hm.2 2
+    linarith
+  have h1 : Real.log (1 / δ) / (Δ ^ 2 / 8) ≤ Real.log (1 / δ) / (2 * (btProb Δ - 1 / 2) ^ 2) :=
+    div_le_div_of_nonneg_left hlog (by have := hm.1; positivity) hsq
+  have h2 : Real.log (1 / δ) / (Δ ^ 2 / 8) = 8 * Real.log (1 / δ) / Δ ^ 2 := by
+    field_simp [ne_of_gt hΔ]
+  linarith
+
+
+/-- The Bradley–Terry negative log-likelihood `d ↦ ln (1 + exp (-d))` is strictly convex on `ℝ`
+(from `ℓ'' = σ (1 - σ) > 0`, `bt_nll_strict_convex`, via Mathlib's second-derivative test). -/
+theorem bt_nll_strictConvexOn :
+    StrictConvexOn ℝ Set.univ (fun t : ℝ => Real.log (1 + Real.exp (-t))) := by
+  have h1 : ∀ t : ℝ, deriv (fun t : ℝ => Real.log (1 + Real.exp (-t))) t = -(1 - btProb t) :=
+    fun t => (bt_nll_strict_convex t).1.deriv
+  have h2 : ∀ t : ℝ, deriv (deriv (fun t : ℝ => Real.log (1 + Real.exp (-t)))) t =
+      btProb t * (1 - btProb t) := by
+    intro t
+    have : deriv (fun t : ℝ => Real.log (1 + Real.exp (-t))) = fun t => -(1 - btProb t) :=
+      funext h1
+    rw [this]
+    exact (bt_nll_strict_convex t).2.1.deriv
+  have hcont : Continuous (fun t : ℝ => Real.log (1 + Real.exp (-t))) :=
+    continuous_iff_continuousAt.mpr fun t => (bt_nll_strict_convex t).1.continuousAt
+  apply strictConvexOn_of_deriv2_pos convex_univ hcont.continuousOn
+  intro t _
+  rw [show deriv^[2] (fun t : ℝ => Real.log (1 + Real.exp (-t))) t = _ from h2 t]
+  exact (bt_nll_strict_convex t).2.2.1
 
 end Formal.Stats.BradleyTerry

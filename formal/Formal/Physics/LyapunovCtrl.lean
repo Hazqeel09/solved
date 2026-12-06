@@ -3,22 +3,18 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Tactic
 
 /-!
-# Discrete-Time Lyapunov Contraction, Input-to-State Stability, LQR Riccati, and Saturation Walls
+# Discrete-time Lyapunov decay, ISS tube, one-step scalar LQR, saturation escape, deadzone steps
 
-Five exact discrete-time nonlinear and optimal control theorems:
-1. `lyapunov_exp_contract`: Discrete Lyapunov decrease `V(k+1) ≤ (1 - α) V(k)` (`α ∈ (0, 1)`)
-   implies geometric decay `V(k) ≤ (1 - α)^k V(0)` and exponential envelope `V(k) ≤ e^{-α k} V(0)`.
-2. `iss_disturbance_tube`: Discrete Input-to-State Stability (ISS): under `V(k+1) ≤ ρ V(k) + γ d`
-   (`0 ≤ ρ < 1`), the disturbance tube `R = γ d / (1 - ρ)` is positively invariant and every
-   trajectory obeys `V(k) ≤ R + ρ^k (V(0) - R)`.
-3. `lqr_bellman_riccati_opt`: Exact 1-step discrete LQR Bellman completion-of-squares identity
-   deriving optimal linear feedback `K* = a b p / (r + b^2 p)` and exact Riccati update
-   `p^+ = q + a^2 p r / (r + b^2 p)`.
-4. `actuator_sat_roa_wall`: For an unstable scalar mode `x_{k+1} = a x_k + u_k` (`a > 1`) with
-   actuator saturation `|u_k| ≤ u_max`, every initial state `|x_0| > u_max / (a - 1)` escapes
-   monotonically and exponentially (`|x_k| ≥ u_max / (a - 1) + a^k δ`) under EVERY admissible control.
-5. `deadzone_chatter_bound`: Sharp deadzone chattering threshold `η ≤ 2 ε` vs. `η > 2 ε` for
-   discrete sign/quantized feedback steps.
+Elementary results for real sequences and scalars (hypotheses are difference inequalities):
+1. `lyapunov_exp_contract`: `V(k+1) ≤ (1 - α) V(k)` implies `V(k) ≤ (1-α)^k V(0) ≤ e^{-α k} V(0)`.
+2. `iss_disturbance_tube`: `V(k+1) ≤ ρ V(k) + γ d` gives `V(k) ≤ R + ρ^k (V(0) - R)`, `R = γ d/(1-ρ)`,
+   and invariance of `{V ≤ R}`.
+3. `lqr_bellman_riccati_opt`, `lqr_minimiser_unique`: one-step completion of squares with gain
+   `K* = a b p/(r + b² p)` and update `p⁺ = q + a² p r/(r + b² p)`; the minimum is attained exactly at
+   `u = -K* x`.
+4. `actuator_sat_roa_wall`: for `x_{k+1} = a x_k + u_k`, `a > 1`, `|u_k| ≤ u_max`, `|x_0| > u_max/(a-1)`
+   implies `|x_k| ≥ u_max/(a-1) + a^k δ` and strict growth of `|x_k|` under every admissible control.
+5. `deadzone_chatter_bound`: for the inward step `η` from `x = ε`, staying in `[-ε, ε]` iff `η ≤ 2ε`.
 -/
 
 namespace Formal.Physics.LyapunovCtrl
@@ -184,5 +180,26 @@ theorem deadzone_chatter_bound {ε η : ℝ} (_hε : 0 < ε) (hη : 0 < η) :
     · rw [abs_le]; constructor <;> linarith
     · rw [abs_le]; constructor <;> linarith
   · intro hgt; linarith
+
+
+/-- **Attainment and uniqueness for the one-step LQR minimiser.** With `D = r + b² p > 0` and
+`K* = a b p / D`, the one-step cost `q x² + r u² + p (a x + b u)²` equals its lower bound
+`pNext x²` iff `u = -K* x`, provided the cost is not degenerate in `u` (`D > 0` always holds here). -/
+theorem lqr_minimiser_unique {a b q r p x u : ℝ} (hq : 0 ≤ q) (hr : 0 < r) (hp : 0 ≤ p) :
+    q * x ^ 2 + r * u ^ 2 + p * (a * x + b * u) ^ 2 =
+        (q + a ^ 2 * p * r / (r + b ^ 2 * p)) * x ^ 2 ↔
+      u = -(a * b * p / (r + b ^ 2 * p)) * x := by
+  obtain ⟨hD, -, hid, -⟩ := lqr_bellman_riccati_opt (a := a) (b := b) (x := x) (u := u) hq hr hp
+  rw [hid]
+  constructor
+  · intro h
+    have h1 : (r + b ^ 2 * p) * (u + a * b * p / (r + b ^ 2 * p) * x) ^ 2 = 0 := by linarith
+    rcases mul_eq_zero.mp h1 with h2 | h2
+    · exact absurd h2 hD.ne'
+    · have := pow_eq_zero_iff (two_ne_zero) |>.mp h2
+      linarith
+  · intro h
+    have : u + a * b * p / (r + b ^ 2 * p) * x = 0 := by rw [h]; ring
+    rw [this]; ring
 
 end Formal.Physics.LyapunovCtrl

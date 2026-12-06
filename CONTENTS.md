@@ -103,7 +103,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Delayed-intercept miss-distance floors, actuator lag, ZEM feasibility, and coast trade-offs](results/delayed-intercept-miss-barriers/PROOF.md) | proof-draft | complete |
 | [Dynamic geofence standoff radius, discrete-time CBF forward invariance, and safety QP filter](results/dynamic-geofence-safety-barriers/PROOF.md) | proof-draft | complete |
-| [Discrete-time Lyapunov contraction, ISS disturbance tubes, LQR Riccati, and saturation walls](results/lyapunov-stability-control/PROOF.md) | proof-draft | complete |
+| [Discrete-time Lyapunov decay, ISS tubes, one-step scalar LQR, actuator-saturation escape, and deadzone steps](results/lyapunov-stability-control/PROOF.md) | proof-draft | complete |
 | [Real-time lockstep grid lag, Zilberstein anytime stopping, and clamped score sensitivity](results/realtime-anytime-lockstep-barriers/PROOF.md) | proof-draft | complete |
 
 ## Convex geometry
@@ -260,9 +260,9 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Event-stream spectral discrimination, Nyquist aliasing, frequency CRLB, and Wald stopping barriers](results/event-spectral-discrimination-barriers/PROOF.md) | proof-draft | complete |
 | [Distillation cross-entropy identity, corpus-coverage arithmetic, optimal blending, softmax temperature, pigeonhole quantisation floor](results/distillation-corpus-barriers/PROOF.md) | proof-draft | complete |
 | [Scalar Kalman filter: Joseph-form gain, Riccati fixed point and information-form fusion](results/kalman-fusion-barriers/PROOF.md) | proof-draft | complete |
-| [Bradley-Terry and Elo transitivity, intransitive cycle walls, NLL convexity, and sample floors](results/bradley-terry-elo-barriers/PROOF.md) | proof-draft | complete |
-| [Cross-validation vs. public holdout variance, shake-up floors, and adaptive probing ceilings](results/leaderboard-overfit-barriers/PROOF.md) | proof-draft | complete |
-| [Strictly proper scoring rules, Brier calibration decomposition, clipping regret, and ECE sandwiches](results/proper-scoring-calibration/PROOF.md) | proof-draft | complete |
+| [Bradley-Terry and Elo: transitivity, cycle impossibility, NLL curvature, Hoeffding sample size, and Elo update moments](results/bradley-terry-elo-barriers/PROOF.md) | proof-draft | complete |
+| [Holdout statistics: inverse-variance blending, public/private split variance, sub-Gaussian selection bias, leakage, and update counts](results/leaderboard-overfit-barriers/PROOF.md) | proof-draft | complete |
+| [Proper scoring rules, Brier calibration decomposition, log-loss clipping, ECE sandwich, and temperature scaling](results/proper-scoring-calibration/PROOF.md) | proof-draft | complete |
 | [Ensemble blending diversity, Krogh-Vedelsby ambiguity, equicorrelated floors, and extrapolation](results/ensemble-blending-diversity/PROOF.md) | proof-draft | complete |
 | [Mixture-of-Experts load-balancing floors, capacity token-drop bounds, and routing collapse](results/moe-routing-capacity-barriers/PROOF.md) | proof-draft | complete |
 | [Lossless speculative decoding preservation, acceptance-TV duality, and speedup ceilings](results/speculative-decoding-barriers/PROOF.md) | proof-draft | complete |
