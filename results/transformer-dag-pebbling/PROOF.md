@@ -1,6 +1,6 @@
 # Series decomposition of black pebbling, and the pebbling number of stacked transformer DAGs
 
-**Status: proof draft; independent mathematical review pending; no Lean formalization.**
+**Status: proof draft; independent mathematical review pending; Lemmas A and A′ and Results 1-4 formalized in Lean 4 / Mathlib (see [FORMALIZATION.md](FORMALIZATION.md)).**
 Results 1-4 are written proofs by the author (an AI assistant, see Disclosure); each was
 re-derived in this write-up and the finite instances were checked by brute force. Result 5 is a finite
 computation only. The proofs have not been reviewed by an independent person.
@@ -332,7 +332,7 @@ from search results or memory and were not opened. Absence from a handful of sea
 * The pebble game measures space only, with sources free to recompute. If the input `x_0` may not be recomputed, `p_s(T(1,H))` is `H + 3`, equal to the one-shot value; for `L ≥ 2` the
   value `H + 3` is unchanged (the lower bound is the same and the upper schedule never re-places `x_0`). This variant is not separately verified by brute force.
 * Results 4 and 5 for `n` above the tested range rest on the proofs (Result 4) or are unknown (Result 5).
-* No Lean formalization. The sibling Lean entry covers trees only.
+* Lean 4 / Mathlib formalization covers Lemmas A and A′, Results 1-4 and the strictness examples of Result 1 (for `T(2,1)` only `p_s(G2) <= 3`); Results 5-7 and the variants above are not formalized. See [FORMALIZATION.md](FORMALIZATION.md).
 
 ## Disclosure
 

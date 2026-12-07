@@ -1,6 +1,8 @@
 # e-LOND on a reused panel: validity under adaptive queries with one-bit feedback
 
-**Status: proof draft; independent review pending; no Lean formalization.** Theorems 1 and 2 are
+**Status: proof draft; independent review pending. Lean formalization (finite probability
+spaces, and arbitrary probability spaces with conditional-expectation hypotheses and sample-dependent activity rules) of Theorems 1, 2, D, Corollary 1, Result 4 and the general form of Result 3; see
+`FORMALIZATION.md` for what is and is not covered.** Theorems 1 and 2 are
 written proofs. The negative results (Results 3 and 4) are exact finite computations with
 explicit analysts; they say nothing about the continuum limit or about any particular
 real-world analyst.
@@ -146,6 +148,17 @@ controller, for small `n, K` (for example `23/128` at `n = 3, K = 4, alpha = 3/4
 `test_closed_form_matches_enumeration_of_all_outcomes`). With the per-panel budget of Theorem 2
 (`G_j = 1/(j(j+1))`, `h(0^d) = gamma_(d+1)`) the same analyst has `FDR = 0.41 alpha` at
 `n = 14, K = 24`.
+
+## Precisions added 2026-12-07 (found while formalizing in Lean)
+
+* Theorem 2 (and Theorem D) need the panel laws to be probability measures (total mass 1); the
+  bound `E[sum_j G_j] <= 1` uses it. Theorem 1 needs only `p >= 0` and the null mean bound.
+* Result 4: the block size `|B_(j,t)|` is `min(floor(alpha j gamma_t N), N - sum of earlier blocks)`
+  (blocks must fit in the left-over cell; `solved/elond_reuse.py` caps them this way). The closed
+  form `FDR = sum_j rho_j (m_j / N) / j` holds for any block sizes with `|B| <= floor(level N)`
+  and total at most `N`, and is proved in Lean for all `N, K`.
+* Theorem 2 is proved in Lean with level factor any `phi <= G h`, so any smaller level also works.
+* The `B`-symbol statement of Theorem D holds as stated and is proved in Lean (`formal/Formal/Stats/ELONDReuse/BSymbol.lean`): a symbol `0` is no commit, every non-zero symbol is a commit, `r` is the number of non-zero symbols, the analyst may choose the non-zero symbol as a function of the current sample, and `B >= 2`.
 
 ## Verification
 

@@ -70,7 +70,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Integer bit allocation as a multiple-choice knapsack: exactness conditions for the Lagrangian greedy and a computable gap certificate](results/mixed-precision-bit-allocation/PROOF.md) | proof-draft | none |
+| [Integer bit allocation as a multiple-choice knapsack: exactness conditions for the Lagrangian greedy and a computable gap certificate](results/mixed-precision-bit-allocation/PROOF.md) | proof-draft | complete |
 
 ## Combinatorics
 
@@ -193,7 +193,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 |---|---|---|
 | [Exact register requirements for a fixed one-shot DAG](results/one-shot-registers/PROOF.md) | proof-draft | none |
 | [A seven-vertex DAG on which no visit rule bounds the pebbling number exactly](results/dag-visit-bound-gap/PROOF.md) | finite-verification | none |
-| [Series decomposition of black pebbling and the pebbling number of stacked transformer DAGs](results/transformer-dag-pebbling/PROOF.md) | proof-draft | none |
+| [Series decomposition of black pebbling and the pebbling number of stacked transformer DAGs](results/transformer-dag-pebbling/PROOF.md) | proof-draft | complete |
 
 ## Linear algebra
 
@@ -274,8 +274,8 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Le Cam, Pinsker, Fano and Assouad minimax lower bounds on finite spaces](results/fano-lecam-minimax-barriers/PROOF.md) | proof-draft | complete |
 | [Renyi divergence on finite spaces: composition, post-processing, order monotonicity, and the Gaussian mechanism](results/renyi-dp-composition-barriers/PROOF.md) | proof-draft | complete |
 | [InfoNCE lower bound on mutual information (finite), with elementary alignment-uniformity, EWC-quadratic, KV-cache and attention-sink identities](results/contrastive-ewc-kv-barriers/PROOF.md) | proof-draft | complete |
-| [e-LOND on a reused panel: validity under adaptive queries with one-bit feedback](results/elond-adaptive-reuse/PROOF.md) | proof-draft | none |
-| [A computable per-sample certificate for approximate leave-one-out in L2-penalised multinomial logistic regression](results/certified-alo-multinomial/PROOF.md) | proof-draft | none |
+| [e-LOND on a reused panel: validity under adaptive queries with one-bit feedback](results/elond-adaptive-reuse/PROOF.md) | proof-draft | complete |
+| [A computable per-sample certificate for approximate leave-one-out in L2-penalised multinomial logistic regression](results/certified-alo-multinomial/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 
@@ -412,7 +412,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 
 | Result | Status | Formalization |
 |---|---|---|
-| [Two random-feature ridge plateaus cannot identify the Bayes noise: confounding, stability and nearest-neighbour upper bounds](results/noise-misspecification-confounding/PROOF.md) | proof-draft | none |
+| [Two random-feature ridge plateaus cannot identify the Bayes noise: confounding, stability and nearest-neighbour upper bounds](results/noise-misspecification-confounding/PROOF.md) | proof-draft | complete |
 
 ## Stochastic tracking and combinatorial assignment
 

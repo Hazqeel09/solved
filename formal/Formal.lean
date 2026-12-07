@@ -50,6 +50,14 @@ import Formal.Stats.WeightPerturb
 import Formal.Stats.RidgeCapacity
 import Formal.Stats.OrthoGauge
 import Formal.Stats.OnlineELOND
+import Formal.Stats.CertifiedALO
+import Formal.Stats.TransformerPebbling
+import Formal.Stats.BitAllocation
+import Formal.Stats.NoiseConfounding
+import Formal.Stats.ELONDReuse
+import Formal.Stats.ELONDReuse.BSymbol
+import Formal.Stats.ELONDReuse.Result3Cert
+import Formal.Stats.ELONDReuse.General
 import Formal.Stats.AttentionGeom
 import Formal.Stats.PrecisionDrift
 import Formal.Stats.GenSelect

@@ -1,9 +1,9 @@
 # Two random-feature banks cannot identify the Bayes noise: confounding, stability and what can be certified
 
-**Status: proof draft; independent mathematical review pending; no Lean formalization.**
+**Status: proof draft; independent mathematical review pending. Lean formalization: covers every numbered result except the cited-only items (D2, rates, simulations), including the i.i.d.-to-kernel bridge; see [FORMALIZATION.md](FORMALIZATION.md) and `formal/Formal/Stats/NoiseConfounding.lean` (kernel-checked; review status unchanged).**
 Phase 2 (T0-T7, below) was added after the first version and is equally unreviewed.
 The proofs below are by hand and were re-derived once by a second pass, with the constants
-re-checked. They are not machine-checked. The exact finite checks in `solved/noise_confounding.py`
+re-checked. The statements marked in FORMALIZATION.md are machine-checked; the rest are not. The exact finite checks in `solved/noise_confounding.py`
 test the identities and the counting steps on small discrete laws; they do not prove the
 statements for general laws. The numerical simulations behind the motivation were run once, are
 not part of this repository, and are evidence only.
@@ -296,7 +296,15 @@ repository searches (three queries on noise identifiability with random features
 error by nearest neighbours, Bayes-noise plateau estimation) returned nothing. The full texts
 of Caponnetto-De Vito, Rudi-Rosasco and Shen et al. were not re-read for this entry; the rate
 statements are quoted from summaries and are marked as cited. Bousquet-Elisseeff 2002 and Rice 1984 are cited
-from memory and are not catalogue sources. No Lean/Mathlib search was made.
+from memory and are not catalogue sources. A Lean/Mathlib search was made on 2026-12-07 while formalizing: Mathlib has Hoeffding's lemma and sub-Gaussian Hoeffding bounds but no McDiarmid inequality and no product kernel, and no prior Lean formalization of this entry was found.
+
+## Corrections recorded 2026-12-07 (found while formalizing in Lean)
+
+* **D3 (iii).** McDiarmid cannot be applied literally: the bounded-difference constant holds only on configurations of distinct inputs. The formalization proves McDiarmid on an injective domain (atomless inputs, so inputs are a.s. distinct, and the neighbour-change counting is done for two arbitrary distinct-input configurations) and clips the labels to the interval so the estimator is bounded everywhere. The constants `(1+2γ)R²/(2n)` and `(1+2γ)Δ²/n` are unchanged; the volume bound `γ_d ≤ 3^d` is proved.
+* **Theorem C.** The `n(n+1)/2` in the union bound counts unordered pairs (kernel entries are symmetric); a union over ordered pairs would exceed the budget `δ/2` per bank.
+* **Theorem A and T1** hold for every `q ∈ [0,1]`, not only `q ∈ (1/2, 1]`. In T1 the fit need not be constant on cells: the cell error satisfies `e_c(+) + e_c(-) ≥ 2a²/M`, so one sign gives error `≥ a²/M`; `n < M` follows from `0 < τ < a_f²(M-n)/(4M)`.
+* **Lemma 0** needs the predictor to have a finite second moment for the real-valued identity (otherwise both sides are infinite).
+* **T7.** Checked: for a fixed law only one kind of verdict can be wrong, so the error probability is at most `2δ/3 ≤ δ` as stated (no correction).
 
 ## Verification
 

@@ -141,6 +141,15 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual(sandwich_dp(inst, 2, 1), (None, None))
         self.assertIsNone(exact_gcd_budget(inst, 2))
 
+    def test_gcd_budget_with_zero_gcd(self) -> None:
+        # every layer has a single cost, so the gcd of the increments is 0 (g > 0 is required
+        # for the refinement; the budget is then left unchanged and the optimum is a constant)
+        inst = [[(2, F(1)), (2, F(3))], [(1, F(0))]]
+        self.assertEqual(exact_gcd_budget(inst, 5), 5)
+        self.assertEqual(exact_gcd_budget(inst, 3), 3)
+        self.assertEqual(brute_force(inst, 5), F(1))
+        self.assertEqual(chain_dp(inst, 5), F(1))
+
     def test_budget_at_base_and_max(self) -> None:
         inst = [[(2, F(3)), (4, F(1))], [(1, F(2)), (3, F(0))]]
         self.assertEqual(brute_force(inst, 3), F(5))

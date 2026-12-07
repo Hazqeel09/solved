@@ -705,7 +705,8 @@ def separable_majorant(
 ) -> tuple[Instance, Instance]:
     """Upper and lower separable envelopes ``g_ij +- gamma_i u_ij^2 / 2`` as MCKP instances.
 
-    Under A1 (loss is C^2 on the convex hull of the quantized weight sets) and A2 (``gamma_i`` is
+    Under A1 (loss is C^2 on an open set containing the convex hull K of theta0 together with the
+    quantized weight sets; theta0 itself must lie in K) and A2 (``gamma_i`` is
     ``sum_j Gamma_ij p_j / p_i`` for a symmetric non-negative matrix ``Gamma`` bounding the
     operator norms of the Hessian blocks there, any ``p > 0``), ``lower(x) <= loss(theta0 + Delta(x))
     - loss(theta0) <= upper(x)`` for every selection ``x`` (T10).

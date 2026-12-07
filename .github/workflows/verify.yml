@@ -30,6 +30,7 @@ jobs:
       - run: python -m scripts.check_catalogue
       - run: python -m scripts.lean_registry --check
       - run: python -m scripts.lean_icg_families --check
+      - run: python -m scripts.lean_elond_cert --check
       - run: python -m scripts.check_certificates
 
   # The test suite, on the oldest and the newest supported Python.

@@ -27,7 +27,7 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 
 <!-- BEGIN GENERATED LEAN STATUS -->
 
-**Catalogue:** 164 entries (158 proof drafts, 6 finite verification records). Lean: 125 complete, 13 supporting lemmas only, 26 not formalized. Novelty: 1 new, 46 mixed, 117 known results. Independently reviewed: 0 of 164.
+**Catalogue:** 164 entries (158 proof drafts, 6 finite verification records). Lean: 130 complete, 13 supporting lemmas only, 21 not formalized. Novelty: 1 new, 46 mixed, 117 known results. Independently reviewed: 0 of 164.
 
 ✅ Complete formalization of the entry's stated main claim · 🟡 Checked supporting lemmas · ⬜ No Lean formalization.
 
@@ -158,6 +158,11 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 | [Robertson and Schrodinger uncertainty, no-cloning, a Heisenberg-scaling bound on phase QFI, and classical Fuchs-van de Graaf](results/quantum-heisenberg-fidelity-barriers/PROOF.md) | [✅ Complete](results/quantum-heisenberg-fidelity-barriers/FORMALIZATION.md) |
 | [InfoNCE lower bound on mutual information (finite), with elementary alignment-uniformity, EWC-quadratic, KV-cache and attention-sink identities](results/contrastive-ewc-kv-barriers/PROOF.md) | [✅ Complete](results/contrastive-ewc-kv-barriers/FORMALIZATION.md) |
 | [Amdahl, Roofline algebra and successive-halving budget bounds](results/parallel-compute-elementary-bounds/PROOF.md) | [✅ Complete](results/parallel-compute-elementary-bounds/FORMALIZATION.md) |
+| [Series decomposition of black pebbling and the pebbling number of stacked transformer DAGs](results/transformer-dag-pebbling/PROOF.md) | [✅ Complete](results/transformer-dag-pebbling/FORMALIZATION.md) |
+| [Two random-feature ridge plateaus cannot identify the Bayes noise: confounding, stability and nearest-neighbour upper bounds](results/noise-misspecification-confounding/PROOF.md) | [✅ Complete](results/noise-misspecification-confounding/FORMALIZATION.md) |
+| [e-LOND on a reused panel: validity under adaptive queries with one-bit feedback](results/elond-adaptive-reuse/PROOF.md) | [✅ Complete](results/elond-adaptive-reuse/FORMALIZATION.md) |
+| [Integer bit allocation as a multiple-choice knapsack: exactness conditions for the Lagrangian greedy and a computable gap certificate](results/mixed-precision-bit-allocation/PROOF.md) | [✅ Complete](results/mixed-precision-bit-allocation/FORMALIZATION.md) |
+| [A computable per-sample certificate for approximate leave-one-out in L2-penalised multinomial logistic regression](results/certified-alo-multinomial/PROOF.md) | [✅ Complete](results/certified-alo-multinomial/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |
@@ -192,11 +197,6 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 | [The maximal-energy divisor set of integral circulant graphs of order p^2q^3](results/icg-energy-p2q3/PROOF.md) | ⬜ Not formalized |
 | [Exact certificates for maximal-energy integral circulant graphs at the primes 2 and 3](results/icg-energy-exceptional-orders/PROOF.md) | ⬜ Not formalized |
 | [A seven-vertex DAG on which no visit rule bounds the pebbling number exactly](results/dag-visit-bound-gap/PROOF.md) | ⬜ Not formalized |
-| [Series decomposition of black pebbling and the pebbling number of stacked transformer DAGs](results/transformer-dag-pebbling/PROOF.md) | ⬜ Not formalized |
-| [Two random-feature ridge plateaus cannot identify the Bayes noise: confounding, stability and nearest-neighbour upper bounds](results/noise-misspecification-confounding/PROOF.md) | ⬜ Not formalized |
-| [e-LOND on a reused panel: validity under adaptive queries with one-bit feedback](results/elond-adaptive-reuse/PROOF.md) | ⬜ Not formalized |
-| [Integer bit allocation as a multiple-choice knapsack: exactness conditions for the Lagrangian greedy and a computable gap certificate](results/mixed-precision-bit-allocation/PROOF.md) | ⬜ Not formalized |
-| [A computable per-sample certificate for approximate leave-one-out in L2-penalised multinomial logistic regression](results/certified-alo-multinomial/PROOF.md) | ⬜ Not formalized |
 
 <!-- END GENERATED LEAN STATUS -->
 

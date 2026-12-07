@@ -1,6 +1,6 @@
 # A computable certificate for approximate leave-one-out in L2-penalised multinomial logistic regression
 
-**Status: proof draft; independent mathematical review pending; no Lean formalization.**
+**Status: proof draft; independent mathematical review pending; Lemmas 1-3 and Results 1-3 formalized in Lean 4 / Mathlib (see [FORMALIZATION.md](FORMALIZATION.md)).**
 The theorems below are proved on paper in exact real arithmetic. The implementation in
 `solved/certified_alo.py` computes every certificate quantity in interval arithmetic
 (`mpmath.iv`), and the finite verification compares the resulting bounds with exact refits in
@@ -78,7 +78,7 @@ minimiser `phi*` of `G` when it exists; `z*_i = A_i phi*`.
    positive definiteness of `H` is proved by interval Cholesky. The code was tested, not
    verified; "enclosure" is a property of the algorithm, assuming `mpmath.iv` rounds outward.
 
-No Lean theorem corresponds to these results.
+Results 4 and 5 are not formalized; Lemmas 1-3 and Results 1-3 are (see [FORMALIZATION.md](FORMALIZATION.md)).
 
 ## Proofs
 
