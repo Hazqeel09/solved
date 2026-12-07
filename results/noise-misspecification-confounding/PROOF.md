@@ -2,6 +2,7 @@
 
 **Status: proof draft; independent mathematical review pending. Lean formalization: covers every numbered result except the cited-only items (D2, rates, simulations), including the i.i.d.-to-kernel bridge; see [FORMALIZATION.md](FORMALIZATION.md) and `formal/Formal/Stats/NoiseConfounding.lean` (kernel-checked; review status unchanged).**
 Phase 2 (T0-T7, below) was added after the first version and is equally unreviewed.
+Result L1 (a finite-sample interval for the risk of ridge regression from its leave-one-out errors, 2026-12-07, below) is equally unreviewed; its main theorem is formalized in `formal/Formal/Stats/NoiseConfounding/LOORisk.lean` (kernel-checked; review status unchanged), the fit-on-all-data extension (L1 (vi)) is formalized in `formal/Formal/Stats/NoiseConfounding/LOORiskFull.lean` (kernel-checked; review status unchanged), the holdout comparison is a hand proof checked by exact enumeration in the tests only. Result L2 (a sharper stability term and progressive validation, 2026-12-07) is formalized in `formal/Formal/Stats/NoiseConfounding/LOORiskL2Cs.lean`, `LOORiskL2EB.lean` and `LOORiskL2.lean` (kernel-checked; review status unchanged; the Lean statements are listed in `FORMALIZATION.md`, with the exceptions stated there). Result L3 (what can and cannot be said about the deployed fit; 2026-12-07, below) is partly formalized and partly numerical evidence.
 The proofs below are by hand and were re-derived once by a second pass, with the constants
 re-checked. The statements marked in FORMALIZATION.md are machine-checked; the rest are not. The exact finite checks in `solved/noise_confounding.py`
 test the identities and the counting steps on small discrete laws; they do not prove the
@@ -141,7 +142,7 @@ If `x_k` is the nearest neighbour (ties allowed) of distinct points `x_i, x_j`, 
 between them is at least 60 degrees (an angle below 60 degrees puts one of them closer to the
 other than to `x_k`, and two points on one ray cannot both have `x_k` as nearest neighbour). So a
 point is a nearest neighbour of at most `gamma_d` others, where `gamma_d` is the kissing number
-(2, 6, 12 for `d = 1, 2, 3`, and at most `3^d` in general by a volume argument). Replacing sample `k`
+(2, 6, 12 for `d = 1, 2, 3`, proved in the entry `kissing-number-three`; at most `3^d` in general by a volume argument). Replacing sample `k`
 changes the summand `i = k`, the summands `i` with `N(i) = k` before (at most `gamma_d`), and those
 with `N(i) = k` after (at most `gamma_d`), and no other. Each changes by at most `R^2` (each
 summand lies in `[0, R^2]`). So `sigmahat^2` has bounded difference `c = (1 + 2 gamma_d) R^2 / (2n)`.
@@ -242,11 +243,191 @@ supplied, T5 if replicates are supplied, else 0). Say `misspecified` if `R_lo - 
 verdict is correct, since `E = R - sigma^2` lies in `[R_lo - U, R_up - Lo]`. Allocating `delta/3` to
 each of the four bounds in the way used by the implementation gives error at most `delta` for the
 joint event actually needed (two bounds per verdict). The bounds on `sigma^2` here are Hoeffding
-(finite sample) or normal approximations; the bounds on `R` from LOO errors are normal approximations
-of an average of dependent terms and are not finite-sample guarantees. If both rules fire, a stated
+(finite sample) or normal approximations. **Update 2026-12-07:** the bounds `R_lo, R_up` on the risk `R`
+now have two finite-sample, distribution-free sources: Result L1 below (ridge LOO errors; valid but
+vacuous at realistic penalties) and the holdout Hoeffding interval of L1 (viii) (exact, usable, costs
+data). Normal approximations of the LOO errors (an average of dependent terms) remain only
+heuristics and must not back a `misspecified` or `noise_limited` verdict. With a holdout interval `[R_lo, R_up]` for a
+fit that is independent of the held-out points, `R` is the risk of that fit, `E = R - sigma^2` is its excess
+risk, and the T7 error allocation is unchanged (each bound is a one-sided or two-sided Hoeffding event at its
+own level). If both rules fire, a stated
 assumption is contradicted by the data, and the right output is `inconsistent`.
 Simulations (not in this repository) with valid assumptions gave no wrong verdicts; a wrong `L`
 (a hashed fine-scale component) gave false `noise_limited` certificates, as T1 and T4 predict.
+
+**Result L1 (a finite-sample, distribution-free interval for the risk of ridge from its LOO errors; 2026-12-07).**
+*Setting.* A finite bank is an explicit feature map `phi : X -> R^m` (`phi = psi_m / sqrt(m)`, so the kernel is
+`phi . phi'`) with `|phi(x)|^2 <= kappa`, fixed independently of the data; everything below holds for every
+bank draw (no randomness of the bank is used or averaged). Labels lie in `[c, c + R]`; put `c0 = c + R/2`,
+`b = R/2`. On `N` points the ridge weights `w` minimise `(1/N) sum_j (phi(x_j).w - (y_j - c0))^2 + lam |w|^2`
+(total penalty `N lam`, the convention of Theorem C), the predictor is `c0 + tau(phi(x).w)` with `tau = id` or
+`tau` = clipping to `[-b, b]` (`M = F` resp. `M = b`). Constants: `F = sqrt(kappa b^2 / (4 lam))`,
+`B = (M + b)^2` (`= R^2` when clipped), `sigma_g = 2(M + b)`, `Q = sigma_g * 2(F + b) kappa / lam`. `n = N + 1`
+points, `LOO_n = (1/n) sum_i (y_i - yhat_{-i}(x_i))^2` with every LOO fit on `n - 1` points.
+
+*(i) Norm bound.* If `w` solves the normal equations on labels with `|y_j - c0| <= b` then `|w|^2 <= b^2/(4 lam)`
+and `|phi(x).w| <= F` for every `x`. *Proof.* Test the normal equation against `v = w`:
+`N lam |w|^2 = sum_j a_j (y_j - c0 - a_j)`, `a_j = phi(x_j).w`; and `a(y' - a) <= y'^2/4 <= b^2/4`. Then
+Cauchy-Schwarz. QED.
+*(ii) Uniform stability.* If two samples of `N` points differ only in point `k`, then for every `x`,
+`|phi(x).(w - w')| <= 2(F + b) kappa / (N lam)`. *Proof.* Subtract the two normal equations tested against
+`D = w - w'`: `N lam |D|^2 + sum_{j != k} (phi_j.D)^2 = -[r_k (phi_k.D) - r'_k (phi'_k.D)]` with residuals
+`|r_k|, |r'_k| <= F + b` by (i) (for `j != k` the residual difference is `phi_j.D`, so those terms are squares).
+Hence `N lam |D|^2 <= 2(F + b) sqrt(kappa) |D|`, `|D| <= 2(F + b) sqrt(kappa)/(N lam)`, and
+`|phi(x).D| <= sqrt(kappa) |D|`. QED. (This is the Bousquet-Elisseeff scaling `kappa/(lam N)`; here it is
+re-derived with explicit constants, and a random search over small instances attained 0.535 of the bound, so the
+constant is within a factor 2 of sharp for uniform stability.)
+*(iii) Bounded differences.* Replacing one of the `n` points changes `LOO_n` by at most `(B + Q)/n`.
+*Proof.* The term of the replaced point lies in `[0, B]` on both samples and its fit is unchanged, so it
+changes by at most `B`. Each of the other `n - 1` terms changes through a fit on `N = n - 1` points that
+differ in one point; by (ii) and since `tau` is 1-Lipschitz the prediction moves by at most
+`2(F + b) kappa/(N lam)`, and a squared error with prediction in `[-M, M]` is `sigma_g`-Lipschitz in the
+prediction. Total `B + N sigma_g 2(F+b) kappa/(N lam) = B + Q`. QED.
+*(iv) Theorem L1 (formalized).* For every law of `(X, Y)` with `Y` in `[c, c + R]`, every `t >= 0`,
+`P( |LOO_n - E R(ghat_{n-1})| >= t ) <= 2 exp( -2 n t^2 / (B + Q)^2 )`,
+equivalently, with probability at least `1 - delta`,
+`|LOO_n - E R(ghat_{n-1})| <= (B + Q) sqrt( log(2/delta) / (2 n) )`. *Proof.* McDiarmid (two-sided) with `n` equal
+bounded differences `(B + Q)/n` from (iii). No atomless assumption is needed: the formalization derives the
+two-sided inequality from the injective-domain McDiarmid of D3 (iii) by adjoining an independent uniform
+coordinate. QED.
+*(v) Which risk.* `E LOO_n = E R(ghat_{n-1})`, the expected risk of the fit on `n - 1` points (each LOO term is a
+fresh-point error of a fit on the other `n - 1` points; Lemma 0 then gives `sigma^2 + E||ghat_{n-1} - f*||^2`).
+So `LOO_n` is centred at the expected risk of an `(n-1)`-sample fit, not at `R(ghat_n)`, the risk of the fit
+actually deployed (Bates, Hastie and Tibshirani 2023 make the same point in general). Lean: `loo_expectation_eq_risk`.
+*(vi) The risk of the fit on all `n` points (formalized in `LOORiskFull.lean`: `ridge_remove_stab`, `fitRisk_bdd_diff`, `fitDiff_bdd_diff`, `fitDiff_mean_le`, `fit_risk_ci`, `fit_risk_ci_delta`; also checked by exact enumeration in the tests).*
+Let `ghat_S` be the fit on `S` and `R(S)` its risk. (a) *Removal stability:* the fit on `N + 1` points and the fit on
+its first `N` points differ in prediction by at most `beta_rm(N) = sqrt(kappa)(b sqrt(lam)/2 + (F + b) sqrt(kappa))/(N lam)`.
+(Subtract the two normal equations tested against `D = w - w'`:
+`sum_{j<=N} (phi_j.D)^2 + N lam |D|^2 = -lam w.D - r_{N+1} (phi_{N+1}.D)`, `lam |w| <= b sqrt(lam)/2`, `|r_{N+1}| <= F + b`.)
+(b) `D(S) = R(S) - LOO(S)` over `n` points has bounded differences `(B + 2Q)/n` (`R(S)` moves by at most
+`sigma_g * 2(F+b) kappa/(n lam) = Q/n` by (ii)). (c) `|E D| = |E R(ghat_n) - E R(ghat_{n-1})| <= sigma_g beta_rm(n-1)`
+(couple the `n`-point fit to its first `n - 1` points and use (a)). So with probability at least `1 - delta`,
+`|R(ghat_n) - LOO_n| <= (B + 2Q) sqrt(log(2/delta)/(2n)) + sigma_g beta_rm(n-1)`. The tests check (a), (b)
+and (c) by exact enumeration of every sample of size 3 from a finite law (clipped and unclipped).
+*(vii) How wide this is (computed, `R = 1`, `kappa = 1`, `delta = 0.05`, clipped; `solved.noise_confounding`).*
+`Q = 3, 12.75, 51.6, 1200` for `lam = 1, 0.3, 0.1, 0.01`. Half-width of (iv):
+
+| `n` | `lam = 1` | `lam = 0.3` | `lam = 0.1` | `lam = 0.01` | normal approx. (sd `0.1 R^2`) | holdout, `n/5` test points |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1e3 | 0.17 | 0.59 | 2.26 | 51.6 | 0.0062 | 0.096 |
+| 1e4 | 0.054 | 0.19 | 0.71 | 16.3 | 0.0020 | 0.030 |
+| 1e5 | 0.017 | 0.059 | 0.23 | 5.2 | 0.0006 | 0.0096 |
+| 1e6 | 0.0054 | 0.019 | 0.071 | 1.6 | 0.0002 | 0.0030 |
+
+A risk lies in `[0, R^2] = [0, 1]`, so entries above 1 are vacuous. Samples needed for half-width `0.05`:
+11 805 (`lam = 1`), 139 536 (`0.3`), 2 043 017 (`0.1`), about `1.06e9` (`0.01`); a holdout needs 738. The rigorous
+interval is 28 to 8000 times wider than the normal approximation. In a seeded one-off simulation (random Fourier
+features, `m = 20`, `kappa = 2`, `n = 100`, `lam = 0.1`, 400 replicates; not in this repository) the realized
+`|LOO - R(ghat_n)|` was 0.0016 on average (max 0.0059) against a rigorous half-width of 17.7, and the normal interval
+covered `E R(ghat_{n-1})` in 96.8% and `R(ghat_n)` in 90.7% of replicates (the latter below 95%, consistent with
+Bates, Hastie and Tibshirani). **Verdict:** L1 is a correct finite-sample guarantee but is only informative for strong
+regularization (`lam kappa^{-1}` of order 1) and very large `n`; at the penalties at which ridge is usually run it is
+vacuous. The loss is intrinsic to uniform stability (the stability constant is attained within a factor 2); a
+distribution-free LOO interval cannot do much better without a variance-aware or data-dependent stability argument,
+which is not provided here.
+*(viii) The usable alternative: a holdout, and the trade-off (proved).* Fit on `n_1 = n - n_2` points, evaluate
+the clipped squared error (range `[0, R^2]`) on `n_2` independent points. Hoeffding gives, with probability at
+least `1 - delta`, `|MSE_test - R(ghat_{n_1})| <= R^2 sqrt(log(2/delta)/(2 n_2))` (exact, the fit is independent of the
+test points; Result D1). Comparison with (iv) at the same `n`: with `rho = n_2/n`, the holdout half-width is
+`B sqrt(log(2/delta)/(2 rho n))`, so it is at most the L1 half-width iff `rho >= rho* := (B/(B + Q))^2`
+(`1/16` for `lam = 1`; `5.3e-3` for `0.3`; `3.6e-4` for `0.1`). Equivalently L1 needs `(1 + Q/B)^2` times
+as many points as a holdout needs test points for the same width. Price: the certified model is the `n_1`-point
+fit. Transfer to the `n`-point fit goes through removal stability (vi)(a) and costs
+`|R(ghat_n) - R(ghat_{n_1})| <= sigma_g sum_{N = n_1}^{n-1} beta_rm(N) ~ (sigma_g C/lam) ln(n/n_1)`
+with `C = sqrt(kappa)(b sqrt(lam)/2 + (F+b) sqrt(kappa))`, which does not vanish as `n` grows for a fixed
+fraction (0.45 for `lam = 1`, 6.1 for `lam = 0.1`, at `n = 10^4`, `n_1 = 8000`). So the usable recipe is to
+deploy the model that was certified. Use `holdout_risk_interval`.
+*(ix) What was not obtained.* The sharper high-probability stability theorems (Feldman and Vondrak 2019;
+Bousquet, Klochkov and Zhivotovskiy 2020) bound `R(ghat_S) - R_emp(ghat_S)` (training error, not LOO) by
+`gamma log n log(1/delta) + L sqrt(log(1/delta)/n)` up to an unspecified universal constant (their Corollary 8 uses
+`<~`; their moment bound, Theorem 4, has explicit constants that were not unrolled here), so the `Q` term would enter at order
+`Q log^2 n / n` instead of `Q/sqrt(n)`. That could shrink the vacuous regime by one to two orders of magnitude, but
+without explicit constants no interval can be stated, and it would centre on the (optimistic) training error, not on
+LOO. Open. The CLT and Berry-Esseen results for cross-validation (Austern and Zhou) and the CV
+confidence-interval work (Bayle, Bayle, Janson and Mackey; Bates, Hastie and Tibshirani; nested CV) are asymptotic or
+coverage-heuristic, not finite-sample guarantees; Lei (2025) is a survey whose statements were not re-checked.
+
+**Result L2 (a sharper stability term for L1, and progressive validation: a finite-sample interval that is within a small factor of the normal one; 2026-12-07).**
+Same setting and notation as L1. Status: (i) hand proof checked by exact and random search, (ii)-(iii) hand proof, scalar
+inequality proved below and checked on a grid, supermartingale property checked by exact enumeration; L2 is now in Lean (see `FORMALIZATION.md`; the Lean version of (i) proves the constant `Q_cs/2`, see the note after (i)). Unreviewed.
+
+*(i) Cauchy-Schwarz stability (valid, an improvement of `Q` by a factor `~ sqrt(lam/kappa)` for `lam < kappa`).* Replacing
+point `k` of `n` by `k'` changes `LOO_n` by at most `(B + Q_cs)/n`,
+`Q_cs = sigma_g (1 + kappa/(N lam)) 2 (F + b) sqrt(kappa/lam)`, `N = n - 1`. *Proof.* The term of `k` changes by at most `B`.
+For `j != k` let `w, w'` be the fits on the `N` points other than `j` (before and after the replacement), `D = w - w'`.
+Subtracting the normal equations, `(B_j) D = -(r_k phi_k - r'_k phi'_k)` with `B_j = sum_{i != k, j} phi_i phi_i^T + N lam I`,
+`|r_k|, |r'_k| <= F + b` (L1 (i)). Put `A = sum_{i != k} phi_i phi_i^T + N lam I` (all `N` points other than `k`, so `B_j = A - phi_j phi_j^T`).
+Sherman-Morrison gives `phi_j^T B_j^{-1} phi_k = u_{jk}/(1 - u_{jj})`, `u_{jk} = phi_j^T A^{-1} phi_k`, and
+`u_{jj} <= |phi_j|^2/(|phi_j|^2 + N lam)`, so `1/(1 - u_{jj}) <= 1 + kappa/(N lam)`. Moreover
+`sum_{j != k} u_{jk}^2 = phi_k^T A^{-1} (A - N lam I) A^{-1} phi_k <= u_{kk} <= kappa/(N lam)`, and by Cauchy-Schwarz over the `N` indices
+`sum_j |u_{jk}| <= sqrt(N u_{kk}) <= sqrt(kappa/lam)`; the same for `k'`. Hence `sum_{j != k} |phi_j . D_j| <= (1 + kappa/(N lam)) 2 (F + b) sqrt(kappa/lam)`, and
+the squared error is `sigma_g`-Lipschitz in the prediction. QED. The tests check the intermediate sum
+and the final bound with exact Fractions on random and adversarial instances. McDiarmid then gives L1 (iv) with `Q` replaced by `min(Q, Q_cs)`.
+Computed (`R = 1`, `kappa = 1`, `delta = 0.05`, clipped): `Q_cs = 3.0, 6.98, 16.3, 120` for `lam = 1, 0.3, 0.1, 0.01` at `n = 10^6`
+(`Q = 3, 12.75, 51.6, 1200`). Half-widths of L1 and of the improved L1 at `n = 10^4`: `lam = 0.3`: 0.187 and 0.109; `0.1`: 0.715 and 0.236;
+`0.01`: 16.3 and 1.66. *Sharpening (2026-12-07, found while formalizing, Lean `QcsSharp`, Python `loo_stability_term_cs_sharp`).* The same proof gives `sum_j u_jk^2 <= |phi_k|^2/(4 N lam)` (the quadratic form `z^T(A - N lam I)z` with `A z = phi_k` is at most `|phi_k|^2/(4 N lam)` because `s/(s + mu)^2 <= 1/(4 mu)`), a factor 4 better, hence `sum_j|u_jk| <= sqrt(kappa/lam)/2` and the valid constant is `Q_cs/2`; the tests check it by exact Fractions on random and adversarial instances (`LooRiskSharpCs`). The numbers below use `Q_cs`; `Q_cs/2` halves the second term of the width.
+This is a 3x to 10x gain, still 100x to 1000x above the normal approximation at `lam <= 0.1`
+(the residual bound `F + b` with `F ~ b sqrt(kappa/(4 lam))` keeps the order `kappa/lam`): **even after the improvement the half-width exceeds the whole range `[0, R^2]` for `n <= 573` at `lam = 0.1` and for `n <= 27 202` at `lam = 0.01` (`n <= 124` at `lam = 0.3`).**
+
+*(ii) Empirical-Bernstein inequality for adapted sequences (proved).* Let `psi(l) = -log(1 - l) - l`, `0 <= l < 1`. *Scalar lemma:*
+`exp(l x - psi(l) x^2) <= 1 + l x` for all `x >= -1`. Proof: `h(x) = log(1 + l x) - l x + psi(l) x^2` has `h(0) = h'(0) = 0`,
+`h(-1) = 0`, `h''(x) = 2 psi - l^2/(1 + l x)^2`; since `psi >= l^2/2`, `h''(0) >= 0` and `h''` changes sign once, at some `x* <= 0`, `h` being concave on `[-1, x*]` and convex on `[x*, infinity)`;
+convexity with `h'(0) = 0` gives `h >= 0` on `[x*, infinity)`, and concavity with `h(-1) = 0 <= h(x*)` gives `h >= 0` on `[-1, x*]`. (The tests also check it on a grid.)
+*Theorem.* Let `Y_s in [0, 1]` be adapted to `(F_s)`, `mu_s = E[Y_s | F_{s-1}]`, `m_s in [0, 1]` `F_{s-1}`-measurable, `l in (0, 1)` fixed in advance.
+Then `M_T = exp(l sum (Y_s - mu_s) - psi(l) sum (Y_s - m_s)^2)` is a supermartingale with `M_0 = 1`. *Proof.* With `xi = Y_s - m_s >= -1`,
+`E[exp(l xi - psi xi^2) | F] <= 1 + l (mu_s - m_s) <= exp(l (mu_s - m_s))`. Markov: with probability at least `1 - delta'`,
+`sum (mu_s - Y_s) >= -(log(1/delta') + psi(l) V)/l`, `V = sum (Y_s - m_s)^2`; the same with `Y -> 1 - Y`, `m -> 1 - m` (same `V`) for the other side. A union over a finite grid of `K` parameters fixed in advance (the code uses `l_k = 2^{-(k+1)}`, `k < K`; the Lean statement is for any finite grid in `(0,1)`) and both sides gives, with probability at least `1 - delta`,
+`|mean(Y) - mean(mu)| <= min_k (log(2K/delta) + psi(l_k) V)/(l_k T)` (`eb_unit_halfwidth`). With the predictable centre `m_s` the running mean of the previous `Y` (`predictable_centres`),
+`V/T` is the empirical variance and the bound is about `sqrt(2 log(2K/delta)) sd_hat/sqrt(T)`, i.e. `1.8` times the normal half-width `1.96 sd_hat/sqrt(T)` for `K = 16`, `delta = 0.05`, plus a lower-order term of order `log(2K/delta)/(0.9 T)` (about `7/T` in units of `B`).
+Exact check: for an i.i.d. sample from a finite law, all `6^5` sequences, three values of `l`, the expectation of `M_T` is `<= 1` (tests, sum over every sequence), and the exact failure probability of the interval is `<= delta` at `delta = 0.9, 0.5` with `K = 3`.
+Not novel in kind (Fan, Grama and Liu 2015 is the source of the form `exp(l x - psi x^2) <= 1 + l x`, which I re-proved above instead of relying on the citation; Howard, Ramdas, McAuliffe and Sekhon 2021 and Waudby-Smith and Ramdas 2024 give related time-uniform empirical-Bernstein and betting bounds; neither was re-read in full).
+*(iii) Progressive validation: the interval for ridge.* Take the sample in its i.i.d. order, `t0 >= 1`, and the prefix fits `ghat_t` on the first `t` points; let
+`ell_{t+1} = (y_{t+1} - ghat_t(x_{t+1}))^2 in [0, B]` (`prefix_losses`). Then `E[ell_{t+1} | F_t] = R(ghat_t)` exactly (the new point is independent of the prefix), so (ii) with `Y = ell/B` gives, with probability at least `1 - delta` and for every law with labels in an interval of length `R`,
+`| (1/T) sum_{t=t0}^{n-1} ell_{t+1} - (1/T) sum_{t=t0}^{n-1} R(ghat_t) | <= B * eb_unit_halfwidth`, `T = n - t0`
+(`progressive_validation_interval`). No stability, no `kappa`, no `lam` enters: the interval is built from the actual data and the actual fits. *What it certifies.* The mean risk of the prefix fits, i.e. the exact risk of the randomized predictor
+"use `ghat_t` for `t` uniform in `[t0, n-1]`", and, by convexity of the squared loss, an upper bound for the risk of the average predictor `(1/T) sum ghat_t` (an ensemble of `T` ridge fits, cheap by rank-one updates). It does **not** certify `R(ghat_n)`:
+passing from the prefix fits to the final fit goes through removal stability (L1 (vi)(a)) and the worst-case transfer is of constant order (L1 (viii)), not small; a data-dependent transfer was not found. The lower end is for the randomized predictor only, not the average predictor.
+*(iv) Numbers (seeded; `R = 1`, labels `clip(f(x) + 0.15 eps)` on `[-0.5, 0.5]`, 500-point design with random Fourier features `m = 20`, `kappa = 1.46`, `t0 = max(20, n/10)`, `delta = 0.05`; seed `20261207 + n + int(1000 lam)`, scratch script not in the repository; the average risk is computed exactly on the design by quadrature, on every `n/300`-th prefix; coverage counts are out of the stated number of replicates, so they are crude):*
+
+| `n`, `lam`, reps | L1 half-width | L1 with `Q_cs` | holdout (Hoeffding, `n/5` test pts) | progressive validation (EB) | normal approx. of the same mean | coverage of PV | coverage of normal approx. | normal LOO interval covers `R(fhat_n)` | normal LOO covers `E R(fhat_{n-1})` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 100, 0.1, 300 | 11.1 | 3.48 | 0.304 | 0.164 | 0.0090 | 1.00 | 0.90 | 0.91 | 0.97 |
+| 100, 0.01, 300 | 251.9 | 51.4 | 0.304 | 0.164 | 0.0095 | 1.00 | 0.93 | 0.92 | 0.93 |
+| 1000, 0.1, 100 | 3.69 | 1.01 | 0.096 | 0.0152 | 0.00276 | 1.00 | 0.97 | 0.97 | 1.00 |
+| 1000, 0.01, 100 | 88.6 | 8.44 | 0.096 | 0.0150 | 0.0024 | 1.00 | 0.96 | 0.94 | 0.95 |
+| 10000, 0.1, 30 | 1.134 | 0.311 | 0.0304 | 0.00202 | 0.00079 | 1.00 | 0.93 | 0.93 | 0.97 |
+| 10000, 0.01, 30 | 28.6 | 2.40 | 0.0304 | 0.00194 | 0.00074 | 1.00 | 0.93 | 0.97 | 1.00 |
+
+In the repository test (`test_seeded_monte_carlo_coverage_and_width`: a 3-feature finite design, `n = 2000`, `lam = 0.1`, 40 replicates, seed 2026) the PV interval had coverage 1.0 and half-width 0.0076 against 0.0014 for the normal one (ratio 5.5; asserted `< 8`).
+So progressive validation is 15x to 30x narrower than the holdout at `n >= 10^3`, and ratio to the normal interval is about 18 (`n = 100`), 5 (`n = 10^3`), 2.6 (`n = 10^4`): within a small constant factor only for `n >~ 10^4` in this loss-variance regime
+(the lower-order term `~ 7 B/T` dominates when the loss has a small standard deviation relative to `B`). Coverage 1.00 shows the interval is conservative, as expected from a union bound and a worst-case range; the normal approximation of the same quantity covers 90-97%.
+In these runs the true standard deviation of `LOO_n` (0.0010 at `n = 1000`, `lam = 0.1`; 0.0003 at `n = 10^4`) did not exceed the naive `sd_hat/sqrt(n)`: no variance inflation was observed here, so the observed gap to L1 is the looseness of worst-case stability, not a necessary width. That does not rule out inflation near `n ~ kappa/lam` (interpolation), which was not studied.
+*(v) What was not obtained (honest status).* (1) No non-vacuous, distribution-free, LOO-based interval centred at `R(ghat_n)` or `E R(ghat_{n-1})` with width near the normal approximation. The data-dependent route (Efron-Stein or exponential Efron-Stein with leverages and residuals) needs a high-probability control of the data-dependent stability quantity that is not itself worst-case; the Cauchy-Schwarz improvement (i) is the part of that programme that was made rigorous. (2) No impossibility theorem: no lower bound showing a valid LOO-based interval must be wide was proved. The only evidence is that the worst-case uniform-stability constant is within a factor 2 of attained (L1 (ii)), which says nothing about the actual variance of `LOO`; `Var LOO` of order `kappa/(lam n)` near interpolation is plausible but unproved. (3) Certifying the deployed `ghat_n`: unsolved; the usable alternatives certify a different object (holdout model, L1 (viii); prefix-ensemble, L2 (iii)).
+
+**Result L3 (the deployed fit, the progressive-validation formalization, and what a lower bound can and cannot show; 2026-12-07).**
+Same setting as L1/L2. Status: (i)-(ii) are formalized (Lean, `LOORiskL2.lean`) and tested; (iii) is a two-point lemma (formalized) applied to an exactly solvable model by exact enumeration; (iv) is a numerical search, not a proof. Unreviewed.
+
+*(i) Transfer from the prefix fits to the deployed fit (proved, formalized: `risk_transfer`, `risk_transfer_avg`; Python `risk_transfer_bound`, `transfer_bound`, `prefix_weights`, `deployed_risk_interval`).* For any two ridge weight vectors `w, w'` (clipped, or unclipped with `|phi.w|, |phi.w'| <= F`) and every law with labels in `[c0 - b, c0 + b]`:
+`|R(w) - R(w')| <= 2(M + b) sqrt(kappa) |w - w'|`. *Proof.* The squared loss is `2(M + b)`-Lipschitz in the prediction (L1 (iii), `loss_lip`), `tau` is 1-Lipschitz, and `|phi(x).(w - w')| <= sqrt(kappa)|w - w'|`; integrate. Hence, deterministically for every sample, with `w_t` the fit on the first `t` points and `w_n` the deployed fit,
+`|R(ghat_n) - (1/T) sum_{t=t0}^{n-1} R(ghat_t)| <= Theta := 2(M + b) sqrt(kappa) (1/T) sum_t |w_n - w_t|`,
+and with L2 (iii), with probability at least `1 - delta`, `|R(ghat_n) - mean loss| <= B * eb_unit_halfwidth + Theta`. (The squared loss of the averaged predictor is at most the mean loss, `avg_predictor_risk_le`.) `Theta` uses the observed fits, no `kappa/lam` worst case beyond the Lipschitz constant.
+*Measured* (`R = 1`, labels `clip(f(x) + 0.15 eps)` on `[-0.5, 0.5]`, 500-point design, random Fourier features `m = 20`, `kappa = 1.42`, `delta = 0.05`, seed `20261207 + n + int(1000 lam)`; scratch script not in the repository; replicates 30 / 10 / 3 for `n = 100 / 1000 / 10^4`; risks exact on the design; all intervals covered `R(ghat_n)` in every replicate, which is weak evidence only). Half-widths:
+
+| `lam` | `n` | `t0` | `Theta` | PV | total | true gap `|R(ghat_n) - mean_t R(ghat_t)|` | holdout `n/5` | L1 with `Q_cs` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.1 | 100 | 20 | 0.148 | 0.164 | 0.312 | 0.0014 | 0.304 | 3.51 |
+| 0.1 | 1000 | 500 | 0.0268 | 0.0266 | 0.0533 | 0.0002 | 0.096 | 0.990 |
+| 0.1 | 10^4 | 5000 | 0.0083 | 0.0030 | 0.0113 | 0.00006 | 0.0304 | 0.309 |
+| 0.01 | 1000 | 500 | 0.0748 | 0.0264 | 0.1012 | 0.00005 | 0.096 | 8.18 |
+| 0.01 | 10^4 | 5000 | 0.0248 | 0.0029 | 0.0276 | 0.00002 | 0.0304 | 2.30 |
+
+(Other `t0`: `n/10` and `9n/10`; a small `t0` makes `Theta` large, `t0` near `n` makes the PV term large; the best of those tried was `n/2` for `n >= 10^3`. `t0` must be fixed in advance.) **Verdict:** the transfer certifies `R(ghat_n)` itself at `10x` to `100x` less width than L1 with `Q_cs`, and at `n = 10^4` it beats the holdout width by a factor 1.1 to 2.7 (and the holdout certifies a different model); at `n <= 10^3` it is no better than the holdout. It is `40x` to `1000x` above the true gap (the Lipschitz constant ignores the population covariance), so it is not near-normal.
+
+*(ii) Progressive validation and the empirical-Bernstein bound in Lean.* `EB.scalar_ineq` (`exp(l x - psi(l) x^2) <= 1 + l x`, `x >= -1`, `0 <= l < 1`, proved by the three-interval monotonicity argument of L2 (ii)); `EB.Data.integral_exp_expo_le` (`E exp(l dev - psi(l) V) <= 1`, by conditional expectations, for any filtration and conditional-mean versions); `EB.Data.eb_interval` (union over a finite grid and both sides); `EB.Data.ville` (time-uniform at fixed `l`: `P(exists t <= T0: l dev_t - psi(l) V_t >= log(1/delta)) <= delta`; Mathlib has Doob's inequality only for submartingales, so this is proved directly with a frozen process, the same exponential bound); `EB.cond_exp_new_point`, `EB.pv_interval` (progressive validation for any `[0,1]` loss and any adapted state, with the new point independent of the past and law `P`; the data need not be i.i.d. beyond this).
+*(iii) Two-point lemma (formalized `two_point_length`).* If `[lo, hi]` covers `theta_0` w.p. `>= 1 - delta` under `P_0` and `theta_1` w.p. `>= 1 - delta` under `P_1`, and `P_1(A) <= P_0(A) + eps` for all `A`, then `P_0(hi - lo >= |theta_0 - theta_1|) >= 1 - 2 delta - eps`. Applied with `theta = E LOO_n = E R(ghat_{n-1})` (L1 (v)). *Exactly solvable model* (`constant_feature_loo_law`, `binomial_tv`): ridge with the constant feature `sqrt(kappa)` and labels `+-b`, `P(y = b) = p`; the fit is a shrunken mean and the exact law of `LOO_n` is a function of the count of `+b` labels. Best pair of Bernoulli laws with `TV <= 0.3` (grid `p_0` in `0.1..0.9`, step `0.1`; shift step 0.005; `R = 1`, `delta = 0.05` so the bound holds w.p. `>= 0.6`), `n = 100`: `Delta/2 = 0.0066, 0.0088, 0.0089` for `lam/kappa = 1, 0.1, 0.01` against `1.96 sd(LOO_n) = 0.036, 0.047, 0.048`; `n = 1000`: `0.0017, 0.0022, 0.0023` against `0.011, 0.015, 0.015`. **So the floor proved this way is a constant fraction (about `0.2`) of the normal half-width; it neither separates near-normal width from impossible nor comes anywhere near the L1 widths (`3.5` to `250` at `n = 100`).** The grid at `n = 10^4` was too coarse to be informative.
+*(iv) Is the gap to near-normal width intrinsic? (evidence, not a theorem).* A seeded Monte Carlo search (clipped predictions, `kappa = 1`, labels `+-1/2`, 2 features, 4 atoms with random weights, features and label probabilities, random start then hill-climbing; 1500 or 600 replicates per evaluation, so the maxima are biased upward by selection) for the largest inflation `n Var(LOO_n) / (mean sample variance of the LOO losses)` found: `kappa/lam = 1`: 3.9 (`n = 50`), 3.6 (`n = 400`); `kappa/lam = 10`: 3.8 and 3.2; `kappa/lam = 100`: 22.5 at `n = 200 = 2 kappa/lam` but 3.0 at `n = 800`. So the naive normal interval undercovers by a factor of about 2 in standard deviation (the Bates-Hastie-Tibshirani effect), the inflation does not grow with `kappa/lam` once `n >~ 8 kappa/lam` in this search, and it is large only near interpolation `n ~ kappa/lam`. A heuristic Efron-Stein calculation (sketched, not proved: the signed sum `sum_j e_j phi_j` of LOO residuals is `N lam w` up to leverage corrections by the normal equations, so the first-order change of `LOO_n` under replacing one point is of order `B/n` and not `B sqrt(kappa/lam)/n` in mean square) suggests `Var(LOO_n) <~ C B^2/n` with `C` independent of `kappa/lam` for `n >> (kappa/lam)^{3/2}`. If that is right, the L1 gap is an artifact of worst-case bounded differences and a variance-aware interval (Chebyshev at `delta^{-1/2}` price, or an exponential Efron-Stein) can close it in that regime; this was **not proved here**.
+*(v) Literature (searched 2026-12-07; abstracts and search snippets only, full texts not read).* Bengio and Grandvalet, "No unbiased estimator of the variance of K-fold cross-validation", JMLR 5 (2004) 1089-1105 (no universal unbiased variance estimator for K-fold CV; naive estimators underestimate); Kale, Kumar and Vassilvitskii, "Cross-validation and mean-square stability", ICS 2011 (variance reduction of K-fold CV for mean-square-stable algorithms; one search snippet said a 2026 arXiv paper finds a key identity of it false, not verified); Bayle, Bayle, Janson and Mackey, "Cross-validation confidence intervals for test error", NeurIPS 2020 (arXiv 2007.12671: CLT and variance estimators for CV under stability, asymptotic); Bates, Hastie and Tibshirani, "Cross-validation: what does it estimate and how well does it do it?", JASA 2023 (arXiv 2104.00673: naive CV intervals undercover; nested CV); Nachum, Urbanke and Weinberger, "Minimax limits of k-fold cross-validation via majority", arXiv 2605.25859 (submitted 25 May 2026, v2 19 June 2026: for ERM binary classification, minimax error of k-fold CV at least of order `sqrt(k)/n`; a different problem and setting from ridge LOO). No source found proves a finite-sample, distribution-free lower bound for LOO-based intervals of ridge risk, nor a matching positive result.
+*(vi) Honest status.* (1) Proved and formalized: the transfer (i), progressive validation and Ville (ii), the two-point lemma (iii); (2) not obtained: a minimax lower bound separating near-normal width from the L1 width (the exactly solvable model gives only a floor at a constant fraction of the normal width); no positive result closing the gap either; (3) the deployed fit `ghat_n` is certified only through the transfer (i), whose width is far above the normal one.
 
 **Why the proportional regime is a second confounder (cited, not proved).** When `n, m, d` grow
 together, ridge on random features does not converge to the fixed-`d` kernel limit and the
@@ -289,6 +470,19 @@ packaging; priority is **not claimed** for any result here.
   identify the Bayes noise (Theorems A, B, C together). Absence from a limited search is not
   evidence of novelty.
 
+Dated search record (2026-12-07, for Result L1; web search by title and arXiv abstracts, full texts not re-read except where noted): Bates, Hastie and Tibshirani,
+"Cross-validation: what does it estimate and how well does it do it?" (arXiv 2104.00673, 2021; JASA 2023); Bayle, Bayle, Janson and Mackey, "Cross-validation Confidence Intervals for Test Error" (arXiv 2007.12671, 2020);
+Austern and Zhou, "Asymptotics of Cross-Validation" (arXiv 2001.11111, 2020); Celisse and Guedj,
+"Stability revisited: new generalisation bounds for the Leave-one-Out" (arXiv 1608.06412, 2016); Feldman and Vondrak, "High probability generalization bounds for uniformly stable algorithms with nearly optimal rate" (COLT 2019, arXiv 1902.10710);
+Bousquet, Klochkov and Zhivotovskiy, "Sharper bounds for uniformly stable algorithms" (COLT 2020, arXiv 1910.07833; Corollary 8 read via ar5iv: constants unspecified);
+Lei, "A Modern Theory of Cross-Validation through the Lens of Stability" (arXiv 2505.23592, 2025, abstract only);
+O'Connell and Speiser, "A Theory of Cross-Validation Variance" (arXiv 2611.14463, November 2026, abstract only: an exact finite-sample variance identity, not a confidence interval).
+Kearns and Ron (1999, "Algorithmic stability and sanity-check bounds for leave-one-out cross-validation"), Devroye and Wagner (1979) and Bousquet and Elisseeff (2002, "Stability and generalization") are cited from memory.
+Second search pass (2026-12-07, Result L2): Fan, Grama and Liu, "Exponential inequalities for martingales with applications" (EJP 20, 2015, arXiv 1311.6273; only the abstract was seen, the scalar lemma was re-proved here); Blum, Kalai and Langford 1999 ("Beating the hold-out", progressive validation, cited from memory); Howard, Ramdas, McAuliffe and Sekhon 2021 ("Time-uniform, nonparametric, nonstationary inference") and Waudby-Smith and Ramdas 2024 ("Estimating means of bounded random variables by betting"), both cited from memory; Lei's monograph was confirmed to be Foundations and Trends in Statistics Vol. 1 No. 3-4 (search result, not read); the arXiv number 2611.14463 for the O'Connell and Speiser title was returned by search but its authors and abstract could not be confirmed in this pass. Nothing found gives a non-vacuous distribution-free finite-sample LOO interval for ridge.
+No source found gives an explicit-constant finite-sample two-sided interval for the LOO risk of ridge; the McDiarmid argument of L1 is a standard combination of uniform stability with bounded differences
+(its use for LOO is in the spirit of Celisse and Guedj and of Bousquet-Elisseeff), so priority is not claimed.
+Mathlib still has no McDiarmid inequality (search of 2026-12-07); the one used is proved in this repository.
+
 Dated search record (2026-12-06): arXiv and web searches on random-feature ridge, LOO, noise
 variance estimation and identifiability, nearest-neighbour residual variance and minimum mean
 squared error; Crossref and arXiv lookups confirmed the exact titles in the catalogue sources (arXiv 0804.0709, 1902.10822 and 2202.00395 and the 2018 Electronic Journal of Statistics paper were added for phase 2; their full texts were not re-read). GitHub
@@ -304,6 +498,7 @@ from memory and are not catalogue sources. A Lean/Mathlib search was made on 202
 * **Theorem C.** The `n(n+1)/2` in the union bound counts unordered pairs (kernel entries are symmetric); a union over ordered pairs would exceed the budget `δ/2` per bank.
 * **Theorem A and T1** hold for every `q ∈ [0,1]`, not only `q ∈ (1/2, 1]`. In T1 the fit need not be constant on cells: the cell error satisfies `e_c(+) + e_c(-) ≥ 2a²/M`, so one sign gives error `≥ a²/M`; `n < M` follows from `0 < τ < a_f²(M-n)/(4M)`.
 * **Lemma 0** needs the predictor to have a finite second moment for the real-valued identity (otherwise both sides are infinite).
+* **2026-12-07 (this pass): T7 and LOO bounds on `R`.** The earlier statement that bounds on `R` from LOO errors are normal approximations stands as a caveat on the old software behaviour; the finite-sample replacement is Result L1 (vacuous at realistic `lam`) and the holdout interval L1 (viii). Verdict software must use `holdout_risk_interval` (or `loo_risk_interval` when it is informative), not `z sd/sqrt(n)`.
 * **T7.** Checked: for a fixed law only one kind of verdict can be wrong, so the error probability is at most `2δ/3 ≤ δ` as stated (no correction).
 
 ## Verification
@@ -325,6 +520,17 @@ from memory and are not catalogue sources. A Lean/Mathlib search was made on 202
   with ties and duplicates; the bounded-difference constant on random distinct-point
   replacements in `d = 1, 2, 3` and its failure with duplicates; edge cases (`n = 2`, constant `X`,
   ties, invalid input).
+* Result L3: `solved/noise_confounding.py` functions `prefix_weights`, `risk_transfer_bound`, `transfer_bound`, `deployed_risk_interval`, `constant_feature_loo_law`, `binomial_tv`, `loo_stability_term_cs_sharp`, `loo_ci_halfwidth_cs_sharp`; `tests/test_noise_confounding.py` classes `LooRiskTransfer`, `LooRiskSharpCs`, `LooTwoPoint` (exact enumeration of every sample of a small law, exact two-point check on the constant-feature model, seeded Monte Carlo).
+* Result L2: `solved/noise_confounding.py` functions `loo_stability_term_cs`, `loo_ci_halfwidth_cs`, `eb_psi`, `predictable_centres`, `eb_unit_halfwidth`, `progressive_validation_interval`, `prefix_losses`; `tests/test_noise_confounding.py` class `LooRiskSharper` (Cauchy-Schwarz bounded differences and the intermediate sum with exact Fractions, the scalar inequality on a grid, `E M_T <= 1` and the failure probability by exhaustive enumeration, a seeded Monte Carlo).
+* Result L1: `solved/noise_confounding.py` functions `ridge_fit_primal`, `loo_errors_primal`, `loo_risk_primal`,
+  `loo_ci_constants`, `loo_ci_halfwidth`, `loo_risk_interval`, `loo_samples_needed`, `replace_stability`,
+  `removal_stability`, `fit_risk_halfwidth`, `loo_normal_halfwidth`, `holdout_halfwidth`, `holdout_risk_interval`,
+  `holdout_breakeven_fraction`, `holdout_transfer_cost`; `tests/test_noise_confounding.py` (class `LooRiskInterval`): primal LOO
+  equals the kernel LOO of Theorem C (exact), norm and prediction bounds, replace and removal stability on random and
+  adversarial instances (worst ratio found 0.535), bounded differences over every one-point replacement, exact
+  enumeration of all samples of size 3 from a 4-atom law (clipped and unclipped) confirming `E LOO_3 = E R(ghat_2)`,
+  the two-sided tails with constants `B + Q` and `B + 2Q`, `|E D| <= sigma_g beta_rm`, the Hoeffding holdout coverage by exact
+  binomial sums, the break-even identity, the transfer-cost sum, edge cases (`n = 2`, invalid arguments).
 * Simulations (not in this repository; evidence only): two banks (Gaussian random Fourier and
   random ReLU) on 300 samples gave plateaus within about one standard error under both models of the
   Theorem B pair (0.555/0.557 versus 0.571/0.575, while the Bayes noise was 0.5 versus 0.2); on a
@@ -342,6 +548,9 @@ from memory and are not catalogue sources. A Lean/Mathlib search was made on 202
   approximations. Classification (Bayes error from replicate disagreement) is not treated.
 * D1 for true LOO is in expectation only. D3 (iii) needs atomless `X`; the lower bound needs a
   smoothness assumption that cannot be checked from data (Theorem A).
+* Result L1 is a correct finite-sample interval but vacuous for `lam kappa^{-1}` much below 1 at realistic `n`; it covers the
+  ridge estimator on an explicit feature map with bounded labels, conditional on the bank, with the penalty `lam` fixed in
+  advance (a data-selected `lam` needs a union bound over the grid). (vi) is formalized in `LOORiskFull.lean` (Result L2 and the transfer of L3 are formalized in `LOORiskL2Cs.lean`, `LOORiskL2EB.lean`, `LOORiskL2.lean`).
 * The proportional regime `d ~ n` is outside this entry.
 
 ## AI disclosure

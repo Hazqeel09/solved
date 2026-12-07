@@ -334,6 +334,76 @@
       ]
     },
     {
+      "file": "formal/Formal/Geometry/Kissing/Kissing.lean",
+      "theorems": [
+        "Formal.Geometry.Kissing.kissing_le_two",
+        "Formal.Geometry.Kissing.kissing_attained_two",
+        "Formal.Geometry.Kissing.kissing_le_six",
+        "Formal.Geometry.Kissing.kissing_attained_six",
+        "Formal.Geometry.Kissing.kissing_attained_twelve",
+        "Formal.Geometry.Kissing.kissing_le_fourteen",
+        "Formal.Geometry.Kissing.kissing_le_thirteen",
+        "Formal.Geometry.Kissing.kissing_number_one",
+        "Formal.Geometry.Kissing.kissing_number_two",
+        "Formal.Geometry.Kissing.kissing_hyp_1",
+        "Formal.Geometry.Kissing.kissing_hyp_2"
+      ]
+    },
+    {
+      "file": "formal/Formal/Geometry/Kissing/KissingDelsarte.lean",
+      "theorems": [
+        "Formal.Geometry.Kissing.KissingDelsarte.Fc_expand",
+        "Formal.Geometry.Kissing.KissingDelsarte.card_le_thirteen"
+      ]
+    },
+    {
+      "file": "formal/Formal/Geometry/Kissing/KissingSector.lean",
+      "theorems": [
+        "Formal.Geometry.Kissing.KissingSector.sector_disjoint",
+        "Formal.Geometry.Kissing.KissingSector.card_le_fourteen"
+      ]
+    },
+    {
+      "file": "formal/Formal/Geometry/Kissing/KissingTwelve.lean",
+      "theorems": [
+        "Formal.Geometry.Kissing.KissingTwelve.cap_sum_le",
+        "Formal.Geometry.Kissing.KissingTwelve.local_bound",
+        "Formal.Geometry.Kissing.KissingTwelve.card_le_twelve",
+        "Formal.Geometry.Kissing.kissing_le_twelve",
+        "Formal.Geometry.Kissing.kissing_number_three",
+        "Formal.Geometry.Kissing.kissing_hyp_3"
+      ]
+    },
+    {
+      "file": "formal/Formal/Geometry/Kissing/KissingTwelveDelsarte.lean",
+      "theorems": [
+        "Formal.Geometry.Kissing.KissingTwelve.psd9",
+        "Formal.Geometry.Kissing.KissingTwelve.sum_ff_lower",
+        "Formal.Geometry.Kissing.KissingTwelve.card_le_twelve_of_local"
+      ]
+    },
+    {
+      "file": "formal/Formal/Geometry/Kissing/KissingTwelveGeom.lean",
+      "theorems": [
+        "Formal.Geometry.Kissing.KissingTwelve.parseval",
+        "Formal.Geometry.Kissing.KissingTwelve.cap_two",
+        "Formal.Geometry.Kissing.KissingTwelve.three_alg",
+        "Formal.Geometry.Kissing.KissingTwelve.cap_three",
+        "Formal.Geometry.Kissing.KissingTwelve.cap_not_four"
+      ]
+    },
+    {
+      "file": "formal/Formal/Geometry/Kissing/KissingTwelveNumeric.lean",
+      "theorems": [
+        "Formal.Geometry.Kissing.KissingTwelve.ff_nonpos",
+        "Formal.Geometry.Kissing.KissingTwelve.ff_one",
+        "Formal.Geometry.Kissing.KissingTwelve.gg_mono",
+        "Formal.Geometry.Kissing.KissingTwelve.two_pt",
+        "Formal.Geometry.Kissing.KissingTwelve.maj_nn",
+        "Formal.Geometry.Kissing.KissingTwelve.three_pt"
+      ]
+    },
+    {
       "file": "formal/Formal/Geometry/LLLLattice.lean",
       "theorems": [
         "Formal.Geometry.LLLLattice.lovasz_2d_bound",
@@ -1185,7 +1255,51 @@
         "Formal.Stats.BitAllocation.exists_hull",
         "Formal.Stats.BitAllocation.certificate_from_raw",
         "Formal.Stats.BitAllocation.topSum_eq_sorted",
-        "Formal.Stats.BitAllocation.empty_instance"
+        "Formal.Stats.BitAllocation.empty_instance",
+        "Formal.Stats.BitAllocation.IsHull.unique",
+        "Formal.Stats.BitAllocation.hulls_unique",
+        "Formal.Stats.BitAllocation.chain_slopes_unique",
+        "Formal.Stats.BitAllocation.chain_lamNext_unique",
+        "Formal.Stats.BitAllocation.chain_state_unique",
+        "Formal.Stats.BitAllocation.bracket_unique",
+        "Formal.Stats.BitAllocation.dualL_isGreatest",
+        "Formal.Stats.BitAllocation.dualL_eq_dualOpt",
+        "Formal.Stats.BitAllocation.dualL_independent",
+        "Formal.Stats.BitAllocation.tie_breaking_example"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/BitAllocationInteractions.lean",
+      "theorems": [
+        "Formal.Stats.BitAllocationInteractions.value_eq_second_order",
+        "Formal.Stats.BitAllocationInteractions.certified_true_regret",
+        "Formal.Stats.BitAllocationInteractions.OPT_shift_ge_envelope",
+        "Formal.Stats.BitAllocationInteractions.subset_sum_value",
+        "Formal.Stats.BitAllocationInteractions.subset_sum_iff"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/BitAllocationInteractionsCore.lean",
+      "theorems": [
+        "Formal.Stats.BitAllocationInteractions.certificate_bound",
+        "Formal.Stats.BitAllocationInteractions.gauge_E",
+        "Formal.Stats.BitAllocationInteractions.gauge_W",
+        "Formal.Stats.BitAllocationInteractions.certificate_bound_gauged",
+        "Formal.Stats.BitAllocationInteractions.OPT_le_value",
+        "Formal.Stats.BitAllocationInteractions.OPT_sepInstance_mono",
+        "Formal.Stats.BitAllocationInteractions.lagrangian_layer_bound"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/BitAllocationInteractionsSpectral.lean",
+      "theorems": [
+        "Formal.Stats.BitAllocationInteractions.shiftVal_eq_majorant",
+        "Formal.Stats.BitAllocationInteractions.gamma_admissible",
+        "Formal.Stats.BitAllocationInteractions.shift_model_bound",
+        "Formal.Stats.BitAllocationInteractions.shift_gain",
+        "Formal.Stats.BitAllocationInteractions.grow_bound",
+        "Formal.Stats.BitAllocationInteractions.taylor3_bound",
+        "Formal.Stats.BitAllocationInteractions.second_order_remainder"
       ]
     },
     {
@@ -1316,6 +1430,66 @@
       "theorems": [
         "Formal.Stats.CertifiedALO.lemma3b_invertible",
         "Formal.Stats.CertifiedALO.lemma3_bc_result3"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/CertifiedALOFloat/Bounds.lean",
+      "theorems": [
+        "Formal.Stats.CertifiedALOFloat.Ninv_bound",
+        "Formal.Stats.CertifiedALOFloat.func_bound",
+        "Formal.Stats.CertifiedALOFloat.dstep_sub",
+        "Formal.Stats.CertifiedALOFloat.qbar_le",
+        "Formal.Stats.CertifiedALOFloat.lmax_le",
+        "Formal.Stats.CertifiedALOFloat.gam_le"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/CertifiedALOFloat/Enclose.lean",
+      "theorems": [
+        "Formal.Stats.CertifiedALOFloat.covMat_encl",
+        "Formal.Stats.CertifiedALOFloat.Hfull_encl",
+        "Formal.Stats.CertifiedALOFloat.Mb_encl",
+        "Formal.Stats.CertifiedALOFloat.eta_le_of_Mb"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/CertifiedALOFloat/Exp.lean",
+      "theorems": [
+        "Formal.Stats.CertifiedALOFloat.exp_taylor_enclosure",
+        "Formal.Stats.CertifiedALOFloat.exp_square_chain",
+        "Formal.Stats.CertifiedALOFloat.sm_box"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/CertifiedALOFloat/Gershgorin.lean",
+      "theorems": [
+        "Formal.Stats.CertifiedALOFloat.gersh_psd",
+        "Formal.Stats.CertifiedALOFloat.encl_triple",
+        "Formal.Stats.CertifiedALOFloat.ipd_psd",
+        "Formal.Stats.CertifiedALOFloat.isUnit_of_cong",
+        "Formal.Stats.CertifiedALOFloat.psd_of_cong",
+        "Formal.Stats.CertifiedALOFloat.posDef_of_cong",
+        "Formal.Stats.CertifiedALOFloat.inv_bound"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/CertifiedALOFloat/Main.lean",
+      "theorems": [
+        "Formal.Stats.CertifiedALOFloat.certified_alo_float"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/CertifiedALOFloat/Resid.lean",
+      "theorems": [
+        "Formal.Stats.CertifiedALOFloat.r_encl",
+        "Formal.Stats.CertifiedALOFloat.g_encl"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/CertifiedALOFloat/Tau.lean",
+      "theorems": [
+        "Formal.Stats.CertifiedALOFloat.neg_log_le",
+        "Formal.Stats.CertifiedALOFloat.tau_le"
       ]
     },
     {
@@ -1469,6 +1643,58 @@
         "Formal.Stats.ELONDReuse.BSymbol.epoch_level_formula_B",
         "Formal.Stats.ELONDReuse.BSymbol.fdr_epoch_count_code_B",
         "Formal.Stats.ELONDReuse.BSymbol.fdr_epoch_count_code_two"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/ELONDReuse/ContinuumAtomless.lean",
+      "theorems": [
+        "Formal.Stats.ELONDReuse.Continuum.exists_partition"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/ELONDReuse/ContinuumBellman.lean",
+      "theorems": [
+        "Formal.Stats.ELONDReuse.Continuum.contValue_mono",
+        "Formal.Stats.ELONDReuse.Continuum.pol_lower",
+        "Formal.Stats.ELONDReuse.Continuum.ceil_bound"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/ELONDReuse/ContinuumCert.lean",
+      "theorems": [
+        "Formal.Stats.ELONDReuse.ContinuumCert.arah_threshold",
+        "Formal.Stats.ELONDReuse.ContinuumCert.harm_threshold",
+        "Formal.Stats.ELONDReuse.ContinuumCert.arah_fdr_le",
+        "Formal.Stats.ELONDReuse.ContinuumCert.harm_fdr_le"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/ELONDReuse/ContinuumConv.lean",
+      "theorems": [
+        "Formal.Stats.ELONDReuse.Continuum.floor_conv",
+        "Formal.Stats.ELONDReuse.Continuum.floor_mono",
+        "Formal.Stats.ELONDReuse.Continuum.ceil_anti"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/ELONDReuse/ContinuumHarm5.lean",
+      "theorems": [
+        "Formal.Stats.ELONDReuse.ContinuumCert.harm5_threshold"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/ELONDReuse/ContinuumMeas.lean",
+      "theorems": [
+        "Formal.Stats.ELONDReuse.Continuum.fdr_le_contValue"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/ELONDReuse/ContinuumSup.lean",
+      "theorems": [
+        "Formal.Stats.ELONDReuse.ContinuumCert.fdr_sup_eq_contValue",
+        "Formal.Stats.ELONDReuse.ContinuumCert.arah_exceeds_K6_atomless",
+        "Formal.Stats.ELONDReuse.ContinuumCert.harm_exceeds_K6_atomless",
+        "Formal.Stats.ELONDReuse.ContinuumCert.harm5_exceeds_K6_atomless"
       ]
     },
     {
@@ -1945,6 +2171,62 @@
       ]
     },
     {
+      "file": "formal/Formal/Stats/NoiseConfounding/KissingBridge.lean",
+      "theorems": [
+        "Formal.Stats.NoiseConfounding.indeg_le_two_of_dim_one",
+        "Formal.Stats.NoiseConfounding.indeg_le_six_of_dim_two",
+        "Formal.Stats.NoiseConfounding.indeg_le_twelve_of_dim_three"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/NoiseConfounding/LOORisk.lean",
+      "theorems": [
+        "Formal.Stats.NoiseConfounding.LOORisk.mcdiarmid_two_sided",
+        "Formal.Stats.NoiseConfounding.LOORisk.ridge_replace_stab",
+        "Formal.Stats.NoiseConfounding.LOORisk.loo_bdd_diff",
+        "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_expectation_eq_risk",
+        "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_risk_ci",
+        "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_risk_ci_delta"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/NoiseConfounding/LOORiskFull.lean",
+      "theorems": [
+        "Formal.Stats.NoiseConfounding.LOORisk.ridge_remove_stab",
+        "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.fit_risk_ci",
+        "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.fit_risk_ci_delta",
+        "Formal.Stats.NoiseConfounding.LOORisk.ridge_clip_fit_risk_ci"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/NoiseConfounding/LOORiskL2.lean",
+      "theorems": [
+        "Formal.Stats.NoiseConfounding.LOORisk.EB.pv_interval",
+        "Formal.Stats.NoiseConfounding.LOORisk.EB.avg_predictor_risk_le",
+        "Formal.Stats.NoiseConfounding.LOORisk.risk_transfer",
+        "Formal.Stats.NoiseConfounding.LOORisk.risk_transfer_avg",
+        "Formal.Stats.NoiseConfounding.LOORisk.two_point_length"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/NoiseConfounding/LOORiskL2Cs.lean",
+      "theorems": [
+        "Formal.Stats.NoiseConfounding.LOORisk.loo_bdd_diff_cs",
+        "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_risk_ci_delta_gen",
+        "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_risk_ci_delta_cs",
+        "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_risk_ci_delta_csSharp",
+        "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_risk_ci_delta_min"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/NoiseConfounding/LOORiskL2EB.lean",
+      "theorems": [
+        "Formal.Stats.NoiseConfounding.LOORisk.EB.scalar_ineq",
+        "Formal.Stats.NoiseConfounding.LOORisk.EB.Data.eb_interval",
+        "Formal.Stats.NoiseConfounding.LOORisk.EB.Data.ville"
+      ]
+    },
+    {
       "file": "formal/Formal/Stats/NoiseScaling.lean",
       "theorems": [
         "Formal.Stats.NoiseScaling.three_axis_err_floor",
@@ -2169,6 +2451,26 @@
       ]
     },
     {
+      "file": "formal/Formal/Stats/SPPebbling.lean",
+      "theorems": [
+        "Formal.Stats.SPPebbling.reach_offset",
+        "Formal.Stats.SPPebbling.treach_to_reach",
+        "Formal.Stats.SPPebbling.sim_finish",
+        "Formal.Stats.SPPebbling.sim_step",
+        "Formal.Stats.SPPebbling.sim_run",
+        "Formal.Stats.SPPebbling.series_reduction",
+        "Formal.Stats.SPPebbling.pebblingNumber_eq_threshold",
+        "Formal.Stats.SPPebbling.series_replacement"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/SPPebblingSliding.lean",
+      "theorems": [
+        "Formal.Stats.SPPebbling.feasible_slide_of_nosl",
+        "Formal.Stats.SPPebbling.pebblingNumber_nosl_eq_sl_add_one"
+      ]
+    },
+    {
       "file": "formal/Formal/Stats/SmoothPLOpt.lean",
       "theorems": [
         "Formal.Stats.SmoothPLOpt.smooth_upper_bound",
@@ -2251,6 +2553,40 @@
       ]
     },
     {
+      "file": "formal/Formal/Stats/TransformerPebbling/CensusComplete.lean",
+      "theorems": [
+        "Formal.Stats.TransformerPebbling.Complete.census_complete"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/TransformerPebbling/CensusDistinct.lean",
+      "theorems": [
+        "Formal.Stats.TransformerPebbling.Complete.census_distinct"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/TransformerPebbling/CensusFinal.lean",
+      "theorems": [
+        "Formal.Stats.TransformerPebbling.Census.census_numbers",
+        "Formal.Stats.TransformerPebbling.Census.census_length",
+        "Formal.Stats.TransformerPebbling.Census.census_gain_slide",
+        "Formal.Stats.TransformerPebbling.Census.census_gain_noslide",
+        "Formal.Stats.TransformerPebbling.Census.census_gain_semantic"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/TransformerPebbling/CensusInv.lean",
+      "theorems": [
+        "Formal.Stats.TransformerPebbling.Complete.key_inv"
+      ]
+    },
+    {
+      "file": "formal/Formal/Stats/TransformerPebbling/CensusRealize.lean",
+      "theorems": [
+        "Formal.Stats.TransformerPebbling.Complete.census_realizable"
+      ]
+    },
+    {
       "file": "formal/Formal/Stats/TransformerPebbling/Cut.lean",
       "theorems": [
         "Formal.Stats.TransformerPebbling.transformer_singleSink",
@@ -2319,6 +2655,7 @@
       "theorems": [
         "Formal.Stats.TransformerPebbling.pinned_T11",
         "Formal.Stats.TransformerPebbling.strict_upper_T11",
+        "Formal.Stats.TransformerPebbling.lb_G2_T21",
         "Formal.Stats.TransformerPebbling.strict_lower_T21"
       ]
     },

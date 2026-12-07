@@ -31,6 +31,10 @@ jobs:
       - run: python -m scripts.lean_registry --check
       - run: python -m scripts.lean_icg_families --check
       - run: python -m scripts.lean_elond_cert --check
+      - run: python -m scripts.lean_pebble_census --check
+      - run: python -m scripts.lean_kissing --check
+      - run: python -m scripts.lean_kissing_three --check
+      - run: python -m scripts.lean_continuum_cert --check
       - run: python -m scripts.check_certificates
 
   # The test suite, on the oldest and the newest supported Python.
@@ -75,7 +79,7 @@ jobs:
 
   formal:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 180
     defaults:
       run:
         working-directory: formal

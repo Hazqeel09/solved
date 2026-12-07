@@ -8,14 +8,21 @@ Everything here uses ``fractions.Fraction`` and integers. The functions mirror t
 * a discrete analogue of Theorem B (a hidden coordinate that carries part of the noise);
 * the exact mixture-versus-null total variation distance behind Theorem A;
 * the 1-nearest-neighbour residual-variance estimator and its expectation (Result D3);
-* the slack terms of Results D1 and D3.
+* the slack terms of Results D1 and D3;
+* Result L1: a finite-sample, distribution-free confidence interval for the risk of ridge
+  regression on an explicit feature map from its leave-one-out (LOO) errors (stability constants,
+  half-widths, comparison with the normal approximation and with a sample-split holdout).
+
+* Result L2: a Cauchy-Schwarz stability term for L1 and progressive validation (an
+  empirical-Bernstein interval for the mean risk of the prefix ridge fits).
 
 Nothing here is a statistical simulation.
 """
 
 from fractions import Fraction
 from itertools import product
-from math import ceil, exp, log, sqrt
+from math import ceil, comb, exp, log, sqrt
+from statistics import NormalDist
 
 
 def solve(a, b):
@@ -509,3 +516,457 @@ def decide_verdict(r_lo, r_up, sigma2_up, sigma2_lo, tau):
     if nl:
         return "noise_limited"
     return "undetermined"
+
+
+# ------------------------------------------------ Result L1: finite-sample LOO risk interval
+#
+# Ridge regression on an explicit feature map ``phi`` with ``|phi(x)|^2 <= kappa`` (a random-feature
+# bank with normalised kernel ``(1/m) sum_j psi_j(x) psi_j(x')`` is the case ``phi = psi / sqrt(m)``),
+# labels in ``[c0 - b, c0 + b]`` (``b = R / 2``), normalised objective
+# ``(1/N) sum (phi(x_j) . w - (y_j - c0))^2 + lam |w|^2`` on ``N`` points, so the total penalty is
+# ``N lam`` (the convention of Theorem C). ``n = N + 1`` is the size of the sample whose LOO risk
+# is computed; the LOO fits use ``N = n - 1`` points. Predictions are ``c0 + phi(x) . w``,
+# optionally clipped to ``[c0 - b, c0 + b]``.
+
+
+def ridge_fit_primal(feats, ys, lam, c0=0):
+    """Exact primal ridge weights ``(Phi^T Phi + N lam I) w = Phi^T (y - c0)`` (Fractions)."""
+    n = len(feats)
+    if n == 0 or len(ys) != n:
+        raise ValueError("need a non-empty sample with matching labels")
+    if lam <= 0:
+        raise ValueError("lam must be positive")
+    m = len(feats[0])
+    if m == 0 or any(len(f) != m for f in feats):
+        raise ValueError("feature rows must have a common positive length")
+    lam, c0 = Fraction(lam), Fraction(c0)
+    a = [
+        [
+            sum(Fraction(f[i]) * Fraction(f[j]) for f in feats) + (n * lam if i == j else 0)
+            for j in range(m)
+        ]
+        for i in range(m)
+    ]
+    rhs = [sum(Fraction(f[i]) * (Fraction(y) - c0) for f, y in zip(feats, ys)) for i in range(m)]
+    return solve(a, rhs)
+
+
+def ridge_predict_primal(w, phi_x, c0=0, clip_b=None):
+    """Prediction ``c0 + phi(x) . w``; clipped to ``[c0 - clip_b, c0 + clip_b]`` if given."""
+    a = sum(Fraction(p) * wi for p, wi in zip(phi_x, w))
+    if clip_b is not None:
+        clip_b = Fraction(clip_b)
+        a = max(-clip_b, min(clip_b, a))
+    return Fraction(c0) + a
+
+
+def loo_errors_primal(feats, ys, lam, c0=0, clip_b=None):
+    """Squared LOO errors ``(y_i - yhat_{-i}(x_i))^2``; each fit uses the other ``n - 1`` points."""
+    n = len(feats)
+    if n < 2:
+        raise ValueError("need at least two points")
+    out = []
+    for i in range(n):
+        keep = [j for j in range(n) if j != i]
+        w = ridge_fit_primal([feats[j] for j in keep], [ys[j] for j in keep], lam, c0)
+        pred = ridge_predict_primal(w, feats[i], c0, clip_b)
+        out.append((Fraction(ys[i]) - pred) ** 2)
+    return out
+
+
+def loo_risk_primal(feats, ys, lam, c0=0, clip_b=None):
+    """The LOO risk ``(1/n) sum_i (y_i - yhat_{-i}(x_i))^2``."""
+    errs = loo_errors_primal(feats, ys, lam, c0, clip_b)
+    return sum(errs) / len(errs)
+
+
+def _check_l1(range_width, kappa, lam):
+    if range_width <= 0 or kappa <= 0 or lam <= 0:
+        raise ValueError("range_width, kappa and lam must be positive")
+
+
+def _check_delta(delta):
+    if not 0 < delta < 1:
+        raise ValueError("need 0 < delta < 1")
+
+
+def ridge_pred_bound(range_width, kappa, lam):
+    """``F = sqrt(kappa b^2 / (4 lam))``, ``b = R/2``: ``|phi(x) . w| <= F`` for every ridge fit."""
+    _check_l1(range_width, kappa, lam)
+    b = range_width / 2
+    return sqrt(kappa * b * b / (4 * lam))
+
+
+def loo_ci_constants(range_width, kappa, lam, clip=True):
+    """Constants of Result L1: ``b, F, M, B, Q`` and the loss Lipschitz constant ``sigma_g``.
+
+    ``M = b`` if the predictions are clipped to the label interval and ``M = F`` otherwise;
+    ``B = (M + b)^2`` bounds one squared error (``B = R^2`` when clipped);
+    ``sigma_g = 2 (M + b)`` is the Lipschitz constant of the loss in the prediction and
+    ``Q = sigma_g * 2 (F + b) kappa / lam`` is the stability term.
+    """
+    _check_l1(range_width, kappa, lam)
+    b = range_width / 2
+    f = ridge_pred_bound(range_width, kappa, lam)
+    m = b if clip else f
+    sigma_g = 2 * (m + b)
+    return {
+        "b": b,
+        "F": f,
+        "M": m,
+        "B": (m + b) ** 2,
+        "sigma_g": sigma_g,
+        "Q": sigma_g * 2 * (f + b) * kappa / lam,
+    }
+
+
+def loo_ci_halfwidth(n, range_width, kappa, lam, delta, clip=True):
+    """Half-width ``(B + Q) sqrt(log(2/delta) / (2 n))``: with probability at least ``1 - delta``,
+    ``|LOO_n - E R(fhat_{n-1})| <=`` this, for every law on labels in an interval of length ``R``."""
+    if n < 2:
+        raise ValueError("need n >= 2")
+    _check_delta(delta)
+    c = loo_ci_constants(range_width, kappa, lam, clip)
+    return (c["B"] + c["Q"]) * sqrt(log(2 / delta) / (2 * n))
+
+
+def loo_risk_interval(loo, n, range_width, kappa, lam, delta, clip=True):
+    """Two-sided interval for ``E R(fhat_{n-1})`` from the observed LOO risk (intersected with
+    the a priori range ``[0, B]`` of a risk)."""
+    c = loo_ci_constants(range_width, kappa, lam, clip)
+    h = loo_ci_halfwidth(n, range_width, kappa, lam, delta, clip)
+    return max(0.0, loo - h), min(c["B"], loo + h)
+
+
+def loo_samples_needed(target, range_width, kappa, lam, delta, clip=True):
+    """Least ``n`` with ``loo_ci_halfwidth <= target``."""
+    if target <= 0:
+        raise ValueError("target must be positive")
+    _check_delta(delta)
+    c = loo_ci_constants(range_width, kappa, lam, clip)
+    return max(2, ceil((c["B"] + c["Q"]) ** 2 * log(2 / delta) / (2 * target**2)))
+
+
+def replace_stability(n_points, range_width, kappa, lam):
+    """Sup-norm change ``2 (F + b) kappa / (N lam)`` of the ridge prediction when one of ``N`` points
+    is replaced (before clipping, which is 1-Lipschitz)."""
+    _check_l1(range_width, kappa, lam)
+    if n_points < 1:
+        raise ValueError("need at least one point")
+    f = ridge_pred_bound(range_width, kappa, lam)
+    return 2 * (f + range_width / 2) * kappa / (n_points * lam)
+
+
+def removal_stability(n_points, range_width, kappa, lam):
+    """Sup-norm distance between the ridge fit on ``N + 1`` points and the fit on its first ``N``:
+    ``sqrt(kappa) (b sqrt(lam)/2 + (F + b) sqrt(kappa)) / (N lam)``, ``N = n_points``."""
+    _check_l1(range_width, kappa, lam)
+    if n_points < 1:
+        raise ValueError("need at least one point")
+    b = range_width / 2
+    f = ridge_pred_bound(range_width, kappa, lam)
+    return sqrt(kappa) * (b * sqrt(lam) / 2 + (f + b) * sqrt(kappa)) / (n_points * lam)
+
+
+def fit_risk_halfwidth(n, range_width, kappa, lam, delta, clip=True):
+    """Half-width around the LOO risk for the risk ``R(fhat_n)`` of the fit on all ``n`` points:
+    ``(B + 2 Q) sqrt(log(2/delta) / (2 n)) + sigma_g * removal_stability(n - 1)``."""
+    if n < 2:
+        raise ValueError("need n >= 2")
+    _check_delta(delta)
+    c = loo_ci_constants(range_width, kappa, lam, clip)
+    dev = (c["B"] + 2 * c["Q"]) * sqrt(log(2 / delta) / (2 * n))
+    return dev + c["sigma_g"] * removal_stability(n - 1, range_width, kappa, lam)
+
+
+def loo_normal_halfwidth(sd, n, delta):
+    """The normal approximation ``z_{1 - delta/2} sd / sqrt(n)`` (not a finite-sample bound)."""
+    if sd < 0 or n < 1:
+        raise ValueError("need sd >= 0 and n >= 1")
+    _check_delta(delta)
+    return NormalDist().inv_cdf(1 - delta / 2) * sd / sqrt(n)
+
+
+def holdout_halfwidth(n_test, range_width, delta):
+    """Exact Hoeffding half-width ``R^2 sqrt(log(2/delta) / (2 n_test))`` for the risk of a fit
+    that is independent of ``n_test`` held-out points (clipped losses lie in ``[0, R^2]``)."""
+    if n_test < 1:
+        raise ValueError("need n_test >= 1")
+    _check_delta(delta)
+    if range_width <= 0:
+        raise ValueError("range_width must be positive")
+    return split_hoeffding_slack(range_width / 2, n_test, 2, delta)
+
+
+def holdout_risk_interval(test_mse, n_test, range_width, delta):
+    """Exact two-sided interval ``[R_lo, R_up]`` (probability at least ``1 - delta``) for the risk of
+    a fit that is independent of ``n_test`` held-out points with clipped losses in ``[0, R^2]``,
+    intersected with the a priori range ``[0, R^2]``. This is the usable ``R_lo, R_up`` of Result T7."""
+    if test_mse < 0:
+        raise ValueError("test_mse must be non-negative")
+    h = holdout_halfwidth(n_test, range_width, delta)
+    return max(0.0, test_mse - h), min(range_width**2, test_mse + h)
+
+
+def holdout_breakeven_fraction(range_width, kappa, lam):
+    """``rho* = (B / (B + Q))^2`` for clipped predictions: a holdout of fraction ``rho`` of the
+    sample has half-width at most the LOO half-width iff ``rho >= rho*`` (same ``n`` and ``delta``)."""
+    c = loo_ci_constants(range_width, kappa, lam, True)
+    return (c["B"] / (c["B"] + c["Q"])) ** 2
+
+
+def holdout_transfer_cost(n, n_train, range_width, kappa, lam, clip=True):
+    """Deterministic bound on ``|R(fhat_n) - R(fhat_{n_train})|`` when the fit on ``n_train`` points
+    is a sub-fit of the fit on ``n`` (a chain of one-point removals):
+    ``sigma_g * sum_{N = n_train}^{n-1} removal_stability(N)``. It does not shrink with ``n`` for a
+    fixed fraction, so refitting on all data cannot inherit a holdout certificate cheaply."""
+    if not 1 <= n_train <= n:
+        raise ValueError("need 1 <= n_train <= n")
+    c = loo_ci_constants(range_width, kappa, lam, clip)
+    return c["sigma_g"] * sum(
+        removal_stability(k, range_width, kappa, lam) for k in range(n_train, n)
+    )
+
+
+# ---------------------------------------------------------------------------------------------
+# Result L2 (2026-12-07): sharper stability constant for L1 and progressive validation.
+# ---------------------------------------------------------------------------------------------
+
+
+def loo_stability_term_cs(n, range_width, kappa, lam, clip=True):
+    """Cauchy-Schwarz stability term ``Q_cs = sigma_g (1 + kappa/(N lam)) 2 (F + b) sqrt(kappa/lam)``,
+    ``N = n - 1`` (Result L2 (i)). Replacing one of ``n`` points changes ``LOO_n`` by at most
+    ``(B + Q_cs)/n``; it replaces the worst-case term ``Q`` of L1 (``kappa/lam`` becomes
+    ``(1 + kappa/(N lam)) sqrt(kappa/lam)``). Both are valid, so the smaller one may be used."""
+    if n < 2:
+        raise ValueError("need n >= 2")
+    c = loo_ci_constants(range_width, kappa, lam, clip)
+    big_n = n - 1
+    return c["sigma_g"] * (1 + kappa / (big_n * lam)) * 2 * (c["F"] + c["b"]) * sqrt(kappa / lam)
+
+
+def loo_ci_halfwidth_cs(n, range_width, kappa, lam, delta, clip=True):
+    """``(B + min(Q, Q_cs)) sqrt(log(2/delta)/(2n))``: L1 with the smaller valid stability term."""
+    if n < 2:
+        raise ValueError("need n >= 2")
+    _check_delta(delta)
+    c = loo_ci_constants(range_width, kappa, lam, clip)
+    q = min(c["Q"], loo_stability_term_cs(n, range_width, kappa, lam, clip))
+    return (c["B"] + q) * sqrt(log(2 / delta) / (2 * n))
+
+
+def loo_stability_term_cs_sharp(n, range_width, kappa, lam, clip=True):
+    """Sharper Cauchy-Schwarz stability term ``Q_cs / 2`` (Result L2 (i), 2026-12-07 sharpening):
+    ``sum_j (psi_j . z)^2 <= |p|^2/(4 mu)`` (the quadratic form ``z^T (A - mu I) z`` with
+    ``A z = p`` is at most ``|p|^2/(4 mu)`` since ``s/(s + mu)^2 <= 1/(4 mu)``), which halves the
+    constant of ``loo_stability_term_cs``. Lean: ``QcsSharp``, ``looF_bdd_diff_csSharp``."""
+    return loo_stability_term_cs(n, range_width, kappa, lam, clip) / 2
+
+
+def loo_ci_halfwidth_cs_sharp(n, range_width, kappa, lam, delta, clip=True):
+    """``(B + min(Q, Q_cs/2)) sqrt(log(2/delta)/(2n))``: L1 with the smallest proved stability term."""
+    if n < 2:
+        raise ValueError("need n >= 2")
+    _check_delta(delta)
+    c = loo_ci_constants(range_width, kappa, lam, clip)
+    q = min(c["Q"], loo_stability_term_cs_sharp(n, range_width, kappa, lam, clip))
+    return (c["B"] + q) * sqrt(log(2 / delta) / (2 * n))
+
+
+def constant_feature_loo_law(n, p, lam_over_kappa, b=Fraction(1, 2)):
+    """Exact law of ``LOO_n`` for ridge with the constant feature ``phi = sqrt(kappa)`` on labels
+    ``+-b`` with ``P(y = b) = p`` (so ``kappa = 1`` after scaling and the fit is a shrunken mean:
+    prediction ``rho * ybar_{-i}``, ``rho = 1/(1 + lam/kappa)``, never clipped). Returns a list of
+    ``(probability, LOO_n)`` pairs, one per count ``k`` of ``+b`` labels (Result L2, two-point
+    construction). Exact Fractions if ``p`` and ``lam_over_kappa`` are Fractions."""
+    if n < 2 or not 0 <= p <= 1 or lam_over_kappa <= 0:
+        raise ValueError("need n >= 2, p in [0, 1], lam/kappa > 0")
+    rho = 1 / (1 + lam_over_kappa)
+    out = []
+    for k in range(n + 1):
+        s_sum = b * (2 * k - n)
+        e_plus = (b - rho * (s_sum - b) / (n - 1)) ** 2
+        e_minus = (-b - rho * (s_sum + b) / (n - 1)) ** 2
+        loo = (k * e_plus + (n - k) * e_minus) / n
+        out.append((comb(n, k) * p**k * (1 - p) ** (n - k), loo))
+    return out
+
+
+def binomial_tv(n, p0, p1):
+    """Total variation distance between the laws of ``n`` i.i.d. Bernoulli(p0) and Bernoulli(p1)
+    samples (it equals the TV of the counts, a sufficient statistic)."""
+    return (
+        sum(
+            abs(comb(n, k) * (p0**k * (1 - p0) ** (n - k) - p1**k * (1 - p1) ** (n - k)))
+            for k in range(n + 1)
+        )
+        / 2
+    )
+
+
+def eb_psi(lam):
+    """``psi_E(lam) = -log(1 - lam) - lam`` for ``0 <= lam < 1``."""
+    if not 0 <= lam < 1:
+        raise ValueError("need 0 <= lam < 1")
+    return -log(1 - lam) - lam
+
+
+def predictable_centres(unit_values):
+    """Predictable centres ``m_s = (1/2 + sum_{r<s} Y_r)/s`` in ``[0, 1]`` (``s = 1, 2, ...``)."""
+    out, total = [], 0.0
+    for s, v in enumerate(unit_values, start=1):
+        out.append((0.5 + total) / s)
+        total += v
+    return out
+
+
+def eb_unit_halfwidth(unit_values, delta, grid_size=16):
+    """Empirical-Bernstein half-width (in units of the range) for the mean of the conditional
+    means of ``[0,1]``-valued adapted variables (Result L2 (ii)): with probability at least
+    ``1 - delta``, ``|mean(Y) - mean(mu)| <= min_k (log(2K/delta) + psi_E(l_k) V)/(l_k T)``,
+    ``l_k = 0.9 * 2^{-k}``, ``K = grid_size``, ``V = sum (Y_s - m_s)^2``, ``m_s`` predictable."""
+    _check_delta(delta)
+    t = len(unit_values)
+    if t < 1 or grid_size < 1 or any(not 0 <= v <= 1 for v in unit_values):
+        raise ValueError("need values in [0, 1] and a positive grid")
+    cen = predictable_centres(unit_values)
+    v_sum = sum((y - m) ** 2 for y, m in zip(unit_values, cen))
+    lg = log(2 * grid_size / delta)
+    return min(
+        (lg + eb_psi(lam) * v_sum) / (lam * t) for lam in (0.5 ** (k + 1) for k in range(grid_size))
+    )
+
+
+def progressive_validation_interval(losses, range_width, delta, grid_size=16):
+    """Interval for ``(1/T) sum_s R(fhat_{t0+s-1})``, the mean risk of the prefix fits, from the
+    sequential losses ``losses[s] = (y_{t0+s} - fhat_{t0+s-1}(x_{t0+s}))^2`` (clipped predictions,
+    labels in an interval of length ``range_width``; losses lie in ``[0, R^2]``). Returns
+    ``(lo, hi, mean_loss, halfwidth)`` with ``[lo, hi]`` intersected with ``[0, R^2]``."""
+    big_b = range_width**2
+    if range_width <= 0 or any(not 0 <= v <= big_b * (1 + 1e-12) for v in losses):
+        raise ValueError("losses must lie in [0, R^2]")
+    unit = [min(1.0, v / big_b) for v in losses]
+    h = eb_unit_halfwidth(unit, delta, grid_size) * big_b
+    mean = sum(unit) / len(unit) * big_b
+    return max(0.0, mean - h), min(big_b, mean + h), mean, h
+
+
+def prefix_losses(feats, ys, lam, t0=1, c0=0.0, clip_b=None):
+    """Sequential losses ``(y_{t+1} - fhat_t(x_{t+1}))^2`` for ``t = t0, ..., n-1`` where ``fhat_t``
+    is the ridge fit on the first ``t`` points (penalty ``t lam``), in floating point (``m x m``
+    Gauss solves on an incrementally updated Gram matrix)."""
+    n = len(feats)
+    if not 1 <= t0 < n or len(ys) != n or lam <= 0:
+        raise ValueError("need 1 <= t0 < n, matching labels and lam > 0")
+    m = len(feats[0])
+    gram_m = [[0.0] * m for _ in range(m)]
+    rhs = [0.0] * m
+    out = []
+    for t in range(1, n):
+        f, y = feats[t - 1], ys[t - 1] - c0
+        for i in range(m):
+            rhs[i] += f[i] * y
+            for j in range(m):
+                gram_m[i][j] += f[i] * f[j]
+        if t < t0:
+            continue
+        a = [[gram_m[i][j] + (t * lam if i == j else 0.0) for j in range(m)] for i in range(m)]
+        w = _float_solve(a, rhs)
+        pred = sum(p * wi for p, wi in zip(feats[t], w))
+        if clip_b is not None:
+            pred = max(-clip_b, min(clip_b, pred))
+        out.append((ys[t] - c0 - pred) ** 2)
+    return out
+
+
+def _float_solve(a, b):
+    """Gaussian elimination with partial pivoting (small SPD systems)."""
+    n = len(b)
+    m = [row[:] + [b[i]] for i, row in enumerate(a)]
+    for c in range(n):
+        p = max(range(c, n), key=lambda r: abs(m[r][c]))
+        m[c], m[p] = m[p], m[c]
+        for r in range(c + 1, n):
+            fac = m[r][c] / m[c][c]
+            for k in range(c, n + 1):
+                m[r][k] -= fac * m[c][k]
+    x = [0.0] * n
+    for r in range(n - 1, -1, -1):
+        x[r] = (m[r][n] - sum(m[r][k] * x[k] for k in range(r + 1, n))) / m[r][r]
+    return x
+
+
+# ---------------------------------------------------------------------------------------------
+# Result L2 (v) (2026-12-07): a data-dependent transfer from the prefix fits to the deployed fit.
+# ---------------------------------------------------------------------------------------------
+
+
+def prefix_weights(feats, ys, lam, t0=1, c0=0.0):
+    """Ridge weights ``w_t`` of the fits on the first ``t`` points (penalty ``t lam``, labels
+    centred by ``c0``) for ``t = t0, ..., n - 1``, and the weights ``w_n`` of the fit on all
+    ``n`` points. Returns ``(prefix, w_n)`` (floating point; same incremental Gram scheme as
+    ``prefix_losses``)."""
+    n = len(feats)
+    if not 1 <= t0 < n or len(ys) != n or lam <= 0:
+        raise ValueError("need 1 <= t0 < n, matching labels and lam > 0")
+    m = len(feats[0])
+    gram_m = [[0.0] * m for _ in range(m)]
+    rhs = [0.0] * m
+    out, w_n = [], None
+    for t in range(1, n + 1):
+        f, y = feats[t - 1], ys[t - 1] - c0
+        for i in range(m):
+            rhs[i] += f[i] * y
+            for j in range(m):
+                gram_m[i][j] += f[i] * f[j]
+        if t < t0:
+            continue
+        a = [[gram_m[i][j] + (t * lam if i == j else 0.0) for j in range(m)] for i in range(m)]
+        w = _float_solve(a, rhs)
+        if t < n:
+            out.append(w)
+        else:
+            w_n = w
+    return out, w_n
+
+
+def risk_transfer_bound(w, w_other, range_width, kappa, clip=True, pred_bound=None):
+    """Theorem T: for every law with labels in an interval of length ``R`` and features with
+    ``|phi|^2 <= kappa``, ``|R(w) - R(w')| <= sigma_g sqrt(kappa) |w - w'|_2`` where
+    ``sigma_g = 2 (M + b)`` (``M = b`` if the predictor is clipped; otherwise ``M = pred_bound``
+    must bound ``|phi . w|`` and ``|phi . w'|``, e.g. ``F`` of ``ridge_pred_bound``)."""
+    b = range_width / 2
+    if clip:
+        m = b
+    elif pred_bound is None:
+        raise ValueError("unclipped predictors need pred_bound")
+    else:
+        m = pred_bound
+    dist = sqrt(sum((u - v) ** 2 for u, v in zip(w, w_other)))
+    return 2 * (m + b) * sqrt(kappa) * dist
+
+
+def transfer_bound(weights_prefix, w_n, range_width, kappa, clip=True, pred_bound=None):
+    """``Theta = (1/T) sum_t sigma_g sqrt(kappa) |w_n - w_t|``: a deterministic, computable bound on
+    ``|R(ghat_n) - (1/T) sum_t R(ghat_t)|`` (Theorem T averaged over the prefix fits)."""
+    if not weights_prefix:
+        raise ValueError("need at least one prefix fit")
+    return sum(
+        risk_transfer_bound(w, w_n, range_width, kappa, clip, pred_bound) for w in weights_prefix
+    ) / len(weights_prefix)
+
+
+def deployed_risk_interval(feats, ys, lam, delta, range_width, kappa, t0=1, c0=0.0, grid_size=16):
+    """Interval for ``R(ghat_n)``, the risk of the ridge fit on all ``n`` points: with probability
+    at least ``1 - delta`` (progressive validation, L2 (iii)) it contains ``R(ghat_n)`` whenever
+    the sample is i.i.d. with labels in ``[c0 - R/2, c0 + R/2]`` and ``|phi|^2 <= kappa``:
+    ``|R(ghat_n) - mean_loss| <= B * eb_unit_halfwidth + Theta``. Returns
+    ``(lo, hi, mean_loss, pv_halfwidth, theta)`` with ``[lo, hi]`` intersected with ``[0, R^2]``.
+    Predictions are clipped to the label interval (``M = b``, ``B = R^2``)."""
+    b = range_width / 2
+    losses = prefix_losses(feats, ys, lam, t0=t0, c0=c0, clip_b=b)
+    _, _, mean, h = progressive_validation_interval(losses, range_width, delta, grid_size)
+    prefix, w_n = prefix_weights(feats, ys, lam, t0=t0, c0=c0)
+    theta = transfer_bound(prefix, w_n, range_width, kappa, True)
+    big_b = range_width**2
+    return max(0.0, mean - h - theta), min(big_b, mean + h + theta), mean, h, theta

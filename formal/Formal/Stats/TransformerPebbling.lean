@@ -15,6 +15,8 @@ import Formal.Stats.TransformerPebbling.Decomp2
 import Formal.Stats.TransformerPebbling.Decomp3
 import Formal.Stats.TransformerPebbling.Cut
 import Formal.Stats.TransformerPebbling.Strict
+import Formal.Stats.TransformerPebbling.Census
+import Formal.Stats.TransformerPebbling.CensusDistinct
 
 /-!
 # Series decomposition of black pebbling and the pebbling number of stacked transformer DAGs

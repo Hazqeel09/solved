@@ -2,18 +2,40 @@ import random
 import unittest
 from fractions import Fraction
 from itertools import product
+from math import comb, exp, log, sqrt
 
 from solved.noise_confounding import (
     a_noise_limited_ceiling,
     bayes_noise,
+    binomial_tv,
     collision_probability,
+    constant_feature_loo_law,
     decide_verdict,
+    deployed_risk_interval,
+    eb_psi,
+    eb_unit_halfwidth,
     expected_nn_estimator,
     expected_pair_estimator,
+    fit_risk_halfwidth,
     gram,
     hidden_coordinate_laws,
+    holdout_breakeven_fraction,
+    holdout_halfwidth,
+    holdout_risk_interval,
+    holdout_transfer_cost,
     kissing_upper_bound,
+    loo_ci_constants,
+    loo_ci_halfwidth,
+    loo_ci_halfwidth_cs,
+    loo_ci_halfwidth_cs_sharp,
+    loo_errors_primal,
+    loo_normal_halfwidth,
     loo_risk,
+    loo_risk_interval,
+    loo_risk_primal,
+    loo_samples_needed,
+    loo_stability_term_cs,
+    loo_stability_term_cs_sharp,
     marginal,
     matched_pairs,
     max_entry_gap,
@@ -29,14 +51,25 @@ from solved.noise_confounding import (
     pair_l_crit,
     pair_statistics,
     plan_pairs,
+    predictable_centres,
+    prefix_losses,
+    prefix_weights,
+    progressive_validation_interval,
+    removal_stability,
+    replace_stability,
     replicate_identity,
+    ridge_fit_primal,
     ridge_loo_residuals_closed,
     ridge_loo_residuals_refit,
+    ridge_pred_bound,
+    ridge_predict_primal,
+    risk_transfer_bound,
     solve,
     split_hoeffding_slack,
     thm_c_bound,
     thm_c_eps,
     total_variation,
+    transfer_bound,
 )
 
 F = Fraction
@@ -454,3 +487,862 @@ class ReplicatesAndDecision(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ------------------------------------------------ Result L1: finite-sample LOO risk interval
+
+
+def random_ridge_instance(rng, n, m, b, c0=F(0), grid=4):
+    """Rational features, labels within ``b`` of ``c0``, and the exact ``kappa = max |phi|^2``."""
+    feats = [[F(rng.randint(-grid, grid), grid) for _ in range(m)] for _ in range(n)]
+    ys = [c0 + b * F(rng.randint(-2, 2), 2) for _ in range(n)]
+    return feats, ys
+
+
+def kappa_of(feats):
+    return max(sum(v * v for v in f) for f in feats) or F(1)
+
+
+def sup_pred_gap(w1, w2, pool):
+    return max(abs(sum(p * (a - c) for p, a, c in zip(f, w1, w2))) for f in pool)
+
+
+class LooRiskInterval(unittest.TestCase):
+    def test_primal_loo_matches_kernel_loo(self):
+        rng = random.Random(7)
+        for _ in range(15):
+            n, m = rng.randint(2, 5), rng.randint(1, 3)
+            feats, ys = random_ridge_instance(rng, n, m, F(1))
+            lam = F(rng.randint(1, 6), rng.randint(1, 4))
+            k = [[sum(p * q for p, q in zip(f, g)) for g in feats] for f in feats]
+            self.assertEqual(loo_risk_primal(feats, ys, lam), loo_risk(k, ys, (n - 1) * lam))
+
+    def test_norm_and_prediction_bounds(self):
+        rng = random.Random(8)
+        for _ in range(60):
+            n, m = rng.randint(1, 5), rng.randint(1, 3)
+            b = F(rng.randint(1, 3), 2)
+            c0 = F(rng.randint(-2, 2))
+            feats, ys = random_ridge_instance(rng, n, m, b, c0)
+            kappa, lam = kappa_of(feats), F(rng.randint(1, 8), rng.randint(1, 8))
+            w = ridge_fit_primal(feats, ys, lam, c0)
+            self.assertLessEqual(sum(v * v for v in w), b * b / (4 * lam))
+            fbound = ridge_pred_bound(2 * float(b), float(kappa), float(lam))
+            for f in feats:
+                self.assertLessEqual(abs(float(sum(p * v for p, v in zip(f, w)))), fbound + 1e-12)
+
+    def test_replace_stability_random_and_adversarial(self):
+        rng = random.Random(9)
+        worst = 0.0
+        for trial in range(120):
+            n, m = rng.randint(1, 4), rng.randint(1, 3)
+            b = F(1, 2)
+            feats, ys = random_ridge_instance(rng, n + 1, m, b)
+            lam = F(rng.randint(1, 8), rng.randint(2, 40))
+            if trial % 3 == 0:  # adversarial: aligned unit-ish features, extreme labels
+                feats = [[F(1) if i == 0 else F(0) for i in range(m)] for _ in range(n + 1)]
+                feats[-1] = [-v for v in feats[-1]]
+                ys = [b] * n + [-b]
+            kappa = kappa_of(feats)
+            pool = feats
+            k = rng.randrange(n)
+            a, a2 = feats[:n], list(feats[:n])
+            ya, ya2 = ys[:n], list(ys[:n])
+            a2[k], ya2[k] = feats[n], ys[n]
+            w1 = ridge_fit_primal(a, ya, lam)
+            w2 = ridge_fit_primal(a2, ya2, lam)
+            gap = float(sup_pred_gap(w1, w2, pool))
+            bound = replace_stability(n, 1.0, float(kappa), float(lam))
+            self.assertLessEqual(gap, bound + 1e-12)
+            worst = max(worst, gap / bound)
+        self.assertGreater(worst, 0.1)  # the check is not vacuous: the bound is within a factor 10
+
+    def test_removal_stability(self):
+        rng = random.Random(10)
+        for _ in range(100):
+            n, m = rng.randint(1, 5), rng.randint(1, 3)
+            feats, ys = random_ridge_instance(rng, n + 1, m, F(1, 2))
+            lam = F(rng.randint(1, 8), rng.randint(2, 40))
+            kappa = kappa_of(feats)
+            w_big = ridge_fit_primal(feats, ys, lam)
+            w_small = ridge_fit_primal(feats[:n], ys[:n], lam)
+            gap = float(sup_pred_gap(w_big, w_small, feats))
+            self.assertLessEqual(gap, removal_stability(n, 1.0, float(kappa), float(lam)) + 1e-12)
+
+    def test_loo_bounded_difference_every_replacement(self):
+        rng = random.Random(11)
+        for clip in (True, False):
+            for _ in range(8):
+                n, m = rng.randint(2, 4), rng.randint(1, 2)
+                b = F(1, 2)
+                c0 = F(rng.randint(-1, 1), 2)
+                feats, ys = random_ridge_instance(rng, n + 3, m, b, c0)
+                kappa = kappa_of(feats)
+                lam = F(rng.randint(1, 4), rng.randint(2, 6))
+                cst = loo_ci_constants(1.0, float(kappa), float(lam), clip)
+                cb = (cst["B"] + cst["Q"]) / n
+                clipb = b if clip else None
+                base = loo_risk_primal(feats[:n], ys[:n], lam, c0, clipb)
+                for k in range(n):
+                    for r in range(n, n + 3):  # replace point k by point r
+                        f2, y2 = feats[:n], ys[:n]
+                        f2 = list(f2)
+                        y2 = list(y2)
+                        f2[k], y2[k] = feats[r], ys[r]
+                        diff = abs(float(loo_risk_primal(f2, y2, lam, c0, clipb) - base))
+                        self.assertLessEqual(diff, cb + 1e-12)
+                        self.assertLessEqual(float(base), cst["B"] + 1e-12)
+
+    def test_exact_law_enumeration_which_risk_and_tails(self):
+        # Finite law: 2 inputs x 2 labels, with exact enumeration of all samples of size 3.
+        b, c0, lam = F(1, 2), F(1, 4), F(1, 2)
+        phis = {0: [F(1), F(0)], 1: [F(1, 2), F(1, 2)]}
+        atoms = [(0, c0 - b), (0, c0 + b), (1, c0 - b), (1, c0 + b)]
+        probs = [F(1, 8), F(3, 8), F(2, 8), F(2, 8)]
+        kappa = max(sum(v * v for v in f) for f in phis.values())
+        n = 3
+        for clip in (True, False):
+            clipb = b if clip else None
+            cst = loo_ci_constants(1.0, float(kappa), float(lam), clip)
+
+            def fit_risk(sample):
+                w = ridge_fit_primal([phis[x] for x, _ in sample], [y for _, y in sample], lam, c0)
+                return sum(
+                    p * (y - ridge_predict_primal(w, phis[x], c0, clipb)) ** 2
+                    for (x, y), p in zip(atoms, probs)
+                )
+
+            idx = range(len(atoms))
+            loo, d_stat, mass = [], [], []
+            for combo in product(idx, repeat=n):
+                sample = [atoms[i] for i in combo]
+                pr = F(1)
+                for i in combo:
+                    pr *= probs[i]
+                feats = [phis[x] for x, _ in sample]
+                ys = [y for _, y in sample]
+                lhat = loo_risk_primal(feats, ys, lam, c0, clipb)
+                loo.append(lhat)
+                d_stat.append(fit_risk(sample) - lhat)
+                mass.append(pr)
+            self.assertEqual(sum(mass), 1)
+            mean_loo = sum(p * v for p, v in zip(mass, loo))
+            # E LOO_3 equals the expected risk of the fit on 2 points (which risk is covered).
+            rbar2 = F(0)
+            for combo in product(idx, repeat=n - 1):
+                pr = F(1)
+                for i in combo:
+                    pr *= probs[i]
+                rbar2 += pr * fit_risk([atoms[i] for i in combo])
+            self.assertEqual(mean_loo, rbar2)
+            # two-sided tail of Result L1 (valid, extremely loose here)
+            for t in (0.0, 0.01, 0.05, 0.1, 0.2, 0.4):
+                tail = float(sum(p for p, v in zip(mass, loo) if abs(float(v - mean_loo)) >= t))
+                self.assertLessEqual(
+                    tail, min(1.0, 2 * exp(-2 * n * t * t / (cst["B"] + cst["Q"]) ** 2)) + 1e-12
+                )
+            # the random risk of the fit on all n points: mean of D within the removal bound,
+            # tail with the (B + 2Q) constant.
+            mean_d = sum(p * v for p, v in zip(mass, d_stat))
+            shift = cst["sigma_g"] * removal_stability(n - 1, 1.0, float(kappa), float(lam))
+            self.assertLessEqual(abs(float(mean_d)), shift + 1e-12)
+            for t in (0.0, 0.05, 0.1, 0.3):
+                tail = float(sum(p for p, v in zip(mass, d_stat) if abs(float(v - mean_d)) >= t))
+                bound = 2 * exp(-2 * n * t * t / (cst["B"] + 2 * cst["Q"]) ** 2)
+                self.assertLessEqual(tail, min(1.0, bound) + 1e-12)
+
+    def test_halfwidth_formulas_guards_and_inverse(self):
+        c = loo_ci_constants(1.0, 1.0, 1.0, True)
+        self.assertAlmostEqual(c["B"], 1.0)
+        self.assertAlmostEqual(c["F"], 0.25)
+        self.assertAlmostEqual(c["Q"], 2 * 1.0 * 2 * (0.25 + 0.5) / 1.0)
+        n, delta = 1000, 0.05
+        self.assertAlmostEqual(
+            loo_ci_halfwidth(n, 1.0, 1.0, 1.0, delta), (c["B"] + c["Q"]) * sqrt(log(40) / (2 * n))
+        )
+        cu = loo_ci_constants(1.0, 1.0, 1.0, False)
+        self.assertAlmostEqual(cu["M"], cu["F"])
+        self.assertLess(cu["B"], c["B"])  # F < b here, so the unclipped loss range is smaller
+        # scaling: at fixed kappa and lam the half-width is homogeneous of degree 2 in R.
+        self.assertAlmostEqual(
+            loo_ci_halfwidth(n, 2.0, 1.0, 1.0, delta), 4 * loo_ci_halfwidth(n, 1.0, 1.0, 1.0, delta)
+        )
+        # monotone in n, delta, lam; inverse
+        self.assertGreater(
+            loo_ci_halfwidth(100, 1.0, 1.0, 0.5, 0.05), loo_ci_halfwidth(400, 1.0, 1.0, 0.5, 0.05)
+        )
+        self.assertGreater(
+            loo_ci_halfwidth(100, 1.0, 1.0, 0.5, 0.01), loo_ci_halfwidth(100, 1.0, 1.0, 0.5, 0.1)
+        )
+        self.assertGreater(
+            loo_ci_halfwidth(100, 1.0, 1.0, 0.1, 0.05), loo_ci_halfwidth(100, 1.0, 1.0, 1.0, 0.05)
+        )
+        for target in (0.3, 0.05):
+            need = loo_samples_needed(target, 1.0, 1.0, 1.0, 0.05)
+            self.assertLessEqual(loo_ci_halfwidth(need, 1.0, 1.0, 1.0, 0.05), target)
+            self.assertGreater(loo_ci_halfwidth(need - 1, 1.0, 1.0, 1.0, 0.05), target)
+        lo, hi = loo_risk_interval(0.2, 10, 1.0, 1.0, 1.0, 0.05)
+        self.assertEqual((lo, hi), (0.0, 1.0))  # vacuous at n = 10, clipped to [0, B]
+        lo, hi = loo_risk_interval(0.2, 10**6, 1.0, 1.0, 1.0, 0.05)
+        self.assertAlmostEqual(hi - lo, 2 * loo_ci_halfwidth(10**6, 1.0, 1.0, 1.0, 0.05))
+        for bad in (
+            lambda: loo_ci_halfwidth(1, 1.0, 1.0, 1.0, 0.05),
+            lambda: loo_ci_halfwidth(10, 1.0, 1.0, 0.0, 0.05),
+            lambda: loo_ci_halfwidth(10, 1.0, 1.0, 1.0, 1.0),
+            lambda: loo_ci_halfwidth(10, 0.0, 1.0, 1.0, 0.5),
+            lambda: replace_stability(0, 1.0, 1.0, 1.0),
+            lambda: removal_stability(0, 1.0, 1.0, 1.0),
+            lambda: ridge_fit_primal([[1]], [1], 0),
+            lambda: ridge_fit_primal([], [], 1),
+            lambda: loo_errors_primal([[1]], [1], 1),
+            lambda: loo_samples_needed(0, 1.0, 1.0, 1.0, 0.05),
+            lambda: fit_risk_halfwidth(1, 1.0, 1.0, 1.0, 0.05),
+        ):
+            with self.assertRaises(ValueError):
+                bad()
+
+    def test_n_equals_two_edge(self):
+        feats, ys = [[F(1), F(0)], [F(0), F(1)]], [F(1, 2), F(-1, 2)]
+        errs = loo_errors_primal(feats, ys, F(1, 2))
+        self.assertEqual(len(errs), 2)
+        # the fit on one point (N = 1) predicts phi(x_i) . w with w = phi_j y_j / (phi_j^2 + lam)
+        w = ridge_fit_primal([feats[1]], [ys[1]], F(1, 2))
+        self.assertEqual(w, [F(0), F(-1, 2) / F(3, 2)])
+        self.assertEqual(errs[0], ys[0] ** 2)  # orthogonal features: prediction at x_0 is 0
+
+    def test_holdout_tradeoff(self):
+        n, delta = 10**7, 0.05
+        for lam in (1.0, 0.3, 0.05):
+            rho = holdout_breakeven_fraction(1.0, 1.0, lam)
+            h_loo = loo_ci_halfwidth(n, 1.0, 1.0, lam, delta)
+            # exact algebra: holdout of fraction rho has the LOO half-width at rho = rho*
+            self.assertAlmostEqual(holdout_halfwidth(rho * n, 1.0, delta), h_loo, places=12)
+            self.assertLess(holdout_halfwidth(2 * rho * n, 1.0, delta), h_loo)
+            self.assertGreater(holdout_halfwidth(0.5 * rho * n, 1.0, delta), h_loo)
+        # the refit-transfer bound for an n_train-point sub-fit is a sum of removal steps
+        cst = loo_ci_constants(1.0, 1.0, 0.5, True)
+        got = holdout_transfer_cost(100, 80, 1.0, 1.0, 0.5)
+        want = cst["sigma_g"] * sum(removal_stability(k, 1.0, 1.0, 0.5) for k in range(80, 100))
+        self.assertAlmostEqual(got, want)
+        self.assertEqual(holdout_transfer_cost(100, 100, 1.0, 1.0, 0.5), 0.0)
+        # a fixed fraction: the transfer cost does not vanish with n (about ln(1/(1-rho)) * const)
+        c1 = holdout_transfer_cost(1000, 800, 1.0, 1.0, 0.5)
+        c2 = holdout_transfer_cost(100000, 80000, 1.0, 1.0, 0.5)
+        self.assertAlmostEqual(c1 / c2, 1.0, delta=0.02)
+        with self.assertRaises(ValueError):
+            holdout_transfer_cost(10, 11, 1.0, 1.0, 1.0)
+        with self.assertRaises(ValueError):
+            holdout_halfwidth(0, 1.0, 0.05)
+
+    def test_holdout_interval_exact_hoeffding_coverage(self):
+        # Exact binomial check of the Hoeffding half-width for Bernoulli(p) losses (range R^2 = 1):
+        # the exact coverage of [mean - h, mean + h] is at least 1 - delta.
+        from math import comb
+
+        n_test, delta = 40, 0.1
+        h = holdout_halfwidth(n_test, 1.0, delta)
+        for p in (F(1, 10), F(1, 2), F(9, 10)):
+            cover = sum(
+                comb(n_test, k) * p**k * (1 - p) ** (n_test - k)
+                for k in range(n_test + 1)
+                if abs(k / n_test - float(p)) <= h
+            )
+            self.assertGreaterEqual(float(cover), 1 - delta)
+        lo, hi = holdout_risk_interval(0.3, n_test, 1.0, delta)
+        self.assertAlmostEqual(hi - lo, 2 * h)
+        self.assertEqual(holdout_risk_interval(0.0, 1, 1.0, 0.5)[0], 0.0)
+        self.assertEqual(holdout_risk_interval(1.0, 1, 1.0, 0.5)[1], 1.0)
+        with self.assertRaises(ValueError):
+            holdout_risk_interval(-0.1, 10, 1.0, 0.1)
+
+    def test_transfer_bound_holds_on_random_chains(self):
+        rng = random.Random(12)
+        for _ in range(20):
+            n, m = rng.randint(3, 6), rng.randint(1, 3)
+            b = F(1, 2)
+            feats, ys = random_ridge_instance(rng, n + 2, m, b)
+            kappa = kappa_of(feats)
+            lam = F(rng.randint(1, 8), rng.randint(2, 20))
+            n_train = rng.randint(1, n - 1)
+            w_all = ridge_fit_primal(feats[:n], ys[:n], lam)
+            w_sub = ridge_fit_primal(feats[:n_train], ys[:n_train], lam)
+            gap = float(sup_pred_gap(w_all, w_sub, feats))
+            budget = sum(
+                removal_stability(k, 1.0, float(kappa), float(lam)) for k in range(n_train, n)
+            )
+            self.assertLessEqual(gap, budget + 1e-12)
+
+    def test_comparison_with_normal_approximation(self):
+        # the normal interval is narrower than any finite-sample bound; quantify the gap.
+        n, delta = 1000, 0.05
+        h_norm = loo_normal_halfwidth(0.1, n, delta)
+        self.assertAlmostEqual(h_norm, 1.959963984540054 * 0.1 / sqrt(n))
+        ratios = [
+            loo_ci_halfwidth(n, 1.0, 1.0, lam, delta) / h_norm for lam in (1.0, 0.3, 0.1, 0.01)
+        ]
+        self.assertTrue(all(r > 20 for r in ratios))
+        self.assertEqual(ratios, sorted(ratios))
+        # for lam <= 0.1 the rigorous interval is wider than the range [0, R^2] at n = 1000.
+        self.assertGreater(loo_ci_halfwidth(n, 1.0, 1.0, 0.1, delta), 1.0)
+        self.assertLess(loo_ci_halfwidth(n, 1.0, 1.0, 1.0, delta), 0.2)
+        # fit-risk interval is wider than the LOO-risk interval
+        self.assertGreater(
+            fit_risk_halfwidth(n, 1.0, 1.0, 1.0, delta), loo_ci_halfwidth(n, 1.0, 1.0, 1.0, delta)
+        )
+        with self.assertRaises(ValueError):
+            loo_normal_halfwidth(-1.0, n, delta)
+
+
+class LooRiskSharper(unittest.TestCase):
+    """Result L2: Cauchy-Schwarz stability term and progressive validation (empirical Bernstein)."""
+
+    def test_cs_stability_is_never_worse_than_needed_and_beats_l1_for_small_lam(self):
+        for lam in (1.0, 0.3, 0.1, 0.01):
+            c = loo_ci_constants(1.0, 1.0, lam)
+            q_cs = loo_stability_term_cs(1000, 1.0, 1.0, lam)
+            if lam <= 0.3:
+                self.assertLess(q_cs, c["Q"])
+            self.assertLessEqual(
+                loo_ci_halfwidth_cs(1000, 1.0, 1.0, lam, 0.05),
+                loo_ci_halfwidth(1000, 1.0, 1.0, lam, 0.05),
+            )
+        with self.assertRaises(ValueError):
+            loo_stability_term_cs(1, 1.0, 1.0, 0.1)
+
+    def test_cs_bounded_difference_random_and_adversarial(self):
+        # exact Fractions: replacing one of n points changes LOO_n by at most (B + Q_cs)/n,
+        # with B = R^2 (clipped predictions).
+        rng = random.Random(21)
+        worst = 0.0
+        for trial in range(150):
+            n, m = rng.randint(3, 6), rng.randint(1, 3)
+            b = F(1, 2)
+            feats, ys = random_ridge_instance(rng, n, m, b)
+            lam = F(rng.randint(1, 8), rng.randint(2, 60))
+            f2, y2 = [list(f) for f in feats], list(ys)
+            k = rng.randrange(n)
+            f2[k] = [F(rng.randint(-4, 4), 4) for _ in range(m)]
+            y2[k] = b * F(rng.randint(-2, 2), 2)
+            if trial % 3 == 0:  # adversarial: aligned features, opposite extreme labels
+                feats = [[F(1)] + [F(0)] * (m - 1) for _ in range(n)]
+                f2 = [list(f) for f in feats]
+                ys = [b] * n
+                y2 = list(ys)
+                f2[k], y2[k] = [-v for v in feats[k]], -b
+            kappa = max(kappa_of(feats), kappa_of(f2))
+            c0 = F(0)
+            d = abs(
+                loo_risk_primal(feats, ys, lam, c0, clip_b=b)
+                - loo_risk_primal(f2, y2, lam, c0, clip_b=b)
+            )
+            bound = (1.0 + loo_stability_term_cs(n, 1.0, float(kappa), float(lam))) / n
+            self.assertLessEqual(float(d), bound + 1e-12)
+            worst = max(worst, float(d) / bound)
+        self.assertGreater(worst, 0.001)
+
+    def test_cs_per_point_change_sum(self):
+        # the intermediate inequality: sum_j |phi_j . (w_{-j} - w'_{-j})| over j != k
+        # is at most (1 + kappa/(N lam)) 2 (F + b) sqrt(kappa/lam), N = n - 1.
+        rng = random.Random(22)
+        for _ in range(80):
+            n, m = rng.randint(3, 6), rng.randint(1, 3)
+            b = F(1, 2)
+            feats, ys = random_ridge_instance(rng, n, m, b)
+            lam = F(rng.randint(1, 8), rng.randint(2, 60))
+            f2, y2 = [list(f) for f in feats], list(ys)
+            k = rng.randrange(n)
+            f2[k] = [F(rng.randint(-4, 4), 4) for _ in range(m)]
+            y2[k] = b * F(rng.randint(-2, 2), 2)
+            kappa = float(max(kappa_of(feats), kappa_of(f2)))
+            total = 0.0
+            for j in range(n):
+                if j == k:
+                    continue
+                keep = [i for i in range(n) if i != j]
+                w1 = ridge_fit_primal([feats[i] for i in keep], [ys[i] for i in keep], lam)
+                w2 = ridge_fit_primal([f2[i] for i in keep], [y2[i] for i in keep], lam)
+                total += abs(float(sum(p * (u - v) for p, u, v in zip(feats[j], w1, w2))))
+            fb = ridge_pred_bound(1.0, kappa, float(lam))
+            bound = (1 + kappa / ((n - 1) * float(lam))) * 2 * (fb + 0.5) * sqrt(kappa / float(lam))
+            self.assertLessEqual(total, bound + 1e-12)
+
+    def test_scalar_inequality_behind_empirical_bernstein(self):
+        # exp(l x - psi(l) x^2) <= 1 + l x for x >= -1, 0 <= l < 1 (proved in PROOF.md, L2 (ii)).
+        for lam in (0.01, 0.1, 0.3, 0.5, 0.8, 0.95, 0.999):
+            for i in range(-1000, 4001):
+                x = i / 1000
+                self.assertLessEqual(
+                    exp(lam * x - eb_psi(lam) * x * x), 1 + lam * x + 1e-12, (lam, x)
+                )
+
+    def test_supermartingale_by_exact_enumeration(self):
+        # i.i.d. sample from a finite law; prefix ridge fits; M = exp(l sum (Y - mu) - psi sum (Y - m)^2)
+        # has expectation <= 1 (exact sum over all sequences, every lam of the grid).
+        rng = random.Random(5)
+        b = 0.5
+        cells = [[1.0, 0.0], [0.0, 1.0], [0.6, 0.8]]
+        pcell = [0.5, 0.3, 0.2]
+        qpos = [0.9, 0.2, 0.6]
+        outcomes = [(a, s) for a in range(3) for s in (1, -1)]
+        pout = [pcell[a] * (qpos[a] if s == 1 else 1 - qpos[a]) for a, s in outcomes]
+        lam_ridge, n = 0.1, 5
+        big_b = 1.0
+        rng.random()
+        cache = {}
+
+        def risk_and_pred(prefix):
+            if prefix in cache:
+                return cache[prefix]
+            feats = [cells[a] for a, _ in prefix]
+            ys = [s * b for _, s in prefix]
+            t = len(prefix)
+            m = 2
+            gm = [
+                [
+                    sum(f[i] * f[j] for f in feats) + (t * lam_ridge if i == j else 0.0)
+                    for j in range(m)
+                ]
+                for i in range(m)
+            ]
+            rhs = [sum(f[i] * y for f, y in zip(feats, ys)) for i in range(m)]
+            w = _solve2(gm, rhs)
+            preds = [max(-b, min(b, sum(p * v for p, v in zip(c, w)))) for c in cells]
+            risk = sum(
+                pcell[a] * (qpos[a] * (b - preds[a]) ** 2 + (1 - qpos[a]) * (-b - preds[a]) ** 2)
+                for a in range(3)
+            )
+            cache[prefix] = (risk, preds)
+            return cache[prefix]
+
+        for lam in (0.5, 0.25, 0.1):
+            total = 0.0
+            for seq in product(range(6), repeat=n):
+                pts = [outcomes[i] for i in seq]
+                prob = 1.0
+                for i in seq:
+                    prob *= pout[i]
+                ys_unit, mus = [], []
+                for t in range(1, n):
+                    risk, preds = risk_and_pred(tuple(pts[:t]))
+                    a, s = pts[t]
+                    ys_unit.append((s * b - preds[a]) ** 2 / big_b)
+                    mus.append(risk / big_b)
+                cen = predictable_centres(ys_unit)
+                expo = lam * sum(y - mu for y, mu in zip(ys_unit, mus)) - eb_psi(lam) * sum(
+                    (y - m) ** 2 for y, m in zip(ys_unit, cen)
+                )
+                total += prob * exp(expo)
+            self.assertLessEqual(total, 1.0 + 1e-9)
+            self.assertGreater(total, 0.5)  # not vacuous
+
+    def test_exact_failure_probability_of_the_interval(self):
+        b, lam_ridge, n = 0.5, 0.1, 6
+        cells = [[1.0, 0.0], [0.0, 1.0], [0.6, 0.8]]
+        pcell = [1 / 3] * 3
+        qpos = [0.95, 0.05, 0.5]
+        outcomes = [(a, s) for a in range(3) for s in (1, -1)]
+        pout = [pcell[a] * (qpos[a] if s == 1 else 1 - qpos[a]) for a, s in outcomes]
+        cache = {}
+
+        def fit(prefix):
+            if prefix not in cache:
+                feats = [cells[a] for a, _ in prefix]
+                ys = [s * b for _, s in prefix]
+                t = len(prefix)
+                gm = [
+                    [
+                        sum(f[i] * f[j] for f in feats) + (t * lam_ridge if i == j else 0.0)
+                        for j in range(2)
+                    ]
+                    for i in range(2)
+                ]
+                rhs = [sum(f[i] * y for f, y in zip(feats, ys)) for i in range(2)]
+                w = _solve2(gm, rhs)
+                preds = [max(-b, min(b, sum(p * v for p, v in zip(c, w)))) for c in cells]
+                risk = sum(
+                    pcell[a]
+                    * (qpos[a] * (b - preds[a]) ** 2 + (1 - qpos[a]) * (-b - preds[a]) ** 2)
+                    for a in range(3)
+                )
+                cache[prefix] = (risk, preds)
+            return cache[prefix]
+
+        for delta in (0.9, 0.5):
+            fail = 0.0
+            for seq in product(range(6), repeat=n):
+                pts = [outcomes[i] for i in seq]
+                prob = 1.0
+                for i in seq:
+                    prob *= pout[i]
+                losses = []
+                rbar = 0.0
+                for t in range(1, n):
+                    risk, preds = fit(tuple(pts[:t]))
+                    a, s = pts[t]
+                    losses.append((s * b - preds[a]) ** 2)
+                    rbar += risk / (n - 1)
+                lo, hi, mean, h = progressive_validation_interval(losses, 1.0, delta, grid_size=3)
+                if abs(mean - rbar) > h:
+                    fail += prob
+            self.assertLessEqual(fail, delta)
+
+    def test_seeded_monte_carlo_coverage_and_width(self):
+        # finite design (exact risks), n = 2000, lam = 0.1, 40 replicates, seed 2026.
+        rng = random.Random(2026)
+        m, support = 3, 8
+        feats_s = [[rng.uniform(-1, 1) for _ in range(m)] for _ in range(support)]
+        kappa = max(sum(v * v for v in f) for f in feats_s)
+        feats_s = [[v / sqrt(kappa) for v in f] for f in feats_s]
+        fx = [rng.uniform(-0.4, 0.4) for _ in range(support)]
+        b, lam, n, t0, reps, delta = 0.5, 0.1, 2000, 200, 40, 0.05
+
+        def prefix_risk_avg(xs_idx, ys):
+            tot = 0.0
+            fe = [feats_s[i] for i in xs_idx]
+            gm = [[0.0] * m for _ in range(m)]
+            rhs = [0.0] * m
+            cnt = 0
+            for t in range(1, n):
+                f, y = fe[t - 1], ys[t - 1]
+                for i in range(m):
+                    rhs[i] += f[i] * y
+                    for j in range(m):
+                        gm[i][j] += f[i] * f[j]
+                if t < t0:
+                    continue
+                a = [[gm[i][j] + (t * lam if i == j else 0.0) for j in range(m)] for i in range(m)]
+                w = _solve_float(a, rhs)
+                r = 0.0
+                for x in range(support):
+                    p = max(-b, min(b, sum(u * v for u, v in zip(feats_s[x], w))))
+                    r += (b * b - 2 * p * fx[x] + p * p) / support
+                tot += r
+                cnt += 1
+            return tot / cnt
+
+        covered, widths, normal_cov, normal_w = 0, [], 0, []
+        for _ in range(reps):
+            idx = [rng.randrange(support) for _ in range(n)]
+            ys = [b if rng.random() < 0.5 + fx[i] / (2 * b) else -b for i in idx]
+            fe = [feats_s[i] for i in idx]
+            losses = prefix_losses(fe, ys, lam, t0=t0, clip_b=b)
+            lo, hi, mean, h = progressive_validation_interval(losses, 1.0, delta)
+            rbar = prefix_risk_avg(idx, ys)
+            covered += lo <= rbar <= hi
+            widths.append(h)
+            mu = sum(losses) / len(losses)
+            sd = sqrt(sum((v - mu) ** 2 for v in losses) / (len(losses) - 1))
+            hn = 1.959963984540054 * sd / sqrt(len(losses))
+            normal_cov += abs(mu - rbar) <= hn
+            normal_w.append(hn)
+        self.assertGreaterEqual(covered / reps, 0.95)
+        ratio = (sum(widths) / reps) / (sum(normal_w) / reps)
+        self.assertLess(ratio, 8.0)  # within a small constant factor of the normal interval
+        self.assertGreater(ratio, 1.0)
+
+    def test_prefix_losses_match_primal_fit(self):
+        rng = random.Random(31)
+        feats = [[rng.uniform(-1, 1), rng.uniform(-1, 1)] for _ in range(8)]
+        ys = [rng.choice([-0.5, 0.5]) for _ in range(8)]
+        got = prefix_losses(feats, ys, 0.2, t0=3)
+        for idx, t in enumerate(range(3, 8)):
+            w = ridge_fit_primal(feats[:t], ys[:t], F(1, 5))
+            pred = float(sum(F(p) * v for p, v in zip(feats[t], w)))
+            self.assertAlmostEqual(got[idx], (ys[t] - pred) ** 2, places=9)
+
+    def test_eb_halfwidth_is_scale_adaptive(self):
+        low = eb_unit_halfwidth([0.1] * 400, 0.05)
+        noisy = eb_unit_halfwidth([0.0, 1.0] * 200, 0.05)
+        self.assertLess(low, noisy)
+        self.assertLess(low, 0.05)
+        with self.assertRaises(ValueError):
+            eb_unit_halfwidth([1.5], 0.05)
+        with self.assertRaises(ValueError):
+            progressive_validation_interval([2.0], 1.0, 0.05)
+
+
+def _solve2(a, b):
+    det = a[0][0] * a[1][1] - a[0][1] * a[1][0]
+    return [
+        (b[0] * a[1][1] - a[0][1] * b[1]) / det,
+        (a[0][0] * b[1] - a[1][0] * b[0]) / det,
+    ]
+
+
+def _solve_float(a, b):
+    n = len(b)
+    m = [row[:] + [b[i]] for i, row in enumerate(a)]
+    for c in range(n):
+        p = max(range(c, n), key=lambda r: abs(m[r][c]))
+        m[c], m[p] = m[p], m[c]
+        for r in range(c + 1, n):
+            fac = m[r][c] / m[c][c]
+            for k in range(c, n + 1):
+                m[r][k] -= fac * m[c][k]
+    x = [0.0] * n
+    for r in range(n - 1, -1, -1):
+        x[r] = (m[r][n] - sum(m[r][k] * x[k] for k in range(r + 1, n))) / m[r][r]
+    return x
+
+
+class LooRiskTransfer(unittest.TestCase):
+    """Theorem T (risk transfer between two weight vectors) and the deployed-fit interval."""
+
+    SUPPORT = [(0.6, 0.0), (0.0, 0.8), (-0.5, 0.5), (0.3, -0.7)]  # |phi|^2 <= kappa = 0.64
+    KAPPA = 0.64
+    B_HALF = 0.5  # R = 1, c0 = 0
+
+    def _risk(self, w, clip):
+        total = 0.0
+        for f in self.SUPPORT:
+            a = f[0] * w[0] + f[1] * w[1]
+            if clip:
+                a = max(-self.B_HALF, min(self.B_HALF, a))
+            for y in (-self.B_HALF, 0.0, self.B_HALF):
+                total += (y - a) ** 2
+        return total / (3 * len(self.SUPPORT))
+
+    def _atoms(self):
+        return [(f, y) for f in self.SUPPORT for y in (-self.B_HALF, 0.0, self.B_HALF)]
+
+    def test_theorem_t_random_ridge_pairs_exact_law(self):
+        rng = random.Random(7)
+        atoms = self._atoms()
+        for clip in (True, False):
+            for lam in (0.05, 0.3, 1.0):
+                fbound = ridge_pred_bound(1.0, self.KAPPA, lam)
+                for _ in range(120):
+                    ws = []
+                    for _ in range(2):
+                        n = rng.randint(2, 4)
+                        smp = [rng.choice(atoms) for _ in range(n)]
+                        w = ridge_fit_primal(
+                            [list(map(F, f)) for f, _ in smp],
+                            [F(y) for _, y in smp],
+                            F(lam),
+                        )
+                        ws.append([float(v) for v in w])
+                    gap = abs(self._risk(ws[0], clip) - self._risk(ws[1], clip))
+                    bound = risk_transfer_bound(
+                        ws[0], ws[1], 1.0, self.KAPPA, clip, pred_bound=fbound
+                    )
+                    self.assertLessEqual(gap, bound + 1e-12)
+
+    def test_theorem_t_arbitrary_weights_clipped(self):
+        rng = random.Random(11)
+        for _ in range(300):
+            w = [rng.uniform(-3, 3) for _ in range(2)]
+            v = [rng.uniform(-3, 3) for _ in range(2)]
+            gap = abs(self._risk(w, True) - self._risk(v, True))
+            self.assertLessEqual(gap, risk_transfer_bound(w, v, 1.0, self.KAPPA, True) + 1e-12)
+        with self.assertRaises(ValueError):
+            risk_transfer_bound(w, v, 1.0, self.KAPPA, False)
+
+    def test_corollary_every_sample_enumerated(self):
+        atoms = self._atoms()
+        lam = 0.1
+        for n, t0 in ((3, 1), (3, 2)):
+            for smp in product(atoms, repeat=n):
+                feats = [list(f) for f, _ in smp]
+                ys = [y for _, y in smp]
+                pre, w_n = prefix_weights(feats, ys, lam, t0=t0)
+                theta = transfer_bound(pre, w_n, 1.0, self.KAPPA)
+                mean_r = sum(self._risk(w, True) for w in pre) / len(pre)
+                gap = abs(self._risk(w_n, True) - mean_r)
+                self.assertLessEqual(gap, theta + 1e-12)
+
+    def test_corollary_random_samples_size_four(self):
+        rng = random.Random(5)
+        atoms = self._atoms()
+        for _ in range(1500):
+            smp = [rng.choice(atoms) for _ in range(4)]
+            feats = [list(f) for f, _ in smp]
+            ys = [y for _, y in smp]
+            pre, w_n = prefix_weights(feats, ys, 0.05, t0=1)
+            theta = transfer_bound(pre, w_n, 1.0, self.KAPPA)
+            mean_r = sum(self._risk(w, True) for w in pre) / len(pre)
+            self.assertLessEqual(abs(self._risk(w_n, True) - mean_r), theta + 1e-12)
+
+    def test_prefix_weights_match_primal_fit(self):
+        rng = random.Random(3)
+        feats = [[rng.uniform(-1, 1), rng.uniform(-1, 1)] for _ in range(7)]
+        ys = [rng.choice([-0.5, 0.5]) for _ in range(7)]
+        pre, w_n = prefix_weights(feats, ys, 0.2, t0=2, c0=0.0)
+        self.assertEqual(len(pre), 5)
+        for t, w in zip(range(2, 8), pre + [w_n]):
+            ref = ridge_fit_primal(feats[:t], ys[:t], F(1, 5))
+            for a, b in zip(w, ref):
+                self.assertAlmostEqual(a, float(b), places=9)
+        with self.assertRaises(ValueError):
+            prefix_weights(feats, ys, 0.2, t0=7)
+        with self.assertRaises(ValueError):
+            transfer_bound([], w_n, 1.0, 1.0)
+
+    def test_seeded_monte_carlo_deployed_interval(self):
+        rng = random.Random(2027)
+        m, support = 3, 8
+        feats_s = [[rng.uniform(-1, 1) for _ in range(m)] for _ in range(support)]
+        kappa = max(sum(v * v for v in f) for f in feats_s)
+        feats_s = [[v / sqrt(kappa) for v in f] for f in feats_s]
+        kappa = 1.0
+        fx = [rng.uniform(-0.4, 0.4) for _ in range(support)]
+        b, lam, n, t0, reps, delta = 0.5, 0.3, 600, 300, 25, 0.05
+
+        def risk(w):
+            r = 0.0
+            for x in range(support):
+                p = max(-b, min(b, sum(u * v for u, v in zip(feats_s[x], w))))
+                r += (b * b - 2 * p * fx[x] + p * p) / support
+            return r
+
+        covered, widths, thetas = 0, [], []
+        for _ in range(reps):
+            idx = [rng.randrange(support) for _ in range(n)]
+            ys = [b if rng.random() < 0.5 + fx[i] / (2 * b) else -b for i in idx]
+            fe = [feats_s[i] for i in idx]
+            lo, hi, mean, h, theta = deployed_risk_interval(
+                fe, ys, lam, delta, 1.0, kappa, t0=t0, grid_size=3
+            )
+            _, w_n = prefix_weights(fe, ys, lam, t0=t0)
+            covered += lo <= risk(w_n) <= hi
+            widths.append(h + theta)
+            thetas.append(theta)
+            self.assertGreaterEqual(theta, 0.0)
+        self.assertEqual(covered, reps)
+        self.assertLess(sum(widths) / reps, 1.0)
+
+
+class LooRiskSharpCs(unittest.TestCase):
+    """Result L2 (i) with the sharper constant Q_cs/2 (Lean: ``QcsSharp``)."""
+
+    def test_sharp_bounded_difference_random_and_adversarial(self):
+        rng = random.Random(2301)
+        worst = 0.0
+        for trial in range(200):
+            n, m = rng.randint(3, 6), rng.randint(1, 3)
+            b = F(1, 2)
+            feats, ys = random_ridge_instance(rng, n, m, b)
+            lam = F(rng.randint(1, 8), rng.randint(2, 60))
+            f2, y2 = [list(f) for f in feats], list(ys)
+            k = rng.randrange(n)
+            f2[k] = [F(rng.randint(-4, 4), 4) for _ in range(m)]
+            y2[k] = b * F(rng.randint(-2, 2), 2)
+            if trial % 3 == 0:
+                feats = [[F(1)] + [F(0)] * (m - 1) for _ in range(n)]
+                f2 = [list(f) for f in feats]
+                ys = [b] * n
+                y2 = list(ys)
+                f2[k], y2[k] = [-v for v in feats[k]], -b
+            kappa = float(max(kappa_of(feats), kappa_of(f2)))
+            d = abs(
+                loo_risk_primal(feats, ys, lam, F(0), clip_b=b)
+                - loo_risk_primal(f2, y2, lam, F(0), clip_b=b)
+            )
+            bound = (1.0 + loo_stability_term_cs_sharp(n, 1.0, kappa, float(lam))) / n
+            self.assertLessEqual(float(d), bound + 1e-12)
+            worst = max(worst, float(d) / bound)
+        self.assertGreater(worst, 0.001)
+
+    def test_sharp_per_point_sum_and_quadratic_form(self):
+        # sum_{j != k} |phi_j . (w_{-j} - w'_{-j})| <= (1 + kappa/(N lam)) (F + b) sqrt(kappa/lam)
+        rng = random.Random(2302)
+        worst = 0.0
+        for _ in range(120):
+            n, m = rng.randint(3, 6), rng.randint(1, 3)
+            b = F(1, 2)
+            feats, ys = random_ridge_instance(rng, n, m, b)
+            lam = F(rng.randint(1, 8), rng.randint(2, 60))
+            f2, y2 = [list(f) for f in feats], list(ys)
+            k = rng.randrange(n)
+            f2[k] = [F(rng.randint(-4, 4), 4) for _ in range(m)]
+            y2[k] = b * F(rng.randint(-2, 2), 2)
+            kappa = float(max(kappa_of(feats), kappa_of(f2)))
+            total = 0.0
+            for j in range(n):
+                if j == k:
+                    continue
+                keep = [i for i in range(n) if i != j]
+                w1 = ridge_fit_primal([feats[i] for i in keep], [ys[i] for i in keep], lam)
+                w2 = ridge_fit_primal([f2[i] for i in keep], [y2[i] for i in keep], lam)
+                total += abs(float(sum(p * (u - v) for p, u, v in zip(feats[j], w1, w2))))
+            c = loo_ci_constants(1.0, kappa, float(lam))
+            big_n = n - 1
+            bound = (
+                (1 + kappa / (big_n * float(lam))) * (c["F"] + c["b"]) * sqrt(kappa / float(lam))
+            )
+            self.assertLessEqual(total, bound + 1e-12)
+            worst = max(worst, total / bound)
+        self.assertGreater(worst, 1e-4)
+
+    def test_sharp_halfwidth_is_at_most_cs_halfwidth(self):
+        for lam in (1.0, 0.3, 0.1, 0.01):
+            for n in (50, 1000):
+                self.assertLessEqual(
+                    loo_ci_halfwidth_cs_sharp(n, 1.0, 1.0, lam, 0.05),
+                    loo_ci_halfwidth_cs(n, 1.0, 1.0, lam, 0.05),
+                )
+                self.assertAlmostEqual(
+                    loo_stability_term_cs_sharp(n, 1.0, 1.0, lam) * 2,
+                    loo_stability_term_cs(n, 1.0, 1.0, lam),
+                )
+
+
+class LooTwoPoint(unittest.TestCase):
+    """Two-point (Le Cam) lower bound on the length of a valid interval for ``E LOO_n``
+    (Lean: ``two_point_length``) in the exactly solvable constant-feature model."""
+
+    def test_exact_law_matches_primal_enumeration(self):
+        n, lam, p = 5, F(1, 4), F(1, 3)
+        b = F(1, 2)
+        law = constant_feature_loo_law(n, p, lam, b)
+        self.assertEqual(sum(w for w, _ in law), 1)
+        for k, (w, loo) in enumerate(law):
+            ys = [b] * k + [-b] * (n - k)
+            direct = loo_risk_primal([[F(1)]] * n, ys, lam, F(0), clip_b=b)
+            self.assertEqual(loo, direct)
+            self.assertEqual(w, comb(n, k) * p**k * (1 - p) ** (n - k))
+
+    def test_mean_is_expected_risk_of_n_minus_1_fit(self):
+        # E LOO_n = sigma^2 + E (mu - rho ybar_{n-1})^2 with sigma^2 = 4 b^2 p (1 - p)
+        n, lam, p, b = 6, F(1, 3), F(2, 5), F(1, 2)
+        rho = 1 / (1 + lam)
+        mean = sum(w * v for w, v in constant_feature_loo_law(n, p, lam, b))
+        mu = b * (2 * p - 1)
+        m = n - 1
+        risk = 4 * b * b * p * (1 - p)
+        for k in range(m + 1):
+            ybar = b * (2 * k - m) / m
+            risk += comb(m, k) * p**k * (1 - p) ** (m - k) * (mu - rho * ybar) ** 2
+        self.assertEqual(mean, risk)
+
+    def test_two_point_inequality_by_exact_enumeration(self):
+        # any interval rule LOO +- h valid (coverage >= 1 - delta) for both laws has
+        # P0(length >= |theta0 - theta1|) >= 1 - 2 delta - TV.
+        n, lam, b = 12, F(1, 5), F(1, 2)
+        p0, p1 = F(2, 5), F(1, 2)
+        law0, law1 = (
+            constant_feature_loo_law(n, p0, lam, b),
+            constant_feature_loo_law(n, p1, lam, b),
+        )
+        th0, th1 = sum(w * v for w, v in law0), sum(w * v for w, v in law1)
+        tv = binomial_tv(n, p0, p1)
+        delta = F(1, 4)
+        self.assertGreater(abs(th0 - th1), 0)
+        checked = 0
+        for num in range(1, 400):
+            h = F(num, 2000)
+            cov0 = sum(w for w, v in law0 if abs(v - th0) <= h)
+            cov1 = sum(w for w, v in law1 if abs(v - th1) <= h)
+            if cov0 >= 1 - delta and cov1 >= 1 - delta:
+                lhs = sum(w for w, _ in law0 if 2 * h >= abs(th0 - th1))
+                self.assertGreaterEqual(lhs, 1 - 2 * delta - tv)
+                checked += 1
+        self.assertGreater(checked, 0)
+        # and the width floor is below the normal half-width: no separation from normal here
+        sd = sqrt(float(sum(w * v * v for w, v in law0) - th0 * th0))
+        self.assertLess(float(abs(th0 - th1)) / 2, 1.96 * sd)
+
+    def test_guards(self):
+        with self.assertRaises(ValueError):
+            constant_feature_loo_law(1, F(1, 2), F(1))
+        self.assertEqual(binomial_tv(3, F(1, 2), F(1, 2)), 0)

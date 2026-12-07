@@ -30,6 +30,8 @@ def main():
         ("elond_reuse", "elond-reuse.json", []),
         ("bit_allocation", "bit-allocation.json", []),
         ("certified_alo", "certified-alo.json", []),
+        ("elond_continuum", "elond-continuum.json", []),
+        ("sp_recompute_pebbling", "sp-recompute-pebbling.json", []),
         ("counting_check", "counting-level10.json", ["--level", "10"]),
         ("counting_check", "counting-level12.json", ["--level", "12"]),
     ]

@@ -27,7 +27,7 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 
 <!-- BEGIN GENERATED LEAN STATUS -->
 
-**Catalogue:** 164 entries (158 proof drafts, 6 finite verification records). Lean: 130 complete, 13 supporting lemmas only, 21 not formalized. Novelty: 1 new, 46 mixed, 117 known results. Independently reviewed: 0 of 164.
+**Catalogue:** 168 entries (162 proof drafts, 6 finite verification records). Lean: 133 complete, 14 supporting lemmas only, 21 not formalized. Novelty: 1 new, 49 mixed, 118 known results. Independently reviewed: 0 of 168.
 
 ✅ Complete formalization of the entry's stated main claim · 🟡 Checked supporting lemmas · ⬜ No Lean formalization.
 
@@ -163,6 +163,9 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 | [e-LOND on a reused panel: validity under adaptive queries with one-bit feedback](results/elond-adaptive-reuse/PROOF.md) | [✅ Complete](results/elond-adaptive-reuse/FORMALIZATION.md) |
 | [Integer bit allocation as a multiple-choice knapsack: exactness conditions for the Lagrangian greedy and a computable gap certificate](results/mixed-precision-bit-allocation/PROOF.md) | [✅ Complete](results/mixed-precision-bit-allocation/FORMALIZATION.md) |
 | [A computable per-sample certificate for approximate leave-one-out in L2-penalised multinomial logistic regression](results/certified-alo-multinomial/PROOF.md) | [✅ Complete](results/certified-alo-multinomial/FORMALIZATION.md) |
+| [The kissing number in dimension 3 is 12: a Delsarte linear program with a Gram-determinant cap analysis](results/kissing-number-three/PROOF.md) | [✅ Complete](results/kissing-number-three/FORMALIZATION.md) |
+| [Exact series reduction for black pebbling with recomputation, and series-parallel DAGs](results/sp-recompute-pebbling/PROOF.md) | [✅ Complete](results/sp-recompute-pebbling/FORMALIZATION.md) |
+| [A verified floating-point path for the certified approximate leave-one-out theorem: a-posteriori rational verification of float64 approximations](results/certified-alo-float/PROOF.md) | [✅ Complete](results/certified-alo-float/FORMALIZATION.md) |
 | [An all-length block classification of two-small-step chains](results/two-small-steps/PROOF.md) | 🟡 Supporting lemmas |
 | [The counting exponent at every fixed AM defect](results/fixed-defect-counting/PROOF.md) | 🟡 Supporting lemmas |
 | [Well-ordering and global order type of real AM defects](results/am-defect-order/PROOF.md) | 🟡 Supporting lemmas |
@@ -176,6 +179,7 @@ These entries rest on exact computer certificates in Python, not on Lean proofs.
 | [Diffusion log-SNR schedules, finite-mixture Tweedie identity, additive-noise-channel Wiener risk, and uniform log-SNR discretization](results/diffusion-snr-schedule-barriers/PROOF.md) | 🟡 Supporting lemmas |
 | [Gaussian shrinkage: Stein lemma, the James-Stein risk identity (conditional) and scalar empirical-Bayes closed forms](results/james-stein-shrinkage-dominance/PROOF.md) | 🟡 Supporting lemmas |
 | [Little's law on finite sample paths and the algebra of the Pollaczek-Khinchine, Kingman and speed-up formulas](results/mg1-queue-heavy-traffic-barriers/PROOF.md) | 🟡 Supporting lemmas |
+| [Interaction-aware certified bounds for mixed-precision bit allocation: a quadratic multiple-choice knapsack with exact positive-semidefinite certificates](results/bit-allocation-interactions/PROOF.md) | 🟡 Supporting lemmas |
 | [At most two assignments from an informative arithmetic cycle](results/informative-cycles/PROOF.md) | ⬜ Not formalized |
 | [Complete bounded enumeration of two-small-step AM chains](results/bounded-am-chains/PROOF.md) | ⬜ Not formalized |
 | [Exact affine root domains in balanced components](results/affine-domains/PROOF.md) | ⬜ Not formalized |

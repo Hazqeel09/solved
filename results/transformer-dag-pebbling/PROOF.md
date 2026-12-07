@@ -1,6 +1,6 @@
 # Series decomposition of black pebbling, and the pebbling number of stacked transformer DAGs
 
-**Status: proof draft; independent mathematical review pending; Lemmas A and A′ and Results 1-4 formalized in Lean 4 / Mathlib (see [FORMALIZATION.md](FORMALIZATION.md)).**
+**Status: proof draft; independent mathematical review pending; Lemmas A and A′, Results 1-4 and the series-parallel census of Result 5 formalized in Lean 4 / Mathlib (see [FORMALIZATION.md](FORMALIZATION.md)).**
 Results 1-4 are written proofs by the author (an AI assistant, see Disclosure); each was
 re-derived in this write-up and the finite instances were checked by brute force. Result 5 is a finite
 computation only. The proofs have not been reviewed by an independent person.
@@ -72,8 +72,9 @@ So `|T(L,H)| = 1 + L(4H + 8)`. Variants: `norm = False` deletes `h, h2` (their r
    `π_s(T(L,H)) = H + 3` and `π(T(L,H)) = H + 4` for every `L ≥ 1`. In particular, for `L = 1` the
    one-shot optimum exceeds the recompute number by one, and for `L ≥ 2` they agree.
 5. **(Finite verification.)** Brute-force values for `T(L, H)` and variants, residual chains, and a
-   census of all two-terminal series-parallel DAGs with at most nine edges (1,397 isomorphism
-   classes): recomputation beats every one-shot order on 278 of them, first at five vertices, for
+   census of the two-terminal series-parallel DAGs of at most nine edges (1,397 isomorphism
+   classes; *two-terminal series-parallel DAG* means a DAG built from single edges by series and parallel
+   composition, i.e. given by a term with at most nine edge leaves, see Verification): recomputation beats every one-shot order on 278 of them, first at five vertices, for
    example the DAG with edges `0>1 1>2 1>3 2>3 0>4 3>4`, where `p_s = 2` and `π_s = 3`.
 
 6. **(Observation, derived from a published theorem; not a new theorem.)** Unit-weight recompute pebbling of single-sink DAGs of treewidth at most two
@@ -183,7 +184,7 @@ but `p_s,pin(G; x_0) = 4`: by the head lemma some configuration holds the `H + 2
 `T(2,1)` cut at `x_1`: `G1` and `G2` are copies of `T(1,1)` with `p_s = 3`, but `p_s(T(2,1)) = 4`, so the lower bound is strict.
 The computations are in the tests.
 
-**Result 5.** Computational; see Verification. No proof is claimed for any `n` beyond the enumerated range.
+**Result 5.** Computational; see Verification. No proof is claimed for any `n` beyond the enumerated range. The census values and the completeness of the list (for terms with at most nine edges) are kernel-checked in Lean; see [FORMALIZATION.md](FORMALIZATION.md).
 
 ## Verification
 
@@ -219,7 +220,18 @@ Certificate: `checks/transformer_dag_pebbling.py`, expected output `checks/expec
 Variants without `h, h2` or without the second half (`H = 1`, `L = 1, 2`; also both removed with `H = 1, 2, 3`, small `L`) give the same `H + 2` / `H + 3` pattern.
 Residual chains `R(L, m)`, `L = 1..4`, `m = 1..3`: always `p_s = 2`, `p = 3`, one-shot `2` and `3`.
 
-### Series-parallel census (two-terminal SP DAGs with at most nine edges)
+### Series-parallel census (two-terminal SP DAGs given by terms with at most nine edges)
+
+*Definition used throughout.* A two-terminal series-parallel DAG is the graph of a *term*: a single edge `u>v`, or the
+series composition of two terms (the sink of the first is identified with the source of the second) or their parallel
+composition (sources identified, sinks identified; a repeated edge collapses to one). The census lists, up to
+terminal-preserving isomorphism, the graphs of all terms with at most nine edge leaves
+(`solved.dag_pebbling.series_parallel_dags`); this is the definition that the census, the table below and the Lean
+statements use. Lean (`Complete.census_complete`, `census_realizable`, `census_distinct`) proves: every realization of such a
+term is isomorphic to a listed graph, every listed graph is a realization of a term with as many leaves as edges, and
+no two listed graphs are isomorphic. That every *simple* two-terminal series-parallel DAG with at most nine edges
+arises from a term with at most nine leaves is not proved (it is plausible, since a duplicate-free decomposition
+exists, but it was not checked here); the `n ≤ 6` completeness remark below relies on it and on the quoted edge bound.
 
 Complete for `n ≤ 6` vertices (a simple two-terminal series-parallel graph on `n` vertices has at most `2n - 3` edges, which is
 at most nine for `n ≤ 6`; this edge bound is quoted, not re-derived); partial for `n ≥ 7`.
@@ -332,7 +344,7 @@ from search results or memory and were not opened. Absence from a handful of sea
 * The pebble game measures space only, with sources free to recompute. If the input `x_0` may not be recomputed, `p_s(T(1,H))` is `H + 3`, equal to the one-shot value; for `L ≥ 2` the
   value `H + 3` is unchanged (the lower bound is the same and the upper schedule never re-places `x_0`). This variant is not separately verified by brute force.
 * Results 4 and 5 for `n` above the tested range rest on the proofs (Result 4) or are unknown (Result 5).
-* Lean 4 / Mathlib formalization covers Lemmas A and A′, Results 1-4 and the strictness examples of Result 1 (for `T(2,1)` only `p_s(G2) <= 3`); Results 5-7 and the variants above are not formalized. See [FORMALIZATION.md](FORMALIZATION.md).
+* Lean 4 / Mathlib formalization covers Lemmas A and A′, Results 1-4, the strictness examples of Result 1 (including `p_s(G2) = 3` for `T(2,1)`) and the series-parallel census of Result 5: kernel-checked exact values of `p`, `p_s`, `π`, `π_s` for all 1397 listed graphs, and completeness of the list for series-parallel terms with at most nine edges, realizability of every listed graph by such a term, and pairwise non-isomorphism of the listed graphs (the statement about simple graphs with at most nine edges and the brute-force tables for `T(L, H)` are not formalized). Results 6-7 and the variants above are not formalized. See [FORMALIZATION.md](FORMALIZATION.md).
 
 ## Disclosure
 

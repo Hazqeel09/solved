@@ -4108,4 +4108,578 @@ theorem empty_instance (O : Fin 0 → Finset (ℕ × ℝ)) :
         OPT (ceilInst G O) B = ((0 : ℝ) : WithTop ℝ)) := by
   refine ⟨by simp [C0], fun B => OPT_empty O B, fun G B => ⟨OPT_empty _ B, OPT_empty _ B⟩⟩
 
+
+/-! ## Uniqueness of the hull and of the greedy data -/
+
+section HullUnique
+
+/-- Pruned options of a layer have pairwise distinct costs. -/
+lemma pruned_cost_inj {s : Finset (ℕ × ℝ)} {p q : ℕ × ℝ} (hp : IsPruned s p)
+    (hq : IsPruned s q) (h : p.1 = q.1) : p = q := by
+  rcases le_total p.2 q.2 with h2 | h2
+  · exact hq.2 p hp.1 ⟨h.le, h2⟩
+  · exact (hp.2 q hq.1 ⟨h.ge, h2⟩).symm
+
+/-- Every hull vertex is a pruned option and minimises `d + lam c` for some `lam ≥ 0`. -/
+lemma hull_vertex_props {s : Finset (ℕ × ℝ)} {n : ℕ} {H : ℕ → ℕ × ℝ} (h : IsHull s n H) {j : ℕ}
+    (hj : j ≤ n) :
+    IsPruned s (H j) ∧
+      ∃ lam : ℝ, 0 ≤ lam ∧ ∀ q' ∈ s, (H j).2 + lam * (H j).1 ≤ q'.2 + lam * q'.1 := by
+  obtain ⟨lam, hlam0, hlo, hhi⟩ : ∃ lam : ℝ, 0 < lam ∧ (j < n → slope H j ≤ lam) ∧
+      (0 < j → lam ≤ slope H (j - 1)) := by
+    by_cases hjn : j < n
+    · exact ⟨slope H j, slope_pos h hjn, fun _ => le_rfl,
+        fun _ => h.anti (j - 1) j (by omega) hjn⟩
+    · by_cases hj0 : 0 < j
+      · exact ⟨slope H (j - 1), slope_pos h (by omega), fun hh => absurd hh hjn, fun _ => le_rfl⟩
+      · exact ⟨1, one_pos, fun hh => absurd hh hjn, fun hh => absurd hh hj0⟩
+  have hmin := h.env j hj lam hlam0.le hlo hhi
+  refine ⟨⟨h.mem j hj, fun q' hq' hle => ?_⟩, lam, hlam0.le, hmin⟩
+  have h1 := hmin q' hq'
+  have hle1 : (q'.1 : ℝ) ≤ (H j).1 := by exact_mod_cast hle.1
+  have hle2 : q'.2 ≤ (H j).2 := hle.2
+  have h3 : lam * ((H j).1 : ℝ) ≤ lam * q'.1 := by linarith
+  have h4 : ((H j).1 : ℝ) ≤ q'.1 := le_of_mul_le_mul_left h3 hlam0
+  have e1 : q'.1 = (H j).1 := by exact_mod_cast le_antisymm hle1 h4
+  have e2 : q'.2 = (H j).2 := by
+    have : lam * (q'.1 : ℝ) = lam * (H j).1 := by rw [e1]
+    linarith
+  exact Prod.ext e1 e2
+
+/-- The vertex set of a hull is exactly the set of pruned options that minimise `d + lam c` for
+some `lam ≥ 0`; it depends on the layer only. -/
+lemma hull_mem_iff {s : Finset (ℕ × ℝ)} {n : ℕ} {H : ℕ → ℕ × ℝ} (h : IsHull s n H)
+    (q : ℕ × ℝ) :
+    (IsPruned s q ∧ ∃ lam : ℝ, 0 ≤ lam ∧ ∀ q' ∈ s, q.2 + lam * q.1 ≤ q'.2 + lam * q'.1) ↔
+      ∃ j ≤ n, H j = q := by
+  constructor
+  · rintro ⟨hp, hl⟩
+    exact h.complete q hp hl
+  · rintro ⟨j, hj, rfl⟩
+    exact hull_vertex_props h hj
+
+/-- **Uniqueness of the lower convex hull.** Two `IsHull` witnesses of the same layer have the
+same length and the same vertices `H 0, ..., H n`. (Values `H j` for `j > n` are not constrained
+by `IsHull`; they are never used.) -/
+theorem IsHull.unique {s : Finset (ℕ × ℝ)} {n n' : ℕ} {H H' : ℕ → ℕ × ℝ} (h : IsHull s n H)
+    (h' : IsHull s n' H') : n = n' ∧ ∀ j ≤ n, H j = H' j := by
+  have hmem : ∀ j ≤ n, ∃ j' ≤ n', H' j' = H j := fun j hj =>
+    (hull_mem_iff h' _).1 (hull_vertex_props h hj)
+  have hmem' : ∀ j ≤ n', ∃ j' ≤ n, H j' = H' j := fun j hj =>
+    (hull_mem_iff h _).1 (hull_vertex_props h' hj)
+  have hmono : StrictMono (fun j : Fin (n + 1) => (H j).1) := by
+    rw [Fin.strictMono_iff_lt_succ]
+    intro i
+    simpa using h.cost_lt i i.2
+  have hmono' : StrictMono (fun j : Fin (n' + 1) => (H' j).1) := by
+    rw [Fin.strictMono_iff_lt_succ]
+    intro i
+    simpa using h'.cost_lt i i.2
+  have hcs : (univ.image fun j : Fin (n + 1) => (H j).1) =
+      univ.image fun j : Fin (n' + 1) => (H' j).1 := by
+    ext c
+    simp only [mem_image, mem_univ, true_and]
+    constructor
+    · rintro ⟨a, rfl⟩
+      obtain ⟨j', hj', hj'e⟩ := hmem a (by omega)
+      exact ⟨⟨j', by omega⟩, by simp [hj'e]⟩
+    · rintro ⟨a, rfl⟩
+      obtain ⟨j', hj', hj'e⟩ := hmem' a (by omega)
+      exact ⟨⟨j', by omega⟩, by simp [hj'e]⟩
+  have hcard : (univ.image fun j : Fin (n + 1) => (H j).1).card = n + 1 := by
+    rw [Finset.card_image_of_injective _ hmono.injective]; simp
+  have hcard' : (univ.image fun j : Fin (n' + 1) => (H' j).1).card = n' + 1 := by
+    rw [Finset.card_image_of_injective _ hmono'.injective]; simp
+  have hn : n = n' := by
+    rw [hcs] at hcard
+    omega
+  subst hn
+  have hf := Finset.orderEmbOfFin_unique (s := univ.image fun j : Fin (n + 1) => (H j).1) hcard
+    (f := fun j : Fin (n + 1) => (H j).1) (fun x => by simp) hmono
+  have hf' := Finset.orderEmbOfFin_unique (s := univ.image fun j : Fin (n + 1) => (H j).1) hcard
+    (f := fun j : Fin (n + 1) => (H' j).1) (fun x => by rw [hcs]; simp) hmono'
+  refine ⟨rfl, fun j hj => ?_⟩
+  have hc : (H j).1 = (H' j).1 := congrFun (hf.trans hf'.symm) ⟨j, by omega⟩
+  exact pruned_cost_inj (hull_vertex_props h hj).1 (hull_vertex_props h' hj).1 hc
+
+variable {m : ℕ} {O : Fin m → Finset (ℕ × ℝ)} {n n' : Fin m → ℕ}
+  {H H' : Fin m → ℕ → ℕ × ℝ} {S S' : ℕ} {lyr lyr' : ℕ → Fin m}
+
+/-- Hulls of all layers of an instance are unique (lengths and vertices). -/
+lemma hulls_unique (hH : ∀ i, IsHull (O i) (n i) (H i)) (hH' : ∀ i, IsHull (O i) (n' i) (H' i)) :
+    n = n' ∧ ∀ i, ∀ j ≤ n i, H i j = H' i j :=
+  ⟨funext fun i => ((hH i).unique (hH' i)).1, fun i => ((hH i).unique (hH' i)).2⟩
+
+lemma slope_congr {n : ℕ} {H H' : ℕ → ℕ × ℝ} (h : ∀ j ≤ n, H j = H' j) {e : ℕ} (he : e < n) :
+    slope H e = slope H' e := by
+  unfold slope
+  rw [h e he.le, h (e + 1) he]
+
+lemma sum_posOf (lyr : ℕ → Fin m) (k : ℕ) : ∑ i, posOf lyr k i = k := by
+  induction k with
+  | zero => simp [posOf_zero]
+  | succ k ih =>
+    simp_rw [posOf_succ]
+    rw [Finset.sum_add_distrib, ih]
+    simp
+
+/-- The number of steps of a greedy chain is `∑ n_i`. -/
+lemma IsChain.S_eq (hc : IsChain n H S lyr) : S = ∑ i, n i := by
+  rw [← sum_posOf lyr S]
+  exact Finset.sum_congr rfl fun i _ => hc.full i
+
+lemma stepSl_of_eq {k : ℕ} {i : Fin m} (hk : lyr k = i) :
+    stepSl H lyr k = slope (H i) (posOf lyr k i) := by
+  subst hk
+  rfl
+
+lemma posOf_lt_of_lt {a b : ℕ} {i : Fin m} (ha : lyr a = i) (hab : a < b) :
+    posOf lyr a i < posOf lyr b i := by
+  have h1 := posOf_succ lyr a i
+  rw [_root_.if_pos ha] at h1
+  have := posOf_mono lyr i (show a + 1 ≤ b by omega)
+  omega
+
+/-- The number of edges (over all layers) of slope `≥ t`. -/
+noncomputable def edgeCount (n : Fin m → ℕ) (H : Fin m → ℕ → ℕ × ℝ) (t : ℝ) : ℕ :=
+  ∑ i, ((range (n i)).filter fun e => t ≤ slope (H i) e).card
+
+/-- The number of greedy steps of slope `≥ t` does not depend on the order. -/
+lemma count_steps (hc : IsChain n H S lyr) (t : ℝ) :
+    ((range S).filter fun k => t ≤ stepSl H lyr k).card = edgeCount n H t := by
+  rw [Finset.card_eq_sum_card_fiberwise (f := lyr) (t := univ) (fun _ _ => mem_univ _)]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  refine Finset.card_bij (fun k _ => posOf lyr k i) ?_ ?_ ?_
+  · intro k hk
+    simp only [mem_filter, mem_range] at hk ⊢
+    obtain ⟨⟨hkS, ht⟩, hki⟩ := hk
+    have hr := hc.room k hkS
+    rw [hki] at hr
+    rw [stepSl_of_eq hki] at ht
+    exact ⟨hr, ht⟩
+  · intro a ha b hb hab
+    simp only [mem_filter] at ha hb
+    rcases lt_trichotomy a b with h | h | h
+    · exact absurd hab (posOf_lt_of_lt ha.2 h).ne
+    · exact h
+    · exact absurd hab (posOf_lt_of_lt hb.2 h).ne'
+  · intro e he
+    simp only [mem_filter, mem_range] at he
+    obtain ⟨j, -, hjS, hji, hje⟩ := exists_next lyr i 0 e S (Nat.zero_le S)
+      (by rw [posOf_zero]; exact Nat.zero_le _) (by rw [hc.full i]; exact he.1)
+    refine ⟨j, ?_, hje⟩
+    simp only [mem_filter, mem_range]
+    refine ⟨⟨hjS, ?_⟩, hji⟩
+    rw [stepSl_of_eq hji, hje]
+    exact he.2
+
+lemma lt_card_iff {a : ℕ → ℝ} {S : ℕ} (ha : ∀ k k', k ≤ k' → k' < S → a k' ≤ a k) {k : ℕ}
+    (hk : k < S) (t : ℝ) :
+    t ≤ a k ↔ k < ((range S).filter fun j => t ≤ a j).card := by
+  constructor
+  · intro ht
+    have hsub : range (k + 1) ⊆ (range S).filter fun j => t ≤ a j := by
+      intro j hj
+      rw [mem_range] at hj
+      rw [mem_filter, mem_range]
+      exact ⟨by omega, ht.trans (ha j k (by omega) hk)⟩
+    have := Finset.card_le_card hsub
+    simp at this
+    omega
+  · intro hlt
+    by_contra hnot
+    push Not at hnot
+    have hsub : ((range S).filter fun j => t ≤ a j) ⊆ range k := by
+      intro j hj
+      rw [mem_filter, mem_range] at hj
+      rw [mem_range]
+      by_contra hjk
+      push Not at hjk
+      have := ha k j hjk hj.1
+      linarith [hj.2]
+    have := Finset.card_le_card hsub
+    simp at this
+    omega
+
+/-- Two sequences non-increasing on `[0, S)` with the same counting function are equal. -/
+lemma seq_eq_of_count {a b : ℕ → ℝ} {S : ℕ} (ha : ∀ k k', k ≤ k' → k' < S → a k' ≤ a k)
+    (hb : ∀ k k', k ≤ k' → k' < S → b k' ≤ b k)
+    (hcnt : ∀ t, ((range S).filter fun j => t ≤ a j).card =
+      ((range S).filter fun j => t ≤ b j).card) {k : ℕ} (hk : k < S) : a k = b k := by
+  apply le_antisymm
+  · exact (lt_card_iff hb hk (a k)).2 (by
+      rw [← hcnt (a k)]; exact (lt_card_iff ha hk (a k)).1 le_rfl)
+  · exact (lt_card_iff ha hk (b k)).2 (by
+      rw [hcnt (b k)]; exact (lt_card_iff hb hk (b k)).1 le_rfl)
+
+/-- **The step slopes are determined by the layers.** For any hulls and any greedy orders
+(tie-breaking), the number of steps and the sequence `lam_1 ≥ ... ≥ lam_S` coincide: it is the
+non-increasing arrangement of the multiset of all hull-edge slopes. -/
+theorem chain_slopes_unique (hH : ∀ i, IsHull (O i) (n i) (H i))
+    (hH' : ∀ i, IsHull (O i) (n' i) (H' i)) (hc : IsChain n H S lyr)
+    (hc' : IsChain n' H' S' lyr') :
+    S = S' ∧ ∀ k < S, stepSl H lyr k = stepSl H' lyr' k := by
+  obtain ⟨hn, hHH⟩ := hulls_unique hH hH'
+  subst hn
+  have hS : S = S' := hc.S_eq.trans hc'.S_eq.symm
+  subst hS
+  refine ⟨rfl, fun k hk => seq_eq_of_count (a := stepSl H lyr) (b := stepSl H' lyr')
+    (fun k k' h h' => hc.anti' h h') (fun k k' h h' => hc'.anti' h h') ?_ hk⟩
+  intro t
+  rw [count_steps hc, count_steps hc']
+  unfold edgeCount
+  refine Finset.sum_congr rfl fun i _ => ?_
+  congr 1
+  apply Finset.filter_congr
+  intro e he
+  rw [mem_range] at he
+  rw [slope_congr (hHH i) he]
+
+/-- `lam_{k+1}` (with `lam_{S+1} = 0`) is determined by the layers, for every `k`. -/
+theorem chain_lamNext_unique (hH : ∀ i, IsHull (O i) (n i) (H i))
+    (hH' : ∀ i, IsHull (O i) (n' i) (H' i)) (hc : IsChain n H S lyr)
+    (hc' : IsChain n' H' S' lyr') (k : ℕ) :
+    lamNext H lyr S k = lamNext H' lyr' S' k := by
+  obtain ⟨hS, hsl⟩ := chain_slopes_unique hH hH' hc hc'
+  subst hS
+  unfold lamNext
+  split_ifs with h
+  · exact hsl k h
+  · rfl
+
+/-- A state index `k` is *tie-free* when it does not lie inside a block of equal step slopes:
+`k = 0`, `k = S`, or `lam_{k+1} < lam_k` strictly. -/
+def Clean (H : Fin m → ℕ → ℕ × ℝ) (lyr : ℕ → Fin m) (S k : ℕ) : Prop :=
+  k = 0 ∨ k = S ∨ stepSl H lyr k < stepSl H lyr (k - 1)
+
+lemma stepSl_le_lamNext (hc : IsChain n H S lyr) {k j : ℕ} (hkj : k ≤ j) (hj : j < S) :
+    stepSl H lyr j ≤ lamNext H lyr S k := by
+  have hkS : k < S := by omega
+  unfold lamNext
+  rw [_root_.if_pos hkS]
+  exact hc.anti' hkj hj
+
+lemma lamNext_lt_stepSl (hH : ∀ i, IsHull (O i) (n i) (H i)) (hc : IsChain n H S lyr) {k j : ℕ}
+    (hk : k ≤ S) (hcl : Clean H lyr S k) (hj : j < k) :
+    lamNext H lyr S k < stepSl H lyr j := by
+  by_cases hkS : k < S
+  · have hL : lamNext H lyr S k = stepSl H lyr k := by simp [lamNext, hkS]
+    rw [hL]
+    rcases hcl with h | h | h
+    · omega
+    · omega
+    · exact h.trans_le (hc.anti' (by omega) (by omega))
+  · have hL : lamNext H lyr S k = 0 := by simp [lamNext, hkS]
+    rw [hL]
+    exact stepSl_pos hH hc (by omega)
+
+/-- At a tie-free index, the position of every layer is the number of its edges with slope
+strictly above `lam_{k+1}`; so the state depends only on the hulls and `lam_{k+1}`. -/
+lemma posOf_cut (hH : ∀ i, IsHull (O i) (n i) (H i)) (hc : IsChain n H S lyr) {k : ℕ}
+    (hk : k ≤ S) (hcl : Clean H lyr S k) (i : Fin m) :
+    posOf lyr k i =
+      ((range (n i)).filter fun e => lamNext H lyr S k < slope (H i) e).card := by
+  have hset : ((range (n i)).filter fun e => lamNext H lyr S k < slope (H i) e) =
+      range (posOf lyr k i) := by
+    ext e
+    simp only [mem_filter, mem_range]
+    constructor
+    · rintro ⟨he, hlt⟩
+      obtain ⟨j, -, hjS, hji, hje⟩ := exists_next lyr i 0 e S (Nat.zero_le S)
+        (by rw [posOf_zero]; exact Nat.zero_le _) (by rw [hc.full i]; exact he)
+      have hjk : j < k := by
+        by_contra hjk
+        push Not at hjk
+        have := stepSl_le_lamNext hc hjk hjS
+        rw [stepSl_of_eq hji, hje] at this
+        linarith
+      have := posOf_mono lyr i (Nat.succ_le_of_lt hjk)
+      rw [posOf_succ, _root_.if_pos hji, hje] at this
+      omega
+    · intro he
+      refine ⟨lt_of_lt_of_le he (hc.pos_le hk i), ?_⟩
+      obtain ⟨j, -, hjk, hji, hje⟩ := exists_next lyr i 0 e k (Nat.zero_le k)
+        (by rw [posOf_zero]; exact Nat.zero_le _) he
+      rw [← hje, ← stepSl_of_eq hji]
+      exact lamNext_lt_stepSl hH hc hk hcl hjk
+  rw [hset, card_range]
+
+/-- **The greedy states at tie-free indices are determined by the layers.** For any hull
+witnesses and any greedy orders, if `k` is tie-free (`lam_{k+1} < lam_k`, or `k ∈ {0, S}`) then the
+positions, the selection `x^k`, and `C_k`, `D_k` agree. -/
+theorem chain_state_unique (hH : ∀ i, IsHull (O i) (n i) (H i))
+    (hH' : ∀ i, IsHull (O i) (n' i) (H' i)) (hc : IsChain n H S lyr)
+    (hc' : IsChain n' H' S' lyr') {k : ℕ} (hk : k ≤ S) (hcl : Clean H lyr S k) :
+    S = S' ∧ Clean H' lyr' S' k ∧ (∀ i, posOf lyr k i = posOf lyr' k i) ∧
+      stateSel H lyr k = stateSel H' lyr' k ∧ stC H lyr k = stC H' lyr' k ∧
+      stD H lyr k = stD H' lyr' k := by
+  obtain ⟨hn, hHH⟩ := hulls_unique hH hH'
+  subst hn
+  obtain ⟨hS, hsl⟩ := chain_slopes_unique hH hH' hc hc'
+  have hl := chain_lamNext_unique hH hH' hc hc'
+  subst hS
+  have hcl' : Clean H' lyr' S k := by
+    by_cases hkS : k < S
+    · rcases hcl with h | h | h
+      · exact Or.inl h
+      · exact Or.inr (Or.inl h)
+      · refine Or.inr (Or.inr ?_)
+        rw [← hsl k hkS, ← hsl (k - 1) (by omega)]
+        exact h
+    · exact Or.inr (Or.inl (by omega))
+  have hpos : ∀ i, posOf lyr k i = posOf lyr' k i := by
+    intro i
+    rw [posOf_cut hH hc hk hcl i, posOf_cut hH' hc' hk hcl' i, hl k]
+    congr 1
+    apply Finset.filter_congr
+    intro e he
+    rw [mem_range] at he
+    rw [slope_congr (hHH i) he]
+  have hstate : stateSel H lyr k = stateSel H' lyr' k := by
+    funext i
+    unfold stateSel
+    rw [← hpos i]
+    exact hHH i _ (hc.pos_le hk i)
+  exact ⟨rfl, hcl', hpos, hstate, by unfold stC; rw [hstate], by unfold stD; rw [hstate]⟩
+
+/-- **A bracketing state with tie-free ends is determined by the layers.** If `C_k ≤ B < C_{k+1}`
+in one chain and both `k` and `k+1` (when `k < S`) are tie-free, then the same `k` brackets `B` in
+any other chain over any other hull witnesses, with the same `D_k`, `C_k` and `L(B)`. -/
+theorem bracket_unique (hH : ∀ i, IsHull (O i) (n i) (H i))
+    (hH' : ∀ i, IsHull (O i) (n' i) (H' i)) (hc : IsChain n H S lyr)
+    (hc' : IsChain n' H' S' lyr') {k B : ℕ} (hk : k ≤ S) (hcl : Clean H lyr S k)
+    (hcl1 : k < S → Clean H lyr S (k + 1)) (hCk : stC H lyr k ≤ B)
+    (hnext : k < S → B < stC H lyr (k + 1)) :
+    k ≤ S' ∧ stC H' lyr' k ≤ B ∧ (k < S' → B < stC H' lyr' (k + 1)) ∧
+      stC H' lyr' k = stC H lyr k ∧ stD H' lyr' k = stD H lyr k ∧
+      dualL H' lyr' S' k B = dualL H lyr S k B := by
+  obtain ⟨hS, -, -, -, hC, hD⟩ := chain_state_unique hH hH' hc hc' hk hcl
+  subst hS
+  have hl := chain_lamNext_unique hH hH' hc hc' k
+  refine ⟨hk, by rw [← hC]; exact hCk, fun hks => ?_, hC.symm, hD.symm, ?_⟩
+  · obtain ⟨-, -, -, -, hC1, -⟩ := chain_state_unique hH hH' hc hc' (Nat.succ_le_of_lt hks)
+      (hcl1 hks)
+    rw [← hC1]
+    exact hnext hks
+  · unfold dualL
+    rw [← hC, ← hD, ← hl]
+
+end HullUnique
+
+/-! ## The dual bound `L(B)` is the Lagrangian dual optimum -/
+
+section DualOpt
+
+variable {m : ℕ} {O : Fin m → Finset (ℕ × ℝ)} {n : Fin m → ℕ} {H : Fin m → ℕ → ℕ × ℝ}
+  {S : ℕ} {lyr : ℕ → Fin m}
+
+/-- The Lagrangian value `min_x (D(x) + lam (C(x) - B))` over all selections of `O`. -/
+noncomputable def lagMin (O : Fin m → Finset (ℕ × ℝ)) (lam : ℝ) (B : ℕ) : ℝ :=
+  ⨅ x : {x // x ∈ sel O}, (dist x.1 + lam * ((cost x.1 : ℝ) - B))
+
+lemma lagMin_le {x : Sel m} (hx : x ∈ sel O) (lam : ℝ) (B : ℕ) :
+    lagMin O lam B ≤ dist x + lam * ((cost x : ℝ) - B) :=
+  ciInf_le (f := fun z : {x // x ∈ sel O} => dist z.1 + lam * ((cost z.1 : ℝ) - B))
+    (Set.finite_range _).bddBelow (⟨x, hx⟩ : {x // x ∈ sel O})
+
+lemma lagMin_eq {x : Sel m} (hx : x ∈ sel O) {lam : ℝ} {B : ℕ}
+    (hmin : ∀ y ∈ sel O, dist x + lam * ((cost x : ℝ) - B) ≤ dist y + lam * ((cost y : ℝ) - B)) :
+    lagMin O lam B = dist x + lam * ((cost x : ℝ) - B) := by
+  have : Nonempty {x // x ∈ sel O} := ⟨⟨x, hx⟩⟩
+  exact le_antisymm (lagMin_le hx lam B) (le_ciInf fun z => hmin z.1 z.2)
+
+/-- The Lagrangian dual optimum `max_{lam ≥ 0} min_x (D(x) + lam (C(x) - B))`, defined from the
+layers alone. -/
+noncomputable def dualOpt (O : Fin m → Finset (ℕ × ℝ)) (B : ℕ) : ℝ :=
+  sSup (Set.range fun lam : {l : ℝ // 0 ≤ l} => lagMin O lam.1 B)
+
+/-- **`L(B)` is the Lagrangian dual optimum.** For a bracketing state `k` (`C_k ≤ B`, and
+`B < C_{k+1}` if `k < S`) of any hull witnesses and any greedy order, `L(B) = D_k - (B - C_k)
+lam_{k+1}` is the largest value of `lam ↦ min_x (D(x) + lam (C(x) - B))` over `lam ≥ 0`
+(attained at `lam_{k+1}`). -/
+theorem dualL_isGreatest (hH : ∀ i, IsHull (O i) (n i) (H i)) (hc : IsChain n H S lyr) {k B : ℕ}
+    (hk : k ≤ S) (hCk : stC H lyr k ≤ B) (hnext : k < S → B < stC H lyr (k + 1)) :
+    IsGreatest (Set.range fun lam : {l : ℝ // 0 ≤ l} => lagMin O lam.1 B)
+      (dualL H lyr S k B) := by
+  have hCkR : (stC H lyr k : ℝ) ≤ B := by exact_mod_cast hCk
+  have hlam := lamNext_nonneg hH hc k
+  have hx := stateSel_mem hH hc hk
+  constructor
+  · refine ⟨⟨lamNext H lyr S k, hlam⟩, ?_⟩
+    show lagMin O (lamNext H lyr S k) B = dualL H lyr S k B
+    have hmin : ∀ y ∈ sel O,
+        dist (stateSel H lyr k) + lamNext H lyr S k * ((cost (stateSel H lyr k) : ℝ) - B) ≤
+          dist y + lamNext H lyr S k * ((cost y : ℝ) - B) := by
+      intro y hy
+      have := lemma_L_next hH hc hk y hy
+      unfold stD stC at this
+      linarith
+    rw [lagMin_eq hx hmin]
+    unfold dualL stD stC
+    ring
+  · rintro r ⟨⟨lam, hl0⟩, rfl⟩
+    show lagMin O lam B ≤ dualL H lyr S k B
+    have h1 : lagMin O lam B ≤ stD H lyr k + lam * ((stC H lyr k : ℝ) - B) :=
+      lagMin_le hx lam B
+    rcases Nat.lt_or_ge k S with hks | hks
+    · obtain ⟨hlt, hrel⟩ := step_relation hH hc hks
+      have hx1 := stateSel_mem hH hc (Nat.succ_le_of_lt hks)
+      have h2 : lagMin O lam B ≤ stD H lyr (k + 1) + lam * ((stC H lyr (k + 1) : ℝ) - B) :=
+        lagMin_le hx1 lam B
+      have hL : lamNext H lyr S k = stepSl H lyr k := by simp [lamNext, hks]
+      have hB1 : (B : ℝ) ≤ stC H lyr (k + 1) := by exact_mod_cast (hnext hks).le
+      unfold dualL
+      rw [hL]
+      rcases le_total (stepSl H lyr k) lam with hle | hle
+      · have := mul_nonneg (sub_nonneg.2 hle) (sub_nonneg.2 hCkR)
+        nlinarith
+      · have := mul_nonneg (sub_nonneg.2 hle) (sub_nonneg.2 hB1)
+        nlinarith
+    · have hL : lamNext H lyr S k = 0 := by simp [lamNext, Nat.not_lt.2 hks]
+      unfold dualL
+      rw [hL]
+      have := mul_nonneg hl0 (sub_nonneg.2 hCkR)
+      nlinarith
+
+/-- `L(B) = dualOpt O B` for every bracketing state of every hull witness and greedy order. -/
+theorem dualL_eq_dualOpt (hH : ∀ i, IsHull (O i) (n i) (H i)) (hc : IsChain n H S lyr) {k B : ℕ}
+    (hk : k ≤ S) (hCk : stC H lyr k ≤ B) (hnext : k < S → B < stC H lyr (k + 1)) :
+    dualL H lyr S k B = dualOpt O B :=
+  (dualL_isGreatest hH hc hk hCk hnext).csSup_eq.symm
+
+/-- **The certificate's lower bound `L(B)` is independent of the hull witness and of the
+tie-breaking order**, and of the bracketing state chosen. -/
+theorem dualL_independent {n' : Fin m → ℕ} {H' : Fin m → ℕ → ℕ × ℝ} {S' : ℕ}
+    {lyr' : ℕ → Fin m} (hH : ∀ i, IsHull (O i) (n i) (H i)) (hc : IsChain n H S lyr)
+    (hH' : ∀ i, IsHull (O i) (n' i) (H' i)) (hc' : IsChain n' H' S' lyr') {k k' B : ℕ}
+    (hk : k ≤ S) (hCk : stC H lyr k ≤ B) (hnext : k < S → B < stC H lyr (k + 1))
+    (hk' : k' ≤ S') (hCk' : stC H' lyr' k' ≤ B) (hnext' : k' < S' → B < stC H' lyr' (k' + 1)) :
+    dualL H lyr S k B = dualL H' lyr' S' k' B := by
+  rw [dualL_eq_dualOpt hH hc hk hCk hnext, dualL_eq_dualOpt hH' hc' hk' hCk' hnext']
+
+end DualOpt
+
+/-! ## Tie-breaking: the bracketing `D_k` is not independent -/
+
+noncomputable section TieExample
+
+def tA : List (ℕ × ℝ) := [(0, 3), (1, 1)]
+def tB : List (ℕ × ℝ) := [(0, 5), (2, 1)]
+def tO : Fin 2 → Finset (ℕ × ℝ) := ![tA.toFinset, tB.toFinset]
+def tH : Fin 2 → ℕ → ℕ × ℝ := ![lv tA, lv tB]
+def tn : Fin 2 → ℕ := ![1, 1]
+def tlyr1 : ℕ → Fin 2 := fun k => [0, 1].getD k 0
+def tlyr2 : ℕ → Fin 2 := fun k => [1, 0].getD k 0
+
+lemma t_hull : ∀ i, IsHull (tO i) (tn i) (tH i) := by
+  refine Fin.forall_fin_two.2 ⟨?_, ?_⟩
+  · show IsHull tA.toFinset 1 (lv tA)
+    refine isHull_of_list tA (by simp [tA]) ?_ ?_ ?_
+    · intro j hj; interval_cases j; norm_num [lv, tA]
+    · intro j hj; interval_cases j; norm_num [lv, tA]
+    · intro e e' hee he'
+      interval_cases e'; interval_cases e; exact le_rfl
+  · show IsHull tB.toFinset 1 (lv tB)
+    refine isHull_of_list tB (by simp [tB]) ?_ ?_ ?_
+    · intro j hj; interval_cases j; norm_num [lv, tB]
+    · intro j hj; interval_cases j; norm_num [lv, tB]
+    · intro e e' hee he'
+      interval_cases e'; interval_cases e; exact le_rfl
+
+lemma t_steps : stepSl tH tlyr1 0 = 2 ∧ stepSl tH tlyr1 1 = 2 ∧ stepSl tH tlyr2 0 = 2 ∧
+    stepSl tH tlyr2 1 = 2 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have h1 : posOf tlyr1 0 (tlyr1 0) = 0 := by decide
+    have h2 : tlyr1 0 = 0 := by decide
+    unfold stepSl; rw [h1, h2]; norm_num [slope, tH, lv, tA]
+  · have h1 : posOf tlyr1 1 (tlyr1 1) = 0 := by decide
+    have h2 : tlyr1 1 = 1 := by decide
+    unfold stepSl; rw [h1, h2]; norm_num [slope, tH, lv, tB]
+  · have h1 : posOf tlyr2 0 (tlyr2 0) = 0 := by decide
+    have h2 : tlyr2 0 = 1 := by decide
+    unfold stepSl; rw [h1, h2]; norm_num [slope, tH, lv, tB]
+  · have h1 : posOf tlyr2 1 (tlyr2 1) = 0 := by decide
+    have h2 : tlyr2 1 = 0 := by decide
+    unfold stepSl; rw [h1, h2]; norm_num [slope, tH, lv, tA]
+
+lemma t_chain1 : IsChain tn tH 2 tlyr1 := by
+  obtain ⟨e0, e1, -, -⟩ := t_steps
+  refine ⟨?_, ?_, ?_⟩
+  · intro k hk; interval_cases k <;> decide
+  · intro k hk
+    have : k = 0 := by omega
+    subst this
+    simp [e0, e1]
+  · intro i; fin_cases i <;> decide
+
+lemma t_chain2 : IsChain tn tH 2 tlyr2 := by
+  obtain ⟨-, -, e0, e1⟩ := t_steps
+  refine ⟨?_, ?_, ?_⟩
+  · intro k hk; interval_cases k <;> decide
+  · intro k hk
+    have : k = 0 := by omega
+    subst this
+    simp [e0, e1]
+  · intro i; fin_cases i <;> decide
+
+lemma t_opt : OPT tO 1 = ((6 : ℝ) : WithTop ℝ) := by
+  refine opt_eq_of (x := (![(1, 1), (0, 5)] : Sel 2)) ?_ ?_ ?_ ?_
+  · rw [sel, Fintype.mem_piFinset]; intro i; fin_cases i <;> simp [tO, tA, tB]
+  · simp [cost, Fin.sum_univ_two]
+  · simp [dist, Fin.sum_univ_two]; norm_num
+  · intro y hy hyB
+    rw [sel, Fintype.mem_piFinset] at hy
+    have h0 := hy 0
+    have h1 := hy 1
+    simp [tO, tA, tB] at h0 h1
+    rcases h0 with h0 | h0 <;> rcases h1 with h1 | h1 <;>
+      simp [cost, dist, Fin.sum_univ_two, h0, h1] at hyB ⊢ <;> norm_num
+
+/-- **Ties in the greedy order change `D_k`, not `L(B)`.** Layers `[(0,3),(1,1)]` and
+`[(0,5),(2,1)]` have hulls with both edge slopes `2`, so both orders `0, 1` and `1, 0` are greedy
+chains. For `B = 1` the first chain brackets `B` by state 1 (`C_1 = 1`, `D_1 = 6`), the second by
+state 0 (`D_0 = 8`); state 1 itself differs (`(C_1, D_1) = (1, 6)` versus `(2, 4)`). Both give
+`L(1) = 6 = OPT(1)`, and the slope sequence is `(2, 2)` in both. -/
+theorem tie_breaking_example :
+    (∀ i, IsHull (tO i) (tn i) (tH i)) ∧ IsChain tn tH 2 tlyr1 ∧ IsChain tn tH 2 tlyr2 ∧
+    (stepSl tH tlyr1 0 = 2 ∧ stepSl tH tlyr1 1 = 2 ∧ stepSl tH tlyr2 0 = 2 ∧
+      stepSl tH tlyr2 1 = 2) ∧
+    (stC tH tlyr1 1 = 1 ∧ stD tH tlyr1 1 = 6) ∧ (stC tH tlyr2 1 = 2 ∧ stD tH tlyr2 1 = 4) ∧
+    (stC tH tlyr1 1 ≤ 1 ∧ 1 < stC tH tlyr1 2) ∧ (stC tH tlyr2 0 ≤ 1 ∧ 1 < stC tH tlyr2 1) ∧
+    stD tH tlyr1 1 = 6 ∧ stD tH tlyr2 0 = 8 ∧
+    dualL tH tlyr1 2 1 1 = 6 ∧ dualL tH tlyr2 2 0 1 = 6 ∧ OPT tO 1 = ((6 : ℝ) : WithTop ℝ) := by
+  have a10 : posOf tlyr1 1 0 = 1 := by decide
+  have a11 : posOf tlyr1 1 1 = 0 := by decide
+  have a20 : posOf tlyr1 2 0 = 1 := by decide
+  have a21 : posOf tlyr1 2 1 = 1 := by decide
+  have b00 : posOf tlyr2 0 0 = 0 := by decide
+  have b01 : posOf tlyr2 0 1 = 0 := by decide
+  have b10 : posOf tlyr2 1 0 = 0 := by decide
+  have b11 : posOf tlyr2 1 1 = 1 := by decide
+  obtain ⟨e0, e1, e2, e3⟩ := t_steps
+  refine ⟨t_hull, t_chain1, t_chain2, ⟨e0, e1, e2, e3⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩,
+    ⟨?_, ?_⟩, ?_, ?_, ?_, ?_, t_opt⟩
+  · simp [stC, cost, stateSel, Fin.sum_univ_two, a10, a11, tH, lv, tA, tB]
+  · simp [stD, dist, stateSel, Fin.sum_univ_two, a10, a11, tH, lv, tA, tB]; norm_num
+  · simp [stC, cost, stateSel, Fin.sum_univ_two, b10, b11, tH, lv, tA, tB]
+  · simp [stD, dist, stateSel, Fin.sum_univ_two, b10, b11, tH, lv, tA, tB]; norm_num
+  · simp [stC, cost, stateSel, Fin.sum_univ_two, a10, a11, tH, lv, tA, tB]
+  · simp [stC, cost, stateSel, Fin.sum_univ_two, a20, a21, tH, lv, tA, tB]
+  · simp [stC, cost, stateSel, Fin.sum_univ_two, b00, b01, tH, lv, tA, tB]
+  · simp [stC, cost, stateSel, Fin.sum_univ_two, b10, b11, tH, lv, tA, tB]
+  · simp [stD, dist, stateSel, Fin.sum_univ_two, a10, a11, tH, lv, tA, tB]; norm_num
+  · simp [stD, dist, stateSel, Fin.sum_univ_two, b00, b01, tH, lv, tA, tB]; norm_num
+  · unfold dualL lamNext
+    have hl : (if 1 < 2 then stepSl tH tlyr1 1 else 0) = 2 := by simp [e1]
+    rw [hl]
+    simp [stC, stD, cost, dist, stateSel, Fin.sum_univ_two, a10, a11, tH, lv, tA, tB]
+    norm_num
+  · unfold dualL lamNext
+    have hl : (if 0 < 2 then stepSl tH tlyr2 0 else 0) = 2 := by simp [e2]
+    rw [hl]
+    simp [stC, stD, cost, dist, stateSel, Fin.sum_univ_two, b00, b01, tH, lv, tA, tB]
+    norm_num
+
+end TieExample
+
 end Formal.Stats.BitAllocation

@@ -71,6 +71,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Integer bit allocation as a multiple-choice knapsack: exactness conditions for the Lagrangian greedy and a computable gap certificate](results/mixed-precision-bit-allocation/PROOF.md) | proof-draft | complete |
+| [Interaction-aware certified bounds for mixed-precision bit allocation: a quadratic multiple-choice knapsack with exact positive-semidefinite certificates](results/bit-allocation-interactions/PROOF.md) | proof-draft | supporting-lemmas |
 
 ## Combinatorics
 
@@ -139,6 +140,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | Result | Status | Formalization |
 |---|---|---|
 | [Dispersion obstructions to spherical separation, a simplex pairwise-span bound, minimum enclosing ball uniqueness, and bipartite cover weak duality](results/spherical-epitope-separation/PROOF.md) | proof-draft | complete |
+| [The kissing number in dimension 3 is 12: a Delsarte linear program with a Gram-determinant cap analysis](results/kissing-number-three/PROOF.md) | proof-draft | complete |
 
 ## Discrete inverse problems
 
@@ -194,6 +196,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [Exact register requirements for a fixed one-shot DAG](results/one-shot-registers/PROOF.md) | proof-draft | none |
 | [A seven-vertex DAG on which no visit rule bounds the pebbling number exactly](results/dag-visit-bound-gap/PROOF.md) | finite-verification | none |
 | [Series decomposition of black pebbling and the pebbling number of stacked transformer DAGs](results/transformer-dag-pebbling/PROOF.md) | proof-draft | complete |
+| [Exact series reduction for black pebbling with recomputation, and series-parallel DAGs](results/sp-recompute-pebbling/PROOF.md) | proof-draft | complete |
 
 ## Linear algebra
 
@@ -276,6 +279,7 @@ Generated from [catalogue.json](catalogue.json). Status describes the main state
 | [InfoNCE lower bound on mutual information (finite), with elementary alignment-uniformity, EWC-quadratic, KV-cache and attention-sink identities](results/contrastive-ewc-kv-barriers/PROOF.md) | proof-draft | complete |
 | [e-LOND on a reused panel: validity under adaptive queries with one-bit feedback](results/elond-adaptive-reuse/PROOF.md) | proof-draft | complete |
 | [A computable per-sample certificate for approximate leave-one-out in L2-penalised multinomial logistic regression](results/certified-alo-multinomial/PROOF.md) | proof-draft | complete |
+| [A verified floating-point path for the certified approximate leave-one-out theorem: a-posteriori rational verification of float64 approximations](results/certified-alo-float/PROOF.md) | proof-draft | complete |
 
 ## Matroid theory
 

@@ -16,7 +16,7 @@ Formalization is a separate field: `none`, `supporting-lemmas`, or `complete`. C
 
 ## Python checks
 
-Use a fresh Python 3.12+ virtual environment and `python -m pip install -e .`. SymPy is pinned to 1.14.0 and mpmath, used for rigorous interval arithmetic, to 1.3.0. No customized package fork or external dataset is required. Certificate computations use Fraction, integers, integer roots and (for transcendental quantities) mpmath interval arithmetic rather than floating-point equality tests. Any float comparison with a tolerance is a sanity check, not a certificate.
+Use a fresh Python 3.12+ virtual environment and `python -m pip install -e .`. SymPy is pinned to 1.14.0, mpmath, used for rigorous interval arithmetic, to 1.3.0, and NumPy to 2.5.5. NumPy only computes floating-point candidates (for example the float64 approximations that `solved/certified_alo_float.py` verifies, and certificate searches); every certificate is then checked in exact arithmetic. No customized package fork or external dataset is required. Certificate computations use Fraction, integers, integer roots and (for transcendental quantities) mpmath interval arithmetic rather than floating-point equality tests. Any float comparison with a tolerance is a sanity check, not a certificate.
 
 ```sh
 python -m scripts.check_catalogue

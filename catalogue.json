@@ -9646,6 +9646,33 @@
         "status": "complete",
         "files": [
           "formal/Formal/Stats/TransformerPebbling.lean",
+          "formal/Formal/Stats/TransformerPebbling/Census.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusCheck1.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusCheck2.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusCheck3.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusCheck4.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusChecks.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusComplete.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusData.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusDers.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusDersU1.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusDersU2.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusDersU3.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusDersU4.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusDistinct.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusFinal.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusGlue.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusGlueData.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusInv.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusKeys.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusKeysU1.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusKeysU2.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusKeysU3.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusKeysU4.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusRealize.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusRows.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusRowsU1.lean",
+          "formal/Formal/Stats/TransformerPebbling/CensusRowsU2.lean",
           "formal/Formal/Stats/TransformerPebbling/Cut.lean",
           "formal/Formal/Stats/TransformerPebbling/Decomp.lean",
           "formal/Formal/Stats/TransformerPebbling/Decomp2.lean",
@@ -9664,7 +9691,7 @@
           "formal/Formal/Stats/TransformerPebbling/Strict.lean",
           "formal/Formal/Stats/TransformerPebbling/Transformer.lean"
         ],
-        "scope": "Lemmas A and A-prime, Results 1-4 for all L, H >= 1 (series sandwich, one-shot decomposition, residual chains, the exact recompute and one-shot pebbling numbers of T(L,H) with and without sliding) and the strictness examples of Result 1 are formalized; for T(2,1) only p_s(G2) <= 3 is proved, which suffices for strictness. Result 5 (finite census), Results 6-7, and the norm/MLP and weighted variants are not formalized.",
+        "scope": "Lemmas A and A-prime, Results 1-4 for all L, H >= 1 (series sandwich, one-shot decomposition, residual chains, the exact recompute and one-shot pebbling numbers of T(L,H) with and without sliding) and the strictness examples of Result 1 are formalized; for T(2,1) only p_s(G2) <= 3 is proved, which suffices for strictness. Result 5 is kernel-certified for the 1397 two-terminal series-parallel terms with at most 9 edge leaves (exact recompute and one-shot numbers in both conventions, 278 recompute gains, completeness, realizability and pairwise non-isomorphism); that every simple series-parallel DAG with at most 9 edges arises from such a term is not formalized. Result 5 beyond that, Results 6-7, and the norm/MLP and weighted variants are not formalized.",
         "theorems": [
           "Formal.Stats.TransformerPebbling.transformer_pebbling_slide",
           "Formal.Stats.TransformerPebbling.transformer_pebbling_noslide",
@@ -9693,7 +9720,17 @@
           "Formal.Stats.TransformerPebbling.transformer_singleSink",
           "Formal.Stats.TransformerPebbling.pinned_T11",
           "Formal.Stats.TransformerPebbling.strict_upper_T11",
-          "Formal.Stats.TransformerPebbling.strict_lower_T21"
+          "Formal.Stats.TransformerPebbling.strict_lower_T21",
+          "Formal.Stats.TransformerPebbling.Census.census_numbers",
+          "Formal.Stats.TransformerPebbling.Census.census_length",
+          "Formal.Stats.TransformerPebbling.Census.census_gain_slide",
+          "Formal.Stats.TransformerPebbling.Census.census_gain_noslide",
+          "Formal.Stats.TransformerPebbling.Census.census_gain_semantic",
+          "Formal.Stats.TransformerPebbling.Complete.census_complete",
+          "Formal.Stats.TransformerPebbling.Complete.census_realizable",
+          "Formal.Stats.TransformerPebbling.Complete.census_distinct",
+          "Formal.Stats.TransformerPebbling.Complete.key_inv",
+          "Formal.Stats.TransformerPebbling.lb_G2_T21"
         ],
         "statement_correspondence": "results/transformer-dag-pebbling/FORMALIZATION.md"
       },
@@ -9757,9 +9794,15 @@
         "status": "complete",
         "files": [
           "formal/Formal/Stats/NoiseConfounding.lean",
-          "formal/Formal/Stats/NoiseConfounding/Bridge.lean"
+          "formal/Formal/Stats/NoiseConfounding/Bridge.lean",
+          "formal/Formal/Stats/NoiseConfounding/KissingBridge.lean",
+          "formal/Formal/Stats/NoiseConfounding/LOORisk.lean",
+          "formal/Formal/Stats/NoiseConfounding/LOORiskFull.lean",
+          "formal/Formal/Stats/NoiseConfounding/LOORiskL2.lean",
+          "formal/Formal/Stats/NoiseConfounding/LOORiskL2Cs.lean",
+          "formal/Formal/Stats/NoiseConfounding/LOORiskL2EB.lean"
         ],
-        "scope": "Every numbered result (Lemma 0, Prop E, Theorems A-C, T0, T1 with its binomial-tail and birthday terms, D1, D3 (i)-(iii) including both McDiarmid applications, T3, T5, T6, T7) is formalized on general probability spaces, with an i.i.d.-to-kernel bridge so T3 and D3 hold for the i.i.d. sample. The nearest-neighbour in-degree constant is proved as 3^d; the exact kissing numbers 2, 6, 12 are not. Cited rates (D2, O(n^{-2/d})), the normal approximation in T6 (z is an input) and the simulations are not formalized.",
+        "scope": "Every numbered result (Lemma 0, Prop E, Theorems A-C, T0, T1 with its binomial-tail and birthday terms, D1, D3 (i)-(iii) including both McDiarmid applications, T3, T5, T6, T7) is formalized on general probability spaces, with an i.i.d.-to-kernel bridge so T3 and D3 hold for the i.i.d. sample. The nearest-neighbour in-degree constant is proved as 3^d in the main module; the sharp constants 2, 6, 12 for d = 1, 2, 3 come from the entry kissing-number-three through the bridge module KissingBridge.lean (the main D3 theorems are stated for a general bound gamma). Cited rates (D2, O(n^{-2/d})), the normal approximation in T6 (z is an input) and the simulations are not formalized. Results L1-L3 (finite-sample LOO and progressive-validation risk intervals for ridge, empirical Bernstein with Ville, the deployed-model transfer and the two-point lower bound) are formalized; the combination of the progressive-validation interval with the transfer is stated in prose.",
         "theorems": [
           "Formal.Stats.NoiseConfounding.lemma0",
           "Formal.Stats.NoiseConfounding.lemma0_prod",
@@ -9819,7 +9862,33 @@
           "Formal.Stats.NoiseConfounding.plan_pairs_193",
           "Formal.Stats.NoiseConfounding.T7_verdict_valid",
           "Formal.Stats.NoiseConfounding.T7_error_allocation",
-          "Formal.Stats.NoiseConfounding.hoeffding_avg"
+          "Formal.Stats.NoiseConfounding.hoeffding_avg",
+          "Formal.Stats.NoiseConfounding.indeg_le_two_of_dim_one",
+          "Formal.Stats.NoiseConfounding.indeg_le_six_of_dim_two",
+          "Formal.Stats.NoiseConfounding.indeg_le_twelve_of_dim_three",
+          "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_risk_ci",
+          "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_risk_ci_delta",
+          "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_expectation_eq_risk",
+          "Formal.Stats.NoiseConfounding.LOORisk.mcdiarmid_two_sided",
+          "Formal.Stats.NoiseConfounding.LOORisk.ridge_replace_stab",
+          "Formal.Stats.NoiseConfounding.LOORisk.loo_bdd_diff",
+          "Formal.Stats.NoiseConfounding.LOORisk.ridge_remove_stab",
+          "Formal.Stats.NoiseConfounding.LOORisk.ridge_clip_fit_risk_ci",
+          "Formal.Stats.NoiseConfounding.LOORisk.loo_bdd_diff_cs",
+          "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_risk_ci_delta_gen",
+          "Formal.Stats.NoiseConfounding.LOORisk.EB.scalar_ineq",
+          "Formal.Stats.NoiseConfounding.LOORisk.EB.pv_interval",
+          "Formal.Stats.NoiseConfounding.LOORisk.EB.avg_predictor_risk_le",
+          "Formal.Stats.NoiseConfounding.LOORisk.risk_transfer",
+          "Formal.Stats.NoiseConfounding.LOORisk.risk_transfer_avg",
+          "Formal.Stats.NoiseConfounding.LOORisk.two_point_length",
+          "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.fit_risk_ci",
+          "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.fit_risk_ci_delta",
+          "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_risk_ci_delta_cs",
+          "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_risk_ci_delta_csSharp",
+          "Formal.Stats.NoiseConfounding.LOORisk.RidgeSetup.loo_risk_ci_delta_min",
+          "Formal.Stats.NoiseConfounding.LOORisk.EB.Data.eb_interval",
+          "Formal.Stats.NoiseConfounding.LOORisk.EB.Data.ville"
         ],
         "statement_correspondence": "results/noise-misspecification-confounding/FORMALIZATION.md"
       },
@@ -9881,7 +9950,8 @@
         }
       ],
       "dependencies": [
-        "split-leakage-barriers"
+        "split-leakage-barriers",
+        "kissing-number-three"
       ],
       "novelty": "mixed"
     },
@@ -9914,9 +9984,20 @@
           "formal/Formal/Stats/ELONDReuse/GeneralRun.lean",
           "formal/Formal/Stats/ELONDReuse/GeneralThms.lean",
           "formal/Formal/Stats/ELONDReuse/Result3Cert.lean",
-          "formal/Formal/Stats/ELONDReuse/Result3Data.lean"
+          "formal/Formal/Stats/ELONDReuse/Result3Data.lean",
+          "formal/Formal/Stats/ELONDReuse/Continuum.lean",
+          "formal/Formal/Stats/ELONDReuse/ContinuumAnalyst.lean",
+          "formal/Formal/Stats/ELONDReuse/ContinuumAtomless.lean",
+          "formal/Formal/Stats/ELONDReuse/ContinuumBellman.lean",
+          "formal/Formal/Stats/ELONDReuse/ContinuumCert.lean",
+          "formal/Formal/Stats/ELONDReuse/ContinuumConv.lean",
+          "formal/Formal/Stats/ELONDReuse/ContinuumData.lean",
+          "formal/Formal/Stats/ELONDReuse/ContinuumExceeds.lean",
+          "formal/Formal/Stats/ELONDReuse/ContinuumHarm5.lean",
+          "formal/Formal/Stats/ELONDReuse/ContinuumMeas.lean",
+          "formal/Formal/Stats/ELONDReuse/ContinuumSup.lean"
         ],
-        "scope": "Theorems 1, 2 and D and Corollary 1 are formalized on finite spaces and, without an assumed commit-count inequality, on arbitrary probability spaces (with a counterexample showing node e-variables must not be selected by peeking at the current sample); B-symbol feedback; the weight sums; Result 3 exactly for K = 1..8 at n = 8 (K = 5..8 by kernel-checked packed certificates) including the K <= 6 threshold; Result 4 in closed form for all N, K. The finite Theorems 2 and D are proved directly, not derived from the general ones. The continuum K* = 5 numbers and further results A-C are not theorems of PROOF.md and are not formalized.",
+        "scope": "Theorems 1, 2 and D and Corollary 1 are formalized on finite spaces and, without an assumed commit-count inequality, on arbitrary probability spaces (with a counterexample showing node e-variables must not be selected by peeking at the current sample); B-symbol feedback; the weight sums; Result 3 exactly for K = 1..8 at n = 8 (K = 5..8 by kernel-checked packed certificates) including the K <= 6 threshold; Result 4 in closed form for all N, K. The finite Theorems 2 and D are proved directly, not derived from the general ones. The continuum K* = 5 numbers and further results A-C are not theorems of PROOF.md and are not formalized. Continuum worst case: on any probability space FDR <= contValue, on atomless spaces the supremum equals contValue, floor/ceil grid sandwich with an explicit 1/N rate and refinement monotonicity, and kernel-checked thresholds K* = 5 (below alpha for K <= 5, an explicit analyst above alpha for K >= 6) for arah gamma at alpha 1/20 and for harmonic gamma at alpha 1/10 and 1/20. The structure of the optimal policy is not formalized.",
         "theorems": [
           "Formal.Stats.ELONDReuse.fdr_single_panel",
           "Formal.Stats.ELONDReuse.fdr_retire_at_first_commit",
@@ -9967,7 +10048,24 @@
           "Formal.Stats.ELONDReuse.General.Counter.peeking_selection_fails",
           "Formal.Stats.ELONDReuse.General.fdr_single_panel_of_general",
           "Formal.Stats.ELONDReuse.General.fdr_retire_at_first_commit_of_general",
-          "Formal.Stats.ELONDReuse.General.fdp_ofAnalyst_eq"
+          "Formal.Stats.ELONDReuse.General.fdp_ofAnalyst_eq",
+          "Formal.Stats.ELONDReuse.Continuum.fdr_le_contValue",
+          "Formal.Stats.ELONDReuse.Continuum.ceil_bound",
+          "Formal.Stats.ELONDReuse.Continuum.pol_lower",
+          "Formal.Stats.ELONDReuse.Continuum.floor_conv",
+          "Formal.Stats.ELONDReuse.Continuum.floor_mono",
+          "Formal.Stats.ELONDReuse.Continuum.ceil_anti",
+          "Formal.Stats.ELONDReuse.Continuum.exists_partition",
+          "Formal.Stats.ELONDReuse.Continuum.contValue_mono",
+          "Formal.Stats.ELONDReuse.ContinuumCert.fdr_sup_eq_contValue",
+          "Formal.Stats.ELONDReuse.ContinuumCert.arah_threshold",
+          "Formal.Stats.ELONDReuse.ContinuumCert.harm_threshold",
+          "Formal.Stats.ELONDReuse.ContinuumCert.harm5_threshold",
+          "Formal.Stats.ELONDReuse.ContinuumCert.arah_exceeds_K6_atomless",
+          "Formal.Stats.ELONDReuse.ContinuumCert.harm_exceeds_K6_atomless",
+          "Formal.Stats.ELONDReuse.ContinuumCert.harm5_exceeds_K6_atomless",
+          "Formal.Stats.ELONDReuse.ContinuumCert.arah_fdr_le",
+          "Formal.Stats.ELONDReuse.ContinuumCert.harm_fdr_le"
         ],
         "statement_correspondence": "results/elond-adaptive-reuse/FORMALIZATION.md"
       },
@@ -10029,7 +10127,7 @@
         "files": [
           "formal/Formal/Stats/BitAllocation.lean"
         ],
-        "scope": "All results of sections 2 and 3 are formalized, end to end from raw finite layers: hull existence with collinear points kept, Lemma L, T1-T11 (with the 2026-12-07 corrections to T2/T3/T5 hypotheses and the T10 region), the computable gap certificate and counterexamples C1-C4 plus the collinear-hull witness. Hull uniqueness, complexity claims and the section 4 experiments are not formalized.",
+        "scope": "All results of sections 2 and 3 are formalized, end to end from raw finite layers: hull existence with collinear points kept, Lemma L, T1-T11 (with the 2026-12-07 corrections to T2/T3/T5 hypotheses and the T10 region), the computable gap certificate and counterexamples C1-C4 plus the collinear-hull witness. Hull uniqueness and the witness- and order-independence of the slopes, tie-free states and the dual bound L(B) are proved (D_k inside a block of equal slopes is order-dependent, with a kernel-checked example). Complexity claims and the section 4 experiments are not formalized.",
         "theorems": [
           "Formal.Stats.BitAllocation.OPT_ne_top_iff",
           "Formal.Stats.BitAllocation.OPT_empty",
@@ -10070,7 +10168,17 @@
           "Formal.Stats.BitAllocation.counterexample_C3",
           "Formal.Stats.BitAllocation.counterexample_C3_unbounded",
           "Formal.Stats.BitAllocation.counterexample_C4",
-          "Formal.Stats.BitAllocation.counterexample_collinear"
+          "Formal.Stats.BitAllocation.counterexample_collinear",
+          "Formal.Stats.BitAllocation.IsHull.unique",
+          "Formal.Stats.BitAllocation.hulls_unique",
+          "Formal.Stats.BitAllocation.chain_slopes_unique",
+          "Formal.Stats.BitAllocation.chain_lamNext_unique",
+          "Formal.Stats.BitAllocation.chain_state_unique",
+          "Formal.Stats.BitAllocation.bracket_unique",
+          "Formal.Stats.BitAllocation.dualL_isGreatest",
+          "Formal.Stats.BitAllocation.dualL_eq_dualOpt",
+          "Formal.Stats.BitAllocation.dualL_independent",
+          "Formal.Stats.BitAllocation.tie_breaking_example"
         ],
         "statement_correspondence": "results/mixed-precision-bit-allocation/FORMALIZATION.md"
       },
@@ -10239,6 +10347,370 @@
         }
       ],
       "dependencies": [],
+      "novelty": "mixed"
+    },
+    {
+      "id": "kissing-number-three",
+      "title": "The kissing number in dimension 3 is 12: a Delsarte linear program with a Gram-determinant cap analysis",
+      "subject": "Discrete geometry",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "In a real inner product space E, a kissing set is a finite set of unit vectors with pairwise distances at least 1 (equivalently pairwise inner products at most 1/2). If dim E = 3, every kissing set has at most 12 elements and 12 is attained (cuboctahedron), so the kissing number is 12 (Schutte and van der Waerden 1953). The proof follows Glazyrin (arXiv:2012.15058): a Delsarte linear program with a degree-9 Legendre certificate with exact rational coefficients (c0 = 0.09464, B = 1.2303, B/c0 = 12.99979 < 13), local bound at each point from at most three cap points, the one-, two- and three-point bounds checked by exact Bernstein certificates, and the three-point case settled by Gram-determinant inequalities in the plane orthogonal to the point (a Parseval identity) instead of the paper's deformation argument. Intermediate results: at most 13 (degree-5 Delsarte) and at most 14 (disjoint 30-degree sectors and a volume count); the exact values 2 and 6 for d = 1 and d = 2. The theorem is classical and a prior AI-produced, unreviewed Lean formalization with a Bachoc-Vallentin three-point certificate exists; this entry is an independent formalization by a different route. The written proof is a draft and unreviewed.",
+      "proof": "results/kissing-number-three/PROOF.md",
+      "tests": [
+        "test_kissing_three.py",
+        "test_lean_kissing.py"
+      ],
+      "implementation": [
+        "solved/kissing_three.py",
+        "solved/lean_kissing.py",
+        "scripts/lean_kissing.py",
+        "scripts/lean_kissing_three.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Geometry/Kissing/KissingHarmonics.lean",
+          "formal/Formal/Geometry/Kissing/KissingDelsarte.lean",
+          "formal/Formal/Geometry/Kissing/KissingSector.lean",
+          "formal/Formal/Geometry/Kissing/Kissing.lean",
+          "formal/Formal/Geometry/Kissing/KissingTwelveDelsarte.lean",
+          "formal/Formal/Geometry/Kissing/KissingTwelveNumeric.lean",
+          "formal/Formal/Geometry/Kissing/KissingTwelveGeom.lean",
+          "formal/Formal/Geometry/Kissing/KissingTwelve.lean"
+        ],
+        "scope": "Lean 4 / Mathlib formalization of every result in PROOF.md for real inner product spaces of dimension 1, 2 and 3: the kissing number is exactly 2, 6 and 12 (kissing_number_one, kissing_number_two, kissing_number_three, each with an attaining configuration), the intermediate bounds 13 (Delsarte, degree 5) and 14 (sector volume), and the 12 bound by a degree-9 Delsarte certificate with exact rational coefficients, the Gram-determinant/Parseval cap lemmas and exactly checked one-, two- and three-point inequalities. The addition-theorem identities (degrees 1-5 and 9) and the Bernstein certificates are generated by scripts/lean_kissing.py and scripts/lean_kissing_three.py and re-checked by the kernel. Kissing sets are finite sets; dimensions other than 1, 2, 3 and the general spherical-harmonic addition theorem are not formalized.",
+        "theorems": [
+          "Formal.Geometry.Kissing.kissing_le_twelve",
+          "Formal.Geometry.Kissing.kissing_attained_twelve",
+          "Formal.Geometry.Kissing.kissing_number_three",
+          "Formal.Geometry.Kissing.KissingTwelve.card_le_twelve",
+          "Formal.Geometry.Kissing.KissingTwelve.local_bound",
+          "Formal.Geometry.Kissing.KissingTwelve.cap_sum_le",
+          "Formal.Geometry.Kissing.KissingTwelve.card_le_twelve_of_local",
+          "Formal.Geometry.Kissing.KissingTwelve.sum_ff_lower",
+          "Formal.Geometry.Kissing.KissingTwelve.psd9",
+          "Formal.Geometry.Kissing.KissingTwelve.parseval",
+          "Formal.Geometry.Kissing.KissingTwelve.cap_not_four",
+          "Formal.Geometry.Kissing.KissingTwelve.cap_two",
+          "Formal.Geometry.Kissing.KissingTwelve.three_alg",
+          "Formal.Geometry.Kissing.KissingTwelve.cap_three",
+          "Formal.Geometry.Kissing.KissingTwelve.ff_nonpos",
+          "Formal.Geometry.Kissing.KissingTwelve.ff_one",
+          "Formal.Geometry.Kissing.KissingTwelve.gg_mono",
+          "Formal.Geometry.Kissing.KissingTwelve.two_pt",
+          "Formal.Geometry.Kissing.KissingTwelve.maj_nn",
+          "Formal.Geometry.Kissing.KissingTwelve.three_pt",
+          "Formal.Geometry.Kissing.kissing_le_thirteen",
+          "Formal.Geometry.Kissing.KissingDelsarte.card_le_thirteen",
+          "Formal.Geometry.Kissing.KissingDelsarte.Fc_expand",
+          "Formal.Geometry.Kissing.kissing_le_fourteen",
+          "Formal.Geometry.Kissing.KissingSector.sector_disjoint",
+          "Formal.Geometry.Kissing.KissingSector.card_le_fourteen",
+          "Formal.Geometry.Kissing.kissing_le_two",
+          "Formal.Geometry.Kissing.kissing_attained_two",
+          "Formal.Geometry.Kissing.kissing_number_one",
+          "Formal.Geometry.Kissing.kissing_le_six",
+          "Formal.Geometry.Kissing.kissing_attained_six",
+          "Formal.Geometry.Kissing.kissing_number_two",
+          "Formal.Geometry.Kissing.kissing_hyp_1",
+          "Formal.Geometry.Kissing.kissing_hyp_2",
+          "Formal.Geometry.Kissing.kissing_hyp_3"
+        ],
+        "statement_correspondence": "results/kissing-number-three/FORMALIZATION.md"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2012.15058",
+          "recorded": "2026-12-07",
+          "title": "A short solution of the kissing number problem in dimension three"
+        },
+        {
+          "url": "https://arxiv.org/abs/math/0410324",
+          "recorded": "2026-12-07",
+          "title": "The kissing problem in three dimensions"
+        },
+        {
+          "url": "https://optimization-online.org/wp-content/uploads/2002/10/554.pdf",
+          "recorded": "2026-12-07",
+          "title": "The thirteen spheres: A new proof"
+        },
+        {
+          "url": "https://arxiv.org/abs/math/0608426",
+          "recorded": "2026-12-07",
+          "title": "New upper bounds for kissing numbers from semidefinite programming"
+        },
+        {
+          "url": "https://github.com/alejandrozarco/kissing-number-3",
+          "recorded": "2026-12-07",
+          "title": "The kissing number in dimension 3: a Lean 4 formalisation with a three-point certificate"
+        }
+      ],
+      "dependencies": [],
+      "novelty": "known"
+    },
+    {
+      "id": "sp-recompute-pebbling",
+      "title": "Exact series reduction for black pebbling with recomputation, and series-parallel DAGs",
+      "subject": "Graph algorithms",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "For black pebbling with recomputation on single-sink DAGs, unit weights, sliding and non-sliding: if m is a cut vertex, G1 = m plus ancestors, G2 = m plus descendants and c = p(G1), then G has a run of peak <= k pebbling its sink iff c <= k and the threshold game on G2 (the source m may be placed only when |C| + c <= k) reaches the sink within k pebbles; so p(G) = T(G2; c) and p(G1.G2) depends on G1 only through p(G1). Consequence: p(G) is computed by one threshold game per series-irreducible block, in time exponential only in the largest block. Also: for every DAG whose sink has a predecessor and that the non-sliding game can pebble, p = p_s + 1 (sliding saves exactly one pebble; known, van Emde Boas and van Leeuwen 1979). Finite evidence: exact agreement with exhaustive search on all 9,069 two-terminal series-parallel DAGs with at most eight vertices; census of recompute below one-shot on 2, 25, 221, 1778, 13898, 107293 of 38, 208, 1220, 7592, 49006, 325686 DAGs with 5..10 vertices; failures of one- and two-stage retention models on parallel compositions. NOT resolved: a polynomial-time algorithm or hardness for the unit-weight recompute number of series-parallel DAGs.",
+      "proof": "results/sp-recompute-pebbling/PROOF.md",
+      "tests": [
+        "test_sp_pebbling.py"
+      ],
+      "implementation": [
+        "solved/sp_pebbling.py",
+        "checks/sp_recompute_pebbling.py",
+        "checks/expected/sp-recompute-pebbling.json"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/SPPebbling.lean",
+          "formal/Formal/Stats/SPPebblingSliding.lean"
+        ],
+        "scope": "Theorem 1 (series reduction), its number form and the replacement corollary for every single-sink DAG with a cut vertex, both conventions; Result 5 (p = p_s + 1). The block algorithm, the corollary relating it to the sibling sandwich, and all finite computations are not formalized.",
+        "theorems": [
+          "Formal.Stats.SPPebbling.series_reduction",
+          "Formal.Stats.SPPebbling.treach_to_reach",
+          "Formal.Stats.SPPebbling.sim_run",
+          "Formal.Stats.SPPebbling.sim_step",
+          "Formal.Stats.SPPebbling.sim_finish",
+          "Formal.Stats.SPPebbling.reach_offset",
+          "Formal.Stats.SPPebbling.pebblingNumber_eq_threshold",
+          "Formal.Stats.SPPebbling.series_replacement",
+          "Formal.Stats.SPPebbling.feasible_slide_of_nosl",
+          "Formal.Stats.SPPebbling.pebblingNumber_nosl_eq_sl_add_one"
+        ],
+        "statement_correspondence": "results/sp-recompute-pebbling/FORMALIZATION.md"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2610.23328",
+          "recorded": "2026-12-07",
+          "title": "Peak-Memory Schedules You Can Trust: Exact Realization, Certified Optimality, and the Limits of Recomputation for Inference"
+        },
+        {
+          "url": "https://arxiv.org/abs/2312.13526",
+          "recorded": "2026-12-07",
+          "title": "New Tools for Peak Memory Scheduling"
+        },
+        {
+          "url": "https://hal.archives-ouvertes.fr/hal-01397299",
+          "recorded": "2026-12-07",
+          "title": "Scheduling Series-Parallel Task Graphs to Minimize Peak Memory"
+        },
+        {
+          "url": "https://papers.nips.cc/paper/9653-efficient-rematerialization-for-deep-networks",
+          "recorded": "2026-12-07",
+          "title": "Efficient Rematerialization for Deep Networks"
+        },
+        {
+          "url": "https://arxiv.org/abs/2401.10579",
+          "recorded": "2026-12-07",
+          "title": "Trade-offs between classical and quantum space using spooky pebbling"
+        }
+      ],
+      "dependencies": [
+        "transformer-dag-pebbling"
+      ],
+      "novelty": "mixed"
+    },
+    {
+      "id": "certified-alo-float",
+      "title": "A verified floating-point path for the certified approximate leave-one-out theorem: a-posteriori rational verification of float64 approximations",
+      "subject": "Mathematical statistics",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Let the data (A_j, y_j, Lam >= 0, phi_hat) be IEEE binary64 values, hence exact rationals, and let R, Rb, dt and eta_B be arbitrary floating-point matrices, vectors and numbers computed in any way. If a finite set of exact rational checks passes (Gershgorin diagonal dominance of R H R' and of Rb (eta_B H - A_i' S_i A_i) Rb' after subtracting entrywise enclosures built from Taylor/squaring enclosures of exp, a residual-based enclosure of the exact Newton direction in the N^{-1} geometry, an enclosure of the exact leave-i-out gradient on a coordinate box around the unknown exact ALO point, and bounds on q, gamma, rho, lambda_max and tau), then for the exact data H is positive definite, eta_i <= eta_B < 1 and a = q gamma e^rho < 1, so the hypotheses of the certified-alo-multinomial theorem hold, the exact leave-i-out minimiser exists and is unique, and ||A_i phi* - A_i (phi_hat + dt)||_2 <= XiB + sqrt(LB) TB with every constant a rational computed by the checker. Nothing is assumed about how R, Rb, dt and eta_B were computed. ALO-1 logit bound only. The Python checker (Fraction arithmetic, no floating point) mirrors the Lean structure FloatCert by inspection and tests, not by proof. Finite evidence: 146 samples, 119 certified, 0 violations against 40-digit exact refits on 30 compared samples; adversarial candidates never produce a violated bound.",
+      "proof": "results/certified-alo-float/PROOF.md",
+      "tests": [
+        "test_certified_alo_float.py"
+      ],
+      "implementation": [
+        "solved/certified_alo_float.py"
+      ],
+      "formalization": {
+        "status": "complete",
+        "files": [
+          "formal/Formal/Stats/CertifiedALOFloat.lean",
+          "formal/Formal/Stats/CertifiedALOFloat/Bounds.lean",
+          "formal/Formal/Stats/CertifiedALOFloat/Enclose.lean",
+          "formal/Formal/Stats/CertifiedALOFloat/Exp.lean",
+          "formal/Formal/Stats/CertifiedALOFloat/Gershgorin.lean",
+          "formal/Formal/Stats/CertifiedALOFloat/Main.lean",
+          "formal/Formal/Stats/CertifiedALOFloat/Resid.lean",
+          "formal/Formal/Stats/CertifiedALOFloat/Tau.lean"
+        ],
+        "scope": "Theorem 1 (the a-posteriori verification theorem over the reals) and its supporting lemmas (Rump-style Gershgorin positive definiteness and inverse bound, entrywise enclosures, N^{-1} and direction bounds, exp/softmax enclosures, bounds on q, lambda_max, gamma, rho, tau) are formalized. The Python checker, the program computing the Taylor sum and squaring chain, numpy, and the correspondence between the code and the FloatCert fields are not formalized; the loss and second-step bounds and sample weights are not covered.",
+        "theorems": [
+          "Formal.Stats.CertifiedALOFloat.certified_alo_float",
+          "Formal.Stats.CertifiedALOFloat.ipd_psd",
+          "Formal.Stats.CertifiedALOFloat.gersh_psd",
+          "Formal.Stats.CertifiedALOFloat.encl_triple",
+          "Formal.Stats.CertifiedALOFloat.isUnit_of_cong",
+          "Formal.Stats.CertifiedALOFloat.posDef_of_cong",
+          "Formal.Stats.CertifiedALOFloat.psd_of_cong",
+          "Formal.Stats.CertifiedALOFloat.inv_bound",
+          "Formal.Stats.CertifiedALOFloat.Ninv_bound",
+          "Formal.Stats.CertifiedALOFloat.func_bound",
+          "Formal.Stats.CertifiedALOFloat.dstep_sub",
+          "Formal.Stats.CertifiedALOFloat.qbar_le",
+          "Formal.Stats.CertifiedALOFloat.lmax_le",
+          "Formal.Stats.CertifiedALOFloat.gam_le",
+          "Formal.Stats.CertifiedALOFloat.covMat_encl",
+          "Formal.Stats.CertifiedALOFloat.Hfull_encl",
+          "Formal.Stats.CertifiedALOFloat.Mb_encl",
+          "Formal.Stats.CertifiedALOFloat.eta_le_of_Mb",
+          "Formal.Stats.CertifiedALOFloat.r_encl",
+          "Formal.Stats.CertifiedALOFloat.g_encl",
+          "Formal.Stats.CertifiedALOFloat.exp_taylor_enclosure",
+          "Formal.Stats.CertifiedALOFloat.exp_square_chain",
+          "Formal.Stats.CertifiedALOFloat.sm_box",
+          "Formal.Stats.CertifiedALOFloat.neg_log_le",
+          "Formal.Stats.CertifiedALOFloat.tau_le"
+        ],
+        "statement_correspondence": "results/certified-alo-float/FORMALIZATION.md"
+      },
+      "sources": [
+        {
+          "url": "https://www.cambridge.org/core/journals/acta-numerica/article/verification-methods-rigorous-results-using-floatingpoint-arithmetic/770FE58E5293985CCAB770AF09C4F3FF",
+          "recorded": "2026-12-07",
+          "title": "Verification methods: Rigorous results using floating-point arithmetic"
+        },
+        {
+          "url": "https://www.tuhh.de/ti3/paper/rump/Ru06c.pdf",
+          "recorded": "2026-12-07",
+          "title": "Verification of positive definiteness"
+        },
+        {
+          "url": "https://www.tuhh.de/ti3/paper/rump/RuOg05.pdf",
+          "recorded": "2026-12-07",
+          "title": "Super-fast validated solution of linear systems"
+        },
+        {
+          "url": "https://github.com/MinusGix/flean",
+          "recorded": "2026-12-07",
+          "title": "Flean"
+        },
+        {
+          "url": "https://reservoir.lean-lang.org/@Beneficial-AI-Foundation/FloatSpec",
+          "recorded": "2026-12-07",
+          "title": "FloatSpec"
+        },
+        {
+          "url": "https://arxiv.org/abs/2602.15965",
+          "recorded": "2026-12-07",
+          "title": "FLoPS: Semantics, Operations, and Properties of P3109 Floating-Point Representations in Lean"
+        }
+      ],
+      "dependencies": [
+        "certified-alo-multinomial"
+      ],
+      "novelty": "mixed"
+    },
+    {
+      "id": "bit-allocation-interactions",
+      "title": "Interaction-aware certified bounds for mixed-precision bit allocation: a quadratic multiple-choice knapsack with exact positive-semidefinite certificates",
+      "subject": "Combinatorial optimization",
+      "status": "proof-draft",
+      "review": "independent-review-pending",
+      "statement": "Under the second-order model of the loss increase, f(x) = sum_i a_{i,x_i} + (1/2) sum_{ij} Q_{(i,x_i),(j,x_j)} with Q = D^T H D, choosing one option per layer within an integer budget is a quadratic multiple-choice knapsack. (T12) For any symmetric positive semidefinite S with Q = S + E + G_W + Diag(delta) (E within-layer off-diagonal gauge, G_W layer-vector gauge) and any tangent point zhat, f is bounded below by a separable function, so min f is bounded below by an exact multiple-choice knapsack optimum minus zhat^T S zhat / 2; the semidefiniteness is verified in exact rational arithmetic and combined with exact local search into a certified gap. (T13) The T10 separable lower envelope is the certificate with delta = -gamma u^2; every admissible block shift m >= -gamma beats it by exactly (1/2) sum_i (m_i + gamma_i) u_i^2 per selection, so the best certificate is never below the envelope, and strictly above it for Gauss-Newton Hessians. (T14) Under a Hessian-Lipschitz hypothesis along the segment, the true loss increase differs from the model by at most (M/6) ||Delta||^3, giving a certified interval and a certified true regret bound. (T15) The problem is NP-hard: subset sum embeds with two options per layer and a rank-one positive semidefinite Hessian; Max-Cut embeds for indefinite Hessians (identity tested, not formalized). No worst-case approximation ratio is claimed; on seeded synthetic Hessians the certified gap is 25 to 850 times below the T10 regret bound (finite evidence). The convex-underestimator/SDP idea is classical; novelty of the per-layer form is not established beyond a dated search.",
+      "proof": "results/bit-allocation-interactions/PROOF.md",
+      "tests": [
+        "test_bit_allocation_interactions.py"
+      ],
+      "implementation": [
+        "solved/bit_allocation_interactions.py"
+      ],
+      "formalization": {
+        "status": "supporting-lemmas",
+        "files": [
+          "formal/Formal/Stats/BitAllocationInteractions.lean",
+          "formal/Formal/Stats/BitAllocationInteractionsCore.lean",
+          "formal/Formal/Stats/BitAllocationInteractionsSpectral.lean"
+        ],
+        "scope": "T12 (certificate bound with gauges and tangent points, link to OPT of BitAllocation, Lagrangian form via LagrangeDual), T13 (admissibility of the T10 weights, shift model bound, exact gain, OPT monotonicity), T14 (third-order remainder, certified true regret) and the subset-sum identity of T15 are formalized. Not formalized: the exact rational LDL positive-semidefiniteness test, the float certificate search, local search, the NP-hardness reductions as complexity statements (Max-Cut identity tested only), and the numerical study.",
+        "theorems": [
+          "Formal.Stats.BitAllocationInteractions.value_eq_second_order",
+          "Formal.Stats.BitAllocationInteractions.certificate_bound",
+          "Formal.Stats.BitAllocationInteractions.gauge_E",
+          "Formal.Stats.BitAllocationInteractions.gauge_W",
+          "Formal.Stats.BitAllocationInteractions.certificate_bound_gauged",
+          "Formal.Stats.BitAllocationInteractions.OPT_le_value",
+          "Formal.Stats.BitAllocationInteractions.lagrangian_layer_bound",
+          "Formal.Stats.BitAllocationInteractions.OPT_sepInstance_mono",
+          "Formal.Stats.BitAllocationInteractions.OPT_shift_ge_envelope",
+          "Formal.Stats.BitAllocationInteractions.gamma_admissible",
+          "Formal.Stats.BitAllocationInteractions.shift_model_bound",
+          "Formal.Stats.BitAllocationInteractions.shiftVal_eq_majorant",
+          "Formal.Stats.BitAllocationInteractions.shift_gain",
+          "Formal.Stats.BitAllocationInteractions.grow_bound",
+          "Formal.Stats.BitAllocationInteractions.taylor3_bound",
+          "Formal.Stats.BitAllocationInteractions.second_order_remainder",
+          "Formal.Stats.BitAllocationInteractions.certified_true_regret",
+          "Formal.Stats.BitAllocationInteractions.subset_sum_value",
+          "Formal.Stats.BitAllocationInteractions.subset_sum_iff"
+        ],
+        "statement_correspondence": "results/bit-allocation-interactions/FORMALIZATION.md"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/1905.03696",
+          "recorded": "2026-12-07",
+          "title": "HAWQ: Hessian AWare Quantization of Neural Networks with Mixed-Precision"
+        },
+        {
+          "url": "https://arxiv.org/abs/1911.03852",
+          "recorded": "2026-12-07",
+          "title": "HAWQ-V2: Hessian Aware trace-Weighted Quantization of Neural Networks"
+        },
+        {
+          "url": "https://arxiv.org/abs/2011.10680",
+          "recorded": "2026-12-07",
+          "title": "HAWQV3: Dyadic Neural Network Quantization"
+        },
+        {
+          "url": "https://arxiv.org/abs/2208.11580",
+          "recorded": "2026-12-07",
+          "title": "Optimal Brain Compression: A Framework for Accurate Post-Training Quantization and Pruning"
+        },
+        {
+          "url": "https://arxiv.org/abs/2210.17323",
+          "recorded": "2026-12-07",
+          "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"
+        },
+        {
+          "url": "https://arxiv.org/abs/2306.07629",
+          "recorded": "2026-12-07",
+          "title": "SqueezeLLM: Dense-and-Sparse Quantization"
+        },
+        {
+          "url": "https://arxiv.org/abs/2405.14917",
+          "recorded": "2026-12-07",
+          "title": "SliM-LLM: Salience-Driven Mixed-Precision Quantization for Large Language Models"
+        },
+        {
+          "url": "https://arxiv.org/abs/2509.12019",
+          "recorded": "2026-12-07",
+          "title": "AMQ: Enabling AutoML for Mixed-precision Weight-Only Quantization of Large Language Models"
+        },
+        {
+          "url": "https://arxiv.org/abs/2307.05657",
+          "recorded": "2026-12-07",
+          "title": "Mixed-Precision Quantization for Deep Vision Models with Integer Quadratic Programming"
+        },
+        {
+          "url": "https://arxiv.org/abs/1602.05327",
+          "recorded": "2026-12-07",
+          "title": "Exact Solution Methods for the k-item Quadratic Knapsack Problem"
+        }
+      ],
+      "dependencies": [
+        "mixed-precision-bit-allocation"
+      ],
       "novelty": "mixed"
     }
   ]

@@ -17,6 +17,10 @@ values in `WithTop ℝ` (`⊤` is `+infinity`).
 | Section 1, lower convex hull exists | `exists_hull` | Every nonempty finite layer `s` has `n` and `H` with `IsHull s n H`: the vertices are the pruned options minimising `d + lam c` for some `lam ≥ 0`, listed by increasing cost (support lemmas `pair_support`, `exists_first_vtx`, `exists_last_vtx`). |
 | Section 2, raw layers to certificate | `certificate_from_raw` | Nonempty layers (`m ≥ 1`) and `C0 ≤ B`: there are hulls, a greedy chain and a state `k` with `C_k ≤ B < C_{k+1}` (or `k = S`) such that `L(B) ≤ OPT(B) ≤ min(greedy-skip, D_k)`, `D_k - L(B) = (B - C_k) lam_{k+1}`, and `< D_k - D_{k+1}` when `k < S`. No hull or order is supplied. |
 | Section 1, hull greedy exists | `exists_chain` | For `m ≥ 1` and hulls `IsHull` of all layers, there are `S = ∑ n_i` steps `lyr` with `IsChain` (room, non-increasing step slopes, every layer reaches its last vertex); each step advances the layer with the largest next-edge slope. |
+| Section 1, uniqueness of the lower convex hull | `IsHull.unique`, `hulls_unique` (support `hull_vertex_props`, `hull_mem_iff`, `pruned_cost_inj`) | Two `IsHull` witnesses `(n, H)`, `(n', H')` of the same layer have `n = n'` and `H j = H' j` for all `j ≤ n`: there is no freedom (equal points are merged in a `Finset`, and pruned options have distinct costs). The only unconstrained data are the values `H j` for `j > n`, which are never read. For all layers: `n = n'` and `H i j = H' i j` for `j ≤ n i`. |
+| Section 1, greedy data independent of witness and order | `chain_slopes_unique`, `chain_lamNext_unique`, `chain_state_unique`, `bracket_unique` (support `count_steps`, `seq_eq_of_count`, `posOf_cut`, `Clean`) | For any two hull witnesses and any two greedy orders (`IsChain`) of the same instance: `S = S'`, and the step slopes `lam_1 ≥ ... ≥ lam_S` and `lam_{k+1}` (with `lam_{S+1} = 0`) coincide for every `k` (the sorted multiset of edge slopes). At a tie-free index `k` (`Clean`: `k = 0`, `k = S`, or `lam_{k+1} < lam_k`) the positions, `x^k`, `C_k` and `D_k` coincide. If `k` and `k+1` are tie-free and `k` brackets `B` in one chain, it brackets `B` in the other with the same `C_k`, `D_k`, `L(B)`. |
+| T3, `L(B)` independent of witness and order | `dualL_isGreatest`, `dualL_eq_dualOpt`, `dualL_independent` | For every bracketing state `k`, `L(B) = D_k - (B - C_k) lam_{k+1}` is the greatest value of `lam ↦ min_x (D(x) + lam (C(x) - B))` over `lam ≥ 0`, attained at `lam_{k+1}` (`lagMin`, `dualOpt` are defined from the layers alone). Hence `L(B) = dualOpt O B` for every hull witness, greedy order and bracketing state. |
+| Tie-breaking changes `D_k` (counterexample) | `tie_breaking_example` | Layers `[(0,3),(1,1)]`, `[(0,5),(2,1)]` (both hull slopes `2`), `B = 1`: the orders `0,1` and `1,0` are both greedy chains; they bracket `B` by state 1 (`D_1 = 6`) and state 0 (`D_0 = 8`) respectively; state 1 is `(C,D) = (1,6)` versus `(2,4)`; `L(1) = 6 = OPT(1)` in both. So `D_k` (hence the certificate's upper bound `D_k`) depends on the tie-breaking order inside a block of equal slopes, whereas `L(B)` does not. |
 | Lemma L | `lemma_L` (layer-wise `layer_le`, canonical multiplier `lemma_L_next`) | For hulls `IsHull` of all layers and a greedy chain, every `k ≤ S` and every `lam ≥ 0` with `lam_{k+1} ≤ lam ≤ lam_k` (`lam_0 = +infinity`, `lam_{S+1} = 0`): `D_k + lam C_k ≤ D(x) + lam C(x)` for every selection `x` of the instance (arbitrary distortions). |
 | T1 | `everett_sufficiency` | `x` a selection that minimises `D + lam C` over all selections, `lam ≥ 0`: `OPT O (C x) = D x`. |
 | T2, first claim | `breakpoint_exact` | Arbitrary costs and distortions: `OPT O (C_k) = D_k` for every greedy state `k ≤ S`. |
@@ -51,7 +55,7 @@ values in `WithTop ℝ` (`⊤` is `+infinity`).
   vertices are options, cost strictly increasing, distortion strictly decreasing, slopes
   non-increasing, every option lies on or above the envelope (each vertex minimises `d + lam c` on
   its slope interval), and every pruned option minimising `d + lam c` for some `lam ≥ 0` is a
-  vertex. Existence for every nonempty finite layer is `exists_hull`; uniqueness is not proved.
+  vertex. Existence for every nonempty finite layer is `exists_hull`; uniqueness (`IsHull.unique`) is proved, so the hull is determined by the layer.
   The examples C1-C4 and the collinear witness exhibit hulls and verify `IsHull`.
 - The hull greedy is the order `lyr` in which layers are advanced (`IsChain`). Every statement
   holds for every such order (any tie-breaking that keeps each layer's edges in order), which
@@ -91,7 +95,7 @@ values in `WithTop ℝ` (`⊤` is `+infinity`).
 
 ## Not formalized
 
-- Uniqueness of the lower convex hull `IsHull` of a layer (existence is `exists_hull`).
+- Nothing about hull uniqueness remains open. The tie-breaking order does change the intermediate states `x^k` and the bracketing `D_k` inside a block of equal slopes (`tie_breaking_example`); only the slope sequence, tie-free states and `L(B)` are order-independent (the manuscript fixes ties by (layer, position), which is one such order).
 - Complexity claims (`O(N log N)`, state counts, `O(∏ ...)`), the state-cap behaviour ("only
   `L(B)` and the incumbent are claimed" is covered only through `dual_bound_valid` and the
   feasibility of the incumbent), the numerical experiments of Sections 4 and 5, the literature
